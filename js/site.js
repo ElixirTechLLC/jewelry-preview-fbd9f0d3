@@ -143,9 +143,16 @@
   };
   const placeholder = (type) => `<div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120">${ART[type] || ART.ring}</svg></div>`;
 
+  /* Photo 1 (the ivory master) first; the home page's Signature Designs keep the ivory look (owners, 2026-11-28). */
+  const ivoryFirst = (imgs) => {
+    const i = imgs.findIndex((src) => /\/1\.[a-z]+$/i.test(src));
+    return i > 0 ? [imgs[i], ...imgs.slice(0, i), ...imgs.slice(i + 1)] : imgs;
+  };
+
   function mediaHTML(p, opts = {}) {
-    const imgs = imagesFor(p.id);
+    let imgs = imagesFor(p.id);
     if (!imgs.length) return placeholder(p.type);
+    if (opts.ivory) imgs = ivoryFirst(imgs);
     const first = `<img src="${small(imgs[0])}" alt="${esc(p.name)}" ${opts.eager ? "" : 'loading="lazy"'}>`;
     const second = opts.hover && imgs[1] ? `<img class="alt" src="${small(imgs[1])}" alt="" loading="lazy">` : "";
     return first + second;
@@ -169,12 +176,12 @@
     return parts.join(" · ");
   }
 
-  function productCard(p, limits) {
+  function productCard(p, limits, opts) {
     const r = priceRange(p, limits) || priceRange(p);
     const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     const price = r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`;
     return `<a class="card" href="product.html?id=${p.id}">
-      <div class="card-media">${badge}${mediaHTML(p)}</div>
+      <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
       <div class="card-body">
         <div class="card-name">${esc(p.name)}</div>
         <div class="card-spec">${esc(specLine(p))}</div>
@@ -484,7 +491,8 @@
       let list = kind === "featured" ? CATALOG.filter((p) => p.featured) : CATALOG.filter((p) => inCat(p, kind));
       // pieces that already have a photo lead the row
       list = list.slice().sort((a, b) => (imagesFor(b.id).length ? 1 : 0) - (imagesFor(a.id).length ? 1 : 0));
-      el.innerHTML = list.slice(0, +n || 4).map(productCard).join("");
+      // Signature Designs (the featured grid) keep the ivory photo; everywhere else leads with the velvet one
+      el.innerHTML = list.slice(0, +n || 4).map((p) => productCard(p, null, kind === "featured" ? { ivory: true } : undefined)).join("");
     });
   }
 
