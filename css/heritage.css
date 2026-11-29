@@ -69,6 +69,7 @@
 .ed-split p { color: var(--muted); }
 .ed-split--tight { gap: 48px; }
 .ed-split--tight .text { padding: 0; }
+.founder-photo > img { object-position: 50% 6%; }
 .ed-split--flip .text { order: -1; }
 .cta-band { background: var(--black); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 80px 0; }
 .cta-band h2 { font-size: clamp(32px, 3.6vw, 52px); margin-bottom: 10px; }
