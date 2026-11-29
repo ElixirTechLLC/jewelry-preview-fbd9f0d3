@@ -310,6 +310,10 @@ const photoFile = (id, n, color) => existingImages(id, color).find((f) => f.star
 /* The photo shown first everywhere (cards, menu tiles, the product page): photo 3, the master restaged on velvet,
    chosen by the owners on 2026-11-28. The others follow in number order. A piece without that photo keeps number order. */
 const LEAD_PHOTO = 3;
+/* Photos kept off the site by piece type (files stay in assets/products and on Blob). Owners, 2026-11-28: bracelets
+   drop photo 2, the straight flat lay on velvet. */
+const HIDDEN_PHOTOS = { bracelet: new Set([2]) };
+const visible = (p, files) => { const h = HIDDEN_PHOTOS[p.type]; return h ? files.filter((f) => !h.has(parseInt(f, 10))) : files; };
 const leadFirst = (files) => {
   const i = files.findIndex((f) => f.startsWith(`${LEAD_PHOTO}.`));
   return i > 0 ? [files[i], ...files.slice(0, i), ...files.slice(i + 1)] : files;
@@ -320,11 +324,11 @@ function sync() {
   const manifest = {};
   let withImages = 0, photos = 0;
   for (const p of catalog) {
-    const files = leadFirst(existingImages(p.id));
+    const files = leadFirst(visible(p, existingImages(p.id)));
     if (files.length) {
       const set = { Yellow: files.map((f) => `assets/products/${p.id}/${f}`) };
       for (const c of Object.keys(COLORS)) {
-        const cf = leadFirst(existingImages(p.id, c));
+        const cf = leadFirst(visible(p, existingImages(p.id, c)));
         if (cf.length) set[c[0].toUpperCase() + c.slice(1)] = cf.map((f) => `assets/products/${p.id}/${c}/${f}`);
         photos += cf.length;
       }
