@@ -385,3 +385,38 @@ html[data-theme="heritage"] .tile.on, html[data-theme="heritage"] .shape-tile.on
 html[data-theme="heritage"] .swatch-btn.on { border-color: #20291d; box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 1px #20291d; }
 html[data-theme="heritage"] .pdp-actions .btn--gold { background: #20291d; border-color: #20291d; color: #f0e4d0; }
 html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c; border-color: #343c2c; }
+
+/* ---- Phones (2026-11-28 mobile pass) ---- */
+@media (max-width: 640px) {
+  /* buttons wrap instead of forcing the page wider than the screen */
+  .btn, html[data-theme="heritage"] .btn { white-space: normal; text-align: center; line-height: 1.35; max-width: 100%; letter-spacing: 0.16em; padding: 12px 20px; }
+  .hz-hero .eyebrow, .story-hero .eyebrow { white-space: normal; letter-spacing: 0.22em; }
+  .hz-hero h1 { font-size: clamp(38px, 11vw, 48px); }
+  /* announcement bar: one short line, no flourishes */
+  html[data-theme="heritage"] .announce { font-size: 11.5px; letter-spacing: 0.16em; }
+  .announce .wrap > span:first-child::before, .announce .wrap > span:first-child::after { display: none; }
+  /* perks strip on the product page: one per row, captions never clipped */
+  .hz-perks .wrap { grid-template-columns: 1fr; }
+  .hz-perks div { border-left: 0; border-top: 1px solid var(--line); padding: 14px 20px; gap: 14px; }
+  .hz-perks div:first-child { border-top: 0; }
+  .hz-perks svg { width: 28px; height: 28px; }
+  .hz-perks b { font-size: 13px; letter-spacing: 0.16em; }
+  /* product page links under the buttons */
+  .pdp-links { flex-wrap: wrap; row-gap: 8px; }
+  .pdp-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  /* section headings with their rules */
+  .hz-head h2 { font-size: 18px; letter-spacing: 0.22em; gap: 14px; }
+  /* comfortable thumb targets in the footer */
+  .site-footer li a { padding: 7px 0; }
+}
+@media (max-width: 760px) {
+  /* picture-and-text splits (Our Story, Education) stack on phones */
+  .ed-split, .wrap.ed-split { grid-template-columns: 1fr; gap: 22px; }
+  .ed-split .text { padding: 0; }
+  .ed-split--flip .text { order: 0; }
+  .ed-split .stock { --ar: 4 / 3; }
+  .founder-photo { max-width: 280px; }
+}
+@media (max-width: 960px) {
+  .hz-hero .sub { max-width: none; font-size: 14px; letter-spacing: 0.22em; line-height: 1.7; }
+}
