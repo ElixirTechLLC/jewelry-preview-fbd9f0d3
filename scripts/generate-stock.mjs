@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+/* Re-shoot the site's stock photographs (assets/stock) at full resolution.
+
+   The first stock photos were small crops of the design blueprint's concept mockups (about 460 px wide), which
+   look soft and grainy when the page shows them at 600 px or more. This script asks the OpenAI image model to
+   recreate each one as a sharp, full-size photograph, using the existing small picture as the reference so the
+   scene the owners already saw stays the same. New files go to reference/stock-new/ for review; copy the ones you
+   like over assets/stock/ (the old versions stay in git history).
+
+     OPENAI_API_KEY=sk-... node scripts/generate-stock.mjs            # every slot below
+     node scripts/generate-images.mjs --dry-run                       # list the jobs, no key needed
+     node scripts/generate-stock.mjs --only showroom-arches,bench-tweezers
+
+   Size is 1536x1024 (landscape) unless a slot says otherwise; quality high; output webp, saved exactly as returned. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const STOCK = path.join(ROOT, "assets", "stock");
+const OUT = path.join(ROOT, "reference", "stock-new");
+const API = "https://api.openai.com/v1";
+
+const LOOK =
+  "Wolf’s Fine Jewelry, Tappan, New York: an old-money, Ralph Lauren-like interior of deep hunter-green panelled walls, " +
+  "warm brass, cream linen shades, dark herringbone wood and tartan accents. Warm, soft tungsten light. ";
+const QUALITY_NOTE =
+  " Render it as a real, sharp, high-resolution professional photograph: clean and noise-free, no film grain, no blur except " +
+  "natural lens depth of field, no text, no watermark, no people.";
+
+/* name -> how to re-shoot it. ref = the current small file used as the composition reference. */
+const SLOTS = {
+  "showroom-arches": {
+    size: "1536x1024",
+    prompt:
+      "Recreate the attached photograph at full resolution, keeping the same scene and composition: the showroom wall of " +
+      LOOK +
+      "Two tall brass-framed arched mirrors set into the green panelling, brass sconces with pleated cream shades between them, " +
+      "glass-topped display cases with cream necklace busts in the foreground right, and white hydrangeas in a brass urn at the left." +
+      QUALITY_NOTE,
+  },
+  "showroom-original": {
+    size: "1536x1024",
+    prompt:
+      "Recreate the attached photograph at full resolution as a wide landscape view of the same room: the showroom of " +
+      LOOK +
+      "A long wall of green panelling with tartan-lined panels and brass-framed arched mirrors, brass sconces with pleated cream shades, " +
+      "a brass lantern chandelier, a herringbone wood floor with a patterned rug, glass display cases in warm wood, and white hydrangeas " +
+      "in a brass urn. Keep the perspective, colours and lighting of the reference." +
+      QUALITY_NOTE,
+  },
+  "bench-tweezers": {
+    size: "1536x1024",
+    prompt:
+      "Recreate the attached photograph at full resolution, keeping the same scene and composition: a macro photograph at the jeweler’s " +
+      "bench of fine steel tweezers lowering a round brilliant diamond into the four-prong head of a yellow gold ring with a pavé " +
+      "diamond band, the ring standing on a dark worn wooden bench block, warm bench light with soft golden bokeh behind." +
+      QUALITY_NOTE,
+  },
+};
+
+const args = process.argv.slice(2);
+const flag = (n) => args.includes(n);
+const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+const only = opt("--only") ? new Set(opt("--only").split(",")) : null;
+const jobs = Object.entries(SLOTS).filter(([n]) => !only || only.has(n));
+
+function cleanKey(raw) {
+  let k = String(raw || "").replace(/\x1b\[[0-9;]*[~A-Za-z]/g, "").replace(/[^\x21-\x7e]/g, "");
+  for (let n = 4; n >= 2; n--) if (k.length % n === 0 && k.slice(0, k.length / n).repeat(n) === k) { k = k.slice(0, k.length / n); break; }
+  return k;
+}
+function rankModels(ids) {
+  const ver = (id) => parseFloat(id.match(/^gpt-image-(\d+(?:\.\d+)?)/)[1]);
+  const light = (id) => (/mini|nano|flare|fast|lite/.test(id) ? 1 : 0);
+  const dated = (id) => (/\d{4}-\d{2}-\d{2}$/.test(id) ? 1 : 0);
+  const gpt = ids.filter((id) => /^gpt-image-\d/.test(id)).sort((a, b) => ver(b) - ver(a) || light(a) - light(b) || dated(a) - dated(b) || a.length - b.length);
+  const list = [process.env.IMAGE_MODEL, ...gpt].filter(Boolean);
+  if (!list.length) list.push("gpt-image-2");
+  return [...new Set(list)];
+}
+
+async function edit(key, model, prompt, size, ref, attemptSet = 0) {
+  const sets = [{ size, quality: "high", output_format: "webp" }, { size }, {}];
+  const form = new FormData();
+  form.append("model", model);
+  form.append("prompt", prompt);
+  form.append("n", "1");
+  for (const [k, v] of Object.entries(sets[attemptSet])) form.append(k, String(v));
+  form.append("image", new Blob([fs.readFileSync(ref)], { type: "image/webp" }), path.basename(ref));
+  const res = await fetch(`${API}/images/edits`, { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
+  if (!res.ok) {
+    const text = await res.text();
+    if (res.status === 400 && attemptSet < sets.length - 1 && /parameter|unsupported|invalid/i.test(text)) return edit(key, model, prompt, size, ref, attemptSet + 1);
+    const err = new Error(`${res.status} ${text.replace(/\s+/g, " ").slice(0, 300)}`); err.status = res.status; throw err;
+  }
+  const item = (await res.json()).data[0];
+  return item.b64_json ? Buffer.from(item.b64_json, "base64") : Buffer.from(await (await fetch(item.url)).arrayBuffer());
+}
+
+if (flag("--dry-run")) {
+  for (const [name, s] of jobs) console.log(`${name}: ${s.size}, reference assets/stock/${name}.webp -> reference/stock-new/${name}.webp\n   ${s.prompt.slice(0, 160)}…`);
+  console.log(`${jobs.length} photo(s). No key needed for this listing.`);
+  process.exit(0);
+}
+
+const key = cleanKey(process.env.OPENAI_API_KEY);
+if (!key) { console.error("OPENAI_API_KEY is not set."); process.exit(1); }
+console.log(`Key received: ${key.length} characters, starting ${key.slice(0, 7)}…`);
+const modelsRes = await fetch(`${API}/models`, { headers: { Authorization: `Bearer ${key}` } });
+if (!modelsRes.ok) { console.error(`Could not list models: ${modelsRes.status} ${(await modelsRes.text()).slice(0, 200)}`); process.exit(1); }
+const models = rankModels((await modelsRes.json()).data.map((m) => m.id));
+console.log(`Image models, best first: ${models.slice(0, 3).join(", ")}`);
+fs.mkdirSync(OUT, { recursive: true });
+
+let ok = 0, failed = 0;
+for (const [name, s] of jobs) {
+  const ref = path.join(STOCK, `${name}.webp`);
+  if (!fs.existsSync(ref)) { console.log(`  skip ${name}: no reference at ${ref}`); continue; }
+  process.stdout.write(`  ${name} (${s.size}) … `);
+  let done = false;
+  for (const model of models.slice(0, 3)) {
+    for (let attempt = 1; attempt <= 3 && !done; attempt++) {
+      try {
+        const buf = await edit(key, model, s.prompt, s.size, ref);
+        fs.writeFileSync(path.join(OUT, `${name}.webp`), buf);
+        fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ model, size: s.size, quality: "high", prompt: s.prompt, reference: `assets/stock/${name}.webp`, createdAt: new Date().toISOString() }, null, 2));
+        console.log(`ok (${model}, ${(buf.length / 1024).toFixed(0)} KB)`); ok++; done = true;
+      } catch (err) {
+        const retry = err.status === 429 && !/insufficient_quota|billing|quota/i.test(err.message) || err.status >= 500 || !err.status;
+        if (/insufficient_quota|billing|exceeded your current quota/i.test(err.message)) { console.log(`\n  Out of credit: ${err.message}`); process.exit(1); }
+        if (err.status === 401 || err.status === 403) { console.log(`\n  Key refused: ${err.message}`); process.exit(1); }
+        if (retry && attempt < 3) { await new Promise((r) => setTimeout(r, 15000 * attempt)); continue; }
+        if (err.status === 400 || err.status === 404) break; // try the next model
+        console.log(`failed: ${err.message}`); failed++; done = true;
+      }
+    }
+    if (done) break;
+  }
+  if (!done) { console.log("failed on every model"); failed++; }
+}
+console.log(`\nDone: ${ok} ok, ${failed} failed. Review reference/stock-new/, then copy the keepers over assets/stock/.`);

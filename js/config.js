@@ -9,10 +9,10 @@ window.SITE = {
   logoSub: "Fine Jewelry",
   tagline: "Tappan, New York",
 
-  // Contact details. Phone is the real shop number (set 2026-11-28); email, address and hours are still placeholders.
+  // Contact details. Phone and email are the real shop details (set 2026-11-28); address, hours and social links are still placeholders.
   contact: {
     phone: "(845) 667-1993",
-    email: "hello@example.com",
+    email: "Inquire@wolfsfinejewelry.com",
     addressLine1: "111 NY-303",
     addressLine2: "Tappan, NY 10983",
     hours: [
