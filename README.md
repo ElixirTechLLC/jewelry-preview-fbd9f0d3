@@ -50,7 +50,7 @@ All of those numbers sit at the top of `js/pricing.js` under the same names as t
 
 **Re-importing.** When the owners send a new workbook: `python3 scripts/import-catalog.py <the .xlsx>` rewrites `js/catalog.js` (it needs `openpyxl`). Names, descriptions and the `featured` flags can also be edited by hand.
 
-**Caveats the workbook itself states, still true here:** every price is a draft until the owners validate supplier quotes and margins; Lab Select and Lab Premium cost the same until `labPremiumExtraUsdPerCt` is set; ring sizes are not priced (US 7 reference); gold colors are a request, not a price; diamond grades are targets, not certificates. The pricing inputs are visible to anyone who reads the site's source, because the repo is public and prices are computed in the browser.
+**Caveats the workbook itself states, still true here:** every price is a draft until the owners validate supplier quotes and margins; ring sizes are not priced (US 7 reference); gold colors are a request, not a price; diamond grades are targets, not certificates. The pricing inputs are visible to anyone who reads the site's source, because the repo is public and prices are computed in the browser.
 
 ### Today's gold price
 
@@ -107,7 +107,7 @@ GitHub Pages and browsers cache files for ten minutes. Before committing a chang
 
 - [ ] Real phone, email and hours in `js/config.js` (name and address are in)
 - [ ] Real financing provider and terms in `js/config.js`, then set `financing.isPlaceholder` to `false` (removes every "placeholder" notice) and complete the bracketed `[…]` text in `financing.html`
-- [ ] Owners approve the pricing model: supplier quotes against the diamond benchmarks, the multiples in `js/pricing.js`, whether Lab Premium carries a surcharge, and whether five-carat fashion rings should be offered online at all
+- [ ] Owners approve the pricing model: supplier quotes against the diamond benchmarks, the multiples in `js/pricing.js`, and whether five-carat fashion rings should be offered online at all
 - [ ] Replace the estimated gold weights in `js/catalog.js` with CAD or finished weights as designs are produced
 - [ ] Product images for every piece (see above)
 - [ ] Online checkout — the bag currently sends a "Request to Purchase" email; connect a payment provider when ready

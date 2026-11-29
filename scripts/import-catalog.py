@@ -49,6 +49,8 @@ STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "pave", "cathedral",
 # Owners' review of 2026-11-22: designs dropped from the catalog, and renamed ones (old title -> new title)
 REMOVED = {"BR-007", "BR-008", "BR-009", "BR-012", "BR-013", "BR-014", "BR-015", "BR-020", "CH-008", "CH-009", "CH-010", "CH-011", "CH-012", "CH-015", "CH-016"}
 RENAMES = {"BR-005": ("Atlas Cuban Bracelet", "Miami Cuban Bracelet", "miami-cuban-bracelet")}
+# Owners, 2026-11-28: diamond selections no longer offered (dropped from every piece; the pricing check skips their rows)
+REMOVED_DIAMONDS = {"Lab Premium"}
 FEATURED = ["ER-001", "ER-004", "ER-011", "WB-012", "WB-001", "BR-005", "BR-016", "CH-004", "CH-007", "RG-003", "RG-011", "BR-011"]
 
 def tags_for(p):
@@ -87,7 +89,7 @@ for sku, p in products.items():
     size_label = None
     if sizes:
         size_label = "Length" if "in" in next(iter(sizes)) else "Size"
-    diamonds = opts.get("Diamond Selection", [])
+    diamonds = [d for d in opts.get("Diamond Selection", []) if d not in REMOVED_DIAMONDS]
     carats = [int(c.split()[0]) for c in opts.get("Center Carat", [])] or None
     item = OrderedDict()
     item["id"] = p["Handle"]

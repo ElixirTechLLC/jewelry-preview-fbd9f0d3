@@ -962,7 +962,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1004,7 +1003,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1047,7 +1045,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1088,7 +1085,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1130,7 +1126,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1172,7 +1167,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1214,7 +1208,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1255,7 +1248,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1297,7 +1289,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -1339,7 +1330,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2301,7 +2291,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2343,7 +2332,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2385,7 +2373,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2428,7 +2415,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2470,7 +2456,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2512,7 +2497,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2554,7 +2538,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2596,7 +2579,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2639,7 +2621,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2682,7 +2663,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2725,7 +2705,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2767,7 +2746,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2809,7 +2787,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2851,7 +2828,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2893,7 +2869,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2935,7 +2910,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -2977,7 +2951,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -3019,7 +2992,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -3061,7 +3033,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"
@@ -3103,7 +3074,6 @@ window.CATALOG = [
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Lab Premium",
       "Natural Value",
       "Natural Select",
       "Natural Premium"

@@ -31,7 +31,6 @@
     plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
-    labPremiumExtraUsdPerCt: 0,       // both lab tiers cost the same until the owners set this
   };
 
   /* Loose center-stone retail reference, USD, by carat (DIAMOND BENCHMARKS) */
@@ -46,10 +45,10 @@
   /* Price factor vs a round center stone (SHAPE FACTORS) */
   const SHAPE_FACTORS = { Round: 1, Oval: 0.94, Emerald: 0.88, Cushion: 0.9, Pear: 0.94, Marquise: 1, Radiant: 0.92, Princess: 0.89, Asscher: 0.89, Heart: 0.9 };
 
-  /* Diamond selections: origin, tier multiplier, grading target, SKU code */
+  /* Diamond selections: origin, tier multiplier, grading target, SKU code.
+     "Lab Premium" (LP) was dropped by the owners on 2026-11-28; one lab tier is offered. */
   const DIAMONDS = {
     "Lab Select": { origin: "Lab", mult: 1, target: "IGI target F–H color, VS1–VS2 clarity", code: "LS" },
-    "Lab Premium": { origin: "Lab", mult: 1.25, target: "IGI target D–F color, VVS2–VS1 clarity", code: "LP" },
     "Natural Value": { origin: "Natural", mult: 0.72, target: "GIA target I–J color, SI1–SI2 clarity, eye-clean", code: "NV" },
     "Natural Select": { origin: "Natural", mult: 1, target: "GIA target G–H color, VS2–SI1 clarity", code: "NS" },
     "Natural Premium": { origin: "Natural", mult: 1.6, target: "GIA target D–F color, VS1–VVS2 clarity", code: "NP" },
@@ -95,8 +94,7 @@
       const perGram14 = goldUsdPerGram() * purity("14K");
       const extras = Math.max(0, (p.labor - INPUTS.referenceBandLaborUsd) * INPUTS.laborRetailMultiple + (p.goldG - INPUTS.referenceBandGoldG) * perGram14 + accentUsd);
       const metalDelta = p.goldG * goldUsdPerGram() * (karatFactor(k) * purity(k) - purity("14K"));
-      const premium = c.diamond === "Lab Premium" ? carat * INPUTS.labPremiumExtraUsdPerCt : 0;
-      centerUsd = carat * INPUTS.labEngagementUsdPerCt + premium;
+      centerUsd = carat * INPUTS.labEngagementUsdPerCt;
       goldUsd = metalDelta;
       laborRetail = INPUTS.plainSolitaireBase14KUsd + extras;
       price = roundUp(INPUTS.plainSolitaireBase14KUsd + centerUsd + extras + metalDelta);
