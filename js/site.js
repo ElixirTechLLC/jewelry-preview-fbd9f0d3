@@ -488,7 +488,9 @@
   function renderGrids(root = document) {
     $$("[data-grid]", root).forEach((el) => {
       const [kind, n] = el.dataset.grid.split(":");
-      let list = kind === "featured" ? CATALOG.filter((p) => p.featured) : CATALOG.filter((p) => inCat(p, kind));
+      // Signature Designs: the SKUs listed in js/config.js (in that order); pieces flagged "featured" in the catalog otherwise
+      const picked = kind === "featured" && S.featured && S.featured.length ? S.featured.map((sku) => CATALOG.find((p) => p.sku === sku)).filter(Boolean) : null;
+      let list = picked || (kind === "featured" ? CATALOG.filter((p) => p.featured) : CATALOG.filter((p) => inCat(p, kind)));
       // pieces that already have a photo lead the row
       list = list.slice().sort((a, b) => (imagesFor(b.id).length ? 1 : 0) - (imagesFor(a.id).length ? 1 : 0));
       // Signature Designs (the featured grid) keep the ivory photo; everywhere else leads with the velvet one

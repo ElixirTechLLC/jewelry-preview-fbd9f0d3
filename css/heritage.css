@@ -43,6 +43,7 @@
 .center .eyebrow::after, .section-head .eyebrow::after { margin-left: auto; margin-right: auto; }
 .section-head .eyebrow { text-align: center; }
 .page-head .eyebrow::after { margin-left: 0; }
+.center { text-align: center; }
 .center .eyebrow { text-align: center; }
 .ed-split .eyebrow::after, .text .eyebrow::after { margin-left: 0; }
 

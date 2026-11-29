@@ -8,7 +8,7 @@
    like over assets/stock/ (the old versions stay in git history).
 
      OPENAI_API_KEY=sk-... node scripts/generate-stock.mjs            # every slot below
-     node scripts/generate-images.mjs --dry-run                       # list the jobs, no key needed
+     node scripts/generate-stock.mjs --dry-run                        # list the jobs, no key needed
      node scripts/generate-stock.mjs --only showroom-arches,bench-tweezers
 
    Size is 1536x1024 (landscape) unless a slot says otherwise; quality high; output webp, saved exactly as returned. */
@@ -24,9 +24,12 @@ const API = "https://api.openai.com/v1";
 const LOOK =
   "Wolf’s Fine Jewelry, Tappan, New York: an old-money, Ralph Lauren-like interior of deep hunter-green panelled walls, " +
   "warm brass, cream linen shades, dark herringbone wood and tartan accents. Warm, soft tungsten light. ";
-const QUALITY_NOTE =
+const quality = (people = false) =>
   " Render it as a real, sharp, high-resolution professional photograph: clean and noise-free, no film grain, no blur except " +
-  "natural lens depth of field, no text, no watermark, no people.";
+  `natural lens depth of field, no text, no watermark${people ? "" : ", no people"}.`;
+const QUALITY_NOTE = quality();
+const SAME = "Recreate the attached photograph at full resolution, keeping the same scene, composition, palette and lighting: ";
+const GOLD = "warm yellow gold (not brassy), colorless white diamonds, ";
 
 /* name -> how to re-shoot it. ref = the current small file used as the composition reference. */
 const SLOTS = {
@@ -57,13 +60,104 @@ const SLOTS = {
       "diamond band, the ring standing on a dark worn wooden bench block, warm bench light with soft golden bokeh behind." +
       QUALITY_NOTE,
   },
+
+  /* Home page */
+  "hero-model-wide": {
+    size: "1536x1024",
+    prompt: SAME + "an editorial portrait of a woman with loose dark hair, chin resting on her hand, looking off to the right, in a soft " +
+      "cream knit off the shoulder, wearing a twisted-rope yellow gold choker, stacked twisted yellow and white gold bangles, a pavé " +
+      "diamond band and small pavé hoop earrings, against a dark blurred hunter-green background, warm soft light." + quality(true),
+  },
+  "emerald-velvet": {
+    size: "1536x1024",
+    prompt: SAME + "a close macro of a three-stone ring in " + GOLD + "an emerald-cut green emerald centre with a trillion diamond on " +
+      "each side, four-prong set, resting on folds of deep forest-green velvet with soft directional light." + QUALITY_NOTE,
+  },
+  "tennis-on-stone": {
+    size: "1536x1024",
+    prompt: SAME + "a close macro of a diamond tennis bracelet in " + GOLD + "a single row of round brilliants in four-prong settings, " +
+      "curving across a pale sandstone block, shallow depth of field, warm light." + QUALITY_NOTE,
+  },
+  "pave-macro": {
+    size: "1536x1024",
+    prompt: SAME + "an extreme macro of a pavé diamond band in " + GOLD + "a row of small round brilliants in shared prongs sweeping " +
+      "up to the edge of a large round centre diamond, against a soft deep-green blurred background." + QUALITY_NOTE,
+  },
+  "tile-bands": {
+    size: "1536x1024",
+    prompt: SAME + "three diamond eternity bands in " + GOLD + "two lying flat and one leaning against them, round brilliants in " +
+      "shared prongs, on a dark olive-green ground, soft studio light." + QUALITY_NOTE,
+  },
+  "tile-solitaire": {
+    size: "1536x1024",
+    prompt: SAME + "a classic four-prong round solitaire ring in " + GOLD + "a large round brilliant, standing on a pale sandstone " +
+      "ledge against a soft dark green background." + QUALITY_NOTE,
+  },
+
+  /* Custom page */
+  "custom-sketchbook": {
+    size: "1536x1024",
+    prompt: SAME + "a pavé solitaire ring in " + GOLD + "a round brilliant centre on a double pavé band, resting on deep green " +
+      "velvet beside an open sketchbook of pencil ring drawings and a brass pen, warm light." + QUALITY_NOTE,
+  },
+  "process-sketch": {
+    size: "1536x1024",
+    prompt: SAME + "a jeweler’s hand drawing a pavé solitaire engagement ring in pencil on cream paper, close up, warm light." + quality(true),
+  },
+  "process-cad": {
+    size: "1536x1024",
+    prompt: SAME + "a computer screen showing a 3D CAD wireframe of a six-prong solitaire ring with a pavé band, dark interface, " +
+      "shot slightly from the side in a dim workshop." + QUALITY_NOTE,
+  },
+  "process-select": {
+    size: "1536x1024",
+    prompt: SAME + "a macro of steel tweezers holding a loose round brilliant diamond above a dark wooden bench, blurred warm " +
+      "workshop behind." + QUALITY_NOTE,
+  },
+  "process-create": {
+    size: "1536x1024",
+    prompt: SAME + "a finished pavé solitaire engagement ring in " + GOLD + "standing on a polished dark surface with its " +
+      "reflection, warm golden bokeh behind." + QUALITY_NOTE,
+  },
+
+  /* Education page (also on the custom page) */
+  "edu-4cs": {
+    size: "1536x1024",
+    prompt: SAME + "a single loose round brilliant diamond, table up, resting on deep forest-green velvet, lit to show the " +
+      "facet pattern." + QUALITY_NOTE,
+  },
+  "edu-clarity": {
+    size: "1536x1024",
+    prompt: SAME + "a loose round brilliant diamond held in steel tweezers in front of a black jeweler’s loupe, dark " +
+      "background, warm light." + QUALITY_NOTE,
+  },
+  "edu-color": {
+    size: "1536x1024",
+    prompt: SAME + "five loose round brilliant diamonds in a row on dark green velvet, graded from colorless on the left to " +
+      "faintly warm on the right, soft studio light." + QUALITY_NOTE,
+  },
+  "edu-shapes": {
+    size: "1536x1024",
+    prompt: SAME + "a side profile of a six-prong round solitaire ring in " + GOLD + "a pavé band, standing against a warm " +
+      "blurred gold background." + QUALITY_NOTE,
+  },
+
+  /* Visit page */
+  "showroom-appointment": {
+    size: "1536x1024",
+    prompt: SAME + "the showroom of " + LOOK + "Brass-framed arched mirrors on tartan-lined green panelling, brass sconces, a lantern " +
+      "chandelier, glass display cases with cream necklace busts, a grey velvet bench, white hydrangeas in a brass urn on a marble " +
+      "side table in the foreground, a curved glass case at right with a diamond necklace on a bust." + QUALITY_NOTE,
+  },
 };
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const only = opt("--only") ? new Set(opt("--only").split(",")) : null;
-const jobs = Object.entries(SLOTS).filter(([n]) => !only || only.has(n));
+const skip = opt("--skip") ? new Set(opt("--skip").split(",")) : new Set();
+// --missing: only slots whose full-size version is not in reference/stock-new yet
+const jobs = Object.entries(SLOTS).filter(([n]) => (!only || only.has(n)) && !skip.has(n) && !(flag("--missing") && fs.existsSync(path.join(OUT, `${n}.webp`))));
 
 function cleanKey(raw) {
   let k = String(raw || "").replace(/\x1b\[[0-9;]*[~A-Za-z]/g, "").replace(/[^\x21-\x7e]/g, "");

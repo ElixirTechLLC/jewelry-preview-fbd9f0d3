@@ -48,6 +48,10 @@ window.SITE = {
       "Example only, not an offer of credit. The provider, rates, terms and eligibility will be published here at launch.",
   },
 
+  /* SIGNATURE DESIGNS — the eight pieces on the home page, in this order (owners' parent SKUs).
+     Owners, 2026-11-28: a couple of engagement rings, the tennis bracelet and the two fashion rings. */
+  featured: ["ER-001", "ER-004", "BR-016", "RG-003", "RG-011", "ER-011", "BR-005", "CH-004"],
+
   /* DESIGN STUDIO — the address of the design API once it is deployed on Vercel,
      e.g. "https://jewelry-design-api.vercel.app". Empty = the studio shows a "coming soon" note. */
   designApi: "",
