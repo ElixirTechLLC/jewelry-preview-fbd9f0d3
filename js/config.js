@@ -9,9 +9,9 @@ window.SITE = {
   logoSub: "Fine Jewelry",
   tagline: "Tappan, New York",
 
-  // PLACEHOLDER contact details — replace with the real shop details.
+  // Contact details. Phone is the real shop number (set 2026-11-28); email, address and hours are still placeholders.
   contact: {
-    phone: "(000) 000-0000",
+    phone: "(845) 667-1993",
     email: "hello@example.com",
     addressLine1: "111 NY-303",
     addressLine2: "Tappan, NY 10983",
