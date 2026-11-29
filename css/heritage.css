@@ -69,6 +69,8 @@
 .ed-split p { color: var(--muted); }
 .ed-split--tight { gap: 48px; }
 .ed-split--tight .text { padding: 0; }
+/* Founder portrait on Our Story: full length, kept smaller than its column (owners, 2026-11-28) */
+.founder-photo { max-width: 320px; width: 100%; margin: 0 auto; }
 .founder-photo > img { object-position: 50% 6%; }
 .ed-split--flip .text { order: -1; }
 .cta-band { background: var(--black); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 80px 0; }
