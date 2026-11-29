@@ -54,11 +54,14 @@ const SLOTS = {
   },
   "bench-tweezers": {
     size: "1536x1024",
+    // 2026-11-28: first take had the stone floating above the tips; the tweezers must physically hold it
     prompt:
-      "Recreate the attached photograph at full resolution, keeping the same scene and composition: a macro photograph at the jeweler’s " +
-      "bench of fine steel tweezers lowering a round brilliant diamond into the four-prong head of a yellow gold ring with a pavé " +
-      "diamond band, the ring standing on a dark worn wooden bench block, warm bench light with soft golden bokeh behind." +
-      QUALITY_NOTE,
+      "Recreate the attached photograph at full resolution, keeping the same scene and composition, with one correction: the steel " +
+      "tweezers are physically GRIPPING the round brilliant diamond. Both tweezer tips press firmly against the diamond’s girdle, one on " +
+      "each side, so the stone is clamped between them with real contact, slight pressure and tiny reflections of the steel in the " +
+      "stone; nothing floats. The tweezers are lowering the clamped stone into the open four-prong head of a yellow gold ring with a " +
+      "pavé diamond band, the ring standing on a dark worn wooden bench block, warm bench light with soft golden bokeh behind, " +
+      "shot like a real macro photograph at the jeweler’s bench." + QUALITY_NOTE,
   },
 
   /* Home page */

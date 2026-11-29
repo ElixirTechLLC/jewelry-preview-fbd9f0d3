@@ -8,7 +8,7 @@ window.STOCK = {
   "hz-col-engagement": "assets/stock/tile-solitaire.webp",
   "hz-col-wedding": "assets/stock/tile-bands.webp",
   "hz-col-rings": "assets/stock/pave-macro.webp",
-  "hz-col-chains": "assets/stock/tile-chains-bracelets.webp",
+  "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp",
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
   "hz-d-chains": "assets/stock/tile-chain-dark.webp",
