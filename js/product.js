@@ -38,19 +38,7 @@ window.JW.pages.product = function () {
   const ringSizes = [];
   for (let r = 4; r <= 13; r += 0.5) ringSizes.push(r);
   const DIA = PR.DIAMONDS;
-  const SHAPES = ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"];
-  const SHAPE_ICON = {
-    Round: '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8M7.5 7.5l6 6M18.5 18.5l6 6M24.5 7.5l-6 6M13.5 18.5l-6 6"/>',
-    Oval: '<ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4.5" ry="7"/><path d="M16 3v6M16 23v6M7 16h4.5M20.5 16H25"/>',
-    Emerald: '<path d="M9 4h14l4 4v16l-4 4H9l-4-4V8z"/><path d="M11 8h10l2 2v12l-2 2H11l-2-2V10z"/><path d="M13 12h6v8h-6z"/>',
-    Cushion: '<rect x="5" y="5" width="22" height="22" rx="7"/><rect x="10" y="10" width="12" height="12" rx="4"/><path d="M5 16h5M22 16h5M16 5v5M16 22v5"/>',
-    Pear: '<path d="M16 3c6 7 11 12 11 18a11 11 0 0 1-22 0c0-6 5-11 11-18z"/><path d="M16 11c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',
-    Radiant: '<path d="M9 4h14l5 5v14l-5 5H9l-5-5V9z"/><path d="M11 9h10l2 2v10l-2 2H11l-2-2V11z"/><path d="M4 9l5 2M28 9l-5 2M4 23l5-2M28 23l-5-2"/>',
-    Marquise: '<path d="M16 3c7 5 10 9 10 13s-3 8-10 13C9 24 6 20 6 16S9 8 16 3z"/><path d="M16 9c3.5 3 5 5 5 7s-1.5 4-5 7c-3.5-3-5-5-5-7s1.5-4 5-7z"/>',
-    Princess: '<rect x="5" y="5" width="22" height="22"/><rect x="10" y="10" width="12" height="12"/><path d="M5 5l5 5M27 5l-5 5M5 27l5-5M27 27l-5-5"/>',
-    Asscher: '<path d="M10 4h12l6 6v12l-6 6H10l-6-6V10z"/><path d="M12 9h8l3 3v8l-3 3h-8l-3-3v-8z"/><path d="M4 10l5 2M28 10l-5 2M4 22l5-2M28 22l-5-2"/>',
-    Heart: '<path d="M16 28S4 19 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 17-12 17z"/><path d="M16 22s-7-5.5-7-10a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 10-7 10z"/>',
-  };
+  const { SHAPES, SHAPE_ICON } = window.JW;
   /* A sibling design in the same department with another center-stone shape, nearest in style */
   const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
   const myStyles = p.tags.filter((t) => STYLE_WORDS.includes(t));

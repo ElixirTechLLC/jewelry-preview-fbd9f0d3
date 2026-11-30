@@ -485,6 +485,29 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .fgroup--gold .check:has(input:checked) .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #20291d; }
   .fpanel-foot .btn { border-radius: 10px; min-height: 50px; }
 
+  /* floating tap-to-call button */
+  .call-fab { position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #20291d; color: #f0e4d0; border: 1px solid rgba(176, 138, 80, 0.7); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); z-index: 70; }
+  .call-fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  body.no-scroll .call-fab, body.fpanel-open .call-fab { display: none; }
+
+  /* gold colour dots on the product cards, inside the picture */
+  .card-swatches { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: flex; gap: 7px; }
+  .cswatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); box-shadow: 0 0 0 2px rgba(240, 228, 208, 0.9); cursor: pointer; }
+  .cswatch--yellow { background: linear-gradient(135deg, #e6cf7e, #c9a24b); }
+  .cswatch--white { background: linear-gradient(135deg, #f1f1ee, #cfd0cc); }
+  .cswatch--rose { background: linear-gradient(135deg, #efc0a6, #d8977a); }
+  .cswatch.on { box-shadow: 0 0 0 2px #f0e4d0, 0 0 0 3.5px #20291d; }
+
+  /* "every shape has a character" strip on the home page */
+  .hz-shapes-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 6px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; }
+  .hz-shapes-row::-webkit-scrollbar { display: none; }
+  .hz-shapes-row a { flex: 0 0 150px; scroll-snap-align: start; color: var(--text); text-decoration: none; }
+  .hz-shapes-row a:last-child { margin-right: 20px; }
+  .hz-shapes-row .sh-ico { display: grid; place-items: center; height: 120px; border-radius: 20px; background: #e9dfcb; margin-bottom: 10px; }
+  .hz-shapes-row svg { width: 56px; height: 56px; fill: none; stroke: #20291d; stroke-width: 0.9; stroke-linejoin: round; }
+  .hz-shapes-row b { display: block; font-family: "Cormorant Garamond", serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+  .hz-shapes-row small { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
   /* softly rounded pictures */
   html[data-theme="heritage"] .card-media, html[data-theme="heritage"] .tile-img, html[data-theme="heritage"] .tile-img img, html[data-theme="heritage"] .tile-img .ph,
   html[data-theme="heritage"] .stage, html[data-theme="heritage"] .promo-img, html[data-theme="heritage"] .split-media, html[data-theme="heritage"] .studio-image,

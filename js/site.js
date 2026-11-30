@@ -39,6 +39,33 @@
     return set[color] || set.Yellow || Object.values(set)[0] || [];
   };
 
+  const SHAPES = ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"];
+  const SHAPE_ICON = {
+    Round: '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8M7.5 7.5l6 6M18.5 18.5l6 6M24.5 7.5l-6 6M13.5 18.5l-6 6"/>',
+    Oval: '<ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4.5" ry="7"/><path d="M16 3v6M16 23v6M7 16h4.5M20.5 16H25"/>',
+    Emerald: '<path d="M9 4h14l4 4v16l-4 4H9l-4-4V8z"/><path d="M11 8h10l2 2v12l-2 2H11l-2-2V10z"/><path d="M13 12h6v8h-6z"/>',
+    Cushion: '<rect x="5" y="5" width="22" height="22" rx="7"/><rect x="10" y="10" width="12" height="12" rx="4"/><path d="M5 16h5M22 16h5M16 5v5M16 22v5"/>',
+    Pear: '<path d="M16 3c6 7 11 12 11 18a11 11 0 0 1-22 0c0-6 5-11 11-18z"/><path d="M16 11c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',
+    Radiant: '<path d="M9 4h14l5 5v14l-5 5H9l-5-5V9z"/><path d="M11 9h10l2 2v10l-2 2H11l-2-2V11z"/><path d="M4 9l5 2M28 9l-5 2M4 23l5-2M28 23l-5-2"/>',
+    Marquise: '<path d="M16 3c7 5 10 9 10 13s-3 8-10 13C9 24 6 20 6 16S9 8 16 3z"/><path d="M16 9c3.5 3 5 5 5 7s-1.5 4-5 7c-3.5-3-5-5-5-7s1.5-4 5-7z"/>',
+    Princess: '<rect x="5" y="5" width="22" height="22"/><rect x="10" y="10" width="12" height="12"/><path d="M5 5l5 5M27 5l-5 5M5 27l5-5M27 27l-5-5"/>',
+    Asscher: '<path d="M10 4h12l6 6v12l-6 6H10l-6-6V10z"/><path d="M12 9h8l3 3v8l-3 3h-8l-3-3v-8z"/><path d="M4 10l5 2M28 10l-5 2M4 22l5-2M28 22l-5-2"/>',
+    Heart: '<path d="M16 28S4 19 4 11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 17-12 17z"/><path d="M16 22s-7-5.5-7-10a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 10-7 10z"/>',
+  };
+  /* One line of character per shape, for the phone home page's shape strip */
+  const SHAPE_NOTE = {
+    Round: "The classic, and the brightest sparkle of all.",
+    Oval: "Lengthens the finger; soft and modern.",
+    Emerald: "Long, clean facets. Quiet, architectural glamour.",
+    Cushion: "Pillowed corners with a romantic, vintage glow.",
+    Pear: "A teardrop that points, flatters and stands out.",
+    Radiant: "Trimmed corners with a round’s fire.",
+    Marquise: "Dramatic length; wears larger than its carat.",
+    Princess: "Crisp square lines and sharp sparkle.",
+    Asscher: "Art Deco step cut, a hall of mirrors.",
+    Heart: "For the unabashed romantic.",
+  };
+
   /* ---------- Financing estimate (driven by js/config.js) ---------- */
   function monthly(price, months, apr) {
     const F = S.financing;
@@ -176,9 +203,19 @@
     return parts.join(" · ");
   }
 
+  const COLORS = ["Yellow", "White", "Rose"];
+  function swatchesHTML(p, opts) {
+    const set = IMAGES[p.id];
+    if (!set || Array.isArray(set)) return "";
+    const dots = COLORS.filter((c) => set[c] && set[c].length).map((c) => {
+      const imgs = opts && opts.ivory ? ivoryFirst(set[c]) : set[c];
+      return `<i class="cswatch cswatch--${c.toLowerCase()}${c === "Yellow" ? " on" : ""}" role="button" tabindex="0" aria-label="${c} gold" data-color="${c}" data-src="${small(imgs[0])}"></i>`;
+    });
+    return dots.length > 1 ? `<span class="card-swatches hz-phone">${dots.join("")}</span>` : "";
+  }
   function productCard(p, limits, opts) {
     const r = priceRange(p, limits) || priceRange(p);
-    const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
+    const badge = (p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "") + swatchesHTML(p, opts);
     const price = r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`;
     return `<a class="card" href="product.html?id=${p.id}">
       <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
@@ -266,6 +303,7 @@
     search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>',
     bag: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
     menu: '<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+    phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
   };
 
   function megaHTML(item) {
@@ -357,6 +395,9 @@
         </div>
       </div>`;
     document.body.prepend(...header.childNodes);
+    // Phone only (css): a floating tap-to-call button, since most sales end in a showroom visit
+    const phone = (S.contact && S.contact.phone) || "", tel = phone.replace(/\D/g, "");
+    if (tel) { const a = document.createElement("a"); a.className = "call-fab hz-phone"; a.href = `tel:+1${tel}`; a.setAttribute("aria-label", `Call us at ${phone}`); a.innerHTML = ICON.phone; document.body.append(a); }
 
     const F = S.financing;
     const footer = document.createElement("footer");
@@ -489,6 +530,13 @@
   }
 
   const goldText = () => `Every price follows the gold market. ${window.JW_PRICE.goldLine()}.`;
+  /* The phone home page's "every shape has a character" strip: one card per center-stone shape we cut */
+  function renderShapes(root = document) {
+    $$("[data-shapes]", root).forEach((el) => {
+      el.innerHTML = SHAPES.filter((sh) => CATALOG.some((p) => p.carats && p.shape === sh))
+        .map((sh) => `<a href="${shopUrl("engagement")}&shape=${sh}"><span class="sh-ico"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg></span><b>${sh}</b><small>${SHAPE_NOTE[sh] || ""}</small></a>`).join("");
+    });
+  }
   function renderGrids(root = document) {
     $$("[data-grid]", root).forEach((el) => {
       const [kind, n] = el.dataset.grid.split(":");
@@ -528,12 +576,24 @@
   }
 
   const JW = (window.JW = {
-    $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder,
+    $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
     specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, shopUrl, Bag, toast, search,
     route: initialRoute, pages: {}, fillTokens, markCurrent,
   });
 
   renderChrome();
+  renderShapes();
+  // A gold-colour dot on a product card swaps that card's photo and sends the link to the same colour (phones)
+  document.addEventListener("click", (e) => {
+    const dot = e.target.closest(".cswatch"); if (!dot) return;
+    e.preventDefault(); e.stopPropagation();
+    const card = dot.closest(".card"); if (!card) return;
+    const img = card.querySelector(".card-media img:not(.alt)");
+    if (img && dot.dataset.src) img.src = dot.dataset.src;
+    $$(".cswatch", card).forEach((x) => x.classList.toggle("on", x === dot));
+    const u = new URL(card.getAttribute("href"), location.href); u.searchParams.set("color", dot.dataset.color);
+    card.setAttribute("href", u.pathname.split("/").pop() + u.search);
+  });
   wireChrome();
   renderBag();
   fillTokens();
