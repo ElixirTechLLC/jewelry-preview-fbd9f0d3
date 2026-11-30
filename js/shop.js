@@ -109,10 +109,10 @@ window.JW.pages.shop = function () {
   const swatch = (k) => `<i class="swatch swatch--${k}"></i>`;
   function panelHTML() {
     const cols = [];
-    if (hasShape) cols.push(`<div class="fgroup fgroup--shapes"><h4>Shape</h4><div class="shapes">${SHAPES.filter((s) => base.some((p) => p.carats && p.shape === s)).map((s) => `<button type="button" class="shape${state.shape.has(s) ? " on" : ""}" data-shape="${s}" aria-pressed="${state.shape.has(s)}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[s]}</svg><span>${s}</span></button>`).join("")}</div></div>`);
+    if (hasShape) cols.push(`<div class="fgroup fgroup--shapes"><h4>Shape<span class="fsel" data-sel="shape"></span></h4><div class="shapes">${SHAPES.filter((s) => base.some((p) => p.carats && p.shape === s)).map((s) => `<button type="button" class="shape${state.shape.has(s) ? " on" : ""}" data-shape="${s}" aria-pressed="${state.shape.has(s)}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[s]}</svg><span>${s}</span></button>`).join("")}</div></div>`);
     const mid = [];
     if (clsKeys.length > 1) mid.push(`<div class="fgroup"><h4>Design</h4>${clsKeys.map((k) => check("cls", k, CLS_LABEL[k])).join("")}</div>`);
-    mid.push(`<div class="fgroup"><h4>Gold</h4>${KARATS.map((k) => check("karat", k, `${k} gold`, swatch(k))).join("")}<p class="fnote">Prices shown for the gold you choose; every piece is made in all three.</p></div>`);
+    mid.push(`<div class="fgroup fgroup--gold"><h4>Gold<span class="fsel" data-sel="karat"></span></h4>${KARATS.map((k) => check("karat", k, `${k} gold`, swatch(k))).join("")}<p class="fnote">Prices shown for the gold you choose; every piece is made in all three.</p></div>`);
     if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab-grown")}${check("origin", "Natural", "Natural")}</div>`);
     cols.push(`<div class="fcol">${mid.join("")}</div>`);
     if (styles.length) cols.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
@@ -124,7 +124,7 @@ window.JW.pages.shop = function () {
       <div class="boxes"><output id="caratLo">${state.carat[0]} ct</output><output id="caratHi">${state.carat[1]} ct</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="1" max="5" step="1" value="${state.carat[0]}" data-end="0" aria-label="Smallest center carat"><input type="range" min="1" max="5" step="1" value="${state.carat[1]}" data-end="1" aria-label="Largest center carat"></div></div></div>`);
     cols.push(`<div class="fcol fcol--ranges">${ranges.join("")}</div>`);
-    return `<div class="fpanel-head"><button type="button" class="freset" id="fReset">Reset</button><button type="button" class="fclose" id="fClose" aria-label="Close filters">×</button></div>
+    return `<div class="fpanel-head"><h3 class="ftitle hz-phone">Filters</h3><button type="button" class="freset" id="fReset">Reset</button><button type="button" class="fclose" id="fClose" aria-label="Close filters">×</button></div>
       <div class="fcols">${cols.join("")}</div>
       <div class="fpanel-foot"><button type="button" class="btn" id="fView">View designs</button></div>`;
   }
@@ -132,6 +132,17 @@ window.JW.pages.shop = function () {
   const panel = $("#filters");
   const toggle = $("#filterToggle");
   panel.innerHTML = panelHTML();
+  // Phone only: a row of shape tiles under the page title (css hides it on desktop), toggling the same shape filter
+  const shapeRow = $("#shapeRow");
+  if (shapeRow && hasShape) {
+    shapeRow.hidden = false;
+    shapeRow.innerHTML = SHAPES.filter((s) => base.some((p) => p.carats && p.shape === s)).map((s) => `<button type="button" data-shape="${s}" aria-pressed="false"><span class="srow-ico"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[s]}</svg></span><span>${s}</span></button>`).join("");
+    shapeRow.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-shape]"); if (!b) return;
+      const v = b.dataset.shape; state.shape.has(v) ? state.shape.delete(v) : state.shape.add(v);
+      panel.innerHTML = panelHTML(); apply();
+    });
+  }
   function fills() {
     $$(".range", panel).forEach((r) => {
       const [a, b] = $$("input", r); const min = +r.dataset.min, max = +r.dataset.max;
@@ -154,6 +165,9 @@ window.JW.pages.shop = function () {
     toggle.classList.toggle("on", chips.length > 0);
     $("#filterCount").textContent = chips.length ? chips.length : "";
     $("#fView").textContent = `View ${n} design${n === 1 ? "" : "s"}`;
+    // the phone panel names the choice in the group heading ("Shape: Oval, Pear")
+    $$(".fsel", panel).forEach((el) => { const v = [...state[el.dataset.sel]]; el.textContent = v.length ? ": " + v.join(", ") : ""; });
+    $$("[data-shape]", shapeRow).forEach((b) => { const on = state.shape.has(b.dataset.shape); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   }
   function syncUrl() {
     const u = new URL(location.href);

@@ -426,10 +426,14 @@
     // The header slides up as you scroll down and comes back as soon as you scroll up.
     const header = $(".site-header");
     if (header) {
+      // Heights for the phone layout, where the home hero runs up under the header (css/heritage.css, .hz-home)
+      const sizes = () => { const a = $(".announce"); document.documentElement.style.setProperty("--hdr", header.offsetHeight + "px"); document.documentElement.style.setProperty("--ann", (a ? a.offsetHeight : 0) + "px"); };
+      sizes(); window.addEventListener("resize", sizes); window.addEventListener("load", sizes);
       let last = window.scrollY, ticking = false;
       const update = () => {
         ticking = false;
         const y = window.scrollY;
+        header.classList.toggle("is-solid", y > 8);
         const down = y > last + 2, up = y < last - 2;
         const busy = header.matches(":hover, :focus-within") || document.body.classList.contains("no-scroll");
         if (down && y > header.offsetHeight && !busy) header.classList.add("is-hidden");
