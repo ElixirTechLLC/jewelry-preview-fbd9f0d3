@@ -9,6 +9,7 @@ window.STOCK = {
   "hz-col-wedding": "assets/stock/tile-bands.webp",
   "hz-col-rings": "assets/stock/pave-macro.webp",
   "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp",
+  "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
   "hz-d-chains": "assets/stock/tile-chain-dark.webp",
