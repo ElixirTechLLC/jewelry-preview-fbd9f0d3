@@ -30,6 +30,11 @@ window.JW.pages.product = function () {
   const choice = PR.defaults(p);
   if (PR.KARATS.includes(params.get("karat"))) choice.karat = params.get("karat");
   if (p.diamonds.includes(params.get("dia"))) choice.diamond = params.get("dia");
+  if (choice.diamond) {
+    const d0 = PR.DIAMONDS[choice.diamond];
+    choice.clarity = PR.CLARITY[d0.origin][params.get("cl")] ? params.get("cl") : d0.clarity;
+    choice.color = PR.COLOR[d0.origin][params.get("co")] ? params.get("co") : d0.color;
+  }
   if (p.carats && p.carats.includes(+params.get("ct"))) choice.carat = +params.get("ct");
   if (p.sizes && p.sizes.options[params.get("size")] != null) choice.size = params.get("size");
   let color = ["Yellow", "White", "Rose"].includes(params.get("color")) ? params.get("color") : "Yellow";
@@ -61,15 +66,19 @@ window.JW.pages.product = function () {
       groups.push(`<div class="opt" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
         const on = sh === p.shape; const sib = on ? null : sibling(sh);
         if (!on && !sib) return "";
-        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : `product.html?id=${sib.id}&karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&ct=${choice.carat}&color=${color}`}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
+        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : `product.html?id=${sib.id}&karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
       }).join("")}</div><p class="opt-note">Other shapes open the closest design in that shape, with your choices kept.</p></div>`);
     }
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
       groups.push(`<div class="opt" data-group="origin"><h3>Diamonds <span>${ORIGIN_LABEL[d.origin]}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, ORIGIN_LABEL[o], o === "Lab" ? "IGI report" : "GIA report", o === d.origin)).join("")}</div></div>`);
-      const tiers = ofOrigin(d.origin);
-      groups.push(`<div class="opt" data-group="diamond"><h3>Clarity <span>${d.clarity}</span></h3><div class="tiles tiles--dia">${tiers.map((n) => tile("diamond", n, DIA[n].clarity, `${DIA[n].color} color${DIA[n].eyeClean ? ", eye-clean" : ""}`, n === choice.diamond)).join("")}</div></div>`);
+      if (p.carats) {
+        // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade)
+        const C = PR.CLARITY[d.origin], K = PR.COLOR[d.origin];
+        groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
+        groups.push(`<div class="opt" data-group="dcolor"><h3>Diamond color <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
+      }
     }
     if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>Center carat <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
     if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
@@ -160,7 +169,7 @@ window.JW.pages.product = function () {
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
       rows.push(["Center diamond", `${q.carat} ct ${p.shape}`, true]);
-      rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${dia.target}`]);
+      rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
       if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to the center`]);
       rows.push(["Certification", dia.origin === "Lab" ? "IGI report (or current equivalent) for the center stone" : "GIA report for the center stone"]);
     } else if (p.accentCtw) {
@@ -206,8 +215,9 @@ window.JW.pages.product = function () {
       const g = b.dataset.opt, v = b.dataset.value;
       if (g === "color") { color = v; paintGallery(); }
       else if (g === "karat") choice.karat = v;
-      else if (g === "origin") choice.diamond = defaultFor(v);
-      else if (g === "diamond") choice.diamond = v;
+      else if (g === "origin") { choice.diamond = defaultFor(v); choice.clarity = DIA[choice.diamond].clarity; choice.color = DIA[choice.diamond].color; }
+      else if (g === "clarity") choice.clarity = v;
+      else if (g === "dcolor") choice.color = v;
       else if (g === "carat") choice.carat = +v;
       else if (g === "size") choice.size = v;
       repaint();
@@ -245,7 +255,7 @@ window.JW.pages.product = function () {
   $("#inquire").addEventListener("click", () => {
     const size = $("#optSize");
     const parts = [`${q.karat} ${color} Gold`];
-    if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${DIA[q.diamond].clarity} clarity`);
+    if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${q.clarity} clarity, ${q.color} color`);
     if (q.size) parts.push(q.size);
     if (size && size.value) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
     if (engraving) parts.push(`Engraved “${engraving}”`);

@@ -55,6 +55,29 @@
     "Natural Select": { origin: "Natural", mult: 1, clarity: "VS2–SI1", color: "G–H", target: "GIA target G–H color, VS2–SI1 clarity", code: "NS" },
     "Natural Premium": { origin: "Natural", mult: 1.6, clarity: "VS1–VVS2", color: "D–F", target: "GIA target D–F color, VS1–VVS2 clarity", code: "NP" },
   };
+  /* Natural center stones are chosen by clarity and color separately (owners' request, 2026-11-30). Each grade is a
+     factor on the benchmark; the pairs that are one of the owners' tiers price exactly as that tier (Value = SI1–SI2 × I–J
+     = 0.72, Select = VS2–SI1 × G–H = 1, Premium = VS1–VVS2 × D–F = 1.6), so the factors are calibrated to the workbook.
+     I1–I2, and the other mixed pairs, are site estimates until the owners set their own. Lab stones have one grade. */
+  const CLARITY = {
+    Natural: {
+      "I1–I2": { f: 0.55, code: "I1", note: "Inclusions visible to the eye" },
+      "SI1–SI2": { f: 0.8, code: "SI", note: "Eye-clean; inclusions under 10×" },
+      "VS2–SI1": { f: 1, code: "VS", note: "Minor inclusions under 10×" },
+      "VS1–VVS2": { f: 1.28, code: "VV", note: "Very slight; hard to find under 10×" },
+    },
+    Lab: { "VS1–VS2": { f: 1, code: "VS", note: "Minor inclusions under 10×" } },
+  };
+  const COLOR = {
+    Natural: {
+      "I–J": { f: 0.9, code: "IJ", note: "Faintly warm" },
+      "G–H": { f: 1, code: "GH", note: "Near colorless" },
+      "D–F": { f: 1.25, code: "DF", note: "Colorless" },
+    },
+    Lab: { "F–H": { f: 1, code: "FH", note: "Colorless to near colorless" } },
+  };
+  /* The owners' selection that a clarity + color pair is, when it is one of theirs */
+  const tierFor = (origin, clarity, color) => Object.keys(DIAMONDS).find((n) => DIAMONDS[n].origin === origin && DIAMONDS[n].clarity === clarity && DIAMONDS[n].color === color) || null;
   const KARATS = ["10K", "14K", "18K"];
 
   /* The gold price. data/gold.js sets window.GOLD_SPOT before this file runs;
@@ -73,7 +96,8 @@
   function defaults(p) {
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [];
     const ref = sizes.find((s) => p.sizes.options[s] === 1) || sizes[0] || null;
-    return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null };
+    const d0 = p.diamonds.length ? DIAMONDS[p.diamonds[0]] : null;
+    return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null, clarity: d0 ? d0.clarity : null, color: d0 ? d0.color : null };
   }
 
   /* Price one configuration. Returns the breakdown as well as the price. */
@@ -81,7 +105,20 @@
     const c = Object.assign(defaults(p), choice || {});
     const k = KARATS.includes(c.karat) ? c.karat : "14K";
     const sizeFactor = p.sizes && c.size && p.sizes.options[c.size] != null ? p.sizes.options[c.size] : 1;
-    const dia = c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond] : null;
+    const dia0 = c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond] : null;
+    // Clarity and color: the caller's when given and valid for the origin, else the selection's own; a pair that is one
+    // of the owners' tiers becomes that tier (its name, multiplier and SKU code), any other pair multiplies the grade factors.
+    let clarity = null, color = null, mult = 1, code = null, sel = c.diamond;
+    if (dia0) {
+      const C = CLARITY[dia0.origin], K = COLOR[dia0.origin];
+      const given = choice && (choice.clarity != null || choice.color != null);
+      clarity = given && C[c.clarity] ? c.clarity : dia0.clarity;
+      color = given && K[c.color] ? c.color : dia0.color;
+      const tier = tierFor(dia0.origin, clarity, color);
+      if (tier) { sel = tier; mult = DIAMONDS[tier].mult; code = DIAMONDS[tier].code; }
+      else { mult = C[clarity].f * K[color].f; code = dia0.origin[0] + C[clarity].code + K[color].code; }
+    }
+    const dia = dia0 ? Object.assign({}, dia0, { mult }) : null;
     const carat = p.carats && c.carat ? Number(c.carat) : 0;
     const over = Math.max(0, carat - 1);
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
@@ -109,12 +146,12 @@
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
     }
-    return { price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: c.diamond, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: c.diamond, carat }), gold };
+    return { price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
   }
 
   /* The owners' variant SKU, e.g. ER-001-14K-LS-2CT, BR-001-10K-NO-7P5IN, WB-011-18K-NS-STD */
   function variantSku(p, c) {
-    const d = c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond].code : "NO";
+    const d = c.code || (c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond].code : "NO");
     let s = "STD";
     if (p.carats && c.carat) s = `${c.carat}CT`;
     else if (p.sizes && c.size) s = String(c.size).replace(/\s*in$/i, "IN").replace(".", "P").toUpperCase();
@@ -171,7 +208,7 @@
   }
 
   window.JW_PRICE = {
-    INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, KARATS,
+    INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS,
     quote, range, defaults, configurations, variantSku,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
