@@ -46,12 +46,14 @@
   const SHAPE_FACTORS = { Round: 1, Oval: 0.94, Emerald: 0.88, Cushion: 0.9, Pear: 0.94, Marquise: 1, Radiant: 0.92, Princess: 0.89, Asscher: 0.89, Heart: 0.9 };
 
   /* Diamond selections: origin, tier multiplier, grading target, SKU code.
-     "Lab Premium" (LP) was dropped by the owners on 2026-11-28; one lab tier is offered. */
+     "Lab Premium" (LP) was dropped by the owners on 2026-11-28; one lab tier is offered.
+     The product page shows these as two choices, origin (lab grown / natural) and clarity (2026-11-30);
+     the names and codes stay the owners' workbook ones. */
   const DIAMONDS = {
-    "Lab Select": { origin: "Lab", mult: 1, target: "IGI target F–H color, VS1–VS2 clarity", code: "LS" },
-    "Natural Value": { origin: "Natural", mult: 0.72, target: "GIA target I–J color, SI1–SI2 clarity, eye-clean", code: "NV" },
-    "Natural Select": { origin: "Natural", mult: 1, target: "GIA target G–H color, VS2–SI1 clarity", code: "NS" },
-    "Natural Premium": { origin: "Natural", mult: 1.6, target: "GIA target D–F color, VS1–VVS2 clarity", code: "NP" },
+    "Lab Select": { origin: "Lab", mult: 1, clarity: "VS1–VS2", color: "F–H", target: "IGI target F–H color, VS1–VS2 clarity", code: "LS" },
+    "Natural Value": { origin: "Natural", mult: 0.72, clarity: "SI1–SI2", color: "I–J", eyeClean: true, target: "GIA target I–J color, SI1–SI2 clarity, eye-clean", code: "NV" },
+    "Natural Select": { origin: "Natural", mult: 1, clarity: "VS2–SI1", color: "G–H", target: "GIA target G–H color, VS2–SI1 clarity", code: "NS" },
+    "Natural Premium": { origin: "Natural", mult: 1.6, clarity: "VS1–VVS2", color: "D–F", target: "GIA target D–F color, VS1–VVS2 clarity", code: "NP" },
   };
   const KARATS = ["10K", "14K", "18K"];
 

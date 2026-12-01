@@ -38,6 +38,10 @@ window.JW.pages.product = function () {
   const ringSizes = [];
   for (let r = 4; r <= 13; r += 0.5) ringSizes.push(r);
   const DIA = PR.DIAMONDS;
+  /* Diamonds are chosen in two steps: origin (lab grown or natural), then clarity; each pair maps to one of the owners' selections */
+  const ORIGIN_LABEL = { Lab: "Lab grown", Natural: "Natural" };
+  const ofOrigin = (o) => p.diamonds.filter((n) => DIA[n].origin === o);
+  const defaultFor = (o) => ofOrigin(o).find((n) => /Select$/.test(n)) || ofOrigin(o)[0];
   const { SHAPES, SHAPE_ICON } = window.JW;
   /* A sibling design in the same department with another center-stone shape, nearest in style */
   const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
@@ -62,7 +66,10 @@ window.JW.pages.product = function () {
     }
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
-      groups.push(`<div class="opt" data-group="diamond"><h3>Diamonds <span>${esc(choice.diamond)}, ${d.origin === "Lab" ? "lab-grown" : "natural"}</span></h3><div class="tiles tiles--dia">${p.diamonds.map((n) => tile("diamond", n, `${esc(n.replace(/^(Lab|Natural) /, ""))}`, (DIA[n].origin === "Lab" ? "Lab-grown · " : "Natural · ") + DIA[n].target.replace(/^(IGI|GIA) target /, "").replace(" color", "").replace(" clarity", "").replace(", eye-clean", ""), n === choice.diamond)).join("")}</div></div>`);
+      const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
+      groups.push(`<div class="opt" data-group="origin"><h3>Diamonds <span>${ORIGIN_LABEL[d.origin]}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, ORIGIN_LABEL[o], o === "Lab" ? "IGI report" : "GIA report", o === d.origin)).join("")}</div></div>`);
+      const tiers = ofOrigin(d.origin);
+      groups.push(`<div class="opt" data-group="diamond"><h3>Clarity <span>${d.clarity}</span></h3><div class="tiles tiles--dia">${tiers.map((n) => tile("diamond", n, DIA[n].clarity, `${DIA[n].color} color${DIA[n].eyeClean ? ", eye-clean" : ""}`, n === choice.diamond)).join("")}</div></div>`);
     }
     if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>Center carat <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
     if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
@@ -153,11 +160,11 @@ window.JW.pages.product = function () {
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
       rows.push(["Center diamond", `${q.carat} ct ${p.shape}`, true]);
-      rows.push(["Diamond selection", `${q.diamond}: ${dia.origin === "Lab" ? "lab-grown" : "natural"}, ${dia.target}`]);
+      rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${dia.target}`]);
       if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to the center`]);
       rows.push(["Certification", dia.origin === "Lab" ? "IGI report (or current equivalent) for the center stone" : "GIA report for the center stone"]);
     } else if (p.accentCtw) {
-      rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? (dia.origin === "Lab" ? "lab-grown" : "natural") : ""}, ${dia ? dia.target : ""}`, true]);
+      rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);
@@ -199,6 +206,7 @@ window.JW.pages.product = function () {
       const g = b.dataset.opt, v = b.dataset.value;
       if (g === "color") { color = v; paintGallery(); }
       else if (g === "karat") choice.karat = v;
+      else if (g === "origin") choice.diamond = defaultFor(v);
       else if (g === "diamond") choice.diamond = v;
       else if (g === "carat") choice.carat = +v;
       else if (g === "size") choice.size = v;
@@ -237,7 +245,7 @@ window.JW.pages.product = function () {
   $("#inquire").addEventListener("click", () => {
     const size = $("#optSize");
     const parts = [`${q.karat} ${color} Gold`];
-    if (q.diamond) parts.push(q.diamond + (q.carat ? ` ${q.carat} ct` : ""));
+    if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${DIA[q.diamond].clarity} clarity`);
     if (q.size) parts.push(q.size);
     if (size && size.value) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
     if (engraving) parts.push(`Engraved “${engraving}”`);

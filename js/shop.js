@@ -101,7 +101,7 @@ window.JW.pages.shop = function () {
     const mid = [];
     if (clsKeys.length > 1) mid.push(`<div class="fgroup"><h4>Design</h4>${clsKeys.map((k) => check("cls", k, CLS_LABEL[k])).join("")}</div>`);
     mid.push(`<div class="fgroup fgroup--gold"><h4>Gold<span class="fsel" data-sel="karat"></span></h4>${KARATS.map((k) => check("karat", k, `${k} gold`, swatch(k))).join("")}<p class="fnote">Prices shown for the gold you choose; every piece is made in all three.</p></div>`);
-    if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab-grown")}${check("origin", "Natural", "Natural")}</div>`);
+    if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab grown")}${check("origin", "Natural", "Natural")}</div>`);
     cols.push(`<div class="fcol">${mid.join("")}</div>`);
     if (styles.length) cols.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
     const ranges = [];
@@ -143,7 +143,7 @@ window.JW.pages.shop = function () {
     state.shape.forEach((v) => chips.push(["shape", v, v]));
     state.cls.forEach((v) => chips.push(["cls", v, CLS_LABEL[v]]));
     state.karat.forEach((v) => chips.push(["karat", v, v + " gold"]));
-    state.origin.forEach((v) => chips.push(["origin", v, v === "Lab" ? "Lab-grown" : "Natural"]));
+    state.origin.forEach((v) => chips.push(["origin", v, v === "Lab" ? "Lab grown" : "Natural"]));
     state.style.forEach((v) => chips.push(["style", v, styleLabel(v)]));
     if (caratActive()) chips.push(["carat", "", `${state.carat[0]}–${state.carat[1]} ct`]);
     if (priceActive()) chips.push(["price", "", `${money(state.price[0])}–${money(state.price[1])}`]);
