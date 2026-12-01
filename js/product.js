@@ -92,7 +92,7 @@ window.JW.pages.product = function () {
       <div class="options options--pickers" id="pickers">${pickersHTML()}</div>
       <p class="pdp-gold" id="goldLine"></p>
       <div class="pdp-actions">
-        <button class="btn btn--gold btn--block" id="addToBag">Add to bag</button>
+        <button class="btn btn--gold btn--block" id="inquire">Inquire for availability</button>
         <a class="btn btn--block" href="custom.html?piece=${p.id}">Customize this piece</a>
       </div>
 
@@ -233,17 +233,20 @@ window.JW.pages.product = function () {
   });
   if (imgs.length < 2) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
 
-  /* ----- Add to bag ----- */
-  $("#addToBag").addEventListener("click", () => {
+  /* ----- Inquire for availability: an email to the shop with the piece as configured (no online checkout) ----- */
+  $("#inquire").addEventListener("click", () => {
     const size = $("#optSize");
-    if (size && !size.value) { size.focus(); toast("Please select a ring size"); return; }
     const parts = [`${q.karat} ${color} Gold`];
     if (q.diamond) parts.push(q.diamond + (q.carat ? ` ${q.carat} ct` : ""));
     if (q.size) parts.push(q.size);
-    if (size) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
+    if (size && size.value) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
     if (engraving) parts.push(`Engraved “${engraving}”`);
-    Bag.add(p.id, parts.join(" · "), q.price, q.sku);
-    window.JW.openBag();
+    const body = [
+      `Hello ${S.brand},`, "", "I would like to know whether this piece is available:", "",
+      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
+      `${location.origin}${location.pathname}?id=${p.id}`, "", "Name:", "Phone:", "Best time to reach me:",
+    ].join("\n");
+    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent("Availability: " + p.name)}&body=${encodeURIComponent(body)}`;
   });
 
   /* ----- Related ----- */

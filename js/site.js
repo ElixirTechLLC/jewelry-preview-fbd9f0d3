@@ -215,7 +215,7 @@
   }
   function productCard(p, limits, opts) {
     const r = priceRange(p, limits) || priceRange(p);
-    const badge = (p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "") + swatchesHTML(p, opts);
+    const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     const price = r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`;
     return `<a class="card" href="product.html?id=${p.id}">
       <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
@@ -223,6 +223,7 @@
         <div class="card-name">${esc(p.name)}</div>
         <div class="card-spec">${esc(specLine(p))}</div>
         <div class="card-price">${price}</div>
+        ${swatchesHTML(p, opts)}
         <div class="card-fin">${finLine(r.from)}</div>
       </div>
     </a>`;
