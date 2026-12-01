@@ -196,11 +196,10 @@
   const resetPrices = () => priceCache.clear();
 
   function specLine(p) {
-    const parts = ["10K · 14K · 18K gold"];
-    if (p.carats) parts.push(`${p.shape} center, 1–5 ct`);
-    else if (p.accentCtw) parts.push(`${p.accentCtw.toFixed(2)} ctw diamonds`);
-    else parts.push(`${grams(p.goldG)} in 14K`);
-    return parts.join(" · ");
+    // One line under the card name; the karat choice is made on the product page, so it is not named here
+    if (p.carats) return `${p.shape} center, 1–5 ct`;
+    if (p.accentCtw) return `${p.accentCtw.toFixed(2)} ctw diamonds`;
+    return `Solid gold, about ${grams(p.goldG)}`;
   }
 
   const COLORS = ["Yellow", "White", "Rose"];
