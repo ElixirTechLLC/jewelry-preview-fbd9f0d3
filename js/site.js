@@ -535,7 +535,13 @@
   function renderShapes(root = document) {
     $$("[data-shapes]", root).forEach((el) => {
       el.innerHTML = SHAPES.filter((sh) => CATALOG.some((p) => p.carats && p.shape === sh))
-        .map((sh) => `<a href="${shopUrl("engagement")}&shape=${sh}"><span class="sh-ico"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg></span><b>${sh}</b><small>${SHAPE_NOTE[sh] || ""}</small></a>`).join("");
+        .map((sh) => {
+          // the tile shows a ring in that shape: a solitaire where we have one, so the stone reads clearly
+          const rings = CATALOG.filter((p) => p.cat === "engagement" && p.carats && p.shape === sh && imagesFor(p.id).length);
+          const pick = rings.find((p) => p.tags.includes("solitaire")) || rings[0];
+          const img = pick ? `<img src="${small(imagesFor(pick.id)[0])}" alt="${esc(pick.name)}" loading="lazy">` : "";
+          return `<a href="${shopUrl("engagement")}&shape=${sh}"><span class="sh-ico${img ? " has-img" : ""}">${img}<svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg></span><b>${sh}</b><small>${SHAPE_NOTE[sh] || ""}</small></a>`;
+        }).join("");
     });
   }
   function renderGrids(root = document) {

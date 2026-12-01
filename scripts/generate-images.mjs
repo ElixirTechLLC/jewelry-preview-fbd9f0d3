@@ -196,6 +196,23 @@ const PIECE_NOTES = {
     center: "with a natural green emerald centre stone, emerald cut, about 1 carat, set horizontally (east-west) in a low full bezel, and a few small round white diamonds on each shoulder of the band",
     note: "The centre stone is a GREEN emerald, never a white diamond. Small white diamonds sit on the shoulders, as in the owners' reference.",
   },
+  // Tennis bracelets added 2026-11-30: the stones are fancy cuts, not the default small rounds
+  "serena-oval-tennis-bracelet": {
+    center: "set with about 3.00 ct of oval-cut colourless white diamonds, all the same size, set east-west end to end in low four-prong baskets so the ovals touch in one continuous row",
+    note: "Every stone is an OVAL cut, never round; the ovals lie sideways along the length of the bracelet.",
+  },
+  "medley-multi-stone-tennis-bracelet": {
+    center: "set with about 3.50 ct of colourless white diamonds in mixed cuts: a repeating sequence of round, oval, pear, marquise and emerald-cut stones of similar size, each in its own prong setting, in one continuous line",
+    note: "The stone shapes visibly differ from one to the next along the whole bracelet; no two neighbouring stones share a shape.",
+  },
+  "palais-emerald-cut-tennis-bracelet": {
+    center: "set with about 4.00 ct of emerald-cut colourless white diamonds (rectangular step cuts), all the same size, set side by side in four-prong settings so their long sides touch in one straight row",
+    note: "Every stone is a colourless WHITE diamond in an emerald (rectangular step) cut; there are no green emeralds and no round stones.",
+  },
+  "flora-marquise-tennis-bracelet": {
+    center: "set with about 3.00 ct of marquise-cut colourless white diamonds, all the same size, set point to point east-west in slim two-prong settings so the row reads as an unbroken line of pointed leaf shapes",
+    note: "Every stone is a MARQUISE cut, pointed at both ends, never round or oval.",
+  },
   "arcadia-open-cuff": { note: "Both ends of the cuff are identical: the same rounded end-cap shape and size, exact mirror images of each other." },
   "lattice-pave-link-bracelet": { note: "The links alternate strictly: one polished plain oval link, then one rectangular link fully set with small white diamonds, repeating around the bracelet, with a lobster clasp. All links are high-polish, none brushed." },
   "regent-curb-chain": { note: "The curb links are slightly more open and individually visible, as in the owners' reference, not tightly packed." },

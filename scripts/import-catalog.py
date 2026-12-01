@@ -119,12 +119,180 @@ for sku, p in products.items():
     item["prompt"] = p["Image / CAD Brief"]
     out.append(item)
 
+# Owners, 2026-11-30: four tennis bracelets added by request (oval, multi-stone, emerald-cut, marquise). Not in the workbook;
+# gold weight, carat total and labor are site estimates in the manner of BR-016/BR-017 until the owners supply their numbers.
+ADDED = [
+  {
+    "id": "serena-oval-tennis-bracelet",
+    "sku": "BR-021",
+    "name": "Serena Oval Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "oval",
+      "tennis"
+    ],
+    "shape": "Oval",
+    "goldG": 12.0,
+    "widthMm": 3.5,
+    "accentCtw": 3.0,
+    "labor": 360.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "oval diamonds set east-west, end to end, in low four-prong baskets along a flexible line",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Serena Oval Tennis Bracelet: oval diamonds set east-west, end to end, in low four-prong baskets along a flexible line, with approximately 3.00 total carats of diamonds.",
+    "desc": "The Serena Oval Tennis Bracelet features oval diamonds set east-west, end to end, in low four-prong baskets along a flexible line. A reference design with approximately 3.00 total carats of oval diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "oval diamonds set east-west, end to end, in low four-prong baskets along a flexible line; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Serena Oval Tennis Bracelet; oval diamonds set east-west, end to end, in low four-prong baskets along a flexible line; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the oval diamonds to scale. Not an existing item photo."
+  },
+  {
+    "id": "medley-multi-stone-tennis-bracelet",
+    "sku": "BR-022",
+    "name": "Medley Multi-Stone Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "multi-stone",
+      "tennis"
+    ],
+    "shape": None,
+    "goldG": 13.0,
+    "widthMm": 4.0,
+    "accentCtw": 3.5,
+    "labor": 420.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a repeating sequence of round, oval, pear, marquise and emerald-cut diamonds, each in its own prong setting, in one continuous line",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Medley Multi-Stone Tennis Bracelet: a repeating sequence of round, oval, pear, marquise and emerald-cut diamonds, each in its own prong setting, in one continuous line, with approximately 3.50 total carats of diamonds.",
+    "desc": "The Medley Multi-Stone Tennis Bracelet features a repeating sequence of round, oval, pear, marquise and emerald-cut diamonds, each in its own prong setting, in one continuous line. A reference design with approximately 3.50 total carats of mixed-cut diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "a repeating sequence of round, oval, pear, marquise and emerald-cut diamonds, each in its own prong setting, in one continuous line; each stone in a setting shaped to its cut; flexible hinged links; box clasp with safety catch",
+    "prompt": "Product studio render brief: Medley Multi-Stone Tennis Bracelet; a repeating sequence of round, oval, pear, marquise and emerald-cut diamonds, each in its own prong setting, in one continuous line; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the mixed-cut diamonds to scale. Not an existing item photo."
+  },
+  {
+    "id": "palais-emerald-cut-tennis-bracelet",
+    "sku": "BR-023",
+    "name": "Palais Emerald-Cut Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "emerald",
+      "tennis"
+    ],
+    "shape": "Emerald",
+    "goldG": 13.5,
+    "widthMm": 4.0,
+    "accentCtw": 4.0,
+    "labor": 390.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "emerald-cut diamonds set side by side in four-prong settings, their step facets aligned in one straight row",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Palais Emerald-Cut Tennis Bracelet: emerald-cut diamonds set side by side in four-prong settings, their step facets aligned in one straight row, with approximately 4.00 total carats of diamonds.",
+    "desc": "The Palais Emerald-Cut Tennis Bracelet features emerald-cut diamonds set side by side in four-prong settings, their step facets aligned in one straight row. A reference design with approximately 4.00 total carats of emerald-cut diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "emerald-cut diamonds set side by side in four-prong settings, their step facets aligned in one straight row; white diamonds only (emerald cut, not green emeralds); flexible hinged links; box clasp with safety catch",
+    "prompt": "Product studio render brief: Palais Emerald-Cut Tennis Bracelet; emerald-cut diamonds set side by side in four-prong settings, their step facets aligned in one straight row; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the emerald-cut diamonds to scale. Not an existing item photo."
+  },
+  {
+    "id": "flora-marquise-tennis-bracelet",
+    "sku": "BR-024",
+    "name": "Flora Marquise Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "tennis"
+    ],
+    "shape": "Marquise",
+    "goldG": 11.5,
+    "widthMm": 3.5,
+    "accentCtw": 3.0,
+    "labor": 400.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "marquise diamonds set point to point, east-west, in slim two-prong settings so the row reads as one unbroken line of leaves",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Flora Marquise Tennis Bracelet: marquise diamonds set point to point, east-west, in slim two-prong settings so the row reads as one unbroken line of leaves, with approximately 3.00 total carats of diamonds.",
+    "desc": "The Flora Marquise Tennis Bracelet features marquise diamonds set point to point, east-west, in slim two-prong settings so the row reads as one unbroken line of leaves. A reference design with approximately 3.00 total carats of marquise diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "marquise diamonds set point to point, east-west, in slim two-prong settings so the row reads as one unbroken line of leaves; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Flora Marquise Tennis Bracelet; marquise diamonds set point to point, east-west, in slim two-prong settings so the row reads as one unbroken line of leaves; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the marquise diamonds to scale. Not an existing item photo."
+  }
+]
+
+out.extend(ADDED)
+
 header = """/* ------------------------------------------------------------------
    PRODUCT CATALOG: the owners' 100 designs.
    GENERATED by scripts/import-catalog.py from the owners' workbook
    (Jewelry_100_Designs_Pricing_Catalog.xlsx, dated 2026-11-18).
    Hand edits are fine for names, descriptions and "featured"; re-running the
-   import overwrites this file.
+   import overwrites this file. ADDED (in the import script) holds pieces the owners
+   asked for after the workbook.
 
    id        page address and image folder: assets/products/<id>/
    sku       the owners' parent SKU (ER-001 …); variant SKUs are built from it
