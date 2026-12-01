@@ -257,8 +257,7 @@
     const lines = Bag.lines();
     const count = Bag.count();
     const badge = $("#bagCount");
-    badge.textContent = count;
-    badge.hidden = !count;
+    if (badge) { badge.textContent = count; badge.hidden = !count; }
     if (!lines.length) {
       body.innerHTML = `<div class="bag-empty"><p>Your bag is empty.</p><a class="link-arrow" href="${shopUrl("all")}">Shop all jewelry</a></div>`;
       $("#bagFoot").hidden = true;
@@ -350,7 +349,6 @@
             <a class="header-link" href="story.html">Our Story</a>
             <a class="header-link" href="visit.html">Visit Us</a>
             <button class="icon-btn" id="searchOpen" aria-label="Search">${ICON.search}</button>
-            <button class="icon-btn" id="bagOpen" aria-label="Open shopping bag">${ICON.bag}<span class="bag-count" id="bagCount" hidden>0</span></button>
           </div>
         </div>
         <nav class="main-nav" aria-label="Main"><div class="wrap"><ul>
@@ -485,7 +483,7 @@
       window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     }
     $("#menuOpen").addEventListener("click", () => open("menu"));
-    $("#bagOpen").addEventListener("click", () => open("bag"));
+    // The bag button left the header on 2026-11-30 (pieces are inquired about, not added to a bag); the drawer code stays for later.
     $("#searchOpen").addEventListener("click", () => open("search"));
     scrim.addEventListener("click", closeAll);
     document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
