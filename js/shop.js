@@ -38,6 +38,8 @@ window.JW.pages.shop = function () {
   const hasShape = base.some((p) => p.carats && p.shape); // shape is a center-stone choice; accent stones are always round
   const hasDia = base.some((p) => p.diamonds.length);
   const hasCarat = base.some((p) => p.carats);
+  const allCarats = base.flatMap((p) => p.carats || []);
+  const CMIN = hasCarat ? Math.min(...allCarats) : 1, CMAX = hasCarat ? Math.max(...allCarats) : 5, CSTEP = allCarats.some((c) => c % 1) ? 0.25 : 1;
   const clsKeys = [...new Set(base.map((p) => p.cls))];
   const styleCounts = {};
   base.forEach((p) => p.tags.forEach((t) => { if (!NOT_STYLE.has(t)) styleCounts[t] = (styleCounts[t] || 0) + 1; }));
@@ -49,19 +51,19 @@ window.JW.pages.shop = function () {
   const PMIN = Math.floor(Math.min(...allFrom) / 25) * 25 || 0, PMAX = Math.ceil(Math.max(...allTo) / 25) * 25 || 0;
 
   /* ----- Filter state, also kept in the address so a filtered list can be shared ----- */
-  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), carat: [1, 5], price: [PMIN, PMAX] };
+  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), carat: [CMIN, CMAX], price: [PMIN, PMAX] };
   const list = (k) => (params.get(k) || "").split(",").filter(Boolean);
   list("shape").forEach((v) => SHAPES.includes(v) && state.shape.add(v));
   list("design").forEach((v) => CLS_LABEL[v] && state.cls.add(v));
   list("dia").forEach((v) => ["Lab", "Natural"].includes(v) && state.origin.add(v));
   list("karat").forEach((v) => KARATS.includes(v) && state.karat.add(v));
   list("style").forEach((v) => styles.includes(v) && state.style.add(v));
-  const span = (k, lo, hi) => { const m = /^(\d+)-(\d+)$/.exec(params.get(k) || ""); return m ? [Math.max(lo, +m[1]), Math.min(hi, +m[2])] : [lo, hi]; };
-  state.carat = span("ct", 1, 5);
+  const span = (k, lo, hi) => { const m = /^([\d.]+)-([\d.]+)$/.exec(params.get(k) || ""); return m ? [Math.max(lo, +m[1]), Math.min(hi, +m[2])] : [lo, hi]; };
+  state.carat = span("ct", CMIN, CMAX);
   state.price = span("price", PMIN, PMAX);
 
-  const limits = () => ({ karats: [...state.karat], origins: [...state.origin], carats: state.carat[0] > 1 || state.carat[1] < 5 ? state.carat : null });
-  const caratActive = () => state.carat[0] > 1 || state.carat[1] < 5;
+  const caratActive = () => state.carat[0] > CMIN || state.carat[1] < CMAX;
+  const limits = () => ({ karats: [...state.karat], origins: [...state.origin], carats: caratActive() ? state.carat : null });
   const priceActive = () => state.price[0] > PMIN || state.price[1] < PMAX;
   const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0);
 
@@ -108,9 +110,9 @@ window.JW.pages.shop = function () {
     ranges.push(`<div class="fgroup"><h4>Price</h4><div class="range" data-range="price" data-min="${PMIN}" data-max="${PMAX}" data-step="25">
       <div class="boxes"><output id="priceLo">${money(state.price[0])}</output><output id="priceHi">${money(state.price[1])}</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[0]}" data-end="0" aria-label="Lowest price"><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[1]}" data-end="1" aria-label="Highest price"></div></div></div>`);
-    if (hasCarat) ranges.push(`<div class="fgroup"><h4>Center carat</h4><div class="range" data-range="carat" data-min="1" data-max="5" data-step="1">
+    if (hasCarat) ranges.push(`<div class="fgroup"><h4>Center carat</h4><div class="range" data-range="carat" data-min="${CMIN}" data-max="${CMAX}" data-step="${CSTEP}">
       <div class="boxes"><output id="caratLo">${state.carat[0]} ct</output><output id="caratHi">${state.carat[1]} ct</output></div>
-      <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="1" max="5" step="1" value="${state.carat[0]}" data-end="0" aria-label="Smallest center carat"><input type="range" min="1" max="5" step="1" value="${state.carat[1]}" data-end="1" aria-label="Largest center carat"></div></div></div>`);
+      <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[0]}" data-end="0" aria-label="Smallest center carat"><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[1]}" data-end="1" aria-label="Largest center carat"></div></div></div>`);
     cols.push(`<div class="fcol fcol--ranges">${ranges.join("")}</div>`);
     return `<div class="fpanel-head"><h3 class="ftitle hz-phone">Filters</h3><button type="button" class="freset" id="fReset">Reset</button><button type="button" class="fclose" id="fClose" aria-label="Close filters">×</button></div>
       <div class="fcols">${cols.join("")}</div>
@@ -209,14 +211,14 @@ window.JW.pages.shop = function () {
     const c = e.target.closest(".achip");
     if (c) {
       const g = c.dataset.group, v = c.dataset.value;
-      if (g === "carat") state.carat = [1, 5]; else if (g === "price") state.price = [PMIN, PMAX]; else state[g].delete(v);
+      if (g === "carat") state.carat = [CMIN, CMAX]; else if (g === "price") state.price = [PMIN, PMAX]; else state[g].delete(v);
       panel.innerHTML = panelHTML(); apply(); return;
     }
     if (e.target.closest("#aReset")) reset();
   });
   function reset() {
     ["shape", "cls", "origin", "karat", "style"].forEach((k) => state[k].clear());
-    state.carat = [1, 5]; state.price = [PMIN, PMAX];
+    state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX];
     panel.innerHTML = panelHTML(); apply();
   }
   $("#sort").addEventListener("change", apply);

@@ -213,6 +213,10 @@ const PIECE_NOTES = {
     center: "set with about 3.00 ct of marquise-cut colourless white diamonds, all the same size, set point to point east-west in slim two-prong settings so the row reads as an unbroken line of pointed leaf shapes",
     note: "Every stone is a MARQUISE cut, pointed at both ends, never round or oval.",
   },
+  "amour-heart-tennis-bracelet": {
+    center: "set with about 3.00 ct of heart-shaped colourless white diamonds, all the same size, each heart upright with its point toward the wrist's edge and its two lobes toward the inside, in slim three-prong settings, so the row reads as a continuous line of small hearts",
+    note: "Every stone is a HEART shape with two rounded lobes and a single point, never round, oval or pear.",
+  },
   "arcadia-open-cuff": { note: "Both ends of the cuff are identical: the same rounded end-cap shape and size, exact mirror images of each other." },
   "lattice-pave-link-bracelet": { note: "The links alternate strictly: one polished plain oval link, then one rectangular link fully set with small white diamonds, repeating around the bracelet, with a lobster clasp. All links are high-polish, none brushed." },
   "regent-curb-chain": { note: "The curb links are slightly more open and individually visible, as in the owners' reference, not tightly packed." },
@@ -226,16 +230,18 @@ let RUN_NOTE = ""; // --note "..." adds a one-off correction to every prompt of 
 
 /* What the piece is, in words, built from the owners' design brief (js/catalog.js). */
 function describe(p) {
-  const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace" }[p.type] || p.type;
+  const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace", pendant: "pendant necklace" }[p.type] || p.type;
   const detail = (p.brief || p.setting || "").replace(/\.$/, "");
   const parts = [`a ${kind} in polished 14K yellow gold (warm gold, not brassy bright yellow)`, detail];
   const fix = PIECE_NOTES[p.id] || {};
   if (fix.center) parts.push(fix.center);
+  else if (p.render) parts.push(p.render); // the catalog record's own description of the stones (pieces added 2026-12-01)
   else if (p.carats) parts.push(`with a single ${p.shape.toLowerCase()}-cut ${p.carats[0]} carat white diamond center stone${p.accentCtw ? ` and about ${p.accentCtw.toFixed(2)} ct of small round accent diamonds` : " and no other stones at all: the band, shoulders, gallery and under-setting are plain polished gold with no pavé, no hidden halo and no accent diamonds"}`);
   else if (p.accentCtw) parts.push(`set with about ${p.accentCtw.toFixed(2)} ct of small round white diamonds`);
   else parts.push(p.type === "chain" || p.type === "bracelet" ? "no gemstones and no pendant, charm, bead or other attachment: the chain alone with its clasp" : "no gemstones");
   if (p.widthMm) parts.push(`about ${p.widthMm} mm wide`);
   if (p.type === "chain") parts.push("20 inches long, laid in a loose loop");
+  if (p.type === "pendant") parts.push("on an 18 inch fine cable chain, laid in a loose loop with the pendant at the centre, the pendant seen face on");
   if (p.type === "bracelet" && p.cls !== "cuff") parts.push("7.5 inches long, laid in a loose loop with the clasp visible");
   const text = parts.filter(Boolean).join(", ");
   const extra = [fix.note, RUN_NOTE].filter(Boolean).join(" ");
@@ -304,7 +310,7 @@ function referenceImages(p, max) {
 function viewPrompt(p, view) {
   // A piece can override one view in the catalog: viewNotes: { 2: "…" } (keyed by photo number).
   const v = (p.viewNotes && p.viewNotes[view + 1]) || (VIEWS[p.type] || VIEWS.ring)[view - 1];
-  const who = p.type === "chain" || p.tags.some((t) => ["signet", "cuban", "franco"].includes(t)) ? "man's" : "woman's";
+  const who = (p.type === "chain" && p.cls === "gold") || p.tags.some((t) => ["signet", "cuban", "franco", "mens"].includes(t)) ? "man's" : "woman's";
   const worn = typeof v === "function";
   const what = worn ? v(who) : v;
   return (

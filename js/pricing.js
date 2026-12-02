@@ -33,9 +33,13 @@
     referenceBandLaborUsd: 310,
   };
 
-  /* Loose center-stone retail reference, USD, by carat (DIAMOND BENCHMARKS) */
+  /* Loose center-stone retail reference, USD, by carat (DIAMOND BENCHMARKS).
+     1–5 ct are the owners' workbook figures; 0.5, 0.75 and 1.5 ct (2026-12-01) are site estimates for the pendant necklaces. */
   const BENCHMARKS = {
+    0.5: { Lab: 330, Natural: 1250 },
+    0.75: { Lab: 510, Natural: 2300 },
     1: { Lab: 710, Natural: 3810 },
+    1.5: { Lab: 1450, Natural: 9800 },
     2: { Lab: 2350, Natural: 19850 },
     3: { Lab: 4350, Natural: 46730 },
     4: { Lab: 6100, Natural: 78160 },
@@ -58,7 +62,8 @@
   /* Natural center stones are chosen by clarity and color separately (owners' request, 2026-11-30). Each grade is a
      factor on the benchmark; the pairs that are one of the owners' tiers price exactly as that tier (Value = SI1–SI2 × I–J
      = 0.72, Select = VS2–SI1 × G–H = 1, Premium = VS1–VVS2 × D–F = 1.6), so the factors are calibrated to the workbook.
-     I1–I2, and the other mixed pairs, are site estimates until the owners set their own. Lab stones have one grade. */
+     I1–I2, and the other mixed pairs, are site estimates until the owners set their own. Lab stones price from one
+     workbook grade (VS1–VS2); the VVS1–VVS2 and IF–FL factors (2026-12-01) are site estimates too, lab clarity premiums being small. */
   const CLARITY = {
     Natural: {
       "I1–I2": { f: 0.55, code: "I1", note: "Inclusions visible to the eye" },
@@ -66,7 +71,11 @@
       "VS2–SI1": { f: 1, code: "VS", note: "Minor inclusions under 10×" },
       "VS1–VVS2": { f: 1.28, code: "VV", note: "Very slight; hard to find under 10×" },
     },
-    Lab: { "VS1–VS2": { f: 1, code: "VS", note: "Minor inclusions under 10×" } },
+    Lab: {
+      "VS1–VS2": { f: 1, code: "VS", note: "Minor inclusions under 10×" },
+      "VVS1–VVS2": { f: 1.12, code: "VV", note: "Very slight; hard to find under 10×" },
+      "IF–FL": { f: 1.25, code: "IF", note: "Internally flawless to flawless" },
+    },
   };
   const COLOR = {
     Natural: {
@@ -133,7 +142,7 @@
       const perGram14 = goldUsdPerGram() * purity("14K");
       const extras = Math.max(0, (p.labor - INPUTS.referenceBandLaborUsd) * INPUTS.laborRetailMultiple + (p.goldG - INPUTS.referenceBandGoldG) * perGram14 + accentUsd);
       const metalDelta = p.goldG * goldUsdPerGram() * (karatFactor(k) * purity(k) - purity("14K"));
-      centerUsd = carat * INPUTS.labEngagementUsdPerCt;
+      centerUsd = carat * INPUTS.labEngagementUsdPerCt * dia.mult; // the owners' grade (VS1–VS2) has mult 1; higher lab clarities add their factor
       goldUsd = metalDelta;
       laborRetail = INPUTS.plainSolitaireBase14KUsd + extras;
       price = roundUp(INPUTS.plainSolitaireBase14KUsd + centerUsd + extras + metalDelta);
@@ -153,7 +162,7 @@
   function variantSku(p, c) {
     const d = c.code || (c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond].code : "NO");
     let s = "STD";
-    if (p.carats && c.carat) s = `${c.carat}CT`;
+    if (p.carats && c.carat) s = `${String(c.carat).replace(".", "P")}CT`;
     else if (p.sizes && c.size) s = String(c.size).replace(/\s*in$/i, "IN").replace(".", "P").toUpperCase();
     return `${p.sku}-${c.karat}-${d}-${s}`;
   }

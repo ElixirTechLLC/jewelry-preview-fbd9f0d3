@@ -80,7 +80,7 @@ window.JW.pages.product = function () {
         groups.push(`<div class="opt" data-group="dcolor"><h3>Diamond color <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
       }
     }
-    if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>Center carat <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
+    if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
     if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
     if (p.ringSize) groups.push(`<div class="opt opt--row"><label for="optSize"><h3>Ring size</h3></label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><a class="text-link size-guide" href="education.html#sizing">Find your ring size</a></div>`);
     groups.push(`<div class="opt opt--engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
@@ -159,7 +159,7 @@ window.JW.pages.product = function () {
     $("#goldLine").textContent = `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
-    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, "Center diamond"]);
+    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? "Diamond" : "Center diamond"]);
     else if (p.accentCtw) key.push([`${p.accentCtw.toFixed(2)} ctw`, "Diamonds"]);
     else key.push([`${p.widthMm} mm`, "Width"]);
     key.push([metal.replace(" Gold", ""), "Gold"]);
@@ -168,7 +168,7 @@ window.JW.pages.product = function () {
     const dia = q.diamond ? DIA[q.diamond] : null;
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
-      rows.push(["Center diamond", `${q.carat} ct ${p.shape}`, true]);
+      rows.push([p.type === "pendant" ? "Diamond" : "Center diamond", `${q.carat} ct ${p.shape}`, true]);
       rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
       if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to the center`]);
       rows.push(["Certification", dia.origin === "Lab" ? "IGI report (or current equivalent) for the center stone" : "GIA report for the center stone"]);

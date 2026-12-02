@@ -81,7 +81,7 @@
   const CATS = {
     engagement: {
       title: "Engagement Rings",
-      intro: "Twenty settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
+      intro: "Fifty settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
       chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]],
     },
     wedding: {
@@ -100,9 +100,9 @@
       chips: [["Link", "gold"], ["Cuffs", "cuff"], ["Diamond", "diamond"], ["Tennis", "tennis"], ["Cuban", "cuban"]],
     },
     chains: {
-      title: "Chains",
-      intro: "Solid gold chains, never hollow, in 18, 20 or 22 inches, plus diamond station chains.",
-      chips: [["Plain Gold", "gold"], ["Diamond", "diamond"], ["Cuban", "cuban"], ["Rope", "rope"], ["Figaro", "figaro"], ["Paperclip", "paperclip"], ["Franco", "franco"], ["Mariner", "mariner"]],
+      title: "Necklaces & Chains",
+      intro: "Diamond pendants, tennis necklaces and solid gold chains, never hollow, each made to order in 10K, 14K or 18K gold.",
+      chips: [["Pendants", "pendant"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
     },
     all: { title: "All Jewelry", intro: "Every design we make, priced at today's gold.", chips: [], filter: () => true },
   };
@@ -147,7 +147,7 @@
       promo: { title: "Solid gold, three lengths", text: "Every bracelet in 7, 7.5 or 8 inches, with a secure lobster or box clasp.", href: shopUrl("bracelets"), cta: "Shop bracelets" },
     },
     {
-      label: "Chains", cat: "chains", feature: "micro-cuban-chain",
+      label: "Necklaces", cat: "chains", feature: "micro-cuban-chain",
       cols: [
         { title: "Shop by Link", links: [["Cuban", "cuban"], ["Rope", "rope"], ["Figaro", "figaro"], ["Curb", "curb"], ["Franco", "franco"], ["Paperclip", "paperclip"], ["Mariner", "mariner"], ["Cable", "cable"]] },
         { title: "Diamond Chains", links: [["Station Chains", "station"], ["Bezel Chain", "bezel"], ["Pavé Segments", "pave"]] },
@@ -197,7 +197,7 @@
 
   function specLine(p) {
     // One line under the card name; the karat choice is made on the product page, so it is not named here
-    if (p.carats) return `${p.shape} center, 1–5 ct`;
+    if (p.carats) return `${p.shape} ${p.type === "pendant" ? "diamond" : "center"}, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct`;
     if (p.accentCtw) return `${p.accentCtw.toFixed(2)} ctw diamonds`;
     return `Solid gold, about ${grams(p.goldG)}`;
   }
