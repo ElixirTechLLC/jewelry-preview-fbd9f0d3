@@ -33,7 +33,7 @@ window.SITE = {
   ----------------------------------------------------------------- */
   financing: {
     isPlaceholder: true,
-    provider: "[Financing Partner]",
+    provider: "Affirm", // application submitted 2026-12-03; terms below stay sample terms until Affirm confirms them
     applyUrl: "#", // link to the provider's application
     exampleTermMonths: 36, // used for the "from $X/mo" estimates
     exampleApr: 0, // % APR used for estimates (0 = simple division)
@@ -46,6 +46,23 @@ window.SITE = {
     ],
     disclosure:
       "Example only, not an offer of credit. The provider, rates, terms and eligibility will be published here at launch.",
+  },
+
+  /* WAYS TO PAY — the "More payment options" panel on the product page (2026-12-03, in the manner of beyondcarat.com).
+     Affirm: application submitted. Shop Pay Installments: expected to follow. The Pay in full tab is the shop's own
+     arrangements and should be confirmed by the owners. The Affirm line's "$X/mo" comes from the financing block above. */
+  payments: {
+    overTime: [
+      { key: "affirm", name: "Affirm", logo: "affirm", detail: "Up to 36 monthly payments · 0–36% APR", plansUrl: "financing.html" },
+      { key: "shoppay", name: "Shop Pay Installments", logo: "shop", headline: "3, 6, or 12 monthly payments", detail: "0–36% APR · For orders $150 to $30,000" },
+    ],
+    note: "Rates range from 0–36% APR based on eligibility, and a down payment may be needed. Estimates don't include tax. You'll see your exact terms at checkout before confirming.",
+    inFull: [
+      { name: "Credit or debit card", note: "Visa, Mastercard, American Express and Discover, charged once your piece is confirmed." },
+      { name: "Bank transfer", note: "ACH or wire for any amount; the details come with your order confirmation." },
+      { name: "In the showroom", note: "Pay in person in Tappan by card, check or cash, at your appointment or when you collect." },
+    ],
+    inFullNote: "Sales tax is added at checkout. Made-to-order and custom pieces are confirmed by a jeweler before any payment is taken.",
   },
 
   /* SIGNATURE DESIGNS — the eight pieces on the home page, in this order (owners' parent SKUs).

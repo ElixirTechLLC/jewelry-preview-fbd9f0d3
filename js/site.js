@@ -348,6 +348,7 @@
             <a class="header-link" href="story.html">Our Story</a>
             <a class="header-link" href="visit.html">Visit Us</a>
             <button class="icon-btn" id="searchOpen" aria-label="Search">${ICON.search}</button>
+            <button class="icon-btn" id="bagOpen" aria-label="Open shopping bag">${ICON.bag}<span class="bag-count" id="bagCount" hidden>0</span></button>
           </div>
         </div>
         <nav class="main-nav" aria-label="Main"><div class="wrap"><ul>
@@ -381,6 +382,10 @@
         <div class="drawer-body" id="bagBody"></div>
         <div class="drawer-foot" id="bagFoot" hidden></div>
       </aside>
+      <div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+        <div class="modal-head"><h3 id="payTitle">Ways to pay</h3><button class="close-btn" data-close aria-label="Close">×</button></div>
+        <div class="modal-body" id="payBody"></div>
+      </div>
 
       <div class="search-panel" id="searchPanel" role="dialog" aria-label="Search">
         <div class="wrap">
@@ -447,7 +452,7 @@
 
   function wireChrome() {
     const scrim = $("#scrim");
-    const panels = { menu: "#menuDrawer", bag: "#bagDrawer", search: "#searchPanel" };
+    const panels = { menu: "#menuDrawer", bag: "#bagDrawer", search: "#searchPanel", pay: "#payModal" };
     const closeAll = () => {
       Object.values(panels).forEach((sel) => { const el = $(sel); if (el) el.classList.remove("is-open"); });
       scrim.classList.remove("is-open");
@@ -482,7 +487,8 @@
       window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     }
     $("#menuOpen").addEventListener("click", () => open("menu"));
-    // The bag button left the header on 2026-11-30 (pieces are inquired about, not added to a bag); the drawer code stays for later.
+    // The bag button came back on 2026-12-03 (Add to cart returned to the product page; it had left on 2026-11-30 for an inquiry button).
+    $("#bagOpen").addEventListener("click", () => open("bag"));
     $("#searchOpen").addEventListener("click", () => open("search"));
     scrim.addEventListener("click", closeAll);
     document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
@@ -515,6 +521,7 @@
     });
 
     JW.openBag = () => open("bag");
+    JW.openPay = (html) => { $("#payBody").innerHTML = html; open("pay"); }; // the product page fills the Ways to pay panel
     JW.closePanels = closeAll;
   }
 

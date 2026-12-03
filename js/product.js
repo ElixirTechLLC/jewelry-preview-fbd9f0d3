@@ -108,11 +108,11 @@ window.JW.pages.product = function () {
       <div class="options options--pickers" id="pickers">${pickersHTML()}</div>
       <p class="pdp-gold" id="goldLine"></p>
       <div class="pdp-actions">
-        <button class="btn btn--gold btn--block" id="inquire">Inquire for availability</button>
-        <a class="btn btn--block" href="custom.html?piece=${p.id}">Customize this piece</a>
+        <button class="btn btn--gold btn--block" id="addToBag">Add to cart</button>
+        <button class="btn btn--block" id="morePay">More payment options</button>
       </div>
 
-      <p class="pdp-links"><a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="custom.html?piece=${p.id}">Concierge service</a></p>
+      <p class="pdp-links"><a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span><a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
 
       <ul class="pdp-assure">
         <li>Made to order in our workshop. Final weight, dimensions and fit are confirmed before we start.</li>
@@ -251,14 +251,52 @@ window.JW.pages.product = function () {
   });
   if (imgs.length < 2) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
 
-  /* ----- Inquire for availability: an email to the shop with the piece as configured (no online checkout) ----- */
-  $("#inquire").addEventListener("click", () => {
+  /* ----- The piece as configured, in words (bag line, inquiry email) ----- */
+  const configured = () => {
     const size = $("#optSize");
     const parts = [`${q.karat} ${color} Gold`];
     if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${q.clarity} clarity, ${q.color} color`);
     if (q.size) parts.push(q.size);
     if (size && size.value) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
     if (engraving) parts.push(`Engraved “${engraving}”`);
+    return parts;
+  };
+
+  /* ----- Add to cart (back on 2026-12-03): the configured piece goes into the bag, saved in the browser; the shop arranges checkout ----- */
+  function addToBag() {
+    const size = $("#optSize");
+    if (size && !size.value) { size.focus(); toast("Please select a ring size"); return false; }
+    Bag.add(p.id, configured().join(" · "), q.price, q.sku);
+    window.JW.openBag();
+    return true;
+  }
+  $("#addToBag").addEventListener("click", addToBag);
+
+  /* ----- More payment options: the Ways to pay panel (js/config.js payments), Pay over time or Pay in full, priced for this configuration ----- */
+  const payHTML = () => {
+    const F = S.financing, PM = S.payments;
+    const perMo = money(Math.ceil(monthly(q.price, F.exampleTermMonths, F.exampleApr)));
+    const opt = (o) => `<div class="pay-opt">${o.logo ? `<span class="pay-logo pay-logo--${o.logo}">${esc(o.logo)}</span>` : ""}<div><small>${esc(o.name)}</small><b>${o.key === "affirm" ? `Starting at ${perMo}/mo or 0% APR` : esc(o.headline || "")}</b><p>${esc(o.detail || o.note || "")}</p></div>${o.plansUrl ? `<a class="text-link" href="${o.plansUrl}">See plans</a>` : ""}</div>`;
+    return `<div class="pay-price">${money(q.price)}</div>
+      <div class="pay-tabs" role="tablist"><button type="button" class="on" data-paytab="time" role="tab" aria-selected="true">Pay over time</button><button type="button" data-paytab="full" role="tab" aria-selected="false">Pay in full</button></div>
+      <div class="pay-pane" data-paypane="time">${PM.overTime.map(opt).join("")}<p class="pay-note">${esc(PM.note)}</p></div>
+      <div class="pay-pane" data-paypane="full" hidden>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p></div>
+      <button type="button" class="btn btn--gold btn--block" id="payAdd">Add to cart</button>`;
+  };
+  $("#morePay").addEventListener("click", () => window.JW.openPay(payHTML()));
+  $("#payModal").addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-paytab]");
+    if (tab) {
+      $$("[data-paytab]").forEach((b) => { const on = b === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      $$("[data-paypane]").forEach((pane) => { pane.hidden = pane.dataset.paypane !== tab.dataset.paytab; });
+    }
+    if (e.target.closest("#payAdd")) addToBag();
+  });
+
+  /* ----- Ask about availability: an email to the shop with the piece as configured ----- */
+  $("#inquire").addEventListener("click", (e) => {
+    e.preventDefault();
+    const parts = configured();
     const body = [
       `Hello ${S.brand},`, "", "I would like to know whether this piece is available:", "",
       `${p.name} (${q.sku || p.sku})`, parts.join(" · "), `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
