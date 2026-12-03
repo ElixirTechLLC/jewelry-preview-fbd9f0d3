@@ -122,6 +122,8 @@ for sku, p in products.items():
 # 2026-12-01: 150 further designs (30 each of engagement rings, wedding bands, rings, tennis bracelets and necklaces) in the manner of
 # beyondcarat.com, at the owners' request; names, settings and every number are site estimates until the owners review them
 # (SKUs ER-021.., WB-021.., RG-021.., BR-026.., CH-014..). The records carry a "render" line that the photo script uses to describe the stones.
+# 2026-12-02: 100 more (20 per category), the rest of the beyondcarat.com ideas plus established trade styles, reviewed by the user as a
+# list before being built; same estimate status (SKUs ER-051.., WB-051.., RG-051.., BR-056.., CH-051..).
 # Owners, 2026-11-30: five tennis bracelets added by request (oval, multi-stone, emerald-cut, marquise on 2026-11-30; heart on 2026-12-01). Not in the workbook;
 # gold weight, carat total and labor are site estimates in the manner of BR-016/BR-017 until the owners supply their numbers.
 ADDED = [
@@ -6416,6 +6418,3995 @@ ADDED = [
     "brief": "a scatter of prong-set rounds in varied sizes joined by fine straight bars into a star-map pattern that lies flat across the neckline",
     "prompt": "Product studio render brief: Veronique Constellation Bar Necklace; a scatter of prong-set rounds in varied sizes joined by fine straight bars into a star-map pattern that lies flat across the neckline; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
     "render": "set with about 0.45 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "xanthe-round-rim-basket-ring",
+    "sku": "ER-051",
+    "name": "Xanthe Round Rim Basket Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "round",
+      "solitaire",
+      "basket"
+    ],
+    "shape": "Round",
+    "goldG": 4.7,
+    "widthMm": 1.8,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "round center held by slim claws rising off a thin polished rim that traces the girdle, on an open airy basket above a plain rounded band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Xanthe Round Rim Basket Ring: round center held by slim claws rising off a thin polished rim that traces the girdle, on an open airy basket above a plain rounded band. Choose your gold purity and a 1–5 ct round-cut center diamond.",
+    "desc": "The Xanthe Round Rim Basket Ring brings round center held by slim claws rising off a thin polished rim that traces the girdle, on an open airy basket above a plain rounded band to a distinctive fine-jewelry silhouette. The round-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "round center held by slim claws rising off a thin polished rim that traces the girdle, on an open airy basket above a plain rounded band",
+    "prompt": "Product studio render brief: Xanthe Round Rim Basket Ring; round center held by slim claws rising off a thin polished rim that traces the girdle, on an open airy basket above a plain rounded band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show round diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "yolande-round-compass-ring",
+    "sku": "ER-052",
+    "name": "Yolande Round Compass Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "round",
+      "solitaire",
+      "knife-edge"
+    ],
+    "shape": "Round",
+    "goldG": 4.7,
+    "widthMm": 1.9,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "round center in six slim prongs set at the compass points, lifted on a plain knife-edge band with no other stones",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Yolande Round Compass Ring: round center in six slim prongs set at the compass points, lifted on a plain knife-edge band with no other stones. Choose your gold purity and a 1–5 ct round-cut center diamond.",
+    "desc": "The Yolande Round Compass Ring brings round center in six slim prongs set at the compass points, lifted on a plain knife-edge band with no other stones to a distinctive fine-jewelry silhouette. The round-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "round center in six slim prongs set at the compass points, lifted on a plain knife-edge band with no other stones",
+    "prompt": "Product studio render brief: Yolande Round Compass Ring; round center in six slim prongs set at the compass points, lifted on a plain knife-edge band with no other stones; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show round diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "zinnia-oval-cathedral-pave-ring",
+    "sku": "ER-053",
+    "name": "Zinnia Oval Cathedral Pave Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "oval",
+      "cathedral",
+      "pave"
+    ],
+    "shape": "Oval",
+    "goldG": 5.1,
+    "widthMm": 1.8,
+    "accentCtw": 0.25,
+    "labor": 360.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "oval center in slim claw prongs with a single row of tiny rounds climbing both cathedral shoulders right up to the head",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Zinnia Oval Cathedral Pave Ring: oval center in slim claw prongs with a single row of tiny rounds climbing both cathedral shoulders right up to the head. Choose your gold purity and a 1–5 ct oval-cut center diamond.",
+    "desc": "The Zinnia Oval Cathedral Pave Ring brings oval center in slim claw prongs with a single row of tiny rounds climbing both cathedral shoulders right up to the head to a distinctive fine-jewelry silhouette. The oval-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "oval center in slim claw prongs with a single row of tiny rounds climbing both cathedral shoulders right up to the head",
+    "prompt": "Product studio render brief: Zinnia Oval Cathedral Pave Ring; oval center in slim claw prongs with a single row of tiny rounds climbing both cathedral shoulders right up to the head; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show oval diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "amandine-oval-bezel-ring",
+    "sku": "ER-054",
+    "name": "Amandine Oval Bezel Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "oval",
+      "bezel",
+      "solitaire"
+    ],
+    "shape": "Oval",
+    "goldG": 4.7,
+    "widthMm": 1.8,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "oval center wrapped in a smooth full bezel of polished gold on a slim rounded band, with nothing else on the ring",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Amandine Oval Bezel Ring: oval center wrapped in a smooth full bezel of polished gold on a slim rounded band, with nothing else on the ring. Choose your gold purity and a 1–5 ct oval-cut center diamond.",
+    "desc": "The Amandine Oval Bezel Ring brings oval center wrapped in a smooth full bezel of polished gold on a slim rounded band, with nothing else on the ring to a distinctive fine-jewelry silhouette. The oval-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "oval center wrapped in a smooth full bezel of polished gold on a slim rounded band, with nothing else on the ring",
+    "prompt": "Product studio render brief: Amandine Oval Bezel Ring; oval center wrapped in a smooth full bezel of polished gold on a slim rounded band, with nothing else on the ring; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show oval diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "berenice-emerald-milgrain-swirl-ring",
+    "sku": "ER-055",
+    "name": "Berenice Emerald Milgrain Swirl Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "emerald",
+      "milgrain",
+      "vintage",
+      "twist",
+      "pave"
+    ],
+    "shape": "Emerald",
+    "goldG": 4.7,
+    "widthMm": 1.8,
+    "accentCtw": 0.2,
+    "labor": 350.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "emerald-cut center in slim claws with beaded milgrain strands swirling over the shoulders, short sprays of tiny rounds along the turns and a pair tucked beside the stone",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Berenice Emerald Milgrain Swirl Ring: emerald-cut center in slim claws with beaded milgrain strands swirling over the shoulders, short sprays of tiny rounds along the turns and a pair tucked beside the stone. Choose your gold purity and a 1–5 ct emerald-cut center diamond.",
+    "desc": "The Berenice Emerald Milgrain Swirl Ring brings emerald-cut center in slim claws with beaded milgrain strands swirling over the shoulders, short sprays of tiny rounds along the turns and a pair tucked beside the stone to a distinctive fine-jewelry silhouette. The emerald-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "emerald-cut center in slim claws with beaded milgrain strands swirling over the shoulders, short sprays of tiny rounds along the turns and a pair tucked beside the stone",
+    "prompt": "Product studio render brief: Berenice Emerald Milgrain Swirl Ring; emerald-cut center in slim claws with beaded milgrain strands swirling over the shoulders, short sprays of tiny rounds along the turns and a pair tucked beside the stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "capucine-emerald-three-stone-ring",
+    "sku": "ER-056",
+    "name": "Capucine Emerald Three-Stone Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "emerald",
+      "three-stone",
+      "side-stones",
+      "baguette"
+    ],
+    "shape": "Emerald",
+    "goldG": 5.4,
+    "widthMm": 2.2,
+    "accentCtw": 0.5,
+    "labor": 430.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Capucine Emerald Three-Stone Ring: emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band. Choose your gold purity and a 1–5 ct emerald-cut center diamond.",
+    "desc": "The Capucine Emerald Three-Stone Ring brings emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band to a distinctive fine-jewelry silhouette. The emerald-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band",
+    "prompt": "Product studio render brief: Capucine Emerald Three-Stone Ring; emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
+    "render": "with a single emerald-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.50 ct of small round accent diamonds"
+  },
+  {
+    "id": "dominique-cushion-vine-twist-ring",
+    "sku": "ER-057",
+    "name": "Dominique Cushion Vine Twist Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "cushion",
+      "twist",
+      "cluster",
+      "side-stones"
+    ],
+    "shape": "Cushion",
+    "goldG": 5.3,
+    "widthMm": 2.0,
+    "accentCtw": 0.4,
+    "labor": 460.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "cushion center in petal prongs with two marquise leaves fanning from each side, small rounds on short stems and a band of two smooth strands twisted like a vine",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Dominique Cushion Vine Twist Ring: cushion center in petal prongs with two marquise leaves fanning from each side, small rounds on short stems and a band of two smooth strands twisted like a vine. Choose your gold purity and a 1–5 ct cushion-cut center diamond.",
+    "desc": "The Dominique Cushion Vine Twist Ring brings cushion center in petal prongs with two marquise leaves fanning from each side, small rounds on short stems and a band of two smooth strands twisted like a vine to a distinctive fine-jewelry silhouette. The cushion-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "cushion center in petal prongs with two marquise leaves fanning from each side, small rounds on short stems and a band of two smooth strands twisted like a vine",
+    "prompt": "Product studio render brief: Dominique Cushion Vine Twist Ring; cushion center in petal prongs with two marquise leaves fanning from each side, small rounds on short stems and a band of two smooth strands twisted like a vine; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show cushion diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "elisabeth-cushion-trellis-ring",
+    "sku": "ER-058",
+    "name": "Elisabeth Cushion Trellis Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "cushion",
+      "trellis",
+      "solitaire"
+    ],
+    "shape": "Cushion",
+    "goldG": 5.1,
+    "widthMm": 1.9,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "cushion center held in a woven trellis of four prongs that cross beneath the stone, on a plain polished band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Elisabeth Cushion Trellis Ring: cushion center held in a woven trellis of four prongs that cross beneath the stone, on a plain polished band. Choose your gold purity and a 1–5 ct cushion-cut center diamond.",
+    "desc": "The Elisabeth Cushion Trellis Ring brings cushion center held in a woven trellis of four prongs that cross beneath the stone, on a plain polished band to a distinctive fine-jewelry silhouette. The cushion-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "cushion center held in a woven trellis of four prongs that cross beneath the stone, on a plain polished band",
+    "prompt": "Product studio render brief: Elisabeth Cushion Trellis Ring; cushion center held in a woven trellis of four prongs that cross beneath the stone, on a plain polished band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show cushion diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "faustine-pear-east-west-ring",
+    "sku": "ER-059",
+    "name": "Faustine Pear East-West Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "pear",
+      "east-west",
+      "solitaire"
+    ],
+    "shape": "Pear",
+    "goldG": 4.7,
+    "widthMm": 1.6,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "pear center laid sideways across the finger in slim claws, sitting low on a thin rounded plain band with no other stones",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Faustine Pear East-West Ring: pear center laid sideways across the finger in slim claws, sitting low on a thin rounded plain band with no other stones. Choose your gold purity and a 1–5 ct pear-cut center diamond.",
+    "desc": "The Faustine Pear East-West Ring brings pear center laid sideways across the finger in slim claws, sitting low on a thin rounded plain band with no other stones to a distinctive fine-jewelry silhouette. The pear-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "pear center laid sideways across the finger in slim claws, sitting low on a thin rounded plain band with no other stones",
+    "prompt": "Product studio render brief: Faustine Pear East-West Ring; pear center laid sideways across the finger in slim claws, sitting low on a thin rounded plain band with no other stones; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show pear diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "ghislaine-pear-pave-halo-ring",
+    "sku": "ER-060",
+    "name": "Ghislaine Pear Pave Halo Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "pear",
+      "halo",
+      "pave"
+    ],
+    "shape": "Pear",
+    "goldG": 5.1,
+    "widthMm": 1.8,
+    "accentCtw": 0.45,
+    "labor": 410.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "pear center inside a close pave halo that follows the teardrop outline, with pave rounds continuing halfway round the band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Ghislaine Pear Pave Halo Ring: pear center inside a close pave halo that follows the teardrop outline, with pave rounds continuing halfway round the band. Choose your gold purity and a 1–5 ct pear-cut center diamond.",
+    "desc": "The Ghislaine Pear Pave Halo Ring brings pear center inside a close pave halo that follows the teardrop outline, with pave rounds continuing halfway round the band to a distinctive fine-jewelry silhouette. The pear-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "pear center inside a close pave halo that follows the teardrop outline, with pave rounds continuing halfway round the band",
+    "prompt": "Product studio render brief: Ghislaine Pear Pave Halo Ring; pear center inside a close pave halo that follows the teardrop outline, with pave rounds continuing halfway round the band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show pear diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "heloise-radiant-east-west-ring",
+    "sku": "ER-061",
+    "name": "Heloise Radiant East-West Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "radiant",
+      "bezel",
+      "east-west"
+    ],
+    "shape": "Radiant",
+    "goldG": 4.7,
+    "widthMm": 2.0,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "radiant center set sideways in a full polished bezel on a slim flat band, the long edge following the finger",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Heloise Radiant East-West Ring: radiant center set sideways in a full polished bezel on a slim flat band, the long edge following the finger. Choose your gold purity and a 1–5 ct radiant-cut center diamond.",
+    "desc": "The Heloise Radiant East-West Ring brings radiant center set sideways in a full polished bezel on a slim flat band, the long edge following the finger to a distinctive fine-jewelry silhouette. The radiant-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "radiant center set sideways in a full polished bezel on a slim flat band, the long edge following the finger",
+    "prompt": "Product studio render brief: Heloise Radiant East-West Ring; radiant center set sideways in a full polished bezel on a slim flat band, the long edge following the finger; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "iolanthe-radiant-three-stone-ring",
+    "sku": "ER-062",
+    "name": "Iolanthe Radiant Three-Stone Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "radiant",
+      "three-stone",
+      "baguette",
+      "side-stones"
+    ],
+    "shape": "Radiant",
+    "goldG": 5.4,
+    "widthMm": 2.1,
+    "accentCtw": 0.4,
+    "labor": 430.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Iolanthe Radiant Three-Stone Ring: radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band. Choose your gold purity and a 1–5 ct radiant-cut center diamond.",
+    "desc": "The Iolanthe Radiant Three-Stone Ring brings radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band to a distinctive fine-jewelry silhouette. The radiant-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band",
+    "prompt": "Product studio render brief: Iolanthe Radiant Three-Stone Ring; radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
+    "render": "with a single radiant-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.40 ct of small round accent diamonds"
+  },
+  {
+    "id": "joceline-marquise-pave-halo-ring",
+    "sku": "ER-063",
+    "name": "Joceline Marquise Pave Halo Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "marquise",
+      "halo",
+      "pave"
+    ],
+    "shape": "Marquise",
+    "goldG": 5.1,
+    "widthMm": 1.7,
+    "accentCtw": 0.3,
+    "labor": 410.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "marquise center in a slim pave halo that comes to a point at each end, on a thin plain band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Joceline Marquise Pave Halo Ring: marquise center in a slim pave halo that comes to a point at each end, on a thin plain band. Choose your gold purity and a 1–5 ct marquise-cut center diamond.",
+    "desc": "The Joceline Marquise Pave Halo Ring brings marquise center in a slim pave halo that comes to a point at each end, on a thin plain band to a distinctive fine-jewelry silhouette. The marquise-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "marquise center in a slim pave halo that comes to a point at each end, on a thin plain band",
+    "prompt": "Product studio render brief: Joceline Marquise Pave Halo Ring; marquise center in a slim pave halo that comes to a point at each end, on a thin plain band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "karenza-marquise-three-stone-ring",
+    "sku": "ER-064",
+    "name": "Karenza Marquise Three-Stone Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "marquise",
+      "three-stone",
+      "side-stones"
+    ],
+    "shape": "Marquise",
+    "goldG": 5.3,
+    "widthMm": 2.0,
+    "accentCtw": 0.5,
+    "labor": 430.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Karenza Marquise Three-Stone Ring: marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band. Choose your gold purity and a 1–5 ct marquise-cut center diamond.",
+    "desc": "The Karenza Marquise Three-Stone Ring brings marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band to a distinctive fine-jewelry silhouette. The marquise-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band",
+    "prompt": "Product studio render brief: Karenza Marquise Three-Stone Ring; marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
+    "render": "with a single marquise-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.50 ct of small round accent diamonds"
+  },
+  {
+    "id": "lisette-princess-channel-shoulders-ring",
+    "sku": "ER-065",
+    "name": "Lisette Princess Channel Shoulders Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "princess",
+      "channel",
+      "side-stones"
+    ],
+    "shape": "Princess",
+    "goldG": 5.1,
+    "widthMm": 2.6,
+    "accentCtw": 0.5,
+    "labor": 360.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "princess center in four corner prongs with a channel of smaller princess stones set flush down each shoulder",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Lisette Princess Channel Shoulders Ring: princess center in four corner prongs with a channel of smaller princess stones set flush down each shoulder. Choose your gold purity and a 1–5 ct princess-cut center diamond.",
+    "desc": "The Lisette Princess Channel Shoulders Ring brings princess center in four corner prongs with a channel of smaller princess stones set flush down each shoulder to a distinctive fine-jewelry silhouette. The princess-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "princess center in four corner prongs with a channel of smaller princess stones set flush down each shoulder",
+    "prompt": "Product studio render brief: Lisette Princess Channel Shoulders Ring; princess center in four corner prongs with a channel of smaller princess stones set flush down each shoulder; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show princess diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "mathilde-princess-hidden-halo-ring",
+    "sku": "ER-066",
+    "name": "Mathilde Princess Hidden Halo Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "princess",
+      "hidden-halo",
+      "solitaire"
+    ],
+    "shape": "Princess",
+    "goldG": 4.9,
+    "widthMm": 1.9,
+    "accentCtw": 0.15,
+    "labor": 370.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "princess center on a plain band with a hidden collar of tiny rounds set just beneath the crown, seen only from the side",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Mathilde Princess Hidden Halo Ring: princess center on a plain band with a hidden collar of tiny rounds set just beneath the crown, seen only from the side. Choose your gold purity and a 1–5 ct princess-cut center diamond.",
+    "desc": "The Mathilde Princess Hidden Halo Ring brings princess center on a plain band with a hidden collar of tiny rounds set just beneath the crown, seen only from the side to a distinctive fine-jewelry silhouette. The princess-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "princess center on a plain band with a hidden collar of tiny rounds set just beneath the crown, seen only from the side",
+    "prompt": "Product studio render brief: Mathilde Princess Hidden Halo Ring; princess center on a plain band with a hidden collar of tiny rounds set just beneath the crown, seen only from the side; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show princess diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "noemie-asscher-bezel-ring",
+    "sku": "ER-067",
+    "name": "Noemie Asscher Bezel Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "asscher",
+      "bezel",
+      "solitaire"
+    ],
+    "shape": "Asscher",
+    "goldG": 4.7,
+    "widthMm": 1.9,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "asscher center in a crisp square polished bezel with cut corners on a slim rounded band, nothing else",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Noemie Asscher Bezel Ring: asscher center in a crisp square polished bezel with cut corners on a slim rounded band, nothing else. Choose your gold purity and a 1–5 ct asscher-cut center diamond.",
+    "desc": "The Noemie Asscher Bezel Ring brings asscher center in a crisp square polished bezel with cut corners on a slim rounded band, nothing else to a distinctive fine-jewelry silhouette. The asscher-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "asscher center in a crisp square polished bezel with cut corners on a slim rounded band, nothing else",
+    "prompt": "Product studio render brief: Noemie Asscher Bezel Ring; asscher center in a crisp square polished bezel with cut corners on a slim rounded band, nothing else; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show asscher diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "orielle-asscher-pave-cathedral-ring",
+    "sku": "ER-068",
+    "name": "Orielle Asscher Pave Cathedral Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "asscher",
+      "cathedral",
+      "pave"
+    ],
+    "shape": "Asscher",
+    "goldG": 5.1,
+    "widthMm": 2.0,
+    "accentCtw": 0.3,
+    "labor": 360.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "asscher center in four corner claws lifted by cathedral arches, each arch and shoulder lined with a single row of pave rounds",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Orielle Asscher Pave Cathedral Ring: asscher center in four corner claws lifted by cathedral arches, each arch and shoulder lined with a single row of pave rounds. Choose your gold purity and a 1–5 ct asscher-cut center diamond.",
+    "desc": "The Orielle Asscher Pave Cathedral Ring brings asscher center in four corner claws lifted by cathedral arches, each arch and shoulder lined with a single row of pave rounds to a distinctive fine-jewelry silhouette. The asscher-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "asscher center in four corner claws lifted by cathedral arches, each arch and shoulder lined with a single row of pave rounds",
+    "prompt": "Product studio render brief: Orielle Asscher Pave Cathedral Ring; asscher center in four corner claws lifted by cathedral arches, each arch and shoulder lined with a single row of pave rounds; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show asscher diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "pernille-heart-three-stone-ring",
+    "sku": "ER-069",
+    "name": "Pernille Heart Three-Stone Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "heart",
+      "three-stone",
+      "twist",
+      "pave",
+      "side-stones"
+    ],
+    "shape": "Heart",
+    "goldG": 5.4,
+    "widthMm": 2.2,
+    "accentCtw": 0.55,
+    "labor": 460.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "heart center between two round side stones, the shoulders slim vine strands crossing each other, one pave-lined and the others set with marquise leaves",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Pernille Heart Three-Stone Ring: heart center between two round side stones, the shoulders slim vine strands crossing each other, one pave-lined and the others set with marquise leaves. Choose your gold purity and a 1–5 ct heart-cut center diamond.",
+    "desc": "The Pernille Heart Three-Stone Ring brings heart center between two round side stones, the shoulders slim vine strands crossing each other, one pave-lined and the others set with marquise leaves to a distinctive fine-jewelry silhouette. The heart-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "heart center between two round side stones, the shoulders slim vine strands crossing each other, one pave-lined and the others set with marquise leaves",
+    "prompt": "Product studio render brief: Pernille Heart Three-Stone Ring; heart center between two round side stones, the shoulders slim vine strands crossing each other, one pave-lined and the others set with marquise leaves; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show heart diamond and accurate setting. Not an existing item photo.",
+    "render": "with a single heart-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.55 ct of small round accent diamonds"
+  },
+  {
+    "id": "roxane-heart-bezel-ring",
+    "sku": "ER-070",
+    "name": "Roxane Heart Bezel Ring",
+    "cat": "engagement",
+    "type": "ring",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "heart",
+      "bezel",
+      "solitaire"
+    ],
+    "shape": "Heart",
+    "goldG": 4.7,
+    "widthMm": 1.8,
+    "accentCtw": 0.0,
+    "labor": 320.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "setting": "heart center in a full polished bezel that follows the two lobes and the point, on a thin rounded band with no other stones",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Roxane Heart Bezel Ring: heart center in a full polished bezel that follows the two lobes and the point, on a thin rounded band with no other stones. Choose your gold purity and a 1–5 ct heart-cut center diamond.",
+    "desc": "The Roxane Heart Bezel Ring brings heart center in a full polished bezel that follows the two lobes and the point, on a thin rounded band with no other stones to a distinctive fine-jewelry silhouette. The heart-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "heart center in a full polished bezel that follows the two lobes and the point, on a thin rounded band with no other stones",
+    "prompt": "Product studio render brief: Roxane Heart Bezel Ring; heart center in a full polished bezel that follows the two lobes and the point, on a thin rounded band with no other stones; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show heart diamond and accurate setting. Not an existing item photo.",
+    "render": None
+  },
+  {
+    "id": "severine-ribbon-twist-band",
+    "sku": "WB-051",
+    "name": "Severine Ribbon Twist Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "twist",
+      "rope",
+      "pave"
+    ],
+    "shape": "Round",
+    "goldG": 4.3,
+    "widthMm": 2.8,
+    "accentCtw": 0.35,
+    "labor": 251.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a single pave row of rounds spirals with a plain polished ribbon that crosses over it at the top, keeping an even width all round",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Severine Ribbon Twist Band: a single pave row of rounds spirals with a plain polished ribbon that crosses over it at the top, keeping an even width all round, accented with approximately 0.35 total carats of diamonds.",
+    "desc": "The Severine Ribbon Twist Band features a single pave row of rounds spirals with a plain polished ribbon that crosses over it at the top, keeping an even width all round. A reference design with approximately 0.35 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a single pave row of rounds spirals with a plain polished ribbon that crosses over it at the top, keeping an even width all round",
+    "prompt": "Product studio render brief: Severine Ribbon Twist Band; a single pave row of rounds spirals with a plain polished ribbon that crosses over it at the top, keeping an even width all round; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.35 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "tiphaine-princess-milgrain-station-band",
+    "sku": "WB-052",
+    "name": "Tiphaine Princess Milgrain Station Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "princess",
+      "bezel",
+      "milgrain",
+      "half-eternity"
+    ],
+    "shape": "Princess",
+    "goldG": 4.0,
+    "widthMm": 2.5,
+    "accentCtw": 0.45,
+    "labor": 287.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "princess cuts in square bezels outlined with fine milgrain, spaced by short runs of plain metal on a narrow flat-sided band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Tiphaine Princess Milgrain Station Band: princess cuts in square bezels outlined with fine milgrain, spaced by short runs of plain metal on a narrow flat-sided band, accented with approximately 0.45 total carats of diamonds.",
+    "desc": "The Tiphaine Princess Milgrain Station Band features princess cuts in square bezels outlined with fine milgrain, spaced by short runs of plain metal on a narrow flat-sided band. A reference design with approximately 0.45 total carats of princess diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "princess cuts in square bezels outlined with fine milgrain, spaced by short runs of plain metal on a narrow flat-sided band",
+    "prompt": "Product studio render brief: Tiphaine Princess Milgrain Station Band; princess cuts in square bezels outlined with fine milgrain, spaced by short runs of plain metal on a narrow flat-sided band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.45 ct of princess-cut colourless white diamonds, every stone a PRINCESS cut, none round"
+  },
+  {
+    "id": "ulrike-pinched-waist-band",
+    "sku": "WB-053",
+    "name": "Ulrike Pinched Waist Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "curved",
+      "half-eternity",
+      "stacking"
+    ],
+    "shape": "Round",
+    "goldG": 4.0,
+    "widthMm": 2.5,
+    "accentCtw": 0.3,
+    "labor": 278.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "bead-set rounds graduate from tiny at a pinched center point out to larger stones across the shoulders, so the band has a waist",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Ulrike Pinched Waist Band: bead-set rounds graduate from tiny at a pinched center point out to larger stones across the shoulders, so the band has a waist, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Ulrike Pinched Waist Band features bead-set rounds graduate from tiny at a pinched center point out to larger stones across the shoulders, so the band has a waist. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "bead-set rounds graduate from tiny at a pinched center point out to larger stones across the shoulders, so the band has a waist",
+    "prompt": "Product studio render brief: Ulrike Pinched Waist Band; bead-set rounds graduate from tiny at a pinched center point out to larger stones across the shoulders, so the band has a waist; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "vittoria-oval-haloed-band",
+    "sku": "WB-054",
+    "name": "Vittoria Oval Haloed Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "oval",
+      "eternity",
+      "pave",
+      "east-west"
+    ],
+    "shape": "Oval",
+    "goldG": 6.4,
+    "widthMm": 5.0,
+    "accentCtw": 1.6,
+    "labor": 380.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "sideways ovals circle the band, each framed by a pave border of tiny rounds so the frames link into a continuous chain",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Vittoria Oval Haloed Band: sideways ovals circle the band, each framed by a pave border of tiny rounds so the frames link into a continuous chain, accented with approximately 1.60 total carats of diamonds.",
+    "desc": "The Vittoria Oval Haloed Band features sideways ovals circle the band, each framed by a pave border of tiny rounds so the frames link into a continuous chain. A reference design with approximately 1.60 total carats of oval diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "sideways ovals circle the band, each framed by a pave border of tiny rounds so the frames link into a continuous chain",
+    "prompt": "Product studio render brief: Vittoria Oval Haloed Band; sideways ovals circle the band, each framed by a pave border of tiny rounds so the frames link into a continuous chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 1.60 ct of oval-cut colourless white diamonds, every stone a OVAL cut, none round"
+  },
+  {
+    "id": "wilhelmina-split-pave-band",
+    "sku": "WB-055",
+    "name": "Wilhelmina Split Pave Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "open",
+      "double-row",
+      "pave",
+      "stacking"
+    ],
+    "shape": "Round",
+    "goldG": 5.0,
+    "widthMm": 3.0,
+    "accentCtw": 0.3,
+    "labor": 248.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "two thin pave rails lift apart from one shank and pass each other across the front, leaving a narrow open slit between them",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Wilhelmina Split Pave Band: two thin pave rails lift apart from one shank and pass each other across the front, leaving a narrow open slit between them, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Wilhelmina Split Pave Band features two thin pave rails lift apart from one shank and pass each other across the front, leaving a narrow open slit between them. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "two thin pave rails lift apart from one shank and pass each other across the front, leaving a narrow open slit between them",
+    "prompt": "Product studio render brief: Wilhelmina Split Pave Band; two thin pave rails lift apart from one shank and pass each other across the front, leaving a narrow open slit between them; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "aurelie-filigree-scroll-band",
+    "sku": "WB-056",
+    "name": "Aurelie Filigree Scroll Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "open",
+      "vine",
+      "floral"
+    ],
+    "shape": "Round",
+    "goldG": 3.5,
+    "widthMm": 2.0,
+    "accentCtw": 0.05,
+    "labor": 263.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "an open-front band whose two ends curl into filigree scrolls, each holding one small round diamond, with a plain smooth back",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Aurelie Filigree Scroll Band: an open-front band whose two ends curl into filigree scrolls, each holding one small round diamond, with a plain smooth back, accented with approximately 0.05 total carats of diamonds.",
+    "desc": "The Aurelie Filigree Scroll Band features an open-front band whose two ends curl into filigree scrolls, each holding one small round diamond, with a plain smooth back. A reference design with approximately 0.05 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "an open-front band whose two ends curl into filigree scrolls, each holding one small round diamond, with a plain smooth back",
+    "prompt": "Product studio render brief: Aurelie Filigree Scroll Band; an open-front band whose two ends curl into filigree scrolls, each holding one small round diamond, with a plain smooth back; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.05 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "beatriz-deco-block-band",
+    "sku": "WB-057",
+    "name": "Beatriz Deco Block Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "bezel",
+      "baguette",
+      "eternity"
+    ],
+    "shape": None,
+    "goldG": 4.9,
+    "widthMm": 3.5,
+    "accentCtw": 0.9,
+    "labor": 354.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "single baguettes alternate with pairs of princess cuts, each framed in its own bezel so the face reads as one flat surface in blocks",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Beatriz Deco Block Band: single baguettes alternate with pairs of princess cuts, each framed in its own bezel so the face reads as one flat surface in blocks, accented with approximately 0.90 total carats of diamonds.",
+    "desc": "The Beatriz Deco Block Band features single baguettes alternate with pairs of princess cuts, each framed in its own bezel so the face reads as one flat surface in blocks. A reference design with approximately 0.90 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "single baguettes alternate with pairs of princess cuts, each framed in its own bezel so the face reads as one flat surface in blocks",
+    "prompt": "Product studio render brief: Beatriz Deco Block Band; single baguettes alternate with pairs of princess cuts, each framed in its own bezel so the face reads as one flat surface in blocks; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.90 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "celia-pear-staggered-eternity-band",
+    "sku": "WB-058",
+    "name": "Celia Pear Staggered Eternity Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pear",
+      "eternity",
+      "double-row"
+    ],
+    "shape": "Pear",
+    "goldG": 6.4,
+    "widthMm": 4.5,
+    "accentCtw": 1.4,
+    "labor": 354.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "pears tilt in alternating directions across two overlapping rows around the full circle, giving a scalloped irregular outline",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Celia Pear Staggered Eternity Band: pears tilt in alternating directions across two overlapping rows around the full circle, giving a scalloped irregular outline, accented with approximately 1.40 total carats of diamonds.",
+    "desc": "The Celia Pear Staggered Eternity Band features pears tilt in alternating directions across two overlapping rows around the full circle, giving a scalloped irregular outline. A reference design with approximately 1.40 total carats of pear diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "pears tilt in alternating directions across two overlapping rows around the full circle, giving a scalloped irregular outline",
+    "prompt": "Product studio render brief: Celia Pear Staggered Eternity Band; pears tilt in alternating directions across two overlapping rows around the full circle, giving a scalloped irregular outline; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 1.40 ct of pear-cut colourless white diamonds, every stone a PEAR cut, none round"
+  },
+  {
+    "id": "delia-round-baguette-band",
+    "sku": "WB-059",
+    "name": "Delia Round Baguette Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "channel",
+      "baguette",
+      "half-eternity"
+    ],
+    "shape": None,
+    "goldG": 5.9,
+    "widthMm": 4.5,
+    "accentCtw": 0.5,
+    "labor": 290.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "rounds and baguettes alternate in a single channel cut into the middle of a wide flat-edged band, metal level on both sides",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Delia Round Baguette Band: rounds and baguettes alternate in a single channel cut into the middle of a wide flat-edged band, metal level on both sides, accented with approximately 0.50 total carats of diamonds.",
+    "desc": "The Delia Round Baguette Band features rounds and baguettes alternate in a single channel cut into the middle of a wide flat-edged band, metal level on both sides. A reference design with approximately 0.50 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "rounds and baguettes alternate in a single channel cut into the middle of a wide flat-edged band, metal level on both sides",
+    "prompt": "Product studio render brief: Delia Round Baguette Band; rounds and baguettes alternate in a single channel cut into the middle of a wide flat-edged band, metal level on both sides; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.50 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "elena-vertical-eternity-band",
+    "sku": "WB-060",
+    "name": "Elena Vertical Eternity Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "eternity",
+      "baguette",
+      "channel"
+    ],
+    "shape": None,
+    "goldG": 4.5,
+    "widthMm": 3.0,
+    "accentCtw": 1.5,
+    "labor": 380.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "straight baguettes stand upright side by side all the way round in a continuous channel between two thin polished rails",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Elena Vertical Eternity Band: straight baguettes stand upright side by side all the way round in a continuous channel between two thin polished rails, accented with approximately 1.50 total carats of diamonds.",
+    "desc": "The Elena Vertical Eternity Band features straight baguettes stand upright side by side all the way round in a continuous channel between two thin polished rails. A reference design with approximately 1.50 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "straight baguettes stand upright side by side all the way round in a continuous channel between two thin polished rails",
+    "prompt": "Product studio render brief: Elena Vertical Eternity Band; straight baguettes stand upright side by side all the way round in a continuous channel between two thin polished rails; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 1.50 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "fiorella-pear-east-west-band",
+    "sku": "WB-061",
+    "name": "Fiorella Pear East-West Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pear",
+      "half-eternity",
+      "east-west",
+      "five-stone"
+    ],
+    "shape": "Pear",
+    "goldG": 4.3,
+    "widthMm": 2.8,
+    "accentCtw": 0.75,
+    "labor": 305.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "five pears lie sideways across the top of the band, points all facing one way, in shared prongs with a plain rounded back",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Fiorella Pear East-West Band: five pears lie sideways across the top of the band, points all facing one way, in shared prongs with a plain rounded back, accented with approximately 0.75 total carats of diamonds.",
+    "desc": "The Fiorella Pear East-West Band features five pears lie sideways across the top of the band, points all facing one way, in shared prongs with a plain rounded back. A reference design with approximately 0.75 total carats of pear diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "five pears lie sideways across the top of the band, points all facing one way, in shared prongs with a plain rounded back",
+    "prompt": "Product studio render brief: Fiorella Pear East-West Band; five pears lie sideways across the top of the band, points all facing one way, in shared prongs with a plain rounded back; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.75 ct of pear-cut colourless white diamonds, every stone a PEAR cut, none round"
+  },
+  {
+    "id": "gaia-bezel-station-band",
+    "sku": "WB-062",
+    "name": "Gaia Bezel Station Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "bezel",
+      "stacking"
+    ],
+    "shape": "Round",
+    "goldG": 3.5,
+    "widthMm": 2.0,
+    "accentCtw": 0.25,
+    "labor": 275.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "five round diamonds in low polished bezels spaced evenly around a slim flat band, plain gold between them",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gaia Bezel Station Band: five round diamonds in low polished bezels spaced evenly around a slim flat band, plain gold between them, accented with approximately 0.25 total carats of diamonds.",
+    "desc": "The Gaia Bezel Station Band features five round diamonds in low polished bezels spaced evenly around a slim flat band, plain gold between them. A reference design with approximately 0.25 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "five round diamonds in low polished bezels spaced evenly around a slim flat band, plain gold between them",
+    "prompt": "Product studio render brief: Gaia Bezel Station Band; five round diamonds in low polished bezels spaced evenly around a slim flat band, plain gold between them; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.25 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "irene-curved-pave-band",
+    "sku": "WB-063",
+    "name": "Irene Curved Pave Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "curved",
+      "pave",
+      "stacking",
+      "half-eternity"
+    ],
+    "shape": "Round",
+    "goldG": 3.3,
+    "widthMm": 1.8,
+    "accentCtw": 0.3,
+    "labor": 278.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a gently curved pave band shaped to sit flush against an engagement ring, rounds bead-set across the front half",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Irene Curved Pave Band: a gently curved pave band shaped to sit flush against an engagement ring, rounds bead-set across the front half, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Irene Curved Pave Band features a gently curved pave band shaped to sit flush against an engagement ring, rounds bead-set across the front half. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a gently curved pave band shaped to sit flush against an engagement ring, rounds bead-set across the front half",
+    "prompt": "Product studio render brief: Irene Curved Pave Band; a gently curved pave band shaped to sit flush against an engagement ring, rounds bead-set across the front half; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "livia-marquise-five-stone-band",
+    "sku": "WB-064",
+    "name": "Livia Marquise Five-Stone Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "five-stone",
+      "east-west"
+    ],
+    "shape": "Marquise",
+    "goldG": 3.9,
+    "widthMm": 2.4,
+    "accentCtw": 0.6,
+    "labor": 296.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "five marquise diamonds laid east-west point to point across the top of a thin band in shared two-prong settings",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Livia Marquise Five-Stone Band: five marquise diamonds laid east-west point to point across the top of a thin band in shared two-prong settings, accented with approximately 0.60 total carats of diamonds.",
+    "desc": "The Livia Marquise Five-Stone Band features five marquise diamonds laid east-west point to point across the top of a thin band in shared two-prong settings. A reference design with approximately 0.60 total carats of marquise diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "five marquise diamonds laid east-west point to point across the top of a thin band in shared two-prong settings",
+    "prompt": "Product studio render brief: Livia Marquise Five-Stone Band; five marquise diamonds laid east-west point to point across the top of a thin band in shared two-prong settings; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.60 ct of marquise-cut colourless white diamonds, every stone a MARQUISE cut, none round"
+  },
+  {
+    "id": "marcella-double-row-pave-band",
+    "sku": "WB-065",
+    "name": "Marcella Double-Row Pave Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "double-row",
+      "pave",
+      "half-eternity"
+    ],
+    "shape": "Round",
+    "goldG": 5.1,
+    "widthMm": 3.2,
+    "accentCtw": 0.5,
+    "labor": 260.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "two tight rows of bead-set rounds across the front half of a flat band, divided by a hairline rail",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Marcella Double-Row Pave Band: two tight rows of bead-set rounds across the front half of a flat band, divided by a hairline rail, accented with approximately 0.50 total carats of diamonds.",
+    "desc": "The Marcella Double-Row Pave Band features two tight rows of bead-set rounds across the front half of a flat band, divided by a hairline rail. A reference design with approximately 0.50 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "two tight rows of bead-set rounds across the front half of a flat band, divided by a hairline rail",
+    "prompt": "Product studio render brief: Marcella Double-Row Pave Band; two tight rows of bead-set rounds across the front half of a flat band, divided by a hairline rail; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.50 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "nerina-floral-vine-band",
+    "sku": "WB-066",
+    "name": "Nerina Floral Vine Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "vine",
+      "floral",
+      "pave"
+    ],
+    "shape": "Round",
+    "goldG": 4.5,
+    "widthMm": 3.0,
+    "accentCtw": 0.2,
+    "labor": 272.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a sculpted vine of leaves winds around the band with a tiny round set in each flower head, polished between the leaves",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Nerina Floral Vine Band: a sculpted vine of leaves winds around the band with a tiny round set in each flower head, polished between the leaves, accented with approximately 0.20 total carats of diamonds.",
+    "desc": "The Nerina Floral Vine Band features a sculpted vine of leaves winds around the band with a tiny round set in each flower head, polished between the leaves. A reference design with approximately 0.20 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a sculpted vine of leaves winds around the band with a tiny round set in each flower head, polished between the leaves",
+    "prompt": "Product studio render brief: Nerina Floral Vine Band; a sculpted vine of leaves winds around the band with a tiny round set in each flower head, polished between the leaves; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.20 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "hudson-two-tone-inlay-band",
+    "sku": "WB-067",
+    "name": "Hudson Two-Tone Inlay Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "mens",
+      "two-tone",
+      "inlay"
+    ],
+    "shape": None,
+    "goldG": 8.3,
+    "widthMm": 7.0,
+    "accentCtw": 0.0,
+    "labor": 295.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a wide flat band in yellow gold with a recessed center inlay stripe of white gold running all the way round, polished edges",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Hudson Two-Tone Inlay Band: a wide flat band in yellow gold with a recessed center inlay stripe of white gold running all the way round, polished edges, designed as a versatile solid-gold essential.",
+    "desc": "The Hudson Two-Tone Inlay Band is defined by a wide flat band in yellow gold with a recessed center inlay stripe of white gold running all the way round, polished edges. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide flat band in yellow gold with a recessed center inlay stripe of white gold running all the way round, polished edges",
+    "prompt": "Product studio render brief: Hudson Two-Tone Inlay Band; a wide flat band in yellow gold with a recessed center inlay stripe of white gold running all the way round, polished edges; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "jasper-hammered-channel-band",
+    "sku": "WB-068",
+    "name": "Jasper Hammered Channel Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "mens",
+      "hammered",
+      "channel"
+    ],
+    "shape": "Round",
+    "goldG": 8.3,
+    "widthMm": 7.0,
+    "accentCtw": 0.3,
+    "labor": 248.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a wide hammered band with a narrow polished channel around its center holding a line of small flush-set rounds",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Jasper Hammered Channel Band: a wide hammered band with a narrow polished channel around its center holding a line of small flush-set rounds, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Jasper Hammered Channel Band features a wide hammered band with a narrow polished channel around its center holding a line of small flush-set rounds. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide hammered band with a narrow polished channel around its center holding a line of small flush-set rounds",
+    "prompt": "Product studio render brief: Jasper Hammered Channel Band; a wide hammered band with a narrow polished channel around its center holding a line of small flush-set rounds; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "olympia-twisted-rope-band",
+    "sku": "WB-069",
+    "name": "Olympia Twisted Rope Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "rope",
+      "twist"
+    ],
+    "shape": None,
+    "goldG": 4.9,
+    "widthMm": 3.5,
+    "accentCtw": 0.0,
+    "labor": 242.5,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "two thick polished strands of gold twisted into a rope all the way round, smooth on the inside",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Olympia Twisted Rope Band: two thick polished strands of gold twisted into a rope all the way round, smooth on the inside, designed as a versatile solid-gold essential.",
+    "desc": "The Olympia Twisted Rope Band is defined by two thick polished strands of gold twisted into a rope all the way round, smooth on the inside. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "two thick polished strands of gold twisted into a rope all the way round, smooth on the inside",
+    "prompt": "Product studio render brief: Olympia Twisted Rope Band; two thick polished strands of gold twisted into a rope all the way round, smooth on the inside; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "perla-coin-edge-band",
+    "sku": "WB-070",
+    "name": "Perla Coin-Edge Band",
+    "cat": "wedding",
+    "type": "band",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "coin-edge"
+    ],
+    "shape": None,
+    "goldG": 5.4,
+    "widthMm": 4.0,
+    "accentCtw": 0.0,
+    "labor": 250.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a flat polished band with a finely milled coin edge along both rims, catching light in tiny ridges",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Perla Coin-Edge Band: a flat polished band with a finely milled coin edge along both rims, catching light in tiny ridges, designed as a versatile solid-gold essential.",
+    "desc": "The Perla Coin-Edge Band is defined by a flat polished band with a finely milled coin edge along both rims, catching light in tiny ridges. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a flat polished band with a finely milled coin edge along both rims, catching light in tiny ridges",
+    "prompt": "Product studio render brief: Perla Coin-Edge Band; a flat polished band with a finely milled coin edge along both rims, catching light in tiny ridges; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "rosaria-pave-cigar-ring",
+    "sku": "RG-051",
+    "name": "Rosaria Pave Cigar Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pave",
+      "cigar",
+      "wide"
+    ],
+    "shape": None,
+    "goldG": 9.5,
+    "widthMm": 8.0,
+    "accentCtw": 1.2,
+    "labor": 346.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a wide flat cigar band with three tight rows of pave rounds across the full width, finished with polished knife edges",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Rosaria Pave Cigar Ring: a wide flat cigar band with three tight rows of pave rounds across the full width, finished with polished knife edges, accented with approximately 1.20 total carats of diamonds.",
+    "desc": "The Rosaria Pave Cigar Ring features a wide flat cigar band with three tight rows of pave rounds across the full width, finished with polished knife edges. A reference design with approximately 1.20 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide flat cigar band with three tight rows of pave rounds across the full width, finished with polished knife edges",
+    "prompt": "Product studio render brief: Rosaria Pave Cigar Ring; a wide flat cigar band with three tight rows of pave rounds across the full width, finished with polished knife edges; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 1.20 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "teodora-pear-stacking-ring",
+    "sku": "RG-052",
+    "name": "Teodora Pear Stacking Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pear",
+      "stacking",
+      "bezel",
+      "east-west"
+    ],
+    "shape": "Pear",
+    "goldG": 2.6,
+    "widthMm": 1.6,
+    "accentCtw": 0.25,
+    "labor": 270.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a single pear-cut diamond set sideways in a slim bezel on a thin round wire band, made to stack",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Teodora Pear Stacking Ring: a single pear-cut diamond set sideways in a slim bezel on a thin round wire band, made to stack, accented with approximately 0.25 total carats of diamonds.",
+    "desc": "The Teodora Pear Stacking Ring features a single pear-cut diamond set sideways in a slim bezel on a thin round wire band, made to stack. A reference design with approximately 0.25 total carats of pear diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a single pear-cut diamond set sideways in a slim bezel on a thin round wire band, made to stack",
+    "prompt": "Product studio render brief: Teodora Pear Stacking Ring; a single pear-cut diamond set sideways in a slim bezel on a thin round wire band, made to stack; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.25 ct of pear-cut colourless white diamonds, every stone a PEAR cut, none round"
+  },
+  {
+    "id": "valeria-marquise-stacking-ring",
+    "sku": "RG-053",
+    "name": "Valeria Marquise Stacking Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "stacking",
+      "bezel",
+      "east-west"
+    ],
+    "shape": "Marquise",
+    "goldG": 2.7,
+    "widthMm": 1.8,
+    "accentCtw": 0.25,
+    "labor": 270.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "one marquise diamond laid east-west in a knife-edge bezel on a thin flat band, the points level with the band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Valeria Marquise Stacking Ring: one marquise diamond laid east-west in a knife-edge bezel on a thin flat band, the points level with the band, accented with approximately 0.25 total carats of diamonds.",
+    "desc": "The Valeria Marquise Stacking Ring features one marquise diamond laid east-west in a knife-edge bezel on a thin flat band, the points level with the band. A reference design with approximately 0.25 total carats of marquise diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "one marquise diamond laid east-west in a knife-edge bezel on a thin flat band, the points level with the band",
+    "prompt": "Product studio render brief: Valeria Marquise Stacking Ring; one marquise diamond laid east-west in a knife-edge bezel on a thin flat band, the points level with the band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.25 ct of marquise-cut colourless white diamonds, every stone a MARQUISE cut, none round"
+  },
+  {
+    "id": "zaira-baguette-cluster-ring",
+    "sku": "RG-054",
+    "name": "Zaira Baguette Cluster Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "baguette",
+      "cluster",
+      "cocktail"
+    ],
+    "shape": None,
+    "goldG": 6.5,
+    "widthMm": 9.0,
+    "accentCtw": 0.9,
+    "labor": 352.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a square cluster of nine baguettes set in three rows of three, channel-set flush so the face reads as one mirror",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Zaira Baguette Cluster Ring: a square cluster of nine baguettes set in three rows of three, channel-set flush so the face reads as one mirror, accented with approximately 0.90 total carats of diamonds.",
+    "desc": "The Zaira Baguette Cluster Ring features a square cluster of nine baguettes set in three rows of three, channel-set flush so the face reads as one mirror. A reference design with approximately 0.90 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a square cluster of nine baguettes set in three rows of three, channel-set flush so the face reads as one mirror",
+    "prompt": "Product studio render brief: Zaira Baguette Cluster Ring; a square cluster of nine baguettes set in three rows of three, channel-set flush so the face reads as one mirror; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.90 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "abigail-wide-pave-ring",
+    "sku": "RG-055",
+    "name": "Abigail Wide Pave Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "cuff",
+      "open",
+      "pave",
+      "wide"
+    ],
+    "shape": None,
+    "goldG": 9.0,
+    "widthMm": 10.0,
+    "accentCtw": 0.5,
+    "labor": 290.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a wide open cuff ring whose two ends overlap at the top, each end tipped with a pave-set rounded cap",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Abigail Wide Pave Ring: a wide open cuff ring whose two ends overlap at the top, each end tipped with a pave-set rounded cap, accented with approximately 0.50 total carats of diamonds.",
+    "desc": "The Abigail Wide Pave Ring features a wide open cuff ring whose two ends overlap at the top, each end tipped with a pave-set rounded cap. A reference design with approximately 0.50 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide open cuff ring whose two ends overlap at the top, each end tipped with a pave-set rounded cap",
+    "prompt": "Product studio render brief: Abigail Wide Pave Ring; a wide open cuff ring whose two ends overlap at the top, each end tipped with a pave-set rounded cap; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.50 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "adrienne-emerald-east-west-ring",
+    "sku": "RG-056",
+    "name": "Adrienne Emerald East-West Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "emerald",
+      "stacking",
+      "bezel",
+      "east-west"
+    ],
+    "shape": "Emerald",
+    "goldG": 2.8,
+    "widthMm": 1.8,
+    "accentCtw": 0.3,
+    "labor": 274.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a small emerald-cut diamond set sideways in a low bezel on a slim band, its long edge following the finger",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Adrienne Emerald East-West Ring: a small emerald-cut diamond set sideways in a low bezel on a slim band, its long edge following the finger, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Adrienne Emerald East-West Ring features a small emerald-cut diamond set sideways in a low bezel on a slim band, its long edge following the finger. A reference design with approximately 0.30 total carats of emerald diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a small emerald-cut diamond set sideways in a low bezel on a slim band, its long edge following the finger",
+    "prompt": "Product studio render brief: Adrienne Emerald East-West Ring; a small emerald-cut diamond set sideways in a low bezel on a slim band, its long edge following the finger; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of emerald-cut colourless white diamonds, every stone a EMERALD cut, none round"
+  },
+  {
+    "id": "agathe-flower-cluster-ring",
+    "sku": "RG-057",
+    "name": "Agathe Flower Cluster Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "flower",
+      "cluster"
+    ],
+    "shape": None,
+    "goldG": 4.5,
+    "widthMm": 10.0,
+    "accentCtw": 0.75,
+    "labor": 340.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a round center ringed by eight round petals in shared prongs, the daisy head raised on a slim polished shank",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Agathe Flower Cluster Ring: a round center ringed by eight round petals in shared prongs, the daisy head raised on a slim polished shank, accented with approximately 0.75 total carats of diamonds.",
+    "desc": "The Agathe Flower Cluster Ring features a round center ringed by eight round petals in shared prongs, the daisy head raised on a slim polished shank. A reference design with approximately 0.75 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a round center ringed by eight round petals in shared prongs, the daisy head raised on a slim polished shank",
+    "prompt": "Product studio render brief: Agathe Flower Cluster Ring; a round center ringed by eight round petals in shared prongs, the daisy head raised on a slim polished shank; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.75 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "alberta-open-wrap-ring",
+    "sku": "RG-058",
+    "name": "Alberta Open Wrap Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "open",
+      "crossover",
+      "pave",
+      "bezel"
+    ],
+    "shape": None,
+    "goldG": 5.0,
+    "widthMm": 6.0,
+    "accentCtw": 0.4,
+    "labor": 312.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a pave-lined band that wraps once around the finger and ends in two bezel-set rounds that pass each other at the top",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Alberta Open Wrap Ring: a pave-lined band that wraps once around the finger and ends in two bezel-set rounds that pass each other at the top, accented with approximately 0.40 total carats of diamonds.",
+    "desc": "The Alberta Open Wrap Ring features a pave-lined band that wraps once around the finger and ends in two bezel-set rounds that pass each other at the top. A reference design with approximately 0.40 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a pave-lined band that wraps once around the finger and ends in two bezel-set rounds that pass each other at the top",
+    "prompt": "Product studio render brief: Alberta Open Wrap Ring; a pave-lined band that wraps once around the finger and ends in two bezel-set rounds that pass each other at the top; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.40 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "alexandra-knot-ring",
+    "sku": "RG-059",
+    "name": "Alexandra Knot Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "knot",
+      "twist",
+      "pave"
+    ],
+    "shape": None,
+    "goldG": 6.0,
+    "widthMm": 7.0,
+    "accentCtw": 0.3,
+    "labor": 304.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "two polished strands tied into a loose knot at the top, one strand pave-set with rounds right through the knot",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Alexandra Knot Ring: two polished strands tied into a loose knot at the top, one strand pave-set with rounds right through the knot, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Alexandra Knot Ring features two polished strands tied into a loose knot at the top, one strand pave-set with rounds right through the knot. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "two polished strands tied into a loose knot at the top, one strand pave-set with rounds right through the knot",
+    "prompt": "Product studio render brief: Alexandra Knot Ring; two polished strands tied into a loose knot at the top, one strand pave-set with rounds right through the knot; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "alma-granulation-ring",
+    "sku": "RG-060",
+    "name": "Alma Granulation Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "bead",
+      "wide",
+      "bezel"
+    ],
+    "shape": None,
+    "goldG": 8.0,
+    "widthMm": 7.0,
+    "accentCtw": 0.35,
+    "labor": 278.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a wide band covered in tiny gold beads, with a row of bezel-set rounds running down the middle between the beads",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Alma Granulation Ring: a wide band covered in tiny gold beads, with a row of bezel-set rounds running down the middle between the beads, accented with approximately 0.35 total carats of diamonds.",
+    "desc": "The Alma Granulation Ring features a wide band covered in tiny gold beads, with a row of bezel-set rounds running down the middle between the beads. A reference design with approximately 0.35 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide band covered in tiny gold beads, with a row of bezel-set rounds running down the middle between the beads",
+    "prompt": "Product studio render brief: Alma Granulation Ring; a wide band covered in tiny gold beads, with a row of bezel-set rounds running down the middle between the beads; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.35 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "amara-princess-square-signet-ring",
+    "sku": "RG-061",
+    "name": "Amara Princess Square Signet Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "princess",
+      "signet",
+      "statement"
+    ],
+    "shape": "Princess",
+    "goldG": 10.0,
+    "widthMm": 11.0,
+    "accentCtw": 0.3,
+    "labor": 304.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a flat square polished signet face with one princess-cut diamond set flush at its center, heavy tapered shoulders",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Amara Princess Square Signet Ring: a flat square polished signet face with one princess-cut diamond set flush at its center, heavy tapered shoulders, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Amara Princess Square Signet Ring features a flat square polished signet face with one princess-cut diamond set flush at its center, heavy tapered shoulders. A reference design with approximately 0.30 total carats of princess diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a flat square polished signet face with one princess-cut diamond set flush at its center, heavy tapered shoulders",
+    "prompt": "Product studio render brief: Amara Princess Square Signet Ring; a flat square polished signet face with one princess-cut diamond set flush at its center, heavy tapered shoulders; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.30 ct of princess-cut colourless white diamonds, every stone a PRINCESS cut, none round"
+  },
+  {
+    "id": "anastasia-mixed-cocktail-ring",
+    "sku": "RG-062",
+    "name": "Anastasia Mixed Cocktail Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "cocktail",
+      "cluster"
+    ],
+    "shape": None,
+    "goldG": 5.5,
+    "widthMm": 12.0,
+    "accentCtw": 1.1,
+    "labor": 368.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "an oval, a pear, a marquise and two rounds gathered in an asymmetric cluster of individual prong settings on a slim band",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Anastasia Mixed Cocktail Ring: an oval, a pear, a marquise and two rounds gathered in an asymmetric cluster of individual prong settings on a slim band, accented with approximately 1.10 total carats of diamonds.",
+    "desc": "The Anastasia Mixed Cocktail Ring features an oval, a pear, a marquise and two rounds gathered in an asymmetric cluster of individual prong settings on a slim band. A reference design with approximately 1.10 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "an oval, a pear, a marquise and two rounds gathered in an asymmetric cluster of individual prong settings on a slim band",
+    "prompt": "Product studio render brief: Anastasia Mixed Cocktail Ring; an oval, a pear, a marquise and two rounds gathered in an asymmetric cluster of individual prong settings on a slim band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 1.10 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "angelique-oval-link-ring",
+    "sku": "RG-063",
+    "name": "Angelique Oval Link Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "chain-link",
+      "channel"
+    ],
+    "shape": None,
+    "goldG": 7.0,
+    "widthMm": 8.0,
+    "accentCtw": 0.25,
+    "labor": 270.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "three interlocking polished oval links form the top of the ring, the middle link set with a channel of rounds",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Angelique Oval Link Ring: three interlocking polished oval links form the top of the ring, the middle link set with a channel of rounds, accented with approximately 0.25 total carats of diamonds.",
+    "desc": "The Angelique Oval Link Ring features three interlocking polished oval links form the top of the ring, the middle link set with a channel of rounds. A reference design with approximately 0.25 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "three interlocking polished oval links form the top of the ring, the middle link set with a channel of rounds",
+    "prompt": "Product studio render brief: Angelique Oval Link Ring; three interlocking polished oval links form the top of the ring, the middle link set with a channel of rounds; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.25 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "antoinette-pave-crossover-ring",
+    "sku": "RG-064",
+    "name": "Antoinette Pave Crossover Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "crossover",
+      "pave"
+    ],
+    "shape": None,
+    "goldG": 4.5,
+    "widthMm": 6.0,
+    "accentCtw": 0.45,
+    "labor": 316.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "two slim pave bands cross each other once at the top in an X and continue round as a single plain shank",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Antoinette Pave Crossover Ring: two slim pave bands cross each other once at the top in an X and continue round as a single plain shank, accented with approximately 0.45 total carats of diamonds.",
+    "desc": "The Antoinette Pave Crossover Ring features two slim pave bands cross each other once at the top in an X and continue round as a single plain shank. A reference design with approximately 0.45 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "two slim pave bands cross each other once at the top in an X and continue round as a single plain shank",
+    "prompt": "Product studio render brief: Antoinette Pave Crossover Ring; two slim pave bands cross each other once at the top in an X and continue round as a single plain shank; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.45 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "arabella-pinky-pave-ring",
+    "sku": "RG-065",
+    "name": "Arabella Pinky Pave Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pinky",
+      "pave",
+      "half-eternity"
+    ],
+    "shape": None,
+    "goldG": 2.5,
+    "widthMm": 2.0,
+    "accentCtw": 0.2,
+    "labor": 266.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a narrow pinky ring with a single row of pave rounds halfway round and a rounded plain back",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Arabella Pinky Pave Ring: a narrow pinky ring with a single row of pave rounds halfway round and a rounded plain back, accented with approximately 0.20 total carats of diamonds.",
+    "desc": "The Arabella Pinky Pave Ring features a narrow pinky ring with a single row of pave rounds halfway round and a rounded plain back. A reference design with approximately 0.20 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a narrow pinky ring with a single row of pave rounds halfway round and a rounded plain back",
+    "prompt": "Product studio render brief: Arabella Pinky Pave Ring; a narrow pinky ring with a single row of pave rounds halfway round and a rounded plain back; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.20 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "ariadne-heart-pave-ring",
+    "sku": "RG-066",
+    "name": "Ariadne Heart Pave Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pave",
+      "stacking"
+    ],
+    "shape": None,
+    "goldG": 3.0,
+    "widthMm": 2.0,
+    "accentCtw": 0.2,
+    "labor": 266.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a slim band with a small puffed pave heart raised at the top and a tiny round set on each shoulder",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Ariadne Heart Pave Ring: a slim band with a small puffed pave heart raised at the top and a tiny round set on each shoulder, accented with approximately 0.20 total carats of diamonds.",
+    "desc": "The Ariadne Heart Pave Ring features a slim band with a small puffed pave heart raised at the top and a tiny round set on each shoulder. A reference design with approximately 0.20 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a slim band with a small puffed pave heart raised at the top and a tiny round set on each shoulder",
+    "prompt": "Product studio render brief: Ariadne Heart Pave Ring; a slim band with a small puffed pave heart raised at the top and a tiny round set on each shoulder; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "set with about 0.20 ct of round-cut colourless white diamonds"
+  },
+  {
+    "id": "augusta-chunky-polished-ring",
+    "sku": "RG-067",
+    "name": "Augusta Chunky Polished Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "wide",
+      "polished",
+      "statement"
+    ],
+    "shape": None,
+    "goldG": 12.0,
+    "widthMm": 9.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a thick squared band with softly rounded edges and a mirror polish, substantial on the hand",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Augusta Chunky Polished Ring: a thick squared band with softly rounded edges and a mirror polish, substantial on the hand, designed as a versatile solid-gold essential.",
+    "desc": "The Augusta Chunky Polished Ring is defined by a thick squared band with softly rounded edges and a mirror polish, substantial on the hand. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a thick squared band with softly rounded edges and a mirror polish, substantial on the hand",
+    "prompt": "Product studio render brief: Augusta Chunky Polished Ring; a thick squared band with softly rounded edges and a mirror polish, substantial on the hand; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "avery-hammered-wide-ring",
+    "sku": "RG-068",
+    "name": "Avery Hammered Wide Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "hammered",
+      "wide"
+    ],
+    "shape": None,
+    "goldG": 9.0,
+    "widthMm": 8.0,
+    "accentCtw": 0.0,
+    "labor": 300.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a wide flat band with a hand-hammered faceted surface and a satin finish, polished on the inside",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Avery Hammered Wide Ring: a wide flat band with a hand-hammered faceted surface and a satin finish, polished on the inside, designed as a versatile solid-gold essential.",
+    "desc": "The Avery Hammered Wide Ring is defined by a wide flat band with a hand-hammered faceted surface and a satin finish, polished on the inside. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a wide flat band with a hand-hammered faceted surface and a satin finish, polished on the inside",
+    "prompt": "Product studio render brief: Avery Hammered Wide Ring; a wide flat band with a hand-hammered faceted surface and a satin finish, polished on the inside; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "belinda-sculpted-knot-ring",
+    "sku": "RG-069",
+    "name": "Belinda Sculpted Knot Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "knot",
+      "polished"
+    ],
+    "shape": None,
+    "goldG": 9.5,
+    "widthMm": 10.0,
+    "accentCtw": 0.0,
+    "labor": 300.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a smooth polished knot formed from two broad ribbons of gold that loop over each other at the top",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Belinda Sculpted Knot Ring: a smooth polished knot formed from two broad ribbons of gold that loop over each other at the top, designed as a versatile solid-gold essential.",
+    "desc": "The Belinda Sculpted Knot Ring is defined by a smooth polished knot formed from two broad ribbons of gold that loop over each other at the top. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a smooth polished knot formed from two broad ribbons of gold that loop over each other at the top",
+    "prompt": "Product studio render brief: Belinda Sculpted Knot Ring; a smooth polished knot formed from two broad ribbons of gold that loop over each other at the top; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "bernadette-oval-signet-ring",
+    "sku": "RG-070",
+    "name": "Bernadette Oval Signet Ring",
+    "cat": "rings",
+    "type": "ring",
+    "cls": "gold",
+    "tags": [
+      "plain",
+      "signet",
+      "polished"
+    ],
+    "shape": None,
+    "goldG": 11.0,
+    "widthMm": 12.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": True,
+    "sizes": None,
+    "diamonds": [],
+    "carats": None,
+    "setting": "a classic oval signet with a flat polished face left blank for engraving, on a heavy tapered shank",
+    "clasp": None,
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Bernadette Oval Signet Ring: a classic oval signet with a flat polished face left blank for engraving, on a heavy tapered shank, designed as a versatile solid-gold essential.",
+    "desc": "The Bernadette Oval Signet Ring is defined by a classic oval signet with a flat polished face left blank for engraving, on a heavy tapered shank. This clean, diamond-free design is conceived for everyday wear or layering, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions, fit and production specifications are confirmed before manufacture. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "a classic oval signet with a flat polished face left blank for engraving, on a heavy tapered shank",
+    "prompt": "Product studio render brief: Bernadette Oval Signet Ring; a classic oval signet with a flat polished face left blank for engraving, on a heavy tapered shank; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
+    "render": "no gemstones at all"
+  },
+  {
+    "id": "bianca-marquise-north-south-tennis-bracelet",
+    "sku": "BR-056",
+    "name": "Bianca Marquise North South Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "tennis"
+    ],
+    "shape": "Marquise",
+    "goldG": 10.0,
+    "widthMm": 5.0,
+    "accentCtw": 4.0,
+    "labor": 410.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "marquise diamonds standing upright across the wrist, side by side in slim two-prong settings so the row reads as a line of pointed petals",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Bianca Marquise North South Tennis Bracelet: marquise diamonds standing upright across the wrist, side by side in slim two-prong settings so the row reads as a line of pointed petals, with approximately 4.00 total carats of diamonds.",
+    "desc": "The Bianca Marquise North South Tennis Bracelet features marquise diamonds standing upright across the wrist, side by side in slim two-prong settings so the row reads as a line of pointed petals. A reference design with approximately 4.00 total carats of marquise diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "marquise diamonds standing upright across the wrist, side by side in slim two-prong settings so the row reads as a line of pointed petals; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Bianca Marquise North South Tennis Bracelet; marquise diamonds standing upright across the wrist, side by side in slim two-prong settings so the row reads as a line of pointed petals; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the marquise diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.00 ct of marquise-cut colourless white diamonds, all the same size, every stone a MARQUISE cut, none round"
+  },
+  {
+    "id": "bronwyn-radiant-east-west-tennis-bracelet",
+    "sku": "BR-057",
+    "name": "Bronwyn Radiant East-West Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "radiant",
+      "tennis",
+      "east-west"
+    ],
+    "shape": "Radiant",
+    "goldG": 10.0,
+    "widthMm": 3.2,
+    "accentCtw": 5.0,
+    "labor": 425.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "radiant cuts laid lengthwise along the wrist in four-prong settings, their cropped corners meeting in a sleek rectangular line",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Bronwyn Radiant East-West Tennis Bracelet: radiant cuts laid lengthwise along the wrist in four-prong settings, their cropped corners meeting in a sleek rectangular line, with approximately 5.00 total carats of diamonds.",
+    "desc": "The Bronwyn Radiant East-West Tennis Bracelet features radiant cuts laid lengthwise along the wrist in four-prong settings, their cropped corners meeting in a sleek rectangular line. A reference design with approximately 5.00 total carats of radiant diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "radiant cuts laid lengthwise along the wrist in four-prong settings, their cropped corners meeting in a sleek rectangular line; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Bronwyn Radiant East-West Tennis Bracelet; radiant cuts laid lengthwise along the wrist in four-prong settings, their cropped corners meeting in a sleek rectangular line; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the radiant diamonds to scale. Not an existing item photo.",
+    "render": "set with about 5.00 ct of radiant-cut colourless white diamonds, all the same size, every stone a RADIANT cut, none round"
+  },
+  {
+    "id": "calista-asscher-bezel-tennis-bracelet",
+    "sku": "BR-058",
+    "name": "Calista Asscher Bezel Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "asscher",
+      "tennis",
+      "bezel"
+    ],
+    "shape": "Asscher",
+    "goldG": 12.0,
+    "widthMm": 3.8,
+    "accentCtw": 4.5,
+    "labor": 417.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "asscher cuts in crisp square bezels butted corner to corner, the frames fused into one flat articulated strip",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Calista Asscher Bezel Tennis Bracelet: asscher cuts in crisp square bezels butted corner to corner, the frames fused into one flat articulated strip, with approximately 4.50 total carats of diamonds.",
+    "desc": "The Calista Asscher Bezel Tennis Bracelet features asscher cuts in crisp square bezels butted corner to corner, the frames fused into one flat articulated strip. A reference design with approximately 4.50 total carats of asscher diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "asscher cuts in crisp square bezels butted corner to corner, the frames fused into one flat articulated strip; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Calista Asscher Bezel Tennis Bracelet; asscher cuts in crisp square bezels butted corner to corner, the frames fused into one flat articulated strip; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the asscher diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.50 ct of asscher-cut colourless white diamonds, all the same size, every stone a ASSCHER cut, none round"
+  },
+  {
+    "id": "carina-oval-three-prong-tennis-bracelet",
+    "sku": "BR-059",
+    "name": "Carina Oval Three-Prong Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "oval",
+      "tennis"
+    ],
+    "shape": "Oval",
+    "goldG": 9.5,
+    "widthMm": 3.8,
+    "accentCtw": 4.5,
+    "labor": 417.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "upright ovals each held by three slim prongs, one at the top and two at the base, leaving the sides of every stone open to light",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Carina Oval Three-Prong Tennis Bracelet: upright ovals each held by three slim prongs, one at the top and two at the base, leaving the sides of every stone open to light, with approximately 4.50 total carats of diamonds.",
+    "desc": "The Carina Oval Three-Prong Tennis Bracelet features upright ovals each held by three slim prongs, one at the top and two at the base, leaving the sides of every stone open to light. A reference design with approximately 4.50 total carats of oval diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "upright ovals each held by three slim prongs, one at the top and two at the base, leaving the sides of every stone open to light; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Carina Oval Three-Prong Tennis Bracelet; upright ovals each held by three slim prongs, one at the top and two at the base, leaving the sides of every stone open to light; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the oval diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.50 ct of oval-cut colourless white diamonds, all the same size, every stone a OVAL cut, none round"
+  },
+  {
+    "id": "carlotta-bold-tennis-bracelet",
+    "sku": "BR-060",
+    "name": "Carlotta Bold Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "bold"
+    ],
+    "shape": "Round",
+    "goldG": 15.0,
+    "widthMm": 4.6,
+    "accentCtw": 9.0,
+    "labor": 485.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "4.5 mm round brilliants in heavy four-prong baskets, a substantial single line with a wide box clasp and safety",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Carlotta Bold Tennis Bracelet: 4.5 mm round brilliants in heavy four-prong baskets, a substantial single line with a wide box clasp and safety, with approximately 9.00 total carats of diamonds.",
+    "desc": "The Carlotta Bold Tennis Bracelet features 4.5 mm round brilliants in heavy four-prong baskets, a substantial single line with a wide box clasp and safety. A reference design with approximately 9.00 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "4.5 mm round brilliants in heavy four-prong baskets, a substantial single line with a wide box clasp and safety; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Carlotta Bold Tennis Bracelet; 4.5 mm round brilliants in heavy four-prong baskets, a substantial single line with a wide box clasp and safety; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 9.00 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "caroline-dainty-tennis-bracelet",
+    "sku": "BR-061",
+    "name": "Caroline Dainty Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "dainty"
+    ],
+    "shape": "Round",
+    "goldG": 5.5,
+    "widthMm": 2.0,
+    "accentCtw": 1.5,
+    "labor": 372.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "2 mm round brilliants in tiny four-prong settings on fine hinged links, a thread of light made for stacking",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Caroline Dainty Tennis Bracelet: 2 mm round brilliants in tiny four-prong settings on fine hinged links, a thread of light made for stacking, with approximately 1.50 total carats of diamonds.",
+    "desc": "The Caroline Dainty Tennis Bracelet features 2 mm round brilliants in tiny four-prong settings on fine hinged links, a thread of light made for stacking. A reference design with approximately 1.50 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "2 mm round brilliants in tiny four-prong settings on fine hinged links, a thread of light made for stacking; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Caroline Dainty Tennis Bracelet; 2 mm round brilliants in tiny four-prong settings on fine hinged links, a thread of light made for stacking; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 1.50 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "cassandra-baguette-prong-tennis-bracelet",
+    "sku": "BR-062",
+    "name": "Cassandra Baguette Prong Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "tennis",
+      "baguette",
+      "east-west"
+    ],
+    "shape": None,
+    "goldG": 9.5,
+    "widthMm": 3.0,
+    "accentCtw": 4.0,
+    "labor": 410.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "straight baguettes laid end to end east-west in slim prong settings, a continuous bar of step-cut light",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Cassandra Baguette Prong Tennis Bracelet: straight baguettes laid end to end east-west in slim prong settings, a continuous bar of step-cut light, with approximately 4.00 total carats of diamonds.",
+    "desc": "The Cassandra Baguette Prong Tennis Bracelet features straight baguettes laid end to end east-west in slim prong settings, a continuous bar of step-cut light. A reference design with approximately 4.00 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "straight baguettes laid end to end east-west in slim prong settings, a continuous bar of step-cut light; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Cassandra Baguette Prong Tennis Bracelet; straight baguettes laid end to end east-west in slim prong settings, a continuous bar of step-cut light; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.00 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "catalina-round-alternating-tennis-bracelet",
+    "sku": "BR-063",
+    "name": "Catalina Round Alternating Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "tennis",
+      "alternating"
+    ],
+    "shape": None,
+    "goldG": 10.0,
+    "widthMm": 3.5,
+    "accentCtw": 4.5,
+    "labor": 457.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "round brilliants alternating with upright emerald cuts in shared prongs, a steady rhythm of sparkle and flash",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Catalina Round Alternating Tennis Bracelet: round brilliants alternating with upright emerald cuts in shared prongs, a steady rhythm of sparkle and flash, with approximately 4.50 total carats of diamonds.",
+    "desc": "The Catalina Round Alternating Tennis Bracelet features round brilliants alternating with upright emerald cuts in shared prongs, a steady rhythm of sparkle and flash. A reference design with approximately 4.50 total carats of mixed-cut diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "round brilliants alternating with upright emerald cuts in shared prongs, a steady rhythm of sparkle and flash; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Catalina Round Alternating Tennis Bracelet; round brilliants alternating with upright emerald cuts in shared prongs, a steady rhythm of sparkle and flash; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the mixed-cut diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.50 ct of mixed-cut-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "charlotte-pear-alternating-tennis-bracelet",
+    "sku": "BR-064",
+    "name": "Charlotte Pear Alternating Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "tennis",
+      "alternating"
+    ],
+    "shape": None,
+    "goldG": 9.5,
+    "widthMm": 3.8,
+    "accentCtw": 4.0,
+    "labor": 450.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "pears pointing outward alternate with small rounds in shared prongs, the points breaking the edge like a row of droplets",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Charlotte Pear Alternating Tennis Bracelet: pears pointing outward alternate with small rounds in shared prongs, the points breaking the edge like a row of droplets, with approximately 4.00 total carats of diamonds.",
+    "desc": "The Charlotte Pear Alternating Tennis Bracelet features pears pointing outward alternate with small rounds in shared prongs, the points breaking the edge like a row of droplets. A reference design with approximately 4.00 total carats of mixed-cut diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "pears pointing outward alternate with small rounds in shared prongs, the points breaking the edge like a row of droplets; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Charlotte Pear Alternating Tennis Bracelet; pears pointing outward alternate with small rounds in shared prongs, the points breaking the edge like a row of droplets; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the mixed-cut diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.00 ct of mixed-cut-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "christabel-emerald-graduated-tennis-bracelet",
+    "sku": "BR-065",
+    "name": "Christabel Emerald Graduated Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "emerald",
+      "tennis",
+      "graduated"
+    ],
+    "shape": "Emerald",
+    "goldG": 12.0,
+    "widthMm": 4.5,
+    "accentCtw": 6.0,
+    "labor": 440.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "emerald cuts growing from small at the clasp to large at the centre of the wrist, all upright in four-prong settings",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Christabel Emerald Graduated Tennis Bracelet: emerald cuts growing from small at the clasp to large at the centre of the wrist, all upright in four-prong settings, with approximately 6.00 total carats of diamonds.",
+    "desc": "The Christabel Emerald Graduated Tennis Bracelet features emerald cuts growing from small at the clasp to large at the centre of the wrist, all upright in four-prong settings. A reference design with approximately 6.00 total carats of emerald diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "emerald cuts growing from small at the clasp to large at the centre of the wrist, all upright in four-prong settings; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Christabel Emerald Graduated Tennis Bracelet; emerald cuts growing from small at the clasp to large at the centre of the wrist, all upright in four-prong settings; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the emerald diamonds to scale. Not an existing item photo.",
+    "render": "set with about 6.00 ct of emerald-cut colourless white diamonds, all the same size, every stone a EMERALD cut, none round"
+  },
+  {
+    "id": "clara-marquise-graduated-tennis-bracelet",
+    "sku": "BR-066",
+    "name": "Clara Marquise Graduated Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "tennis",
+      "graduated",
+      "east-west"
+    ],
+    "shape": "Marquise",
+    "goldG": 11.0,
+    "widthMm": 4.0,
+    "accentCtw": 5.0,
+    "labor": 425.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "east-west marquises swelling toward the centre of the wrist and tapering to the clasp, point to point in two-prong settings",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Clara Marquise Graduated Tennis Bracelet: east-west marquises swelling toward the centre of the wrist and tapering to the clasp, point to point in two-prong settings, with approximately 5.00 total carats of diamonds.",
+    "desc": "The Clara Marquise Graduated Tennis Bracelet features east-west marquises swelling toward the centre of the wrist and tapering to the clasp, point to point in two-prong settings. A reference design with approximately 5.00 total carats of marquise diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "east-west marquises swelling toward the centre of the wrist and tapering to the clasp, point to point in two-prong settings; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Clara Marquise Graduated Tennis Bracelet; east-west marquises swelling toward the centre of the wrist and tapering to the clasp, point to point in two-prong settings; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the marquise diamonds to scale. Not an existing item photo.",
+    "render": "set with about 5.00 ct of marquise-cut colourless white diamonds, all the same size, every stone a MARQUISE cut, none round"
+  },
+  {
+    "id": "clarissa-pear-bezel-tennis-bracelet",
+    "sku": "BR-067",
+    "name": "Clarissa Pear Bezel Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pear",
+      "tennis",
+      "bezel"
+    ],
+    "shape": "Pear",
+    "goldG": 12.0,
+    "widthMm": 4.2,
+    "accentCtw": 4.0,
+    "labor": 410.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "pears in full polished bezels all pointing one way, the rims touching so the strip reads as a row of golden teardrops",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Clarissa Pear Bezel Tennis Bracelet: pears in full polished bezels all pointing one way, the rims touching so the strip reads as a row of golden teardrops, with approximately 4.00 total carats of diamonds.",
+    "desc": "The Clarissa Pear Bezel Tennis Bracelet features pears in full polished bezels all pointing one way, the rims touching so the strip reads as a row of golden teardrops. A reference design with approximately 4.00 total carats of pear diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "pears in full polished bezels all pointing one way, the rims touching so the strip reads as a row of golden teardrops; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Clarissa Pear Bezel Tennis Bracelet; pears in full polished bezels all pointing one way, the rims touching so the strip reads as a row of golden teardrops; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the pear diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.00 ct of pear-cut colourless white diamonds, all the same size, every stone a PEAR cut, none round"
+  },
+  {
+    "id": "constance-cushion-bezel-tennis-bracelet",
+    "sku": "BR-068",
+    "name": "Constance Cushion Bezel Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "cushion",
+      "tennis",
+      "bezel"
+    ],
+    "shape": "Cushion",
+    "goldG": 12.5,
+    "widthMm": 4.0,
+    "accentCtw": 4.5,
+    "labor": 417.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "cushions in soft-cornered square bezels set edge to edge, a smooth flexible band of framed pillows",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Constance Cushion Bezel Tennis Bracelet: cushions in soft-cornered square bezels set edge to edge, a smooth flexible band of framed pillows, with approximately 4.50 total carats of diamonds.",
+    "desc": "The Constance Cushion Bezel Tennis Bracelet features cushions in soft-cornered square bezels set edge to edge, a smooth flexible band of framed pillows. A reference design with approximately 4.50 total carats of cushion diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "cushions in soft-cornered square bezels set edge to edge, a smooth flexible band of framed pillows; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Constance Cushion Bezel Tennis Bracelet; cushions in soft-cornered square bezels set edge to edge, a smooth flexible band of framed pillows; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the cushion diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.50 ct of cushion-cut colourless white diamonds, all the same size, every stone a CUSHION cut, none round"
+  },
+  {
+    "id": "coralie-oval-double-row-tennis-bracelet",
+    "sku": "BR-069",
+    "name": "Coralie Oval Double-Row Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "oval",
+      "tennis",
+      "double-row",
+      "bold"
+    ],
+    "shape": "Oval",
+    "goldG": 16.0,
+    "widthMm": 6.0,
+    "accentCtw": 7.0,
+    "labor": 495.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "two parallel rows of small upright ovals in shared prongs, offset so each stone nests between two in the other row",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Coralie Oval Double-Row Tennis Bracelet: two parallel rows of small upright ovals in shared prongs, offset so each stone nests between two in the other row, with approximately 7.00 total carats of diamonds.",
+    "desc": "The Coralie Oval Double-Row Tennis Bracelet features two parallel rows of small upright ovals in shared prongs, offset so each stone nests between two in the other row. A reference design with approximately 7.00 total carats of oval diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "two parallel rows of small upright ovals in shared prongs, offset so each stone nests between two in the other row; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Coralie Oval Double-Row Tennis Bracelet; two parallel rows of small upright ovals in shared prongs, offset so each stone nests between two in the other row; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the oval diamonds to scale. Not an existing item photo.",
+    "render": "set with about 7.00 ct of oval-cut colourless white diamonds, all the same size, every stone a OVAL cut, none round"
+  },
+  {
+    "id": "cosima-bar-bracelet",
+    "sku": "BR-070",
+    "name": "Cosima Bar Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "bar",
+      "pave",
+      "dainty"
+    ],
+    "shape": "Round",
+    "goldG": 6.0,
+    "widthMm": 2.5,
+    "accentCtw": 1.0,
+    "labor": 365.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "five short pave bars floating on fine cable chain, sparkle broken by lengths of bare gold, an airy everyday line",
+    "clasp": "Hidden box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Cosima Bar Bracelet: five short pave bars floating on fine cable chain, sparkle broken by lengths of bare gold, an airy everyday line, with approximately 1.00 total carats of diamonds.",
+    "desc": "The Cosima Bar Bracelet features five short pave bars floating on fine cable chain, sparkle broken by lengths of bare gold, an airy everyday line. A reference design with approximately 1.00 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "five short pave bars floating on fine cable chain, sparkle broken by lengths of bare gold, an airy everyday line; flexible hinged links; stones matched for size and colour; secure clasp",
+    "prompt": "Product studio render brief: Cosima Bar Bracelet; five short pave bars floating on fine cable chain, sparkle broken by lengths of bare gold, an airy everyday line; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 1.00 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "daniela-oval-centre-stone-tennis-bracelet",
+    "sku": "BR-071",
+    "name": "Daniela Oval Centre Stone Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "oval",
+      "tennis",
+      "station"
+    ],
+    "shape": "Oval",
+    "goldG": 8.0,
+    "widthMm": 2.8,
+    "accentCtw": 3.5,
+    "labor": 402.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a slim round tennis line carrying a single larger oval centre stone in prongs, the bracelet version of an engagement ring",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Daniela Oval Centre Stone Tennis Bracelet: a slim round tennis line carrying a single larger oval centre stone in prongs, the bracelet version of an engagement ring, with approximately 3.50 total carats of diamonds.",
+    "desc": "The Daniela Oval Centre Stone Tennis Bracelet features a slim round tennis line carrying a single larger oval centre stone in prongs, the bracelet version of an engagement ring. A reference design with approximately 3.50 total carats of oval diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "a slim round tennis line carrying a single larger oval centre stone in prongs, the bracelet version of an engagement ring; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Daniela Oval Centre Stone Tennis Bracelet; a slim round tennis line carrying a single larger oval centre stone in prongs, the bracelet version of an engagement ring; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the oval diamonds to scale. Not an existing item photo.",
+    "render": "set with about 3.50 ct of oval-cut colourless white diamonds, all the same size, every stone a OVAL cut, none round"
+  },
+  {
+    "id": "davina-line-cuff-bracelet",
+    "sku": "BR-072",
+    "name": "Davina Line Cuff Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "cuff",
+      "channel"
+    ],
+    "shape": "Round",
+    "goldG": 18.0,
+    "widthMm": 4.0,
+    "accentCtw": 2.5,
+    "labor": 387.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "open cuff with a single row of channel-set rounds running its whole length, tapering to rounded polished ends at the gap",
+    "clasp": "Hidden box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Davina Line Cuff Bracelet: open cuff with a single row of channel-set rounds running its whole length, tapering to rounded polished ends at the gap, with approximately 2.50 total carats of diamonds.",
+    "desc": "The Davina Line Cuff Bracelet features open cuff with a single row of channel-set rounds running its whole length, tapering to rounded polished ends at the gap. A reference design with approximately 2.50 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "open cuff with a single row of channel-set rounds running its whole length, tapering to rounded polished ends at the gap; flexible hinged links; stones matched for size and colour; secure clasp",
+    "prompt": "Product studio render brief: Davina Line Cuff Bracelet; open cuff with a single row of channel-set rounds running its whole length, tapering to rounded polished ends at the gap; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 2.50 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "delilah-illusion-tennis-bracelet",
+    "sku": "BR-073",
+    "name": "Delilah Illusion Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "illusion",
+      "dainty"
+    ],
+    "shape": "Round",
+    "goldG": 9.0,
+    "widthMm": 3.5,
+    "accentCtw": 1.5,
+    "labor": 372.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Delilah Illusion Tennis Bracelet: small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect, with approximately 1.50 total carats of diamonds.",
+    "desc": "The Delilah Illusion Tennis Bracelet features small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect. A reference design with approximately 1.50 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Delilah Illusion Tennis Bracelet; small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 1.50 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "diana-halo-tennis-bracelet",
+    "sku": "BR-074",
+    "name": "Diana Halo Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "pave",
+      "cluster"
+    ],
+    "shape": "Round",
+    "goldG": 12.0,
+    "widthMm": 5.0,
+    "accentCtw": 3.5,
+    "labor": 442.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "round diamonds each framed in a tiny pave halo, the halos linked edge to edge into one glittering flexible row",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Diana Halo Tennis Bracelet: round diamonds each framed in a tiny pave halo, the halos linked edge to edge into one glittering flexible row, with approximately 3.50 total carats of diamonds.",
+    "desc": "The Diana Halo Tennis Bracelet features round diamonds each framed in a tiny pave halo, the halos linked edge to edge into one glittering flexible row. A reference design with approximately 3.50 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "round diamonds each framed in a tiny pave halo, the halos linked edge to edge into one glittering flexible row; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Diana Halo Tennis Bracelet; round diamonds each framed in a tiny pave halo, the halos linked edge to edge into one glittering flexible row; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 3.50 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "dulcie-princess-bezel-tennis-bracelet",
+    "sku": "BR-075",
+    "name": "Dulcie Princess Bezel Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "princess",
+      "tennis",
+      "bezel"
+    ],
+    "shape": "Princess",
+    "goldG": 12.0,
+    "widthMm": 3.6,
+    "accentCtw": 4.5,
+    "labor": 417.5,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1.0,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "princess cuts in square polished bezels set edge to edge, a crisp flat mosaic of squares around the wrist",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Dulcie Princess Bezel Tennis Bracelet: princess cuts in square polished bezels set edge to edge, a crisp flat mosaic of squares around the wrist, with approximately 4.50 total carats of diamonds.",
+    "desc": "The Dulcie Princess Bezel Tennis Bracelet features princess cuts in square polished bezels set edge to edge, a crisp flat mosaic of squares around the wrist. A reference design with approximately 4.50 total carats of princess diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
+    "brief": "princess cuts in square polished bezels set edge to edge, a crisp flat mosaic of squares around the wrist; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Dulcie Princess Bezel Tennis Bracelet; princess cuts in square polished bezels set edge to edge, a crisp flat mosaic of squares around the wrist; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the princess diamonds to scale. Not an existing item photo.",
+    "render": "set with about 4.50 ct of princess-cut colourless white diamonds, all the same size, every stone a PRINCESS cut, none round"
+  },
+  {
+    "id": "edith-square-link-tennis-necklace",
+    "sku": "CH-051",
+    "name": "Edith Square Link Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis"
+    ],
+    "shape": "Round",
+    "goldG": 21.0,
+    "widthMm": 4.0,
+    "accentCtw": 10.0,
+    "labor": 500.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "round diamonds dropped into crisp square cup links that butt together edge to edge, so the strand reads as a solid jewelled bar",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Edith Square Link Tennis Necklace: round diamonds dropped into crisp square cup links that butt together edge to edge, so the strand reads as a solid jewelled bar, with approximately 10.00 total carats of diamonds.",
+    "desc": "The Edith Square Link Tennis Necklace features round diamonds dropped into crisp square cup links that butt together edge to edge, so the strand reads as a solid jewelled bar. A reference design with approximately 10.00 total carats of round diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "round diamonds dropped into crisp square cup links that butt together edge to edge, so the strand reads as a solid jewelled bar",
+    "prompt": "Product studio render brief: Edith Square Link Tennis Necklace; round diamonds dropped into crisp square cup links that butt together edge to edge, so the strand reads as a solid jewelled bar; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 10.00 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "eleanora-cushion-tennis-necklace",
+    "sku": "CH-052",
+    "name": "Eleanora Cushion Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "cushion",
+      "tennis"
+    ],
+    "shape": "Cushion",
+    "goldG": 18.0,
+    "widthMm": 3.8,
+    "accentCtw": 10.0,
+    "labor": 500.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "cushion diamonds in four-prong baskets set shoulder to shoulder around the neck, a soft pillow-edged ribbon of light",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Eleanora Cushion Tennis Necklace: cushion diamonds in four-prong baskets set shoulder to shoulder around the neck, a soft pillow-edged ribbon of light, with approximately 10.00 total carats of diamonds.",
+    "desc": "The Eleanora Cushion Tennis Necklace features cushion diamonds in four-prong baskets set shoulder to shoulder around the neck, a soft pillow-edged ribbon of light. A reference design with approximately 10.00 total carats of cushion diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "cushion diamonds in four-prong baskets set shoulder to shoulder around the neck, a soft pillow-edged ribbon of light",
+    "prompt": "Product studio render brief: Eleanora Cushion Tennis Necklace; cushion diamonds in four-prong baskets set shoulder to shoulder around the neck, a soft pillow-edged ribbon of light; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the cushion diamonds to scale. Not an existing item photo.",
+    "render": "set with about 10.00 ct of cushion-cut colourless white diamonds, all the same size, every stone a CUSHION cut, none round"
+  },
+  {
+    "id": "eliza-marquise-tennis-necklace",
+    "sku": "CH-053",
+    "name": "Eliza Marquise Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "marquise",
+      "tennis",
+      "east-west"
+    ],
+    "shape": "Marquise",
+    "goldG": 16.0,
+    "widthMm": 3.5,
+    "accentCtw": 8.0,
+    "labor": 476.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "marquise diamonds set point to point end to end around the neck in slim two-prong settings, an unbroken line of leaves",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Eliza Marquise Tennis Necklace: marquise diamonds set point to point end to end around the neck in slim two-prong settings, an unbroken line of leaves, with approximately 8.00 total carats of diamonds.",
+    "desc": "The Eliza Marquise Tennis Necklace features marquise diamonds set point to point end to end around the neck in slim two-prong settings, an unbroken line of leaves. A reference design with approximately 8.00 total carats of marquise diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "marquise diamonds set point to point end to end around the neck in slim two-prong settings, an unbroken line of leaves",
+    "prompt": "Product studio render brief: Eliza Marquise Tennis Necklace; marquise diamonds set point to point end to end around the neck in slim two-prong settings, an unbroken line of leaves; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the marquise diamonds to scale. Not an existing item photo.",
+    "render": "set with about 8.00 ct of marquise-cut colourless white diamonds, all the same size, every stone a MARQUISE cut, none round"
+  },
+  {
+    "id": "elspeth-princess-tennis-necklace",
+    "sku": "CH-054",
+    "name": "Elspeth Princess Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "princess",
+      "tennis"
+    ],
+    "shape": "Princess",
+    "goldG": 17.0,
+    "widthMm": 3.5,
+    "accentCtw": 9.0,
+    "labor": 488.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "princess cuts gripped at the corners by four tiny prongs and laid edge to edge into a sharp square-cut strand",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Elspeth Princess Tennis Necklace: princess cuts gripped at the corners by four tiny prongs and laid edge to edge into a sharp square-cut strand, with approximately 9.00 total carats of diamonds.",
+    "desc": "The Elspeth Princess Tennis Necklace features princess cuts gripped at the corners by four tiny prongs and laid edge to edge into a sharp square-cut strand. A reference design with approximately 9.00 total carats of princess diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "princess cuts gripped at the corners by four tiny prongs and laid edge to edge into a sharp square-cut strand",
+    "prompt": "Product studio render brief: Elspeth Princess Tennis Necklace; princess cuts gripped at the corners by four tiny prongs and laid edge to edge into a sharp square-cut strand; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the princess diamonds to scale. Not an existing item photo.",
+    "render": "set with about 9.00 ct of princess-cut colourless white diamonds, all the same size, every stone a PRINCESS cut, none round"
+  },
+  {
+    "id": "emilia-heart-tennis-necklace",
+    "sku": "CH-055",
+    "name": "Emilia Heart Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "heart",
+      "tennis"
+    ],
+    "shape": "Heart",
+    "goldG": 17.0,
+    "widthMm": 4.0,
+    "accentCtw": 9.0,
+    "labor": 488.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "heart-shaped diamonds set point down all the way round in slim three-prong settings, a continuous line of small hearts",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Emilia Heart Tennis Necklace: heart-shaped diamonds set point down all the way round in slim three-prong settings, a continuous line of small hearts, with approximately 9.00 total carats of diamonds.",
+    "desc": "The Emilia Heart Tennis Necklace features heart-shaped diamonds set point down all the way round in slim three-prong settings, a continuous line of small hearts. A reference design with approximately 9.00 total carats of heart diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "heart-shaped diamonds set point down all the way round in slim three-prong settings, a continuous line of small hearts",
+    "prompt": "Product studio render brief: Emilia Heart Tennis Necklace; heart-shaped diamonds set point down all the way round in slim three-prong settings, a continuous line of small hearts; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the heart diamonds to scale. Not an existing item photo.",
+    "render": "set with about 9.00 ct of heart-cut colourless white diamonds, all the same size, every stone a HEART cut, none round"
+  },
+  {
+    "id": "estella-bezel-tennis-necklace",
+    "sku": "CH-056",
+    "name": "Estella Bezel Tennis Necklace",
+    "cat": "chains",
+    "type": "chain",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "bezel"
+    ],
+    "shape": "Round",
+    "goldG": 19.0,
+    "widthMm": 3.8,
+    "accentCtw": 7.0,
+    "labor": 464.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "each round brilliant in a full polished bezel, the rims touching rim to rim around the neck like a string of tiny coins",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Estella Bezel Tennis Necklace: each round brilliant in a full polished bezel, the rims touching rim to rim around the neck like a string of tiny coins, with approximately 7.00 total carats of diamonds.",
+    "desc": "The Estella Bezel Tennis Necklace features each round brilliant in a full polished bezel, the rims touching rim to rim around the neck like a string of tiny coins. A reference design with approximately 7.00 total carats of round diamonds draws a continuous line of light around the neck. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "each round brilliant in a full polished bezel, the rims touching rim to rim around the neck like a string of tiny coins",
+    "prompt": "Product studio render brief: Estella Bezel Tennis Necklace; each round brilliant in a full polished bezel, the rims touching rim to rim around the neck like a string of tiny coins; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 7.00 ct of round-cut colourless white diamonds, all the same size"
+  },
+  {
+    "id": "eudora-pear-swinging-halo-pendant",
+    "sku": "CH-057",
+    "name": "Eudora Pear Swinging Halo Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "pear",
+      "pendant",
+      "halo",
+      "drop"
+    ],
+    "shape": "Pear",
+    "goldG": 3.8,
+    "widthMm": 1.1,
+    "accentCtw": 0.25,
+    "labor": 340.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "a pear in a pave halo hung from a tall bail via a small jump ring at the point, so the whole drop swings freely as you move",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Eudora Pear Swinging Halo Pendant: a pear in a pave halo hung from a tall bail via a small jump ring at the point, so the whole drop swings freely as you move. Choose your gold purity and a 0.5–2 ct pear-cut diamond.",
+    "desc": "The Eudora Pear Swinging Halo Pendant brings a pear in a pave halo hung from a tall bail via a small jump ring at the point, so the whole drop swings freely as you move to a distinctive fine-jewelry silhouette. The pear-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a pear in a pave halo hung from a tall bail via a small jump ring at the point, so the whole drop swings freely as you move",
+    "prompt": "Product studio render brief: Eudora Pear Swinging Halo Pendant; a pear in a pave halo hung from a tall bail via a small jump ring at the point, so the whole drop swings freely as you move; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show pear diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single pear-cut 0.75 carat white diamond as the featured stone, and about 0.25 ct of small round accent diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "evelina-oval-bezel-float-pendant",
+    "sku": "CH-058",
+    "name": "Evelina Oval Bezel Float Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "oval",
+      "pendant",
+      "bezel",
+      "solitaire"
+    ],
+    "shape": "Oval",
+    "goldG": 3.3,
+    "widthMm": 1.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "an upright oval in a seamless rubover bezel whose rim is just wide enough to show as a thin gold outline around the stone",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Evelina Oval Bezel Float Pendant: an upright oval in a seamless rubover bezel whose rim is just wide enough to show as a thin gold outline around the stone. Choose your gold purity and a 0.5–2 ct oval-cut diamond.",
+    "desc": "The Evelina Oval Bezel Float Pendant brings an upright oval in a seamless rubover bezel whose rim is just wide enough to show as a thin gold outline around the stone to a distinctive fine-jewelry silhouette. The oval-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an upright oval in a seamless rubover bezel whose rim is just wide enough to show as a thin gold outline around the stone",
+    "prompt": "Product studio render brief: Evelina Oval Bezel Float Pendant; an upright oval in a seamless rubover bezel whose rim is just wide enough to show as a thin gold outline around the stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show oval diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single oval-cut 0.75 carat white diamond as the featured stone, and no other stones, hanging from a fine cable chain"
+  },
+  {
+    "id": "fanny-oval-sideways-claw-pendant",
+    "sku": "CH-059",
+    "name": "Fanny Oval Sideways Claw Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "oval",
+      "pendant",
+      "solitaire",
+      "east-west"
+    ],
+    "shape": "Oval",
+    "goldG": 3.0,
+    "widthMm": 1.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "an oval set east-west in four tapered claws on a thin rim, reading as a wide low bar of diamond across the collarbone",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Fanny Oval Sideways Claw Pendant: an oval set east-west in four tapered claws on a thin rim, reading as a wide low bar of diamond across the collarbone. Choose your gold purity and a 0.5–2 ct oval-cut diamond.",
+    "desc": "The Fanny Oval Sideways Claw Pendant brings an oval set east-west in four tapered claws on a thin rim, reading as a wide low bar of diamond across the collarbone to a distinctive fine-jewelry silhouette. The oval-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an oval set east-west in four tapered claws on a thin rim, reading as a wide low bar of diamond across the collarbone",
+    "prompt": "Product studio render brief: Fanny Oval Sideways Claw Pendant; an oval set east-west in four tapered claws on a thin rim, reading as a wide low bar of diamond across the collarbone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show oval diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single oval-cut 0.75 carat white diamond as the featured stone, and no other stones, hanging from a fine cable chain"
+  },
+  {
+    "id": "fern-cushion-antique-claw-pendant",
+    "sku": "CH-060",
+    "name": "Fern Cushion Antique Claw Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "cushion",
+      "pendant",
+      "solitaire"
+    ],
+    "shape": "Cushion",
+    "goldG": 3.0,
+    "widthMm": 1.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "an old-mine style cushion with its chunky antique faceting held in slender claws on a fine rim, strung directly on the chain",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Fern Cushion Antique Claw Pendant: an old-mine style cushion with its chunky antique faceting held in slender claws on a fine rim, strung directly on the chain. Choose your gold purity and a 0.5–2 ct cushion-cut diamond.",
+    "desc": "The Fern Cushion Antique Claw Pendant brings an old-mine style cushion with its chunky antique faceting held in slender claws on a fine rim, strung directly on the chain to a distinctive fine-jewelry silhouette. The cushion-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an old-mine style cushion with its chunky antique faceting held in slender claws on a fine rim, strung directly on the chain",
+    "prompt": "Product studio render brief: Fern Cushion Antique Claw Pendant; an old-mine style cushion with its chunky antique faceting held in slender claws on a fine rim, strung directly on the chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show cushion diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single cushion-cut 0.75 carat white diamond as the featured stone, and no other stones, hanging from a fine cable chain"
+  },
+  {
+    "id": "fiona-marquise-rope-rim-pendant",
+    "sku": "CH-061",
+    "name": "Fiona Marquise Rope Rim Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "marquise",
+      "pendant",
+      "solitaire"
+    ],
+    "shape": "Marquise",
+    "goldG": 3.2,
+    "widthMm": 1.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "a marquise in paired claws framed by a fine twisted-rope rim, the chain attached to each side so it sits level at the throat",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Fiona Marquise Rope Rim Pendant: a marquise in paired claws framed by a fine twisted-rope rim, the chain attached to each side so it sits level at the throat. Choose your gold purity and a 0.5–2 ct marquise-cut diamond.",
+    "desc": "The Fiona Marquise Rope Rim Pendant brings a marquise in paired claws framed by a fine twisted-rope rim, the chain attached to each side so it sits level at the throat to a distinctive fine-jewelry silhouette. The marquise-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a marquise in paired claws framed by a fine twisted-rope rim, the chain attached to each side so it sits level at the throat",
+    "prompt": "Product studio render brief: Fiona Marquise Rope Rim Pendant; a marquise in paired claws framed by a fine twisted-rope rim, the chain attached to each side so it sits level at the throat; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single marquise-cut 0.75 carat white diamond as the featured stone, and no other stones, hanging from a fine cable chain"
+  },
+  {
+    "id": "frederica-cushion-filigree-gallery-pendant",
+    "sku": "CH-062",
+    "name": "Frederica Cushion Filigree Gallery Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "cushion",
+      "pendant",
+      "solitaire"
+    ],
+    "shape": "Cushion",
+    "goldG": 3.6,
+    "widthMm": 1.0,
+    "accentCtw": 0.0,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "a cushion in four prongs raised over an open scrollwork gallery visible from the side, hung from a tall slender bail",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Frederica Cushion Filigree Gallery Pendant: a cushion in four prongs raised over an open scrollwork gallery visible from the side, hung from a tall slender bail. Choose your gold purity and a 0.5–2 ct cushion-cut diamond.",
+    "desc": "The Frederica Cushion Filigree Gallery Pendant brings a cushion in four prongs raised over an open scrollwork gallery visible from the side, hung from a tall slender bail to a distinctive fine-jewelry silhouette. The cushion-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a cushion in four prongs raised over an open scrollwork gallery visible from the side, hung from a tall slender bail",
+    "prompt": "Product studio render brief: Frederica Cushion Filigree Gallery Pendant; a cushion in four prongs raised over an open scrollwork gallery visible from the side, hung from a tall slender bail; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show cushion diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single cushion-cut 0.75 carat white diamond as the featured stone, and no other stones, hanging from a fine cable chain"
+  },
+  {
+    "id": "gabrielle-marquise-sideways-pave-pendant",
+    "sku": "CH-063",
+    "name": "Gabrielle Marquise Sideways Pave Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "marquise",
+      "pendant",
+      "solitaire",
+      "pave",
+      "east-west"
+    ],
+    "shape": "Marquise",
+    "goldG": 3.3,
+    "widthMm": 1.0,
+    "accentCtw": 0.1,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "a marquise set horizontally under a pave-lined split bail, the bar of the stone running crosswise beneath two sparkling arms",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gabrielle Marquise Sideways Pave Pendant: a marquise set horizontally under a pave-lined split bail, the bar of the stone running crosswise beneath two sparkling arms. Choose your gold purity and a 0.5–2 ct marquise-cut diamond.",
+    "desc": "The Gabrielle Marquise Sideways Pave Pendant brings a marquise set horizontally under a pave-lined split bail, the bar of the stone running crosswise beneath two sparkling arms to a distinctive fine-jewelry silhouette. The marquise-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a marquise set horizontally under a pave-lined split bail, the bar of the stone running crosswise beneath two sparkling arms",
+    "prompt": "Product studio render brief: Gabrielle Marquise Sideways Pave Pendant; a marquise set horizontally under a pave-lined split bail, the bar of the stone running crosswise beneath two sparkling arms; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single marquise-cut 0.75 carat white diamond as the featured stone, and about 0.10 ct of small round accent diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "gemma-round-two-stone-drop-pendant",
+    "sku": "CH-064",
+    "name": "Gemma Round Two-Stone Drop Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "round",
+      "pendant",
+      "drop"
+    ],
+    "shape": "Round",
+    "goldG": 2.8,
+    "widthMm": 1.1,
+    "accentCtw": 0.25,
+    "labor": 290.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "a small round above a larger round, joined by a tiny articulated link so the lower stone dangles and sways, both in three prongs",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gemma Round Two-Stone Drop Pendant: a small round above a larger round, joined by a tiny articulated link so the lower stone dangles and sways, both in three prongs. Choose your gold purity and a 0.5–2 ct round-cut diamond.",
+    "desc": "The Gemma Round Two-Stone Drop Pendant brings a small round above a larger round, joined by a tiny articulated link so the lower stone dangles and sways, both in three prongs to a distinctive fine-jewelry silhouette. The round-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a small round above a larger round, joined by a tiny articulated link so the lower stone dangles and sways, both in three prongs",
+    "prompt": "Product studio render brief: Gemma Round Two-Stone Drop Pendant; a small round above a larger round, joined by a tiny articulated link so the lower stone dangles and sways, both in three prongs; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show round diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single round-cut 0.75 carat white diamond as the featured stone, and about 0.25 ct of small round accent diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "geneva-mixed-cluster-pendant",
+    "sku": "CH-065",
+    "name": "Geneva Mixed Cluster Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "cluster"
+    ],
+    "shape": None,
+    "goldG": 3.5,
+    "widthMm": 1.5,
+    "accentCtw": 1.2,
+    "labor": 342.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "an emerald cut, an oval and a round nestled together in a loose asymmetric cluster, each in its own prongs, strung on the chain",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Geneva Mixed Cluster Pendant: an emerald cut, an oval and a round nestled together in a loose asymmetric cluster, each in its own prongs, strung on the chain, accented with approximately 1.20 total carats of diamonds.",
+    "desc": "The Geneva Mixed Cluster Pendant features an emerald cut, an oval and a round nestled together in a loose asymmetric cluster, each in its own prongs, strung on the chain. A reference design with approximately 1.20 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an emerald cut, an oval and a round nestled together in a loose asymmetric cluster, each in its own prongs, strung on the chain",
+    "prompt": "Product studio render brief: Geneva Mixed Cluster Pendant; an emerald cut, an oval and a round nestled together in a loose asymmetric cluster, each in its own prongs, strung on the chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 1.20 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "gisela-toi-et-moi-pendant",
+    "sku": "CH-066",
+    "name": "Gisela Toi et Moi Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "toi-et-moi",
+      "halo"
+    ],
+    "shape": None,
+    "goldG": 3.8,
+    "widthMm": 1.5,
+    "accentCtw": 1.4,
+    "labor": 354.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a pear wrapped in a pave halo sitting shoulder to shoulder with a bare prong-set round, one framed and one plain, level on the chain",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gisela Toi et Moi Pendant: a pear wrapped in a pave halo sitting shoulder to shoulder with a bare prong-set round, one framed and one plain, level on the chain, accented with approximately 1.40 total carats of diamonds.",
+    "desc": "The Gisela Toi et Moi Pendant features a pear wrapped in a pave halo sitting shoulder to shoulder with a bare prong-set round, one framed and one plain, level on the chain. A reference design with approximately 1.40 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a pear wrapped in a pave halo sitting shoulder to shoulder with a bare prong-set round, one framed and one plain, level on the chain",
+    "prompt": "Product studio render brief: Gisela Toi et Moi Pendant; a pear wrapped in a pave halo sitting shoulder to shoulder with a bare prong-set round, one framed and one plain, level on the chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 1.40 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "gloria-toi-et-moi-pendant",
+    "sku": "CH-067",
+    "name": "Gloria Toi et Moi Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "toi-et-moi"
+    ],
+    "shape": None,
+    "goldG": 3.4,
+    "widthMm": 1.5,
+    "accentCtw": 1.3,
+    "labor": 348.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "an emerald cut and a pear set side by side in separate prong baskets, the pear's point angled away, chain fixed to the outer edges",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gloria Toi et Moi Pendant: an emerald cut and a pear set side by side in separate prong baskets, the pear's point angled away, chain fixed to the outer edges, accented with approximately 1.30 total carats of diamonds.",
+    "desc": "The Gloria Toi et Moi Pendant features an emerald cut and a pear set side by side in separate prong baskets, the pear's point angled away, chain fixed to the outer edges. A reference design with approximately 1.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an emerald cut and a pear set side by side in separate prong baskets, the pear's point angled away, chain fixed to the outer edges",
+    "prompt": "Product studio render brief: Gloria Toi et Moi Pendant; an emerald cut and a pear set side by side in separate prong baskets, the pear's point angled away, chain fixed to the outer edges; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 1.30 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "guinevere-pave-heart-pendant",
+    "sku": "CH-068",
+    "name": "Guinevere Pave Heart Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "pave"
+    ],
+    "shape": None,
+    "goldG": 3.2,
+    "widthMm": 1.5,
+    "accentCtw": 0.35,
+    "labor": 291.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a small puffed heart fully pave-set with rounds on its face, hanging from a hidden bail on a fine cable chain",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Guinevere Pave Heart Pendant: a small puffed heart fully pave-set with rounds on its face, hanging from a hidden bail on a fine cable chain, accented with approximately 0.35 total carats of diamonds.",
+    "desc": "The Guinevere Pave Heart Pendant features a small puffed heart fully pave-set with rounds on its face, hanging from a hidden bail on a fine cable chain. A reference design with approximately 0.35 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a small puffed heart fully pave-set with rounds on its face, hanging from a hidden bail on a fine cable chain",
+    "prompt": "Product studio render brief: Guinevere Pave Heart Pendant; a small puffed heart fully pave-set with rounds on its face, hanging from a hidden bail on a fine cable chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 0.35 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "gwyneth-pave-circle-pendant",
+    "sku": "CH-069",
+    "name": "Gwyneth Pave Circle Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "circle",
+      "pave"
+    ],
+    "shape": None,
+    "goldG": 3.4,
+    "widthMm": 1.5,
+    "accentCtw": 0.5,
+    "labor": 300.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "an open circle lined all the way round with pave rounds, the chain threaded through the top of the ring so it hangs free",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Gwyneth Pave Circle Pendant: an open circle lined all the way round with pave rounds, the chain threaded through the top of the ring so it hangs free, accented with approximately 0.50 total carats of diamonds.",
+    "desc": "The Gwyneth Pave Circle Pendant features an open circle lined all the way round with pave rounds, the chain threaded through the top of the ring so it hangs free. A reference design with approximately 0.50 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an open circle lined all the way round with pave rounds, the chain threaded through the top of the ring so it hangs free",
+    "prompt": "Product studio render brief: Gwyneth Pave Circle Pendant; an open circle lined all the way round with pave rounds, the chain threaded through the top of the ring so it hangs free; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 0.50 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "hattie-pave-bar-necklace",
+    "sku": "CH-070",
+    "name": "Hattie Pave Bar Necklace",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "pendant",
+      "bar",
+      "pave"
+    ],
+    "shape": None,
+    "goldG": 3.0,
+    "widthMm": 2.0,
+    "accentCtw": 0.3,
+    "labor": 288.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Select"
+    ],
+    "carats": None,
+    "setting": "a slim horizontal bar set with a single line of pave rounds, fixed to the chain at both ends so it lies flat across the collarbone",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Hattie Pave Bar Necklace: a slim horizontal bar set with a single line of pave rounds, fixed to the chain at both ends so it lies flat across the collarbone, accented with approximately 0.30 total carats of diamonds.",
+    "desc": "The Hattie Pave Bar Necklace features a slim horizontal bar set with a single line of pave rounds, fixed to the chain at both ends so it lies flat across the collarbone. A reference design with approximately 0.30 total carats of round diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Available lengths: 16, 18 or 20 inches.",
+    "brief": "a slim horizontal bar set with a single line of pave rounds, fixed to the chain at both ends so it lies flat across the collarbone",
+    "prompt": "Product studio render brief: Hattie Pave Bar Necklace; a slim horizontal bar set with a single line of pave rounds, fixed to the chain at both ends so it lies flat across the collarbone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "render": "a pendant set with about 0.30 ct of round-cut colourless white diamonds, hanging from a fine cable chain"
   }
 ]
 
