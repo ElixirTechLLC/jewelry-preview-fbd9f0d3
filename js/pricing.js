@@ -26,9 +26,13 @@
     weightFactor18K: 1.08,
     extraGoldGramsPerCtOver1: 0.45,   // larger head / setting strength
     extraLaborUsdPerCtOver1: 70,
-    // Owner rule for lab-grown engagement centers: a flat setting price plus a flat per-carat rate
-    labEngagementUsdPerCt: 400,
-    plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band
+    // Owner rule for lab-grown engagement rings (2026-12-03, replacing the November rule of $1,000 + $400 per carat):
+    // the band at a flat 14K price set by how much diamond is on it, plus a flat rate per carat of center stone.
+    labEngagementUsdPerCt: 350,
+    labBandUsd: { plain: 1000, small: 1300, bigger: 1500, biggest: 1600 }, // plain band / small diamonds / bigger stones / the largest side stones
+    labBandSmallMaxCtw: 0.34,   // accent total up to this counts as "small diamonds" (the owners said 1,300)
+    labBandBiggerMaxCtw: 0.49,  // up to this, "bigger stones" at 1,500; above it (three-stone and the like) 1,600 — the owners said 1,500–1,600
+    plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band (kept for reference; the band tiers above are what price)
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
   };
@@ -137,15 +141,16 @@
     let price, goldUsd, centerUsd = 0, laborRetail;
 
     if (p.cat === "engagement" && dia && dia.origin === "Lab" && carat) {
-      // Owner rule: $1,000 plain 14K setting + $400 per lab carat, with the design's extra labor,
-      // extra gold and accents added on top, and the 10K/18K metal difference applied to the reference weight.
-      const perGram14 = goldUsdPerGram() * purity("14K");
-      const extras = Math.max(0, (p.labor - INPUTS.referenceBandLaborUsd) * INPUTS.laborRetailMultiple + (p.goldG - INPUTS.referenceBandGoldG) * perGram14 + accentUsd);
+      // Owner rule (2026-12-03): the band at a flat 14K price by its diamonds (plain 1,000 / small 1,300 / bigger 1,500–1,600),
+      // plus $350 per lab carat; labor and accent stones are inside the band price. The 10K/18K metal difference is applied
+      // to the design's gold weight. Higher lab clarities multiply the per-carat part by their factor (the owners' VS1–VS2 is 1).
+      const B = INPUTS.labBandUsd;
+      const band = !p.accentCtw ? B.plain : p.accentCtw <= INPUTS.labBandSmallMaxCtw ? B.small : p.accentCtw <= INPUTS.labBandBiggerMaxCtw ? B.bigger : B.biggest;
       const metalDelta = p.goldG * goldUsdPerGram() * (karatFactor(k) * purity(k) - purity("14K"));
-      centerUsd = carat * INPUTS.labEngagementUsdPerCt * dia.mult; // the owners' grade (VS1–VS2) has mult 1; higher lab clarities add their factor
+      centerUsd = carat * INPUTS.labEngagementUsdPerCt * dia.mult;
       goldUsd = metalDelta;
-      laborRetail = INPUTS.plainSolitaireBase14KUsd + extras;
-      price = roundUp(INPUTS.plainSolitaireBase14KUsd + centerUsd + extras + metalDelta);
+      laborRetail = band;
+      price = roundUp(band + centerUsd + metalDelta);
     } else {
       goldUsd = goldG * goldUsdPerGram() * purity(k);
       laborRetail = laborUsd * INPUTS.laborRetailMultiple;

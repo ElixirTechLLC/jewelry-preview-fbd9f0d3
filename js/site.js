@@ -339,7 +339,6 @@
     header.innerHTML = `
       <div class="announce"><div class="wrap">
         <span>Made in our workshop in Tappan, New York</span>
-        <span><a href="custom.html">Custom design</a></span>
       </div></div>
       <header class="site-header">
         <div class="wrap header-top">
@@ -352,7 +351,6 @@
             <span class="logo-tag"><i></i>${esc(S.logoSub || S.tagline)}<i></i></span>
           </a>
           <div class="header-right">
-            <a class="header-link" href="story.html">Our Story</a>
             <a class="header-link" href="visit.html">Visit Us</a>
             <button class="icon-btn" id="searchOpen" aria-label="Search">${ICON.search}</button>
             <button class="icon-btn" id="bagOpen" aria-label="Open shopping bag">${ICON.bag}<span class="bag-count" id="bagCount" hidden>0</span></button>
