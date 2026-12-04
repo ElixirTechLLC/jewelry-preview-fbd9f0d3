@@ -39,6 +39,7 @@
                  --restage 3=velvet   photo 3 is photo 1 again (same angle, same piece) restaged on that backdrop,
                                       instead of the usual third view
                  --only <id>[,<id>]   just these pieces
+                 --cat watches        just this catalog department (comma-separated for several)
                  --except <id>[,<id>] every piece but these
                  --photo 5            only this photo number (e.g. with --force to redo one)
                  --force              regenerate even if the photo exists
@@ -121,6 +122,20 @@ const STYLES = {
       "razor-sharp focus on the piece with shallow depth of field, natural realistic skin, photorealistic, portrait orientation. " +
       "The face is not shown. No text, no lettering, no logos, no watermark.",
   },
+  /* The home page's collection-tile setting (2026-12-04): a dark olive-green reflective ground with a soft reflection
+     beneath the piece and a softly blurred deep green background; first used for the watch views. */
+  olive: {
+    still:
+      "Resting on a dark olive-green ground with a satin sheen that shows a soft, slightly diffused reflection of the piece beneath it, " +
+      "a softly blurred deep green background with no horizon line, soft warm directional studio light with gentle highlights on the metal, " +
+      "shallow depth of field, elegant negative space, understated old-money heritage jewelry house aesthetic, realistic sparkle without " +
+      "exaggerated glows, the gold warm rather than bright yellow, photorealistic medium-format editorial photograph, portrait orientation. " +
+      "No text, no lettering, no logos, no watermark, no hands, no people.",
+    worn:
+      "Dark, intimate luxury editorial photograph with an understated old-money aesthetic: deep forest green or black clothing, soft warm directional lighting, " +
+      "razor-sharp focus on the piece with shallow depth of field, natural realistic skin, photorealistic, portrait orientation. " +
+      "The face is not shown. No text, no lettering, no logos, no watermark.",
+  },
 };
 STYLES.ivory = STYLES.cream;
 let BACKDROP = STYLES[process.env.IMAGE_BACKDROP] ? process.env.IMAGE_BACKDROP : "black";
@@ -172,9 +187,10 @@ const VIEWS = {
     (who) => `being worn properly on a ${who} wrist: fastened closed and wrapped all the way around the wrist at true life size, not held or draped over the fingers. The hand is relaxed, with a black sleeve, tight close-up on the wrist`,
   ],
   watch: [
-    "from a three-quarter angle, showing the side of the case and the crown",
-    "in an extreme macro close-up of the dial and bezel",
-    "lying on its side, showing the case profile and the bracelet or strap",
+    // photo 2 follows the owner's reference photograph (2026-12-04): the watch lying on the ground, turned toward a low camera
+    "lying on the ground on the side of its case, the bracelet or strap trailing away behind it and softly out of focus, the watch turned about thirty degrees from the camera with the dial facing the camera and tilted slightly upward, the crown toward the upper left; the camera is low, almost at the level of the ground, with a shallow depth of field so the dial is razor sharp and the far links blur; the watch fills most of the frame width",
+    "in an extreme macro close-up of the dial, filling the frame: the hour markers, hands, printed text, logo and the inner edge of the bezel, every detail of the dial sharp",
+    "standing upright, from a three-quarter angle, showing the side of the case, the crown and the bracelet or strap",
     (who) => `being worn properly on a ${who} wrist: strapped closed around the wrist with the dial facing up, at true life size, not held in the hand. The cuff of a black suit sleeve is just behind it, tight close-up on the wrist`,
   ],
 };
@@ -231,7 +247,9 @@ let RUN_NOTE = ""; // --note "..." adds a one-off correction to every prompt of 
 /* What the piece is, in words, built from the owners' design brief (js/catalog.js). */
 function describe(p) {
   // Watches (2026-12-03): the record's own brief, rendered without any house name, logo or lettering
-  if (p.type === "watch") return `${p.render}, the watch standing upright or laid at a slight angle with the dial facing the camera, the bracelet or strap closed in a loop beneath it${RUN_NOTE ? ". " + RUN_NOTE : ""}`;
+  // The owners resell the houses' own watches (2026-12-04): the photo shows the exact reference as the house makes it,
+  // with its dial text, emblem and bezel markings, nothing redesigned, simplified or added
+  if (p.type === "watch") return `the ${p.brand} ${p.model} reference ${p.ref}, exactly as ${p.brand} makes it, with its own dial printing, logo and emblem, hands, markers, bezel, crown and bracelet or strap, nothing redesigned, simplified or added: ${p.brief}; the watch standing upright or laid at a slight angle with the dial facing the camera, the bracelet or strap closed in a loop beneath it${RUN_NOTE ? ". " + RUN_NOTE : ""}`;
   const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace", pendant: "pendant necklace" }[p.type] || p.type;
   const detail = (p.brief || p.setting || "").replace(/\.$/, "");
   const parts = [`a ${kind} in polished 14K yellow gold (warm gold, not brassy bright yellow)`, detail];
@@ -250,9 +268,17 @@ function describe(p) {
   return extra ? `${text}. ${extra}` : text;
 }
 
+/* The backdrop text for a watch (2026-12-04): the jewelry style asks for warm gold, so a steel or two-tone watch must keep its
+   cool silver metal; and the house's own dial text and logo belong on the watch, so only other text is forbidden. */
+function watchStyle(p, n) {
+  const metal = /gold/i.test(p.material) && !/steel/i.test(p.material) ? "the gold warm rather than bright yellow" : /steel/i.test(p.material) && /gold/i.test(p.material) ? "the steel parts cool silver-white stainless steel and only the gold parts warm gold" : "the case and bracelet cool silver-white stainless steel with brushed and polished surfaces, no gold tone anywhere on the metal";
+  return STYLE(n).replace(/jewelry house/g, "watch and jewelry house").replace(/delicate diamond reflections/g, "crisp reflections on the polished case and crystal").replace(/the gold warm rather than bright yellow/, metal)
+    .replace(/No text, no lettering, no logos, no watermark/, "The watch keeps its own dial text, logo and markings exactly; no other text, no watermark");
+}
+
 /* Prompt for photo 1 (text only). */
 function fullPrompt(p) {
-  if (p.type === "watch") return `Luxury wristwatch product photograph of ${describe(p)}. ${STYLE(1).replace(/jewelry house/g, "watch and jewelry house").replace(/delicate diamond reflections/g, "crisp reflections on the polished case and crystal")}`;
+  if (p.type === "watch") return `Luxury wristwatch product photograph of ${describe(p)}. ${watchStyle(p, 1)}`;
   return `Luxury fine jewelry product photograph of ${describe(p)}. ${STYLE(1)}`;
 }
 
@@ -316,6 +342,11 @@ function viewPrompt(p, view) {
   const who = (p.type === "chain" && p.cls === "gold") || p.tags.some((t) => ["signet", "cuban", "franco", "mens"].includes(t)) ? "man's" : "woman's";
   const worn = typeof v === "function";
   const what = worn ? v(who) : v;
+  if (p.type === "watch") return (
+    `The attached image is a product photograph of the ${p.brand} ${p.model} reference ${p.ref}. Create a new photograph of this exact same watch — ` +
+    "the identical case, bezel, dial with its exact printed text, logo, markers and hands, crown, and bracelet or strap, the identical metal and metal colour — " +
+    `now shown ${what}. Do not redesign, simplify or embellish the watch; it is the real ${p.brand}, not a replica. ${worn ? WORN_STYLE(view + 1) : watchStyle(p, view + 1)}`
+  );
   return (
     "The attached image is a product photograph of one piece of jewelry. Create a new photograph of this exact same piece — " +
     "the identical design, the identical metal and metal color, and the identical stones in the same number, shapes, sizes and arrangement — " +
@@ -340,7 +371,8 @@ const LEAD_PHOTO = 3;
    drop photo 2, the straight flat lay on velvet. */
 const HIDDEN_PHOTOS = { bracelet: new Set([2]) };
 const visible = (p, files) => { const h = HIDDEN_PHOTOS[p.type]; return h ? files.filter((f) => !h.has(parseInt(f, 10))) : files; };
-const leadFirst = (files) => {
+const leadFirst = (files, p) => {
+  if (p && p.type === "watch") return files; // watches (2026-12-04): photo 1 is the velvet shot, 2 the angled olive view, 3 the dial close-up
   const i = files.findIndex((f) => f.startsWith(`${LEAD_PHOTO}.`));
   return i > 0 ? [files[i], ...files.slice(0, i), ...files.slice(i + 1)] : files;
 };
@@ -350,11 +382,11 @@ function sync() {
   const manifest = {};
   let withImages = 0, photos = 0;
   for (const p of catalog) {
-    const files = leadFirst(visible(p, existingImages(p.id)));
+    const files = leadFirst(visible(p, existingImages(p.id)), p);
     if (files.length) {
       const set = { Yellow: files.map((f) => `assets/products/${p.id}/${f}`) };
       for (const c of Object.keys(COLORS)) {
-        const cf = leadFirst(visible(p, existingImages(p.id, c)));
+        const cf = leadFirst(visible(p, existingImages(p.id, c)), p);
         if (cf.length) set[c[0].toUpperCase() + c.slice(1)] = cf.map((f) => `assets/products/${p.id}/${c}/${f}`);
         photos += cf.length;
       }
@@ -629,7 +661,8 @@ async function generate(args) {
   const views = Math.max(1, Math.min(Number(args.views || (photos ? Math.max(...photos) : 1)), MAX_VIEWS));
   // Pieces marked ownPhotos in the catalog have real supplied photos. They are skipped unless named
   // with --only together with --photo, and even then only photos that do not exist yet are made.
-  const catalog = loadCatalog().filter((p) => (!only || only.has(p.id)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
+  const cats = args.cat ? new Set(String(args.cat).split(",")) : null; // --cat watches: just that department (2026-12-04)
+  const catalog = loadCatalog().filter((p) => (!only || only.has(p.id)) && (!cats || cats.has(p.cat)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
 
   // Photo 1 jobs first (from the source photos, or text), then the extra views (each made from that piece's
   // photo 1), then the white and rose versions of every yellow photo.

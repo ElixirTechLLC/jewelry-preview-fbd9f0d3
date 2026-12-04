@@ -13337,7 +13337,7 @@ window.CATALOG = [
     "desc": "The Rolex Submariner Date (reference 126610LN) is a men's wristwatch with a 41 mm case in oystersteel, a black dial and a black cerachrom, unidirectional bezel. Automatic, calibre 3235, 70-hour reserve. Oyster bracelet, Oysterlock clasp with Glidelock extension. Water resistant to 300 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers, a date window at 3 o'clock under a small magnifying lens, brushed three-link steel bracelet with polished centre links closed",
     "prompt": null,
-    "render": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers, a date window at 3 o'clock under a small magnifying lens, brushed three-link steel bracelet with polished centre links closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers, a date window at 3 o'clock under a small magnifying lens, brushed three-link steel bracelet with polished centre links closed"
   },
   {
     "id": "rolex-submariner-124060",
@@ -13381,7 +13381,7 @@ window.CATALOG = [
     "desc": "The Rolex Submariner (reference 124060) is a men's wristwatch with a 41 mm case in oystersteel, a black dial and a black cerachrom, unidirectional bezel. Automatic, calibre 3230, 70-hour reserve. Oyster bracelet, Oysterlock clasp with Glidelock extension. Water resistant to 300 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers and no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers and no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel dive wristwatch, 41 mm case, black unidirectional rotating ceramic bezel with a 60-minute scale, glossy black dial with large luminous round, baton and triangle hour markers and no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-gmt-master-ii-126710blro",
@@ -13427,7 +13427,7 @@ window.CATALOG = [
     "desc": "The Rolex GMT-Master II (reference 126710BLRO) is a men's wristwatch with a 40 mm case in oystersteel, a black dial and a blue and red cerachrom, bidirectional 24-hour bezel. Automatic, calibre 3285, 70-hour reserve. Jubilee bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half deep blue and half red with white numerals, black dial with luminous round markers, a red-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half deep blue and half red with white numerals, black dial with luminous round markers, a red-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half deep blue and half red with white numerals, black dial with luminous round markers, a red-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed"
   },
   {
     "id": "rolex-gmt-master-ii-126710grnr",
@@ -13473,7 +13473,7 @@ window.CATALOG = [
     "desc": "The Rolex GMT-Master II (reference 126710GRNR) is a men's wristwatch with a 40 mm case in oystersteel, a black dial and a grey and black cerachrom, bidirectional 24-hour bezel. Automatic, calibre 3285, 70-hour reserve. Jubilee bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half grey and half black with white numerals, black dial with luminous round markers, a green-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half grey and half black with white numerals, black dial with luminous round markers, a green-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel travel wristwatch, 40 mm case, bidirectional 24-hour ceramic bezel split half grey and half black with white numerals, black dial with luminous round markers, a green-tipped 24-hour hand and a date window at 3 o'clock under a small lens, five-link steel bracelet closed"
   },
   {
     "id": "rolex-cosmograph-daytona-126500ln",
@@ -13518,7 +13518,7 @@ window.CATALOG = [
     "desc": "The Rolex Cosmograph Daytona (reference 126500LN) is a men's wristwatch with a 40 mm case in oystersteel, a white dial and a black cerachrom, tachymetric bezel. Automatic chronograph, calibre 4131, 72-hour reserve. Oyster bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel chronograph wristwatch, 40 mm case, fixed black ceramic bezel engraved with a tachymeter scale, crisp white dial with three black sub-dials at 3, 6 and 9 o'clock and luminous round markers, two chronograph pushers beside the crown, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel chronograph wristwatch, 40 mm case, fixed black ceramic bezel engraved with a tachymeter scale, crisp white dial with three black sub-dials at 3, 6 and 9 o'clock and luminous round markers, two chronograph pushers beside the crown, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel chronograph wristwatch, 40 mm case, fixed black ceramic bezel engraved with a tachymeter scale, crisp white dial with three black sub-dials at 3, 6 and 9 o'clock and luminous round markers, two chronograph pushers beside the crown, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-datejust-41-126334",
@@ -13564,7 +13564,7 @@ window.CATALOG = [
     "desc": "The Rolex Datejust 41 (reference 126334) is a men's wristwatch with a 41 mm case in oystersteel and 18k white gold, a blue dial and a fluted white gold bezel. Automatic, calibre 3235, 70-hour reserve. Jubilee bracelet, Oysterclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel dress wristwatch, 41 mm case, fluted white-metal bezel, sunray bright blue dial with applied baton hour markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel dress wristwatch, 41 mm case, fluted white-metal bezel, sunray bright blue dial with applied baton hour markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel dress wristwatch, 41 mm case, fluted white-metal bezel, sunray bright blue dial with applied baton hour markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed"
   },
   {
     "id": "rolex-day-date-40-228238",
@@ -13610,7 +13610,7 @@ window.CATALOG = [
     "desc": "The Rolex Day-Date 40 (reference 228238) is a men's wristwatch with a 40 mm case in 18k yellow gold, a champagne dial and a fluted yellow gold bezel. Automatic, calibre 3255, 70-hour reserve. President bracelet, concealed Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's 18K yellow gold dress wristwatch, 40 mm case, fluted gold bezel, champagne sunray dial with applied baton markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link gold bracelet closed",
     "prompt": null,
-    "render": "a men's 18K yellow gold dress wristwatch, 40 mm case, fluted gold bezel, champagne sunray dial with applied baton markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link gold bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's 18K yellow gold dress wristwatch, 40 mm case, fluted gold bezel, champagne sunray dial with applied baton markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link gold bracelet closed"
   },
   {
     "id": "rolex-oyster-perpetual-41-124300",
@@ -13655,7 +13655,7 @@ window.CATALOG = [
     "desc": "The Rolex Oyster Perpetual 41 (reference 124300) is a men's wristwatch with a 41 mm case in oystersteel, a green dial and a smooth polished bezel. Automatic, calibre 3230, 70-hour reserve. Oyster bracelet, Oysterclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel wristwatch, 41 mm case, smooth polished bezel, bright lacquered green dial with luminous applied baton hour markers and no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel wristwatch, 41 mm case, smooth polished bezel, bright lacquered green dial with luminous applied baton hour markers and no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel wristwatch, 41 mm case, smooth polished bezel, bright lacquered green dial with luminous applied baton hour markers and no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-explorer-40-224270",
@@ -13700,7 +13700,7 @@ window.CATALOG = [
     "desc": "The Rolex Explorer 40 (reference 224270) is a men's wristwatch with a 40 mm case in oystersteel, a black dial and a smooth polished bezel. Automatic, calibre 3230, 70-hour reserve. Oyster bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel wristwatch, 40 mm case, smooth polished bezel, matte black dial with luminous Arabic numerals at 3, 6 and 9 o'clock and luminous baton markers, no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel wristwatch, 40 mm case, smooth polished bezel, matte black dial with luminous Arabic numerals at 3, 6 and 9 o'clock and luminous baton markers, no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel wristwatch, 40 mm case, smooth polished bezel, matte black dial with luminous Arabic numerals at 3, 6 and 9 o'clock and luminous baton markers, no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-yacht-master-40-126622",
@@ -13746,7 +13746,7 @@ window.CATALOG = [
     "desc": "The Rolex Yacht-Master 40 (reference 126622) is a men's wristwatch with a 40 mm case in oystersteel and platinum, a slate dial and a bidirectional platinum, raised numerals bezel. Automatic, calibre 3235, 70-hour reserve. Oyster bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel sports wristwatch, 40 mm case, bidirectional matte platinum-coloured bezel with raised polished numerals, dark slate grey dial with luminous round markers and a date window at 3 o'clock under a small lens, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel sports wristwatch, 40 mm case, bidirectional matte platinum-coloured bezel with raised polished numerals, dark slate grey dial with luminous round markers and a date window at 3 o'clock under a small lens, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel sports wristwatch, 40 mm case, bidirectional matte platinum-coloured bezel with raised polished numerals, dark slate grey dial with luminous round markers and a date window at 3 o'clock under a small lens, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-sea-dweller-126600",
@@ -13791,7 +13791,7 @@ window.CATALOG = [
     "desc": "The Rolex Sea-Dweller (reference 126600) is a men's wristwatch with a 43 mm case in oystersteel, a black dial and a black cerachrom, unidirectional bezel. Automatic, calibre 3235, 70-hour reserve. Oyster bracelet, Oysterlock clasp with Glidelock extension. Water resistant to 1220 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's large stainless steel dive wristwatch, 43 mm case, black unidirectional ceramic bezel with a 60-minute scale, black dial with large luminous markers, a date window at 3 o'clock under a small lens and a helium escape valve on the case side, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's large stainless steel dive wristwatch, 43 mm case, black unidirectional ceramic bezel with a 60-minute scale, black dial with large luminous markers, a date window at 3 o'clock under a small lens and a helium escape valve on the case side, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's large stainless steel dive wristwatch, 43 mm case, black unidirectional ceramic bezel with a 60-minute scale, black dial with large luminous markers, a date window at 3 o'clock under a small lens and a helium escape valve on the case side, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-air-king-126900",
@@ -13836,7 +13836,7 @@ window.CATALOG = [
     "desc": "The Rolex Air-King (reference 126900) is a men's wristwatch with a 40 mm case in oystersteel, a black dial and a smooth polished bezel. Automatic, calibre 3230, 70-hour reserve. Oyster bracelet, Oysterlock clasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel pilot's wristwatch, 40 mm case, smooth polished bezel, black dial with large luminous Arabic numerals at 3, 6 and 9 o'clock and a minute scale of small numerals around the dial, no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a men's stainless steel pilot's wristwatch, 40 mm case, smooth polished bezel, black dial with large luminous Arabic numerals at 3, 6 and 9 o'clock and a minute scale of small numerals around the dial, no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel pilot's wristwatch, 40 mm case, smooth polished bezel, black dial with large luminous Arabic numerals at 3, 6 and 9 o'clock and a minute scale of small numerals around the dial, no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-lady-datejust-279174",
@@ -13882,7 +13882,7 @@ window.CATALOG = [
     "desc": "The Rolex Lady-Datejust (reference 279174) is a women's wristwatch with a 28 mm case in oystersteel and 18k white gold, a silver dial and a fluted white gold bezel. Automatic, calibre 2236, 55-hour reserve. Jubilee bracelet, Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small stainless steel dress wristwatch, 28 mm case, fluted white-metal bezel, silver sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed",
     "prompt": null,
-    "render": "a women's small stainless steel dress wristwatch, 28 mm case, fluted white-metal bezel, silver sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small stainless steel dress wristwatch, 28 mm case, fluted white-metal bezel, silver sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link polished and brushed steel bracelet closed"
   },
   {
     "id": "rolex-lady-datejust-279383rbr",
@@ -13928,7 +13928,7 @@ window.CATALOG = [
     "desc": "The Rolex Lady-Datejust (reference 279383RBR) is a women's wristwatch with a 28 mm case in oystersteel and 18k yellow gold, a champagne dial and a yellow gold set with 44 diamonds bezel. Automatic, calibre 2236, 55-hour reserve. Jubilee bracelet, Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small two-tone steel and yellow gold dress wristwatch, 28 mm case, bezel set with a single row of small round brilliant diamonds, champagne sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and gold bracelet closed",
     "prompt": null,
-    "render": "a women's small two-tone steel and yellow gold dress wristwatch, 28 mm case, bezel set with a single row of small round brilliant diamonds, champagne sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and gold bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small two-tone steel and yellow gold dress wristwatch, 28 mm case, bezel set with a single row of small round brilliant diamonds, champagne sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and gold bracelet closed"
   },
   {
     "id": "rolex-datejust-31-278274",
@@ -13975,7 +13975,7 @@ window.CATALOG = [
     "desc": "The Rolex Datejust 31 (reference 278274) is a women's wristwatch with a 31 mm case in oystersteel and 18k white gold, a mint green dial and a fluted white gold bezel. Automatic, calibre 2236, 55-hour reserve. Jubilee bracelet, Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel dress wristwatch, 31 mm case, fluted white-metal bezel, pale mint green sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel bracelet closed",
     "prompt": null,
-    "render": "a women's stainless steel dress wristwatch, 31 mm case, fluted white-metal bezel, pale mint green sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel dress wristwatch, 31 mm case, fluted white-metal bezel, pale mint green sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel bracelet closed"
   },
   {
     "id": "rolex-datejust-31-278384rbr",
@@ -14022,7 +14022,7 @@ window.CATALOG = [
     "desc": "The Rolex Datejust 31 (reference 278384RBR) is a women's wristwatch with a 31 mm case in oystersteel and 18k everose gold, a aubergine dial and a everose gold set with 46 diamonds bezel. Automatic, calibre 2236, 55-hour reserve. Jubilee bracelet, Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel and rose gold dress wristwatch, 31 mm case, rose gold bezel set with a single row of small round brilliant diamonds, deep aubergine purple sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and rose gold bracelet closed",
     "prompt": null,
-    "render": "a women's stainless steel and rose gold dress wristwatch, 31 mm case, rose gold bezel set with a single row of small round brilliant diamonds, deep aubergine purple sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and rose gold bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel and rose gold dress wristwatch, 31 mm case, rose gold bezel set with a single row of small round brilliant diamonds, deep aubergine purple sunray dial with applied baton markers and a date window at 3 o'clock under a small lens, five-link steel and rose gold bracelet closed"
   },
   {
     "id": "rolex-oyster-perpetual-31-277200",
@@ -14067,7 +14067,7 @@ window.CATALOG = [
     "desc": "The Rolex Oyster Perpetual 31 (reference 277200) is a women's wristwatch with a 31 mm case in oystersteel, a candy pink dial and a smooth polished bezel. Automatic, calibre 2232, 55-hour reserve. Oyster bracelet, Oysterclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel wristwatch, 31 mm case, smooth polished bezel, bright lacquered candy pink dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a women's stainless steel wristwatch, 31 mm case, smooth polished bezel, bright lacquered candy pink dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel wristwatch, 31 mm case, smooth polished bezel, bright lacquered candy pink dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-oyster-perpetual-36-126000",
@@ -14111,7 +14111,7 @@ window.CATALOG = [
     "desc": "The Rolex Oyster Perpetual 36 (reference 126000) is a women's wristwatch with a 36 mm case in oystersteel, a silver dial and a smooth polished bezel. Automatic, calibre 3230, 70-hour reserve. Oyster bracelet, Oysterclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a stainless steel wristwatch, 36 mm case, smooth polished bezel, silver sunray dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed",
     "prompt": null,
-    "render": "a stainless steel wristwatch, 36 mm case, smooth polished bezel, silver sunray dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a stainless steel wristwatch, 36 mm case, smooth polished bezel, silver sunray dial with luminous applied baton markers and no date, brushed three-link steel bracelet closed"
   },
   {
     "id": "rolex-day-date-36-128235",
@@ -14158,7 +14158,7 @@ window.CATALOG = [
     "desc": "The Rolex Day-Date 36 (reference 128235) is a women's wristwatch with a 36 mm case in 18k everose gold, a chocolate, diamond-set dial and a fluted everose gold bezel. Automatic, calibre 3255, 70-hour reserve. President bracelet, concealed Crownclasp. Water resistant to 100 m. Rolex watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "an 18K rose gold dress wristwatch, 36 mm case, fluted rose gold bezel, rich chocolate brown sunray dial with ten small diamond hour markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link rose gold bracelet closed",
     "prompt": null,
-    "render": "an 18K rose gold dress wristwatch, 36 mm case, fluted rose gold bezel, rich chocolate brown sunray dial with ten small diamond hour markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link rose gold bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "an 18K rose gold dress wristwatch, 36 mm case, fluted rose gold bezel, rich chocolate brown sunray dial with ten small diamond hour markers, a curved day-of-the-week window at 12 o'clock and a date window at 3 o'clock under a small lens, semi-circular three-piece link rose gold bracelet closed"
   },
   {
     "id": "patek-philippe-nautilus-5811-1g-001",
@@ -14206,7 +14206,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Nautilus (reference 5811/1G-001) is a men's wristwatch with a 41 mm case in 18k white gold, a blue, horizontally embossed dial and a rounded octagonal, integrated bezel. Automatic, calibre 26-330 S C, 35–45-hour reserve. Integrated white gold bracelet, fold-over clasp. Water resistant to 120 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's white-metal luxury sports wristwatch, 41 mm case with a rounded octagonal bezel and distinctive hinge-like ears on the case sides, sunburst blue dial with fine horizontal embossed ridges, applied white-metal baton markers and a date window at 3 o'clock, slim integrated brushed white-metal link bracelet closed",
     "prompt": null,
-    "render": "a men's white-metal luxury sports wristwatch, 41 mm case with a rounded octagonal bezel and distinctive hinge-like ears on the case sides, sunburst blue dial with fine horizontal embossed ridges, applied white-metal baton markers and a date window at 3 o'clock, slim integrated brushed white-metal link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's white-metal luxury sports wristwatch, 41 mm case with a rounded octagonal bezel and distinctive hinge-like ears on the case sides, sunburst blue dial with fine horizontal embossed ridges, applied white-metal baton markers and a date window at 3 o'clock, slim integrated brushed white-metal link bracelet closed"
   },
   {
     "id": "patek-philippe-aquanaut-5167a-001",
@@ -14252,7 +14252,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Aquanaut (reference 5167A-001) is a men's wristwatch with a 40 mm case in stainless steel, a black, embossed dial and a rounded octagonal bezel. Automatic, calibre 26-330 S C, 35–45-hour reserve. Black composite strap, fold-over clasp. Water resistant to 120 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's stainless steel sports wristwatch, 40 mm case with a gently rounded octagonal bezel, black dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, black textured rubber strap with a matching embossed pattern laid in a loose loop",
     "prompt": null,
-    "render": "a men's stainless steel sports wristwatch, 40 mm case with a gently rounded octagonal bezel, black dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, black textured rubber strap with a matching embossed pattern laid in a loose loop; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's stainless steel sports wristwatch, 40 mm case with a gently rounded octagonal bezel, black dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, black textured rubber strap with a matching embossed pattern laid in a loose loop"
   },
   {
     "id": "patek-philippe-aquanaut-5168g-010",
@@ -14299,7 +14299,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Aquanaut (reference 5168G-010) is a men's wristwatch with a 42 mm case in 18k white gold, a khaki green, embossed dial and a rounded octagonal bezel. Automatic, calibre 324 S C, 35–45-hour reserve. Khaki green composite strap, fold-over clasp. Water resistant to 120 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's white-metal sports wristwatch, 42 mm case with a gently rounded octagonal bezel, khaki green dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, khaki green textured rubber strap laid in a loose loop",
     "prompt": null,
-    "render": "a men's white-metal sports wristwatch, 42 mm case with a gently rounded octagonal bezel, khaki green dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, khaki green textured rubber strap laid in a loose loop; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's white-metal sports wristwatch, 42 mm case with a gently rounded octagonal bezel, khaki green dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, khaki green textured rubber strap laid in a loose loop"
   },
   {
     "id": "patek-philippe-calatrava-6119g-001",
@@ -14346,7 +14346,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Calatrava (reference 6119G-001) is a men's wristwatch with a 39 mm case in 18k white gold, a silvery grainy dial and a clous de paris hobnail bezel. Manual winding, calibre 30-255 PS, 65-hour reserve. Black alligator strap, white gold prong buckle. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's slim white-metal dress wristwatch, 39 mm round case, bezel finely engraved with a hobnail guilloché pattern, grained silver dial with applied faceted baton markers, a small seconds sub-dial at 6 o'clock and no date, black alligator leather strap laid flat",
     "prompt": null,
-    "render": "a men's slim white-metal dress wristwatch, 39 mm round case, bezel finely engraved with a hobnail guilloché pattern, grained silver dial with applied faceted baton markers, a small seconds sub-dial at 6 o'clock and no date, black alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's slim white-metal dress wristwatch, 39 mm round case, bezel finely engraved with a hobnail guilloché pattern, grained silver dial with applied faceted baton markers, a small seconds sub-dial at 6 o'clock and no date, black alligator leather strap laid flat"
   },
   {
     "id": "patek-philippe-calatrava-5227g-010",
@@ -14393,7 +14393,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Calatrava (reference 5227G-010) is a men's wristwatch with a 39 mm case in 18k white gold, a blue, sunburst dial and a smooth, officer-style hinged dust cover bezel. Automatic, calibre 26-330 S C, 35–45-hour reserve. Navy alligator strap, white gold fold-over clasp. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's white-metal dress wristwatch, 39 mm round case with a smooth bezel, deep sunburst blue dial with applied baton markers, a date window at 3 o'clock and a thin seconds hand, navy blue alligator leather strap laid flat",
     "prompt": null,
-    "render": "a men's white-metal dress wristwatch, 39 mm round case with a smooth bezel, deep sunburst blue dial with applied baton markers, a date window at 3 o'clock and a thin seconds hand, navy blue alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's white-metal dress wristwatch, 39 mm round case with a smooth bezel, deep sunburst blue dial with applied baton markers, a date window at 3 o'clock and a thin seconds hand, navy blue alligator leather strap laid flat"
   },
   {
     "id": "patek-philippe-annual-calendar-5396g-014",
@@ -14441,7 +14441,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Annual Calendar (reference 5396G-014) is a men's wristwatch with a 38.5 mm case in 18k white gold, a blue, sunburst dial and a smooth bezel. Automatic, calibre 324 S QA LU 24H, 35–45-hour reserve. Navy alligator strap, white gold fold-over clasp. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's white-metal dress wristwatch, 38.5 mm round case with a smooth bezel, sunburst blue dial with applied baton markers, two small apertures for the day and month under 12 o'clock, a moon-phase display with a date sub-dial at 6 o'clock, navy blue alligator leather strap laid flat",
     "prompt": null,
-    "render": "a men's white-metal dress wristwatch, 38.5 mm round case with a smooth bezel, sunburst blue dial with applied baton markers, two small apertures for the day and month under 12 o'clock, a moon-phase display with a date sub-dial at 6 o'clock, navy blue alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's white-metal dress wristwatch, 38.5 mm round case with a smooth bezel, sunburst blue dial with applied baton markers, two small apertures for the day and month under 12 o'clock, a moon-phase display with a date sub-dial at 6 o'clock, navy blue alligator leather strap laid flat"
   },
   {
     "id": "patek-philippe-twenty-4-automatic-7300-1200a-001",
@@ -14488,7 +14488,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Twenty~4 Automatic (reference 7300/1200A-001) is a women's wristwatch with a 36 mm case in stainless steel, a blue, sunburst dial and a set with 160 diamonds bezel. Automatic, calibre 324 S C, 35–45-hour reserve. Integrated steel bracelet, fold-over clasp. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst blue dial with applied Arabic numerals and a date window at 6 o'clock, integrated polished and brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a women's stainless steel wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst blue dial with applied Arabic numerals and a date window at 6 o'clock, integrated polished and brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst blue dial with applied Arabic numerals and a date window at 6 o'clock, integrated polished and brushed steel link bracelet closed"
   },
   {
     "id": "patek-philippe-twenty-4-4910-1200a-010",
@@ -14535,7 +14535,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Twenty~4 (reference 4910/1200A-010) is a women's wristwatch with a 25.1 mm case in stainless steel, a blue, sunburst dial and a set with 36 diamonds bezel. Quartz, calibre E 15. Integrated steel bracelet, fold-over clasp. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small rectangular stainless steel wristwatch, 25 mm wide case with gently curved sides, two vertical rows of small round brilliant diamonds set along the long sides of the bezel, sunburst blue dial with applied Roman numerals, integrated polished and brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a women's small rectangular stainless steel wristwatch, 25 mm wide case with gently curved sides, two vertical rows of small round brilliant diamonds set along the long sides of the bezel, sunburst blue dial with applied Roman numerals, integrated polished and brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small rectangular stainless steel wristwatch, 25 mm wide case with gently curved sides, two vertical rows of small round brilliant diamonds set along the long sides of the bezel, sunburst blue dial with applied Roman numerals, integrated polished and brushed steel link bracelet closed"
   },
   {
     "id": "patek-philippe-aquanaut-luce-5267-200a-001",
@@ -14583,7 +14583,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Aquanaut Luce (reference 5267/200A-001) is a women's wristwatch with a 38.8 mm case in stainless steel, a white, embossed dial and a set with 46 diamonds bezel. Quartz, calibre E 23-250 S C. White composite strap, fold-over clasp. Water resistant to 120 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel sports wristwatch, 38.8 mm case with a gently rounded octagonal bezel set with a single row of small round brilliant diamonds, pure white dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, white textured rubber strap laid in a loose loop",
     "prompt": null,
-    "render": "a women's stainless steel sports wristwatch, 38.8 mm case with a gently rounded octagonal bezel set with a single row of small round brilliant diamonds, pure white dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, white textured rubber strap laid in a loose loop; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel sports wristwatch, 38.8 mm case with a gently rounded octagonal bezel set with a single row of small round brilliant diamonds, pure white dial with an embossed checkerboard pattern, applied luminous Arabic numerals and a date window at 3 o'clock, white textured rubber strap laid in a loose loop"
   },
   {
     "id": "patek-philippe-calatrava-7200r-001",
@@ -14629,7 +14629,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Calatrava (reference 7200R-001) is a women's wristwatch with a 34.6 mm case in 18k rose gold, a cream, grained dial and a smooth, officer-style hinged dust cover bezel. Automatic, calibre 240, 48-hour reserve. Brown alligator strap, rose gold prong buckle. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's slim 18K rose gold dress wristwatch, 34.6 mm round case with a smooth bezel, cream grained dial with applied rose gold Arabic numerals and dauphine hands, no date, warm brown alligator leather strap laid flat",
     "prompt": null,
-    "render": "a women's slim 18K rose gold dress wristwatch, 34.6 mm round case with a smooth bezel, cream grained dial with applied rose gold Arabic numerals and dauphine hands, no date, warm brown alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's slim 18K rose gold dress wristwatch, 34.6 mm round case with a smooth bezel, cream grained dial with applied rose gold Arabic numerals and dauphine hands, no date, warm brown alligator leather strap laid flat"
   },
   {
     "id": "patek-philippe-nautilus-7118-1a-010",
@@ -14676,7 +14676,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Nautilus (reference 7118/1A-010) is a women's wristwatch with a 35.2 mm case in stainless steel, a blue opaline, wave pattern dial and a rounded octagonal, integrated bezel. Automatic, calibre 324 S C, 35–45-hour reserve. Integrated steel bracelet, fold-over clasp. Water resistant to 60 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's stainless steel luxury sports wristwatch, 35 mm case with a rounded octagonal bezel and hinge-like ears on the case sides, blue dial with a fine embossed wave pattern, applied baton markers and a date window at 3 o'clock, slim integrated brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a women's stainless steel luxury sports wristwatch, 35 mm case with a rounded octagonal bezel and hinge-like ears on the case sides, blue dial with a fine embossed wave pattern, applied baton markers and a date window at 3 o'clock, slim integrated brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's stainless steel luxury sports wristwatch, 35 mm case with a rounded octagonal bezel and hinge-like ears on the case sides, blue dial with a fine embossed wave pattern, applied baton markers and a date window at 3 o'clock, slim integrated brushed steel link bracelet closed"
   },
   {
     "id": "patek-philippe-twenty-4-automatic-7300-1200r-001",
@@ -14724,7 +14724,7 @@ window.CATALOG = [
     "desc": "The Patek Philippe Twenty~4 Automatic (reference 7300/1200R-001) is a women's wristwatch with a 36 mm case in 18k rose gold, a brown, sunburst dial and a set with 160 diamonds bezel. Automatic, calibre 324 S C, 35–45-hour reserve. Integrated rose gold bracelet, fold-over clasp. Water resistant to 30 m. Patek Philippe watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's 18K rose gold wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst chocolate brown dial with applied rose gold Arabic numerals and a date window at 6 o'clock, integrated polished rose gold link bracelet closed",
     "prompt": null,
-    "render": "a women's 18K rose gold wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst chocolate brown dial with applied rose gold Arabic numerals and a date window at 6 o'clock, integrated polished rose gold link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's 18K rose gold wristwatch, 36 mm round case, bezel set with two rows of small round brilliant diamonds, sunburst chocolate brown dial with applied rose gold Arabic numerals and a date window at 6 o'clock, integrated polished rose gold link bracelet closed"
   },
   {
     "id": "cartier-santos-de-cartier-large-wssa0018",
@@ -14770,7 +14770,7 @@ window.CATALOG = [
     "desc": "The Santos de Cartier, Large (reference WSSA0018) is a men's wristwatch with a 39.8 mm case in stainless steel, a silvered opaline dial and a steel with exposed screws bezel. Automatic, calibre 1847 MC. Steel bracelet with QuickSwitch, plus a grey alligator strap. Water resistant to 100 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's square stainless steel wristwatch, 39.8 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, brushed steel bracelet with polished screw-head links closed",
     "prompt": null,
-    "render": "a men's square stainless steel wristwatch, 39.8 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, brushed steel bracelet with polished screw-head links closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's square stainless steel wristwatch, 39.8 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, brushed steel bracelet with polished screw-head links closed"
   },
   {
     "id": "cartier-santos-de-cartier-large-w2sa0009",
@@ -14817,7 +14817,7 @@ window.CATALOG = [
     "desc": "The Santos de Cartier, Large (reference W2SA0009) is a men's wristwatch with a 39.8 mm case in stainless steel and 18k yellow gold, a silvered opaline dial and a yellow gold with exposed screws bezel. Automatic, calibre 1847 MC. Two-tone steel and yellow gold bracelet with QuickSwitch. Water resistant to 100 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's square two-tone wristwatch, 39.8 mm, a brushed steel case with a polished yellow gold square bezel held by eight small exposed screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, steel bracelet with yellow gold screw-head links closed",
     "prompt": null,
-    "render": "a men's square two-tone wristwatch, 39.8 mm, a brushed steel case with a polished yellow gold square bezel held by eight small exposed screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, steel bracelet with yellow gold screw-head links closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's square two-tone wristwatch, 39.8 mm, a brushed steel case with a polished yellow gold square bezel held by eight small exposed screws, silvered opaline dial with black Roman numerals, blued sword-shaped hands and a date window at 6 o'clock, steel bracelet with yellow gold screw-head links closed"
   },
   {
     "id": "cartier-tank-must-large-wsta0041",
@@ -14864,7 +14864,7 @@ window.CATALOG = [
     "desc": "The Cartier Tank Must, Large (reference WSTA0041) is a men's wristwatch with a 33.7 mm case in stainless steel, a silvered dial and a steel, brancards bezel. Quartz. Black calfskin strap, steel deployant buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's rectangular stainless steel dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon set in the crown, black smooth calfskin strap laid flat",
     "prompt": null,
-    "render": "a men's rectangular stainless steel dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon set in the crown, black smooth calfskin strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's rectangular stainless steel dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon set in the crown, black smooth calfskin strap laid flat"
   },
   {
     "id": "cartier-tank-louis-cartier-large-wgta0011",
@@ -14911,7 +14911,7 @@ window.CATALOG = [
     "desc": "The Tank Louis Cartier, Large (reference WGTA0011) is a men's wristwatch with a 33.7 mm case in 18k yellow gold, a silvered, grained dial and a yellow gold, brancards bezel. Manual winding, calibre 1917 MC. Dark brown alligator strap, yellow gold buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's rectangular 18K yellow gold dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two softly rounded vertical gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, dark brown alligator leather strap laid flat",
     "prompt": null,
-    "render": "a men's rectangular 18K yellow gold dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two softly rounded vertical gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, dark brown alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's rectangular 18K yellow gold dress wristwatch, 33.7 mm by 25.5 mm, the case formed by two softly rounded vertical gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, dark brown alligator leather strap laid flat"
   },
   {
     "id": "cartier-ballon-bleu-de-cartier-wsbb0040",
@@ -14958,7 +14958,7 @@ window.CATALOG = [
     "desc": "The Ballon Bleu de Cartier (reference WSBB0040) is a men's wristwatch with a 42 mm case in stainless steel, a silvered flinqué dial and a steel, fluted crown with blue cabochon bezel. Automatic, calibre 1847 MC. Steel bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's round stainless steel wristwatch, 42 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals, blued sword hands and a date window at 3 o'clock, polished and brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a men's round stainless steel wristwatch, 42 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals, blued sword hands and a date window at 3 o'clock, polished and brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's round stainless steel wristwatch, 42 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals, blued sword hands and a date window at 3 o'clock, polished and brushed steel link bracelet closed"
   },
   {
     "id": "cartier-santos-dumont-large-wssa0022",
@@ -15005,7 +15005,7 @@ window.CATALOG = [
     "desc": "The Cartier Santos-Dumont, Large (reference WSSA0022) is a men's wristwatch with a 43.5 mm case in stainless steel, a silvered dial and a steel with exposed screws bezel. High-efficiency quartz. Navy alligator strap, steel buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's slim square stainless steel dress wristwatch, 43.5 mm by 31.4 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue cabochon in the crown, navy blue alligator leather strap laid flat",
     "prompt": null,
-    "render": "a men's slim square stainless steel dress wristwatch, 43.5 mm by 31.4 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue cabochon in the crown, navy blue alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's slim square stainless steel dress wristwatch, 43.5 mm by 31.4 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue cabochon in the crown, navy blue alligator leather strap laid flat"
   },
   {
     "id": "cartier-pasha-de-cartier-wspa0009",
@@ -15052,7 +15052,7 @@ window.CATALOG = [
     "desc": "The Pasha de Cartier (reference WSPA0009) is a men's wristwatch with a 41 mm case in stainless steel, a silvered dial and a steel, chained screw-down crown cap with blue spinel bezel. Automatic, calibre 1847 MC. Steel bracelet with QuickSwitch, plus a navy alligator strap. Water resistant to 100 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's round stainless steel wristwatch, 41 mm, a smooth polished bezel, a square railway minute track inside the round dial, silvered dial with black Arabic numerals at 12, 3, 6 and 9, blued sword hands and a date window at 4.30, a screw-down crown cap on a short chain set with a blue stone, brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a men's round stainless steel wristwatch, 41 mm, a smooth polished bezel, a square railway minute track inside the round dial, silvered dial with black Arabic numerals at 12, 3, 6 and 9, blued sword hands and a date window at 4.30, a screw-down crown cap on a short chain set with a blue stone, brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's round stainless steel wristwatch, 41 mm, a smooth polished bezel, a square railway minute track inside the round dial, silvered dial with black Arabic numerals at 12, 3, 6 and 9, blued sword hands and a date window at 4.30, a screw-down crown cap on a short chain set with a blue stone, brushed steel link bracelet closed"
   },
   {
     "id": "cartier-tank-americaine-large-wsta0074",
@@ -15098,7 +15098,7 @@ window.CATALOG = [
     "desc": "The Cartier Tank Américaine, Large (reference WSTA0074) is a men's wristwatch with a 44.4 mm case in stainless steel, a silvered, grained dial and a steel, curved brancards bezel. Automatic, calibre 1847 MC. Steel bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a men's long curved rectangular stainless steel wristwatch, 44.4 mm by 24.4 mm, the case formed by two gently curved vertical polished steel bars framing a tall dial, silvered grained dial with black Roman numerals, a railway minute track, blued sword hands and a date window at 6 o'clock, polished and brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a men's long curved rectangular stainless steel wristwatch, 44.4 mm by 24.4 mm, the case formed by two gently curved vertical polished steel bars framing a tall dial, silvered grained dial with black Roman numerals, a railway minute track, blued sword hands and a date window at 6 o'clock, polished and brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a men's long curved rectangular stainless steel wristwatch, 44.4 mm by 24.4 mm, the case formed by two gently curved vertical polished steel bars framing a tall dial, silvered grained dial with black Roman numerals, a railway minute track, blued sword hands and a date window at 6 o'clock, polished and brushed steel link bracelet closed"
   },
   {
     "id": "cartier-panthere-de-cartier-small-wgpn0008",
@@ -15145,7 +15145,7 @@ window.CATALOG = [
     "desc": "The Panthère de Cartier, Small (reference WGPN0008) is a women's wristwatch with a 22 mm case in 18k yellow gold, a silvered dial and a yellow gold with exposed screws bezel. Quartz. Yellow gold brick-link bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small square 18K yellow gold wristwatch, 22 mm, a square bezel held by eight small exposed screws, silvered dial with black Roman numerals and blued sword hands, a blue sapphire cabochon in the crown, a supple polished yellow gold brick-link bracelet closed",
     "prompt": null,
-    "render": "a women's small square 18K yellow gold wristwatch, 22 mm, a square bezel held by eight small exposed screws, silvered dial with black Roman numerals and blued sword hands, a blue sapphire cabochon in the crown, a supple polished yellow gold brick-link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small square 18K yellow gold wristwatch, 22 mm, a square bezel held by eight small exposed screws, silvered dial with black Roman numerals and blued sword hands, a blue sapphire cabochon in the crown, a supple polished yellow gold brick-link bracelet closed"
   },
   {
     "id": "cartier-panthere-de-cartier-medium-wspn0007",
@@ -15192,7 +15192,7 @@ window.CATALOG = [
     "desc": "The Panthère de Cartier, Medium (reference WSPN0007) is a women's wristwatch with a 27 mm case in stainless steel, a silvered dial and a steel with exposed screws bezel. Quartz. Steel brick-link bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's square stainless steel wristwatch, 27 mm, a square bezel held by eight small exposed polished screws, silvered dial with black Roman numerals and blued sword hands, a blue cabochon in the crown, a supple polished steel brick-link bracelet closed",
     "prompt": null,
-    "render": "a women's square stainless steel wristwatch, 27 mm, a square bezel held by eight small exposed polished screws, silvered dial with black Roman numerals and blued sword hands, a blue cabochon in the crown, a supple polished steel brick-link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's square stainless steel wristwatch, 27 mm, a square bezel held by eight small exposed polished screws, silvered dial with black Roman numerals and blued sword hands, a blue cabochon in the crown, a supple polished steel brick-link bracelet closed"
   },
   {
     "id": "cartier-ballon-bleu-de-cartier-w2bb0023",
@@ -15239,7 +15239,7 @@ window.CATALOG = [
     "desc": "The Ballon Bleu de Cartier (reference W2BB0023) is a women's wristwatch with a 33 mm case in stainless steel and 18k rose gold, a silvered flinqué dial and a rose gold, fluted crown with blue cabochon bezel. Automatic, calibre 1847 MC. Two-tone steel and rose gold bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's round two-tone wristwatch, 33 mm, a smooth pebble-shaped polished steel case with a rose gold bezel and a rose gold fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, steel bracelet with rose gold centre links closed",
     "prompt": null,
-    "render": "a women's round two-tone wristwatch, 33 mm, a smooth pebble-shaped polished steel case with a rose gold bezel and a rose gold fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, steel bracelet with rose gold centre links closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's round two-tone wristwatch, 33 mm, a smooth pebble-shaped polished steel case with a rose gold bezel and a rose gold fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, steel bracelet with rose gold centre links closed"
   },
   {
     "id": "cartier-ballon-bleu-de-cartier-wsbb0067",
@@ -15286,7 +15286,7 @@ window.CATALOG = [
     "desc": "The Ballon Bleu de Cartier (reference WSBB0067) is a women's wristwatch with a 28 mm case in stainless steel, a silvered flinqué dial and a steel, fluted crown with blue cabochon bezel. Quartz. Steel bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small round stainless steel wristwatch, 28 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, polished and brushed steel link bracelet closed",
     "prompt": null,
-    "render": "a women's small round stainless steel wristwatch, 28 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, polished and brushed steel link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small round stainless steel wristwatch, 28 mm, a smooth pebble-shaped polished case with a fluted crown set with a blue cabochon guarded by an arc of the case, silvered dial with a fine sunray guilloché, black Roman numerals and blued sword hands, polished and brushed steel link bracelet closed"
   },
   {
     "id": "cartier-tank-francaise-small-wsta0065",
@@ -15333,7 +15333,7 @@ window.CATALOG = [
     "desc": "The Cartier Tank Française, Small (reference WSTA0065) is a women's wristwatch with a 25.7 mm case in stainless steel, a silvered, sunray dial and a steel, brancards bezel. Quartz. Steel link bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small rectangular stainless steel wristwatch, 25.7 mm by 21.2 mm, a polished case with two vertical bars framing the dial, silvered sunray dial with black Roman numerals, a railway minute track and blued sword hands, a blue cabochon in the crown, an integrated brushed steel link bracelet with polished edges closed",
     "prompt": null,
-    "render": "a women's small rectangular stainless steel wristwatch, 25.7 mm by 21.2 mm, a polished case with two vertical bars framing the dial, silvered sunray dial with black Roman numerals, a railway minute track and blued sword hands, a blue cabochon in the crown, an integrated brushed steel link bracelet with polished edges closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small rectangular stainless steel wristwatch, 25.7 mm by 21.2 mm, a polished case with two vertical bars framing the dial, silvered sunray dial with black Roman numerals, a railway minute track and blued sword hands, a blue cabochon in the crown, an integrated brushed steel link bracelet with polished edges closed"
   },
   {
     "id": "cartier-tank-must-small-wsta0052",
@@ -15380,7 +15380,7 @@ window.CATALOG = [
     "desc": "The Cartier Tank Must, Small (reference WSTA0052) is a women's wristwatch with a 29.5 mm case in stainless steel, a silvered dial and a steel, brancards bezel. Quartz. Black calfskin strap, steel buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small rectangular stainless steel dress wristwatch, 29.5 mm by 22 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon in the crown, black smooth calfskin strap laid flat",
     "prompt": null,
-    "render": "a women's small rectangular stainless steel dress wristwatch, 29.5 mm by 22 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon in the crown, black smooth calfskin strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small rectangular stainless steel dress wristwatch, 29.5 mm by 22 mm, the case formed by two vertical polished steel bars framing the dial, silvered dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a blue synthetic cabochon in the crown, black smooth calfskin strap laid flat"
   },
   {
     "id": "cartier-baignoire-small-wgba0007",
@@ -15427,7 +15427,7 @@ window.CATALOG = [
     "desc": "The Cartier Baignoire, Small (reference WGBA0007) is a women's wristwatch with a 31.6 mm case in 18k yellow gold, a silvered, grained dial and a yellow gold, oval bezel. Quartz. Black calfskin strap, yellow gold buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small oval 18K yellow gold dress wristwatch, 31.6 mm by 24.3 mm, a smoothly domed polished gold oval case, silvered grained dial with elongated black Roman numerals that follow the oval, blued sword hands, a sapphire cabochon in the crown, black smooth calfskin strap laid flat",
     "prompt": null,
-    "render": "a women's small oval 18K yellow gold dress wristwatch, 31.6 mm by 24.3 mm, a smoothly domed polished gold oval case, silvered grained dial with elongated black Roman numerals that follow the oval, blued sword hands, a sapphire cabochon in the crown, black smooth calfskin strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small oval 18K yellow gold dress wristwatch, 31.6 mm by 24.3 mm, a smoothly domed polished gold oval case, silvered grained dial with elongated black Roman numerals that follow the oval, blued sword hands, a sapphire cabochon in the crown, black smooth calfskin strap laid flat"
   },
   {
     "id": "cartier-santos-de-cartier-small-wssa0082",
@@ -15473,7 +15473,7 @@ window.CATALOG = [
     "desc": "The Santos de Cartier, Small (reference WSSA0082) is a women's wristwatch with a 35.1 mm case in stainless steel, a silvered opaline dial and a steel with exposed screws bezel. Quartz. Steel bracelet with QuickSwitch, plus a grey alligator strap. Water resistant to 100 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's square stainless steel wristwatch, 35.1 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals and blued sword-shaped hands, brushed steel bracelet with polished screw-head links closed",
     "prompt": null,
-    "render": "a women's square stainless steel wristwatch, 35.1 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals and blued sword-shaped hands, brushed steel bracelet with polished screw-head links closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's square stainless steel wristwatch, 35.1 mm, a square bezel with rounded corners held by eight small exposed polished screws, silvered opaline dial with black Roman numerals and blued sword-shaped hands, brushed steel bracelet with polished screw-head links closed"
   },
   {
     "id": "cartier-tank-louis-cartier-small-wgta0010",
@@ -15521,7 +15521,7 @@ window.CATALOG = [
     "desc": "The Tank Louis Cartier, Small (reference WGTA0010) is a women's wristwatch with a 29.5 mm case in 18k rose gold, a silvered, grained dial and a rose gold, brancards bezel. Quartz. Burgundy alligator strap, rose gold buckle. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's small rectangular 18K rose gold dress wristwatch, 29.5 mm by 22 mm, the case formed by two softly rounded vertical rose gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, burgundy alligator leather strap laid flat",
     "prompt": null,
-    "render": "a women's small rectangular 18K rose gold dress wristwatch, 29.5 mm by 22 mm, the case formed by two softly rounded vertical rose gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, burgundy alligator leather strap laid flat; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's small rectangular 18K rose gold dress wristwatch, 29.5 mm by 22 mm, the case formed by two softly rounded vertical rose gold bars framing the dial, silvered grained dial with black Roman numerals, a railway minute track and blued sword-shaped hands, a sapphire cabochon in the crown, burgundy alligator leather strap laid flat"
   },
   {
     "id": "cartier-panthere-de-cartier-mini-wjpn0019",
@@ -15569,6 +15569,6 @@ window.CATALOG = [
     "desc": "The Panthère de Cartier, Mini (reference WJPN0019) is a women's wristwatch with a 20 mm case in 18k yellow gold, a silvered dial and a yellow gold set with diamonds bezel. Quartz. Yellow gold brick-link bracelet, folding clasp. Water resistant to 30 m. Cartier watches are offered as unworn or pre-owned pieces, complete with box and papers wherever stated, each checked by our watchmaker before it is listed. Call or write to confirm the exact piece, its condition and its accessories before you buy.",
     "brief": "a women's mini square 18K yellow gold wristwatch, 20 mm, a square bezel set with a row of small round brilliant diamonds, silvered dial with black Roman numerals and blued sword hands, a diamond-set crown, a supple polished yellow gold brick-link bracelet closed",
     "prompt": null,
-    "render": "a women's mini square 18K yellow gold wristwatch, 20 mm, a square bezel set with a row of small round brilliant diamonds, silvered dial with black Roman numerals and blued sword hands, a diamond-set crown, a supple polished yellow gold brick-link bracelet closed; the dial and case carry no brand name, logo, crown emblem or lettering of any kind"
+    "render": "a women's mini square 18K yellow gold wristwatch, 20 mm, a square bezel set with a row of small round brilliant diamonds, silvered dial with black Roman numerals and blued sword hands, a diamond-set crown, a supple polished yellow gold brick-link bracelet closed"
   }
 ];
