@@ -410,6 +410,7 @@ html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 13px
 /* Shop pages (2026-12-03): a slightly smaller title with no intro line; Filter on the left, the count in the middle, Sort on the right */
 .shop-page .page-head h1, .page-head h1#shopTitle { font-size: clamp(26px, 2.5vw, 36px); }
 .toolbar .tools--left { justify-content: flex-start; }
+.toolbar .tools .count { align-self: center; margin-right: 6px; } /* the design count sits beside Sort (2026-12-03) */
 .toolbar .applied { grid-column: 1 / -1; }
 .toolbar .applied:empty { display: none; }
 html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
