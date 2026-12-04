@@ -135,6 +135,43 @@ const SLOTS = {
       "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a classic four-prong round solitaire ring in " + GOLD + "a large round brilliant, the ring standing upright " +
       "on the ground facing the camera, softly reflected beneath it. One ring only, no other jewelry." + QUALITY_NOTE,
   },
+  /* Necklace tile variations (user, 2026-12-03): the pendant should not look as if it stands up by itself */
+  "tile-necklace-held": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a diamond pendant necklace in " + GOLD + "a pear-shaped diamond inside a halo of small round brilliants on a " +
+      "fine cable chain, held up as if by someone just out of frame: the two sides of the chain rise taut from the pendant's bail up and out of the " +
+      "top corners of the picture in a V, and the pendant hangs freely in the air a little above the ground, its reflection on the surface " +
+      "below it. No hands visible, no rings, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-necklace-flat": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a diamond pendant necklace in " + GOLD + "a pear-shaped diamond inside a halo of small round brilliants on a " +
+      "fine cable chain, lying completely flat on the ground, seen from a moderately high angle: the pendant face up in the centre and the chain " +
+      "laid around it in a soft open loop, every part of the necklace inside the frame. No rings, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-necklace-angle": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a diamond pendant necklace in " + GOLD + "a pear-shaped diamond inside a halo of small round brilliants on a " +
+      "fine cable chain, resting on the ground with the pendant leaning back at a slight angle against a fold of its own pooled chain, so it is " +
+      "tilted rather than standing straight up, softly reflected beneath it; the whole necklace inside the frame, nothing hanging from above. " +
+      "No rings, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-tennis-olive-closed": {
+    // the first olive take had the clasp open and the ends apart
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "an emerald-cut diamond tennis bracelet in " + GOLD + "one single row of equal rectangular step-cut " +
+      "emerald-cut diamonds (white diamonds, not green stones) in four-prong settings on hinged links, the bracelet fastened CLOSED with its box " +
+      "clasp done up, lying on the ground as one continuous oval loop seen from a low angle, softly reflected beneath it. Every stone is a " +
+      "rectangle with cut corners and long parallel step facets, none round. No rings anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
   "tile-tennis-olive": {
     size: "1536x1024",
     ref: "tile-bands",

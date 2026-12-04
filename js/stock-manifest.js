@@ -5,11 +5,11 @@
    remove an entry to show the labelled placeholder again. */
 window.STOCK = {
   "hz-hero": "assets/stock/hero-model-wide.webp",
-  "hz-col-engagement": "assets/stock/tile-solitaire.webp",
+  "hz-col-engagement": "assets/stock/tile-solitaire-olive.webp", // 2026-12-03: all four collection tiles on the olive ground (tile-solitaire.webp was the stone-ledge version)
   "hz-col-wedding": "assets/stock/tile-bands.webp",
   "hz-col-rings": "assets/stock/pave-macro.webp", // no longer on the home page (the tile became Tennis bracelets, 2026-12-03)
   "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp", // no longer on the home page (the tile became Necklaces, 2026-12-03)
-  "hz-col-tennis": "assets/stock/tile-tennis-emerald.webp", // 2026-12-03: emerald-cut tennis on the solitaire tile's stone ledge (scripts/generate-stock.mjs)
+  "hz-col-tennis": "assets/stock/tile-tennis-olive.webp", // 2026-12-03: emerald-cut tennis on the olive ground (tile-tennis-emerald.webp is the stone-ledge version)
   "hz-col-necklaces": "assets/stock/tile-necklace-olive.webp", // 2026-12-03: pear halo pendant on the wedding-band tile's olive ground
   "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
