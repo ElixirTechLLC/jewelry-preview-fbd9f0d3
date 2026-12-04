@@ -13,6 +13,7 @@ window.STOCK = {
   "hz-col-necklaces": "assets/stock/tile-necklace-held.webp", // 2026-12-03: pear halo pendant held up by its chain over the olive ground (chosen over standing, flat and angled takes)
   "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
+  // hz-d-*: the "Discover Wolf's" row, removed from the home page on 2026-12-03 (kept for undoing)
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
   "hz-d-chains": "assets/stock/tile-chain-dark.webp",
   "hz-d-bracelets": "assets/stock/tile-tennis-dark.webp",
