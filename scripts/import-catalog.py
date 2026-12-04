@@ -9380,49 +9380,6 @@ ADDED = [
     "render": "set with about 2.50 ct of round-cut colourless white diamonds, all the same size"
   },
   {
-    "id": "delilah-illusion-tennis-bracelet",
-    "sku": "BR-073",
-    "name": "Delilah Illusion Tennis Bracelet",
-    "cat": "bracelets",
-    "type": "bracelet",
-    "cls": "accent",
-    "tags": [
-      "accent",
-      "diamond",
-      "round",
-      "tennis",
-      "illusion",
-      "dainty"
-    ],
-    "shape": "Round",
-    "goldG": 9.0,
-    "widthMm": 3.5,
-    "accentCtw": 1.5,
-    "labor": 372.5,
-    "ringSize": False,
-    "sizes": {
-      "label": "Length",
-      "options": {
-        "7 in": 0.933333,
-        "7.5 in": 1.0,
-        "8 in": 1.066667
-      }
-    },
-    "diamonds": [
-      "Lab Select",
-      "Natural Select"
-    ],
-    "carats": None,
-    "setting": "small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect",
-    "clasp": "Box clasp with safety catch",
-    "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Delilah Illusion Tennis Bracelet: small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect, with approximately 1.50 total carats of diamonds.",
-    "desc": "The Delilah Illusion Tennis Bracelet features small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect. A reference design with approximately 1.50 total carats of round diamonds draws a continuous line of light around the wrist. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Standard lengths: 7, 7.5 or 8 inches.",
-    "brief": "small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
-    "prompt": "Product studio render brief: Delilah Illusion Tennis Bracelet; small rounds sunk into star-cut polished illusion plates so each stone appears twice its size, a vintage mirror-bright effect; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
-    "render": "set with about 1.50 ct of round-cut colourless white diamonds, all the same size"
-  },
-  {
     "id": "diana-halo-tennis-bracelet",
     "sku": "BR-074",
     "name": "Diana Halo Tennis Bracelet",
