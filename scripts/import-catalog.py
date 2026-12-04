@@ -47,7 +47,8 @@ for v in variants:
 CAT = {"Bracelets": ("bracelets", "bracelet"), "Chains": ("chains", "chain"), "Rings": ("rings", "ring"), "Wedding Bands": ("wedding", "band"), "Engagement Rings": ("engagement", "ring")}
 STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "pave", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "dome", "eternity", "channel", "milgrain", "hammered", "knife-edge", "brushed", "beveled", "braided", "groove", "chevron", "baguette", "scallop", "comfort", "cuban", "curb", "paperclip", "figaro", "mariner", "rope", "herringbone", "box", "wheat", "bead", "cuff", "tennis", "station", "bangle", "cable", "trace", "franco", "byzantine", "singapore", "snake", "omega", "ribbon", "wave", "step", "compass", "arc", "scatter", "bar", "ribbed"]
 # Owners' review of 2026-11-22: designs dropped from the catalog, and renamed ones (old title -> new title)
-REMOVED = {"BR-007", "BR-008", "BR-009", "BR-012", "BR-013", "BR-014", "BR-015", "BR-020", "CH-008", "CH-009", "CH-010", "CH-011", "CH-012", "CH-015", "CH-016"}
+REMOVED = {"BR-007", "BR-008", "BR-009", "BR-012", "BR-013", "BR-014", "BR-015", "BR-020", "CH-008", "CH-009", "CH-010", "CH-011", "CH-012", "CH-015", "CH-016",
+           "ER-017"}  # ER-017 Solene East-West Marquise Ring: removed at the user's request, 2026-12-03
 RENAMES = {"BR-005": ("Atlas Cuban Bracelet", "Miami Cuban Bracelet", "miami-cuban-bracelet")}
 # Owners, 2026-11-28: diamond selections no longer offered (dropped from every piece; the pricing check skips their rows)
 REMOVED_DIAMONDS = {"Lab Premium"}

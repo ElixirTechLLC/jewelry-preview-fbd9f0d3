@@ -2932,47 +2932,6 @@ window.CATALOG = [
     "prompt": "Product studio render brief: Juliet Round Twist Ring; round center held over softly twisting shoulders dotted with small diamonds; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show round diamond and accurate setting. Not an existing item photo."
   },
   {
-    "id": "solene-east-west-marquise-ring",
-    "sku": "ER-017",
-    "name": "Solene East-West Marquise Ring",
-    "cat": "engagement",
-    "type": "ring",
-    "cls": "center",
-    "tags": [
-      "center",
-      "diamond",
-      "marquise",
-      "east-west"
-    ],
-    "shape": "Marquise",
-    "goldG": 5.4,
-    "widthMm": 2.6,
-    "accentCtw": 0.0,
-    "labor": 395.0,
-    "ringSize": true,
-    "sizes": null,
-    "diamonds": [
-      "Lab Select",
-      "Natural Value",
-      "Natural Select",
-      "Natural Premium"
-    ],
-    "carats": [
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
-    "setting": "marquise center set horizontally in a polished modern partial bezel",
-    "clasp": null,
-    "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Solene East-West Marquise Ring: marquise center set horizontally in a polished modern partial bezel. Choose your gold purity and a 1–5 ct marquise-cut center diamond.",
-    "desc": "The Solene East-West Marquise Ring brings marquise center set horizontally in a polished modern partial bezel to a distinctive fine-jewelry silhouette. The marquise-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
-    "brief": "marquise center set horizontally in a polished modern partial bezel",
-    "prompt": "Product studio render brief: Solene East-West Marquise Ring; marquise center set horizontally in a polished modern partial bezel; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo."
-  },
-  {
     "id": "iris-oval-bezel-shoulder-ring",
     "sku": "ER-018",
     "name": "Iris Oval Bezel Shoulder Ring",
