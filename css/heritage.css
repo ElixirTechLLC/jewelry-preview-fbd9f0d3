@@ -240,6 +240,7 @@ html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, h
 .hz-tiles a { display: block; text-align: center; }
 .hz-tiles .stock { --ar: 4 / 3; border: 1px solid var(--line-gold); }
 .hz-tiles--4 .stock { --ar: 5 / 3.1; }
+[data-stock="hz-col-necklaces"] img { object-position: 50% 62%; } /* the pendant sits low in its portrait photo */
 .hz-tiles b { display: block; margin-top: 16px; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; }
 .hz-tiles b::after { content: ""; display: block; width: 44px; height: 1px; background: var(--gold); margin: 10px auto 0; }
 .hz-tiles--4 b::after { content: none; }

@@ -7,8 +7,10 @@ window.STOCK = {
   "hz-hero": "assets/stock/hero-model-wide.webp",
   "hz-col-engagement": "assets/stock/tile-solitaire.webp",
   "hz-col-wedding": "assets/stock/tile-bands.webp",
-  "hz-col-rings": "assets/stock/pave-macro.webp",
-  "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp",
+  "hz-col-rings": "assets/stock/pave-macro.webp", // no longer on the home page (the tile became Tennis bracelets, 2026-12-03)
+  "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp", // no longer on the home page (the tile became Necklaces, 2026-12-03)
+  "hz-col-tennis": "assets/stock/tile-tennis-velvet-wide.webp",
+  "hz-col-necklaces": "assets/products-sm/eudora-pear-swinging-halo-pendant/1.webp", // one of our own pendant photos, framed by css
   "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
