@@ -188,7 +188,10 @@ const VIEWS = {
   ],
   watch: [
     // photo 2 follows the owner's reference photograph (2026-12-04): the watch lying on the ground, turned toward a low camera
-    "lying on the ground on the side of its case, the bracelet or strap trailing away behind it and softly out of focus, the watch turned about thirty degrees from the camera with the dial facing the camera and tilted slightly upward, the crown toward the upper left; the camera is low, almost at the level of the ground, with a shallow depth of field so the dial is razor sharp and the far links blur; the watch fills most of the frame width",
+    // Chosen wording (2026-12-04, after three takes): the first turned the case a quarter turn but left the dial upright; the
+    // sideways take with the dial turned too (the owner's reference pose) misspelled the small dial print, which the owner
+    // would not accept; so the watch stands on its 6 o'clock edge with the dial upright, which the model renders cleanly.
+    "resting on the ground on the lower edge of its case, the 6 o'clock side, and on the first links of the bracelet or strap, so the dial stands upright exactly as when the watch is worn: 12 o'clock at the top of the case, the crown on the right-hand side of the case at 3 o'clock, the dial text reading horizontally. The watch leans back slightly and is turned about thirty degrees from the camera; the rest of the bracelet or strap trails away behind it to the right, softly out of focus. The camera is low, almost at the level of the ground, with a shallow depth of field so the dial is razor sharp and the far links blur; the watch fills most of the frame width",
     "in an extreme macro close-up of the dial, filling the frame: the hour markers, hands, printed text, logo and the inner edge of the bezel, every detail of the dial sharp",
     "standing upright, from a three-quarter angle, showing the side of the case, the crown and the bracelet or strap",
     (who) => `being worn properly on a ${who} wrist: strapped closed around the wrist with the dial facing up, at true life size, not held in the hand. The cuff of a black suit sleeve is just behind it, tight close-up on the wrist`,
