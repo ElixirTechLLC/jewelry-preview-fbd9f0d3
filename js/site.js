@@ -338,7 +338,7 @@
     const header = document.createElement("div");
     header.innerHTML = `
       <div class="announce"><div class="wrap">
-        <span>Made in our workshop in Tappan, New York</span>
+        <span>Made in our workshop in New York</span>
       </div></div>
       <header class="site-header">
         <div class="wrap header-top">
