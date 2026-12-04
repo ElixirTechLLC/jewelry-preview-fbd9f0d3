@@ -4854,10 +4854,10 @@ window.CATALOG = [
   },
   {
     "id": "mirabel-emerald-eternity-band",
-    "sku": "WB-028",
-    "name": "Mirabel Emerald Eternity Band",
-    "cat": "wedding",
-    "type": "band",
+    "sku": "ER-071",
+    "name": "Mirabel Emerald Eternity Ring",
+    "cat": "engagement",
+    "type": "ring",
     "cls": "accent",
     "tags": [
       "accent",
@@ -4880,10 +4880,10 @@ window.CATALOG = [
     "setting": "emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Mirabel Emerald Eternity Band: emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle, accented with approximately 2.00 total carats of diamonds.",
-    "desc": "The Mirabel Emerald Eternity Band features emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle. A reference design with approximately 2.00 total carats of emerald diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "blurb": "Mirabel Emerald Eternity Ring: emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle, accented with approximately 2.00 total carats of diamonds.",
+    "desc": "The Mirabel Emerald Eternity Ring features emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle. A reference design with approximately 2.00 total carats of emerald diamond accents delivers considered sparkle without a central solitaire. Select lab-grown or natural diamond accents and 10K, 14K or 18K solid gold. Exact accent carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
     "brief": "emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle",
-    "prompt": "Product studio render brief: Mirabel Emerald Eternity Band; emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
+    "prompt": "Product studio render brief: Mirabel Emerald Eternity Ring; emerald cuts stand tall north-south around the whole band on corner-shared prongs above an open gallery, giving long flashes rather than sparkle; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show accent stones to scale. Not an existing item photo.",
     "render": "set with about 2.00 ct of emerald-cut colourless white diamonds, every stone a EMERALD cut, none round"
   },
   {
