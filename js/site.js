@@ -83,7 +83,7 @@
       title: "Engagement Rings",
       intro: "Settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
       chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]],
-      filter: (p) => p.cat === "engagement" || (p.cat === "rings" && p.cls === "center"), // the center-stone rings are shown here (2026-12-03)
+      filter: (p) => catOf(p) === "engagement", // the center-stone rings are shown here (2026-12-03)
     },
     wedding: {
       title: "Wedding Bands",
@@ -94,7 +94,7 @@
       title: "Rings",
       intro: "Diamond rings and sculpted gold for every day, each made to order in 10K, 14K or 18K.",
       chips: [["Diamond", "accent"], ["Plain Gold", "gold"], ["Signet", "signet"], ["Pavé", "pave"], ["Stacking", "stacking"], ["Bezel", "bezel"]],
-      filter: (p) => p.cat === "rings" && p.cls !== "center", // the center-stone rings moved to Engagement (2026-12-03)
+      filter: (p) => catOf(p) === "rings", // the center-stone rings moved to Engagement (2026-12-03), signets excepted
     },
     bracelets: {
       title: "Bracelets",
@@ -111,7 +111,7 @@
   const inCat = (p, cat) => (CATS[cat] && CATS[cat].filter ? CATS[cat].filter(p) : p.cat === cat);
   /* Where a piece is shown (2026-12-03): the owners' ten center-stone "rings" (RG-001..010) are sold with the engagement rings;
      their catalog category stays "rings" so they keep pricing exactly as the workbook does. */
-  const catOf = (p) => (p.cat === "rings" && p.cls === "center" ? "engagement" : p.cat);
+  const catOf = (p) => (p.cat === "rings" && p.cls === "center" && !p.tags.includes("signet") ? "engagement" : p.cat); // a signet is an everyday ring (the Flare Radiant Signet, 2026-12-03)
   const shopUrl = (cat, tag, extra) => `shop.html?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
 
   const NAV = [
