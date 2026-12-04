@@ -167,13 +167,31 @@ window.JW.pages.shop = function () {
     set("ct", caratActive() ? state.carat.join("-") : ""); set("price", priceActive() ? state.price.join("-") : "");
     history.replaceState(null, "", u);
   }
+  /* Results come 25 at a time (2026-12-03): the first page, then a Load more button that says how many are left */
+  const PAGE = 25;
+  let shown = PAGE, pageItems = [], pageLimits = null;
+  function paintMore() {
+    const left = pageItems.length - shown;
+    const more = $("#loadMore");
+    more.hidden = left <= 0;
+    more.innerHTML = left > 0 ? `<button type="button" class="btn" id="loadMoreBtn">Load more (${left} more design${left === 1 ? "" : "s"})</button>` : "";
+  }
+  $("#loadMore").addEventListener("click", (e) => {
+    if (!e.target.closest("#loadMoreBtn")) return;
+    const next = pageItems.slice(shown, shown + PAGE);
+    shown += next.length;
+    $("#results").insertAdjacentHTML("beforeend", next.map((p) => productCard(p, pageLimits)).join(""));
+    paintMore();
+  });
   function apply() {
     const items = current();
     const L = limits();
+    pageItems = items; pageLimits = L; shown = Math.min(PAGE, items.length);
     $("#resultCount").textContent = `${items.length} design${items.length === 1 ? "" : "s"}`;
     $("#results").innerHTML = items.length
-      ? items.map((p) => productCard(p, L)).join("")
+      ? items.slice(0, shown).map((p) => productCard(p, L)).join("")
       : `<div class="empty"><h3>No designs match those filters.</h3><p>Loosen a filter, or tell us what you are looking for and we will make it.</p><p style="margin-top:22px"><a class="btn" href="custom.html">Request a custom piece</a></p></div>`;
+    paintMore();
     paintApplied(items.length);
     fills();
     syncUrl();

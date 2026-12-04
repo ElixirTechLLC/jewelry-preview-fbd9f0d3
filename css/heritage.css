@@ -411,6 +411,11 @@ html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 13px
 .shop-page .page-head h1, .page-head h1#shopTitle { font-size: clamp(26px, 2.5vw, 36px); }
 .toolbar .tools--left { justify-content: flex-start; }
 .toolbar .tools .count { align-self: center; margin-right: 6px; } /* the design count sits beside Sort (2026-12-03) */
+.load-more { display: flex; justify-content: center; margin: 40px 0 8px; }
+.load-more .btn { min-width: 320px; padding: 18px 28px; }
+html[data-theme="heritage"] .load-more .btn { background: #20291d; color: #f0e4d0; border-color: #20291d; }
+html[data-theme="heritage"] .load-more .btn:hover { background: #2c3727; border-color: #2c3727; }
+@media (max-width: 640px) { .load-more .btn { width: 100%; min-width: 0; } }
 .toolbar .applied { grid-column: 1 / -1; }
 .toolbar .applied:empty { display: none; }
 html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
