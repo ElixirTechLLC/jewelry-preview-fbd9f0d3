@@ -180,9 +180,12 @@ window.JW.pages.shop = function () {
   }
 
   /* ----- Open / close ----- */
-  const isOpen = () => !panel.hidden;
-  function openPanel() { panel.hidden = false; toggle.setAttribute("aria-expanded", "true"); document.body.classList.toggle("fpanel-open", window.innerWidth <= 960); fills(); }
-  function closePanel() { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("fpanel-open"); }
+  const isOpen = () => panel.classList.contains("is-in");
+  // The panel is a drawer from the right (a full sheet on phones): shown, then slid in on the next frame so the transition runs; the page behind is scrimmed and does not scroll
+  const scrim = $("#scrim");
+  let closing = 0;
+  function openPanel() { clearTimeout(closing); panel.hidden = false; requestAnimationFrame(() => panel.classList.add("is-in")); toggle.setAttribute("aria-expanded", "true"); document.body.classList.add("fpanel-open"); if (scrim) scrim.classList.add("is-open"); fills(); }
+  function closePanel() { panel.classList.remove("is-in"); toggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("fpanel-open"); if (scrim) scrim.classList.remove("is-open"); closing = setTimeout(() => { panel.hidden = true; }, 320); }
   toggle.addEventListener("click", () => (isOpen() ? closePanel() : openPanel()));
   panel.addEventListener("click", (e) => {
     if (e.target.closest("#fClose") || e.target.closest("#fView")) { closePanel(); return; }
@@ -225,6 +228,6 @@ window.JW.pages.shop = function () {
   PR.onGold(() => { window.JW.resetPrices(); apply(); });
 
   apply();
-  if (activeCount() && window.innerWidth > 960) openPanel();
+  // (the drawer no longer opens by itself when the address carries filters; the chips under the toolbar show them)
 };
 if (!window.PREVIEW) window.JW.pages.shop();

@@ -358,6 +358,33 @@ html[data-theme="heritage"] .story-hero h1, html[data-theme="heritage"] .story-h
 html[data-theme="heritage"] .story-hero .eyebrow { color: #d2b273; }
 html[data-theme="heritage"] .story-hero .eyebrow::after { background: #d2b273; }
 html[data-theme="heritage"] .cta-band h2, html[data-theme="heritage"] .cta-band h2 em, html[data-theme="heritage"] .cta-band .muted { color: #f0e4d0; }
+/* Shop filters (2026-12-03): the same sheet on every screen, in the manner of beyondcarat.com. On phones it fills the screen
+   (css/styles.css); from tablets up it slides in from the right as a drawer, with the View button pinned at its foot. */
+.fpanel-head { justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; position: sticky; top: -14px; background: var(--bg); z-index: 2; }
+.ftitle { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 24px; margin: 0 auto 0 0; }
+.fsel { display: inline; font-family: "EB Garamond", serif; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 400; }
+.fcols { grid-template-columns: 1fr; gap: 24px; }
+.fgroup + .fgroup, .fcol > .fgroup + .fgroup, .fcols > * + * { border-top: 1px solid var(--line); padding-top: 20px; }
+.shapes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.shape { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 2px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; text-align: center; color: var(--text); }
+.shape svg { width: 34px; height: 34px; stroke-width: 1; }
+html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background: rgba(154, 117, 56, 0.1); }
+.fgroup--gold { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.fgroup--gold h4, .fgroup--gold .fnote { grid-column: 1 / -1; }
+.fgroup--gold .check { padding: 8px 0; gap: 14px; font-size: 15px; color: var(--text); position: relative; }
+.fgroup--gold .check input { position: absolute; opacity: 0; pointer-events: none; }
+.fgroup--gold .swatch { width: 28px; height: 28px; border: 1px solid rgba(0, 0, 0, 0.12); box-shadow: 0 0 0 2px var(--bg); transition: box-shadow 0.2s; }
+.fgroup--gold .check:has(input:checked) .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #20291d; }
+.fpanel-foot .btn { border-radius: 10px; min-height: 50px; }
+.fpanel .ftitle { display: block; }
+@media (min-width: 761px) {
+  .fpanel { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: min(460px, 94vw); margin: 0; padding: 14px 28px 0; border: 0; border-left: 1px solid var(--line-gold); z-index: 95; overflow-y: auto; transform: translateX(100%); transition: transform 0.3s var(--ease); box-shadow: -24px 0 48px rgba(0, 0, 0, 0.3); }
+  .fpanel.is-in { transform: none; }
+  .fpanel-foot { position: sticky; bottom: 0; margin: 26px -28px 0; padding: 14px 28px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); justify-content: stretch; }
+  .fpanel-foot .btn { width: 100%; min-width: 0; }
+  body.fpanel-open { overflow: hidden; }
+}
+
 @media (max-width: 760px) {
   .hz-hero .sub { font-size: 13px; letter-spacing: 0.2em; line-height: 1.7; max-width: none; }
 }
@@ -477,22 +504,6 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .shape-row .srow-ico { display: grid; place-items: center; height: 86px; border-radius: 18px; background: #e9dfcb; border: 1.5px solid transparent; margin-bottom: 8px; transition: border-color 0.2s; }
   .shape-row svg { width: 44px; height: 44px; fill: none; stroke: #20291d; stroke-width: 1; stroke-linejoin: round; }
   .shape-row button.on .srow-ico { border-color: #20291d; background: #f0e4d0; }
-  .fpanel-head { justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; position: sticky; top: -14px; background: var(--bg); z-index: 2; }
-  .ftitle { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 24px; margin: 0 auto 0 0; }
-  .fsel { display: inline; font-family: "EB Garamond", serif; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 400; }
-  .fcols { grid-template-columns: 1fr; gap: 24px; }
-  .fgroup + .fgroup, .fcol > .fgroup + .fgroup, .fcols > * + * { border-top: 1px solid var(--line); padding-top: 20px; }
-  .shapes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .shape { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 2px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; text-align: center; color: var(--text); }
-  .shape svg { width: 34px; height: 34px; stroke-width: 1; }
-  html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background: rgba(154, 117, 56, 0.1); }
-  .fgroup--gold { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-  .fgroup--gold h4, .fgroup--gold .fnote { grid-column: 1 / -1; }
-  .fgroup--gold .check { padding: 8px 0; gap: 14px; font-size: 15px; color: var(--text); position: relative; }
-  .fgroup--gold .check input { position: absolute; opacity: 0; pointer-events: none; }
-  .fgroup--gold .swatch { width: 28px; height: 28px; border: 1px solid rgba(0, 0, 0, 0.12); box-shadow: 0 0 0 2px var(--bg); transition: box-shadow 0.2s; }
-  .fgroup--gold .check:has(input:checked) .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #20291d; }
-  .fpanel-foot .btn { border-radius: 10px; min-height: 50px; }
 
   /* floating tap-to-call button */
   .call-fab { position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #20291d; color: #f0e4d0; border: 1px solid rgba(176, 138, 80, 0.7); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); z-index: 70; }
