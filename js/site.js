@@ -338,7 +338,6 @@
     const header = document.createElement("div");
     header.innerHTML = `
       <div class="announce"><div class="wrap">
-        <span><a href="financing.html">Financing available on every piece</a></span>
         <span>Made in our workshop in Tappan, New York</span>
         <span><a href="custom.html">Custom design</a></span>
       </div></div>
