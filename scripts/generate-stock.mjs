@@ -96,6 +96,24 @@ const SLOTS = {
     prompt: SAME + "a classic four-prong round solitaire ring in " + GOLD + "a large round brilliant, standing on a pale sandstone " +
       "ledge against a soft dark green background." + QUALITY_NOTE,
   },
+  /* Home page "Explore our collections", 2026-12-03: the Tennis bracelets and Necklaces tiles, shot to match tile-solitaire
+     (same sandstone ledge and soft green background, no velvet). ref = the photo whose setting they borrow. */
+  "tile-tennis-stone": {
+    size: "1536x1024",
+    ref: "tile-solitaire",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the pale sandstone ledge against a soft dark " +
+      "green background. Photograph a different piece there instead: a diamond tennis bracelet in " + GOLD + "one single row of equal round " +
+      "brilliants in four-prong settings on hinged links, lying along the top of the ledge in a gentle curve with part of it draped over the front " +
+      "edge and its box clasp visible. No ring anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-necklace-stone": {
+    size: "1536x1024",
+    ref: "tile-solitaire",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the pale sandstone ledge against a soft dark " +
+      "green background. Photograph a different piece there instead: a diamond pendant necklace in " + GOLD + "a pear-shaped diamond inside a " +
+      "halo of small round brilliants, hanging from a fine cable chain; the pendant rests upright on the ledge, face to the camera, with the chain " +
+      "trailing back across the stone in a loose loop. No ring anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
 
   /* Custom page */
   "custom-sketchbook": {
@@ -196,7 +214,7 @@ async function edit(key, model, prompt, size, ref, attemptSet = 0) {
 }
 
 if (flag("--dry-run")) {
-  for (const [name, s] of jobs) console.log(`${name}: ${s.size}, reference assets/stock/${name}.webp -> reference/stock-new/${name}.webp\n   ${s.prompt.slice(0, 160)}…`);
+  for (const [name, s] of jobs) console.log(`${name}: ${s.size}, reference assets/stock/${s.ref || name}.webp -> reference/stock-new/${name}.webp\n   ${s.prompt.slice(0, 160)}…`);
   console.log(`${jobs.length} photo(s). No key needed for this listing.`);
   process.exit(0);
 }
@@ -212,7 +230,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 let ok = 0, failed = 0;
 for (const [name, s] of jobs) {
-  const ref = path.join(STOCK, `${name}.webp`);
+  const ref = path.join(STOCK, `${s.ref || name}.webp`); // a slot may borrow another photo as its reference (new tiles)
   if (!fs.existsSync(ref)) { console.log(`  skip ${name}: no reference at ${ref}`); continue; }
   process.stdout.write(`  ${name} (${s.size}) … `);
   let done = false;
@@ -221,7 +239,7 @@ for (const [name, s] of jobs) {
       try {
         const buf = await edit(key, model, s.prompt, s.size, ref);
         fs.writeFileSync(path.join(OUT, `${name}.webp`), buf);
-        fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ model, size: s.size, quality: "high", prompt: s.prompt, reference: `assets/stock/${name}.webp`, createdAt: new Date().toISOString() }, null, 2));
+        fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ model, size: s.size, quality: "high", prompt: s.prompt, reference: `assets/stock/${s.ref || name}.webp`, createdAt: new Date().toISOString() }, null, 2));
         console.log(`ok (${model}, ${(buf.length / 1024).toFixed(0)} KB)`); ok++; done = true;
       } catch (err) {
         const retry = err.status === 429 && !/insufficient_quota|billing|quota/i.test(err.message) || err.status >= 500 || !err.status;
