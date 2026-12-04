@@ -117,12 +117,32 @@ const SLOTS = {
       "rectangle with cut corners and long parallel step facets, none round. No ring anywhere in the picture, no other jewelry." + QUALITY_NOTE,
   },
   "tile-necklace-olive": {
+    // 2026-12-03, second take: the first showed the chain both hanging in from above and pooled behind, which read as two chains
     size: "1536x1024",
     ref: "tile-bands",
     prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
-      "reflection and the softly blurred green background. Photograph a different piece there instead: a diamond pendant necklace in " + GOLD +
-      "a pear-shaped diamond inside a halo of small round brilliants on a fine cable chain; the pendant stands upright on the ground, face to " +
-      "the camera, reflected softly beneath it, with the chain pooling behind in a loose loop. No rings anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a diamond pendant necklace in " + GOLD +
+      "a pear-shaped diamond inside a halo of small round brilliants on a fine cable chain. The WHOLE necklace is inside the picture: the pendant " +
+      "stands upright on the ground, face to the camera, softly reflected beneath it, and its one single chain lies pooled on the ground behind " +
+      "and beside it in a loose loop, both ends of the chain meeting at the pendant's bail. Nothing hangs down from above; no part of the chain " +
+      "leaves the top of the frame. No rings anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
+  /* For comparison with the stone-ledge versions (user, 2026-12-03): the same two pieces on the wedding-band tile's olive ground */
+  "tile-solitaire-olive": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "a classic four-prong round solitaire ring in " + GOLD + "a large round brilliant, the ring standing upright " +
+      "on the ground facing the camera, softly reflected beneath it. One ring only, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-tennis-olive": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: " + "an emerald-cut diamond tennis bracelet in " + GOLD + "one single row of equal rectangular step-cut " +
+      "emerald-cut diamonds (white diamonds, not green stones) in four-prong settings on hinged links, lying on the ground in a gentle open curve " +
+      "with its box clasp visible, softly reflected beneath it. Every stone is a rectangle with cut corners and long parallel step facets, none " +
+      "round. No rings anywhere in the picture, no other jewelry." + QUALITY_NOTE,
   },
   "tile-necklace-stone": {
     size: "1536x1024",
