@@ -230,6 +230,8 @@ let RUN_NOTE = ""; // --note "..." adds a one-off correction to every prompt of 
 
 /* What the piece is, in words, built from the owners' design brief (js/catalog.js). */
 function describe(p) {
+  // Watches (2026-12-03): the record's own brief, rendered without any house name, logo or lettering
+  if (p.type === "watch") return `${p.render}, the watch standing upright or laid at a slight angle with the dial facing the camera, the bracelet or strap closed in a loop beneath it${RUN_NOTE ? ". " + RUN_NOTE : ""}`;
   const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace", pendant: "pendant necklace" }[p.type] || p.type;
   const detail = (p.brief || p.setting || "").replace(/\.$/, "");
   const parts = [`a ${kind} in polished 14K yellow gold (warm gold, not brassy bright yellow)`, detail];
@@ -250,6 +252,7 @@ function describe(p) {
 
 /* Prompt for photo 1 (text only). */
 function fullPrompt(p) {
+  if (p.type === "watch") return `Luxury wristwatch product photograph of ${describe(p)}. ${STYLE(1).replace(/jewelry house/g, "watch and jewelry house").replace(/delicate diamond reflections/g, "crisp reflections on the polished case and crystal")}`;
   return `Luxury fine jewelry product photograph of ${describe(p)}. ${STYLE(1)}`;
 }
 

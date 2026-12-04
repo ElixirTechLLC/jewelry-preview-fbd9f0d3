@@ -22,6 +22,8 @@ window.JW.pages.product = function () {
   }
 
   const cat = CATS[catOf(p)];
+  const isWatch = p.type === "watch"; // 2026-12-03: a watch has a fixed price and no gold, diamond or size choices
+  const WT = S.watches || {};
   const params = window.JW.route.params;
   document.title = `${p.name} | ${S.brand}`;
   $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
@@ -60,6 +62,7 @@ window.JW.pages.product = function () {
   const tile = (group, value, label, sub, on, extra = "") => `<button type="button" class="tile${on ? " on" : ""}" data-opt="${group}" data-value="${esc(String(value))}" aria-pressed="${on}"${extra}><b>${label}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
   function pickersHTML() {
     const groups = [];
+    if (isWatch) return "";
     groups.push(`<div class="opt" data-group="color"><h3>Gold color <span>${esc(color)} gold</span></h3><div class="swatches">${["Yellow", "White", "Rose"].map((c) => `<button type="button" class="swatch-btn swatch-btn--${c.toLowerCase()}${c === color ? " on" : ""}" data-opt="color" data-value="${c}" aria-label="${c} gold" aria-pressed="${c === color}"></button>`).join("")}</div></div>`);
     groups.push(`<div class="opt" data-group="karat"><h3>Gold purity <span>${esc(choice.karat)}</span></h3><div class="tiles tiles--3">${PR.KARATS.map((k) => tile("karat", k, k, k === "10K" ? "Most durable" : k === "14K" ? "Most popular" : "Richest color", k === choice.karat)).join("")}</div></div>`);
     if (p.carats) {
@@ -96,8 +99,8 @@ window.JW.pages.product = function () {
     </div>
 
     <div class="pdp-info">
-      <div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a></div>
-      <h1>${esc(p.name)}</h1>
+      <div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a>${isWatch ? `<span>/</span><a href="${shopUrl("watches", p.tags[1])}">${esc(p.brand)}</a>` : ""}</div>
+      <h1>${esc(p.name)}</h1>${isWatch ? `<div class="pdp-ref">Reference ${esc(p.ref)} · ${p.gender === "Men" ? "Men's" : "Women's"}</div>` : ""}
       <div class="pdp-sku" id="vsku"></div>
       <div class="pdp-price"><span id="price"></span></div>
       <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing.html">Details</a></div>
@@ -112,11 +115,13 @@ window.JW.pages.product = function () {
         <button class="btn btn--block" id="morePay">More payment options</button>
       </div>
 
-      <p class="pdp-links"><a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span><a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
+      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit.html#appointment">${isWatch ? "See it in the showroom" : "Book an appointment"}</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
 
       <ul class="pdp-assure">
-        <li>Made to order in our workshop. Final weight, dimensions and fit are confirmed before we start.</li>
-        <li>${p.diamonds.length ? "Diamond grades are targets; you receive the report for the stone actually set." : "Solid gold throughout; white gold is rhodium finished."}</li>
+        ${isWatch
+          ? (WT.assure || []).map((t) => `<li>${esc(t)}</li>`).join("")
+          : `<li>Made to order in our workshop. Final weight, dimensions and fit are confirmed before we start.</li>
+        <li>${p.diamonds.length ? "Diamond grades are targets; you receive the report for the stone actually set." : "Solid gold throughout; white gold is rhodium finished."}</li>`}
         <li>Questions? Call <a class="text-link" href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
       </ul>
 
@@ -126,7 +131,7 @@ window.JW.pages.product = function () {
           <div class="acc-body acc-body--specs">
             <p>${esc(p.desc)}</p>
             <table class="spec-table"><tbody id="specRows"></tbody></table>
-            <p class="fine" style="margin-top:14px">${esc(S.imageNote)}</p>
+            <p class="fine" style="margin-top:14px">${esc(isWatch ? WT.imageNote || "" : S.imageNote)}</p>
           </div>
         </details>
         <details class="acc">
@@ -137,14 +142,23 @@ window.JW.pages.product = function () {
             <p class="fine" style="margin-top:12px">*${esc(F.disclosure)}</p>
           </div>
         </details>
+        ${isWatch
+          ? `<details class="acc">
+          <summary>Condition and accessories</summary>
+          <div class="acc-body"><p>${esc(WT.condition || "")}</p></div>
+        </details>
         <details class="acc">
+          <summary>Sizing and service</summary>
+          <div class="acc-body"><p>${esc(WT.service || "")}</p></div>
+        </details>`
+          : `<details class="acc">
           <summary>Sizing and changes</summary>
           <div class="acc-body"><p>${p.ringSize ? "Prices are for a US size 7; most sizes cost the same, and we quote large differences before starting. " : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom.html?piece=${p.id}">Ask about changes</a></p></div>
         </details>
         <details class="acc">
           <summary>Care and service</summary>
           <div class="acc-body"><p>Bring your piece in for cleaning and a check of the settings. Sizing, polishing and repairs are done in our shop.</p></div>
-        </details>
+        </details>`}
       </div>
     </div>`;
 
@@ -152,10 +166,21 @@ window.JW.pages.product = function () {
   let q;
   function update() {
     q = PR.quote(p, choice);
-    const metal = `${q.karat} ${color} Gold`;
     $("#price").textContent = money(q.price);
     $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
     $("#vsku").textContent = `Item ${q.sku}`;
+    $("#finRows").innerHTML = F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
+    if (isWatch) {
+      // a watch: the house's figures, a fixed price
+      $("#goldLine").textContent = WT.priceNote || "";
+      const WICONS = ['<svg viewBox="0 0 32 32"><path d="M11 9l1-6h8l1 6M11 23l1 6h8l1-6"/><circle cx="16" cy="16" r="8"/><path d="M16 12v4l3 2"/></svg>', '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3"/><path d="M16 6v3M16 23v3M6 16h3M23 16h3M9 9l2 2M21 21l2 2M23 9l-2 2M9 23l2-2"/></svg>', '<svg viewBox="0 0 32 32"><path d="M16 5c-4 6-8 10-8 15a8 8 0 0 0 16 0c0-5-4-9-8-15z"/></svg>'];
+      const key = [[`${p.caseMm} mm`, p.material.replace(/^Stainless steel$/, "Steel")], [p.movement.split(",")[0], "Movement"], [`${p.waterM} m`, "Water resistance"]];
+      $("#keyspecs").innerHTML = key.map(([v, l], i) => `<div>${WICONS[i]}<b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+      const rows = [["House", p.brand], ["Model", p.model], ["Reference", p.ref, true], ["For", p.gender === "Men" ? "Men" : "Women"], ["Case", `${p.caseMm} mm, ${/^\d/.test(p.material) ? p.material : p.material.charAt(0).toLowerCase() + p.material.slice(1)}`, true], ["Dial", p.dial], ["Bezel", p.bezel], ["Movement", p.movement], ["Bracelet / strap", p.bracelet], ["Water resistance", `${p.waterM} m`], ["Item number", q.sku], ["Price basis", WT.priceBasis || "Fixed price for the piece described; confirmed with the piece in stock"]];
+      $("#specRows").innerHTML = rows.map(([k, v, hl]) => `<tr${hl ? ' class="hl"' : ""}><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+      return;
+    }
+    const metal = `${q.karat} ${color} Gold`;
     $("#goldLine").textContent = `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
@@ -183,7 +208,6 @@ window.JW.pages.product = function () {
     rows.push(["Item number", q.sku]);
     rows.push(["Price basis", `${PR.goldLine()}; made to order, confirmed before manufacture`]);
     $("#specRows").innerHTML = rows.map(([k, v, hl]) => `<tr${hl ? ' class="hl"' : ""}><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
-    $("#finRows").innerHTML = F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
   }
   update();
   window.__pdpUnsub = PR.onGold(update);
@@ -254,6 +278,7 @@ window.JW.pages.product = function () {
   /* ----- The piece as configured, in words (bag line, inquiry email) ----- */
   const configured = () => {
     const size = $("#optSize");
+    if (isWatch) return [`Reference ${p.ref}`, p.gender === "Men" ? "Men's" : "Women's", `${p.caseMm} mm ${p.material}`];
     const parts = [`${q.karat} ${color} Gold`];
     if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${q.clarity} clarity, ${q.color} color`);
     if (q.size) parts.push(q.size);
@@ -299,7 +324,7 @@ window.JW.pages.product = function () {
     const parts = configured();
     const body = [
       `Hello ${S.brand},`, "", "I would like to know whether this piece is available:", "",
-      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
+      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch ? `Listed at ${money(q.price)}` : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
       `${location.origin}${location.pathname}?id=${p.id}`, "", "Name:", "Phone:", "Best time to reach me:",
     ].join("\n");
     location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent("Availability: " + p.name)}&body=${encodeURIComponent(body)}`;
@@ -307,7 +332,7 @@ window.JW.pages.product = function () {
 
   /* ----- Related ----- */
   const related = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.id !== p.id)
-    .sort((a, b) => (b.cls === p.cls) - (a.cls === p.cls) || imagesFor(b.id).length - imagesFor(a.id).length)
+    .sort((a, b) => (isWatch ? ((b.brand === p.brand) + (b.gender === p.gender)) - ((a.brand === p.brand) + (a.gender === p.gender)) : (b.cls === p.cls) - (a.cls === p.cls)) || imagesFor(b.id).length - imagesFor(a.id).length)
     .slice(0, 4);
   $("#related").innerHTML = related.map(productCard).join("");
   $("#relatedLink").href = shopUrl(catOf(p));

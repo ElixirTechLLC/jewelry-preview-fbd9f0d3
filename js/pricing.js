@@ -115,6 +115,8 @@
 
   /* Price one configuration. Returns the breakdown as well as the price. */
   function quote(p, choice) {
+    // Watches (2026-12-03) carry a fixed price set by the shop: no gold, diamond or size arithmetic, one configuration, the parent SKU
+    if (p.priceUsd != null) return { price: p.priceUsd, fixed: true, goldG: 0, goldUsd: 0, laborUsd: 0, accentUsd: 0, centerUsd: 0, karat: null, size: null, diamond: null, clarity: null, color: null, carat: null, sku: p.sku, gold };
     const c = Object.assign(defaults(p), choice || {});
     const k = KARATS.includes(c.karat) ? c.karat : "14K";
     const sizeFactor = p.sizes && c.size && p.sizes.options[c.size] != null ? p.sizes.options[c.size] : 1;
@@ -174,6 +176,7 @@
 
   /* Every configuration of a piece */
   function configurations(p) {
+    if (p.priceUsd != null) return [{ karat: null, size: null, diamond: null, carat: null }]; // a fixed-price piece has one configuration
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [null];
     const dias = p.diamonds.length ? p.diamonds : [null];
     const carats = p.carats || [null];

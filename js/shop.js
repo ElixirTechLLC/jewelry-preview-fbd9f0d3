@@ -7,33 +7,54 @@ window.JW.pages.shop = function () {
   const { $, $$, esc, money, CATS, inCat, shopUrl, productCard, imagesFor, search, priceRange } = window.JW;
   const PR = window.JW_PRICE;
   const params = window.JW.route.params;
-  const cat = CATS[params.get("cat")] ? params.get("cat") : "all";
+  const catGiven = CATS[params.get("cat")] ? params.get("cat") : null;
+  const cat = catGiven || "all";
   const tag = params.get("tag") || "";
   const q = (params.get("q") || "").trim();
+  const model = (params.get("model") || "").trim(); // watches: a house's model line (Submariner, Tank …), 2026-12-03
   const meta = CATS[cat];
+  const isWatch = cat === "watches";
+  const noun = (n) => (isWatch ? (n === 1 ? "watch" : "watches") : n === 1 ? "design" : "designs");
 
   /* ----- Base list from the URL ----- */
   let base = q ? search(q) : window.CATALOG.slice();
-  base = base.filter((p) => inCat(p, cat));
+  if (!q || catGiven) base = base.filter((p) => inCat(p, cat)); // a search with no category looks through everything, watches included
   const tagMatch = (p, t) => p.tags.includes(t) || p.type === t || p.cls === t || (p.shape || "").toLowerCase() === t;
   if (tag) base = base.filter((p) => tagMatch(p, tag));
+  if (model) base = base.filter((p) => p.model && p.model.toLowerCase().includes(model.toLowerCase()));
 
   /* ----- Heading ----- */
   const chip = (meta.chips || []).find(([, t]) => t === tag);
   let title = meta.title;
   if (q) title = `Results for “${q}”`;
-  else if (chip) title = cat === "engagement" ? `${chip[0]} Engagement Rings` : `${meta.title} · ${chip[0]}`;
+  else if (isWatch && model) title = chip ? `${chip[0]} ${model}` : `${model} Watches`;
+  else if (chip) title = cat === "engagement" ? `${chip[0]} Engagement Rings` : isWatch ? `${chip[0]} Watches` : `${meta.title} · ${chip[0]}`;
   $("#shopTitle").textContent = title;
-  $("#shopIntro").textContent = q ? `${base.length} design${base.length === 1 ? "" : "s"} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
-  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}`;
+  $("#shopIntro").textContent = q ? `${base.length} ${noun(base.length)} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
+  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
+  if (isWatch) $$("#sort option").forEach((o) => { if (o.value === "gold-desc" || o.value === "dia-desc") o.remove(); }); // gold and diamond weight mean nothing for a watch
   document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.
 
   /* ----- What can be filtered in this list ----- */
   const { SHAPES, SHAPE_ICON } = window.JW; // shared with the product page and the home strip (js/site.js)
   const CLS_LABEL = { gold: "Plain gold", cuff: "Cuffs", accent: "Diamond accents", center: "Center stone" };
-  const STYLE_LABEL = { "three-stone": "Three-stone", "east-west": "East-west", "knife-edge": "Knife edge", pave: "Pavé" };
-  const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart"]);
+  const STYLE_LABEL = { "three-stone": "Three-stone", "east-west": "East-west", "knife-edge": "Knife edge", pave: "Pavé",
+    // watch styles (2026-12-03)
+    "rose-gold": "Rose gold", "white-gold": "White gold", "two-tone": "Two-tone", "leather-strap": "Leather strap", "rubber-strap": "Composite strap", "bracelet-watch": "Bracelet watch",
+    "color-dial": "Coloured dial", "luxury-sport": "Luxury sport", integrated: "Integrated bracelet", gmt: "GMT", date: "Date", moonphase: "Moon phase", "diamond": "Diamond set" };
+  const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart",
+    "watch", "rolex", "patek", "cartier", "men", "women", "steel", "gold", "two-tone", "square", "rectangular", "oval"]);
+  if (isWatch) NOT_STYLE.delete("diamond"); // on a watch, "diamond" is a style (diamond-set bezel or dial), not a stone choice
+  /* Watches: house, who wears it, case metal and case size (2026-12-03) */
+  const BRANDS = isWatch ? [...new Set(base.map((p) => p.brand))].sort() : [];
+  const GENDERS = isWatch ? ["Men", "Women"].filter((g) => base.some((p) => p.gender === g)) : [];
+  const GENDER_LABEL = { Men: "Men's", Women: "Women's" };
+  const METALS = isWatch ? [["steel", "Steel"], ["two-tone", "Two-tone"], ["gold", "Gold"]].filter(([t]) => base.some((p) => p.tags.includes(t))) : [];
+  const metalOf = (p) => (p.tags.includes("two-tone") ? "two-tone" : p.tags.includes("gold") ? "gold" : "steel");
+  const allCase = base.map((p) => p.caseMm).filter(Boolean);
+  const hasCase = isWatch && allCase.length > 1;
+  const CASEMIN = hasCase ? Math.floor(Math.min(...allCase)) : 0, CASEMAX = hasCase ? Math.ceil(Math.max(...allCase)) : 0;
   const KARATS = PR.KARATS;
   const hasShape = base.some((p) => p.shape); // center stones, and the shaped stones of tennis bracelets, pendants and bands (2026-12-03)
   const hasDia = base.some((p) => p.diamonds.length);
@@ -51,8 +72,11 @@ window.JW.pages.shop = function () {
   const PMIN = Math.floor(Math.min(...allFrom) / 25) * 25 || 0, PMAX = Math.ceil(Math.max(...allTo) / 25) * 25 || 0;
 
   /* ----- Filter state, also kept in the address so a filtered list can be shared ----- */
-  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), carat: [CMIN, CMAX], price: [PMIN, PMAX] };
+  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), brand: new Set(), gender: new Set(), metal: new Set(), carat: [CMIN, CMAX], price: [PMIN, PMAX], case: [CASEMIN, CASEMAX] };
   const list = (k) => (params.get(k) || "").split(",").filter(Boolean);
+  list("brand").forEach((v) => BRANDS.includes(v) && state.brand.add(v));
+  list("for").forEach((v) => GENDERS.includes(v) && state.gender.add(v));
+  list("metal").forEach((v) => METALS.some(([t]) => t === v) && state.metal.add(v));
   list("shape").forEach((v) => SHAPES.includes(v) && state.shape.add(v));
   list("design").forEach((v) => CLS_LABEL[v] && state.cls.add(v));
   list("dia").forEach((v) => ["Lab", "Natural"].includes(v) && state.origin.add(v));
@@ -61,13 +85,19 @@ window.JW.pages.shop = function () {
   const span = (k, lo, hi) => { const m = /^([\d.]+)-([\d.]+)$/.exec(params.get(k) || ""); return m ? [Math.max(lo, +m[1]), Math.min(hi, +m[2])] : [lo, hi]; };
   state.carat = span("ct", CMIN, CMAX);
   state.price = span("price", PMIN, PMAX);
+  state.case = span("case", CASEMIN, CASEMAX);
+  const caseActive = () => hasCase && (state.case[0] > CASEMIN || state.case[1] < CASEMAX);
 
   const caratActive = () => state.carat[0] > CMIN || state.carat[1] < CMAX;
   const limits = () => ({ karats: [...state.karat], origins: [...state.origin], carats: caratActive() ? state.carat : null });
   const priceActive = () => state.price[0] > PMIN || state.price[1] < PMAX;
-  const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0);
+  const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + state.brand.size + state.gender.size + state.metal.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0) + (caseActive() ? 1 : 0);
 
   function matches(p) {
+    if (state.brand.size && !state.brand.has(p.brand)) return false;
+    if (state.gender.size && !state.gender.has(p.gender)) return false;
+    if (state.metal.size && !state.metal.has(metalOf(p))) return false;
+    if (caseActive() && !(p.caseMm >= state.case[0] && p.caseMm <= state.case[1])) return false;
     if (state.shape.size && !(p.shape && state.shape.has(p.shape))) return false;
     if (state.cls.size && !state.cls.has(p.cls)) return false;
     if (state.origin.size && !p.diamonds.some((d) => state.origin.has(PR.DIAMONDS[d].origin))) return false;
@@ -87,7 +117,7 @@ window.JW.pages.shop = function () {
     const by = {
       "price-asc": (a, b) => from(a) - from(b),
       "price-desc": (a, b) => from(b) - from(a),
-      "gold-desc": (a, b) => (b.goldG || 0) - (a.goldG || 0),
+      "gold-desc": (a, b) => (b.goldG || 0) - (a.goldG || 0) || (b.caseMm || 0) - (a.caseMm || 0),
       "dia-desc": (a, b) => diaWeight(b) - diaWeight(a),
       featured: (a, b) => score(b) - score(a),
     }[sort];
@@ -101,9 +131,15 @@ window.JW.pages.shop = function () {
     const cols = [];
     if (hasShape) cols.push(`<div class="fgroup fgroup--shapes"><h4>Shape<span class="fsel" data-sel="shape"></span></h4><div class="shapes">${SHAPES.filter((s) => base.some((p) => p.shape === s)).map((s) => `<button type="button" class="shape${state.shape.has(s) ? " on" : ""}" data-shape="${s}" aria-pressed="${state.shape.has(s)}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[s]}</svg><span>${s}</span></button>`).join("")}</div></div>`);
     const mid = [];
-    if (clsKeys.length > 1) mid.push(`<div class="fgroup"><h4>Design</h4>${clsKeys.map((k) => check("cls", k, CLS_LABEL[k])).join("")}</div>`);
-    mid.push(`<div class="fgroup fgroup--gold"><h4>Gold<span class="fsel" data-sel="karat"></span></h4>${KARATS.map((k) => check("karat", k, `${k} gold`, swatch(k))).join("")}<p class="fnote">Prices shown for the gold you choose; every piece is made in all three.</p></div>`);
-    if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab grown")}${check("origin", "Natural", "Natural")}</div>`);
+    if (isWatch) {
+      if (BRANDS.length > 1) mid.push(`<div class="fgroup"><h4>House<span class="fsel" data-sel="brand"></span></h4>${BRANDS.map((b) => check("brand", b, b)).join("")}</div>`);
+      if (GENDERS.length > 1) mid.push(`<div class="fgroup"><h4>For<span class="fsel" data-sel="gender"></span></h4>${GENDERS.map((g) => check("gender", g, GENDER_LABEL[g])).join("")}</div>`);
+      if (METALS.length > 1) mid.push(`<div class="fgroup"><h4>Case metal<span class="fsel" data-sel="metal"></span></h4>${METALS.map(([t, l]) => check("metal", t, l)).join("")}</div>`);
+    } else {
+      if (clsKeys.length > 1) mid.push(`<div class="fgroup"><h4>Design</h4>${clsKeys.map((k) => check("cls", k, CLS_LABEL[k])).join("")}</div>`);
+      mid.push(`<div class="fgroup fgroup--gold"><h4>Gold<span class="fsel" data-sel="karat"></span></h4>${KARATS.map((k) => check("karat", k, `${k} gold`, swatch(k))).join("")}<p class="fnote">Prices shown for the gold you choose; every piece is made in all three.</p></div>`);
+      if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab grown")}${check("origin", "Natural", "Natural")}</div>`);
+    }
     cols.push(`<div class="fcol">${mid.join("")}</div>`);
     if (styles.length) cols.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
     const ranges = [];
@@ -113,10 +149,13 @@ window.JW.pages.shop = function () {
     if (hasCarat) ranges.push(`<div class="fgroup"><h4>Center carat</h4><div class="range" data-range="carat" data-min="${CMIN}" data-max="${CMAX}" data-step="${CSTEP}">
       <div class="boxes"><output id="caratLo">${state.carat[0]} ct</output><output id="caratHi">${state.carat[1]} ct</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[0]}" data-end="0" aria-label="Smallest center carat"><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[1]}" data-end="1" aria-label="Largest center carat"></div></div></div>`);
+    if (hasCase) ranges.push(`<div class="fgroup"><h4>Case size</h4><div class="range" data-range="case" data-min="${CASEMIN}" data-max="${CASEMAX}" data-step="1">
+      <div class="boxes"><output id="caseLo">${state.case[0]} mm</output><output id="caseHi">${state.case[1]} mm</output></div>
+      <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${CASEMIN}" max="${CASEMAX}" step="1" value="${state.case[0]}" data-end="0" aria-label="Smallest case"><input type="range" min="${CASEMIN}" max="${CASEMAX}" step="1" value="${state.case[1]}" data-end="1" aria-label="Largest case"></div></div></div>`);
     cols.push(`<div class="fcol fcol--ranges">${ranges.join("")}</div>`);
     return `<div class="fpanel-head"><h3 class="ftitle hz-phone">Filters</h3><button type="button" class="freset" id="fReset">Reset</button><button type="button" class="fclose" id="fClose" aria-label="Close filters">×</button></div>
       <div class="fcols">${cols.join("")}</div>
-      <div class="fpanel-foot"><button type="button" class="btn" id="fView">View designs</button></div>`;
+      <div class="fpanel-foot"><button type="button" class="btn" id="fView">View ${noun(2)}</button></div>`;
   }
 
   const panel = $("#filters");
@@ -142,6 +181,9 @@ window.JW.pages.shop = function () {
   }
   function paintApplied(n) {
     const chips = [];
+    state.brand.forEach((v) => chips.push(["brand", v, v]));
+    state.gender.forEach((v) => chips.push(["gender", v, GENDER_LABEL[v]]));
+    state.metal.forEach((v) => chips.push(["metal", v, (METALS.find(([t]) => t === v) || [])[1] || v]));
     state.shape.forEach((v) => chips.push(["shape", v, v]));
     state.cls.forEach((v) => chips.push(["cls", v, CLS_LABEL[v]]));
     state.karat.forEach((v) => chips.push(["karat", v, v + " gold"]));
@@ -149,12 +191,13 @@ window.JW.pages.shop = function () {
     state.style.forEach((v) => chips.push(["style", v, styleLabel(v)]));
     if (caratActive()) chips.push(["carat", "", `${state.carat[0]}–${state.carat[1]} ct`]);
     if (priceActive()) chips.push(["price", "", `${money(state.price[0])}–${money(state.price[1])}`]);
+    if (caseActive()) chips.push(["case", "", `${state.case[0]}–${state.case[1]} mm`]);
     $("#applied").innerHTML = chips.length
       ? chips.map(([g, v, l]) => `<button type="button" class="achip" data-group="${g}" data-value="${esc(v)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join("") + `<button type="button" class="areset" id="aReset">Reset all</button>`
       : "";
     toggle.classList.toggle("on", chips.length > 0);
     $("#filterCount").textContent = chips.length ? chips.length : "";
-    $("#fView").textContent = `View ${n} design${n === 1 ? "" : "s"}`;
+    $("#fView").textContent = `View ${n} ${noun(n)}`;
     // the phone panel names the choice in the group heading ("Shape: Oval, Pear")
     $$(".fsel", panel).forEach((el) => { const v = [...state[el.dataset.sel]]; el.textContent = v.length ? ": " + v.join(", ") : ""; });
     $$("[data-shape]", shapeRow).forEach((b) => { const on = state.shape.has(b.dataset.shape); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
@@ -164,7 +207,8 @@ window.JW.pages.shop = function () {
     const set = (k, v) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
     set("shape", [...state.shape].join(",")); set("design", [...state.cls].join(",")); set("dia", [...state.origin].join(","));
     set("karat", [...state.karat].join(",")); set("style", [...state.style].join(","));
-    set("ct", caratActive() ? state.carat.join("-") : ""); set("price", priceActive() ? state.price.join("-") : "");
+    set("brand", [...state.brand].join(",")); set("for", [...state.gender].join(",")); set("metal", [...state.metal].join(","));
+    set("ct", caratActive() ? state.carat.join("-") : ""); set("price", priceActive() ? state.price.join("-") : ""); set("case", caseActive() ? state.case.join("-") : "");
     history.replaceState(null, "", u);
   }
   /* Results come 25 at a time (2026-12-03): the first page, then a Load more button that says how many are left */
@@ -174,7 +218,7 @@ window.JW.pages.shop = function () {
     const left = pageItems.length - shown;
     const more = $("#loadMore");
     more.hidden = left <= 0;
-    more.innerHTML = left > 0 ? `<button type="button" class="btn" id="loadMoreBtn">Load more (${left} more design${left === 1 ? "" : "s"})</button>` : "";
+    more.innerHTML = left > 0 ? `<button type="button" class="btn" id="loadMoreBtn">Load more (${left} more ${noun(left)})</button>` : "";
   }
   $("#loadMore").addEventListener("click", (e) => {
     if (!e.target.closest("#loadMoreBtn")) return;
@@ -187,10 +231,12 @@ window.JW.pages.shop = function () {
     const items = current();
     const L = limits();
     pageItems = items; pageLimits = L; shown = Math.min(PAGE, items.length);
-    $("#resultCount").textContent = `${items.length} design${items.length === 1 ? "" : "s"}`;
+    $("#resultCount").textContent = `${items.length} ${noun(items.length)}`;
     $("#results").innerHTML = items.length
       ? items.slice(0, shown).map((p) => productCard(p, L)).join("")
-      : `<div class="empty"><h3>No designs match those filters.</h3><p>Loosen a filter, or tell us what you are looking for and we will make it.</p><p style="margin-top:22px"><a class="btn" href="custom.html">Request a custom piece</a></p></div>`;
+      : isWatch
+        ? `<div class="empty"><h3>No watches match those filters.</h3><p>Loosen a filter, or tell us the watch you are looking for and we will source it.</p><p style="margin-top:22px"><a class="btn" href="visit.html#appointment">Ask about a watch</a></p></div>`
+        : `<div class="empty"><h3>No designs match those filters.</h3><p>Loosen a filter, or tell us what you are looking for and we will make it.</p><p style="margin-top:22px"><a class="btn" href="custom.html">Request a custom piece</a></p></div>`;
     paintMore();
     paintApplied(items.length);
     fills();
@@ -222,7 +268,8 @@ window.JW.pages.shop = function () {
     let lo = +a.value, hi = +b.value;
     if (lo > hi) { if (el === a) { hi = lo; b.value = hi; } else { lo = hi; a.value = lo; } }
     state[key] = [lo, hi];
-    if (key === "price") { $("#priceLo").textContent = money(lo); $("#priceHi").textContent = money(hi); } else { $("#caratLo").textContent = lo + " ct"; $("#caratHi").textContent = hi + " ct"; }
+    const fmt = { price: money, carat: (v) => v + " ct", case: (v) => v + " mm" }[key];
+    $(`#${key}Lo`).textContent = fmt(lo); $(`#${key}Hi`).textContent = fmt(hi);
     fills();
     clearTimeout(apply._t); apply._t = setTimeout(apply, 120);
   });
@@ -232,14 +279,14 @@ window.JW.pages.shop = function () {
     const c = e.target.closest(".achip");
     if (c) {
       const g = c.dataset.group, v = c.dataset.value;
-      if (g === "carat") state.carat = [CMIN, CMAX]; else if (g === "price") state.price = [PMIN, PMAX]; else state[g].delete(v);
+      if (g === "carat") state.carat = [CMIN, CMAX]; else if (g === "price") state.price = [PMIN, PMAX]; else if (g === "case") state.case = [CASEMIN, CASEMAX]; else state[g].delete(v);
       panel.innerHTML = panelHTML(); apply(); return;
     }
     if (e.target.closest("#aReset")) reset();
   });
   function reset() {
-    ["shape", "cls", "origin", "karat", "style"].forEach((k) => state[k].clear());
-    state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX];
+    ["shape", "cls", "origin", "karat", "style", "brand", "gender", "metal"].forEach((k) => state[k].clear());
+    state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX]; state.case = [CASEMIN, CASEMAX];
     panel.innerHTML = panelHTML(); apply();
   }
   $("#sort").addEventListener("change", apply);

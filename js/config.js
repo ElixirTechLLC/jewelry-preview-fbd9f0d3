@@ -65,6 +65,20 @@ window.SITE = {
     inFullNote: "Sales tax is added at checkout. Made-to-order and custom pieces are confirmed by a jeweler before any payment is taken.",
   },
 
+  /* WATCHES (2026-12-03) — the lines the watch pages show. Owners: please confirm the sourcing, warranty and service
+     wording below before launch; the catalog's watch prices are estimates near current list prices, set per piece in stock. */
+  watches: {
+    assure: [
+      "Every watch is inspected and authenticated by our watchmaker before it is offered.",
+      "Offered with its box and papers wherever stated; the exact piece, its condition and accessories are confirmed before you buy.",
+    ],
+    condition: "Watches are offered as unworn or pre-owned pieces. The listing describes the reference; we confirm the condition, service history and accessories (box, papers, links, extra strap) of the exact piece in stock before you buy.",
+    service: "Bracelets are sized to your wrist in the showroom at no charge. Battery changes, pressure tests and servicing are arranged through our watchmaker; manufacturer service is available on request.",
+    priceNote: "Fixed price for the watch described, including sizing. Sales tax is added at checkout.",
+    priceBasis: "Fixed price for the piece described; confirmed with the piece in stock",
+    imageNote: "Photographs are representative of the reference; the exact watch offered is photographed on request. Wolf's Fine Jewelry is an independent jeweler and is not an authorized dealer of the houses named.",
+  },
+
   /* SIGNATURE DESIGNS — the eight pieces on the home page, in this order (owners' parent SKUs).
      Owners, 2026-11-28: a couple of engagement rings, the tennis bracelet and the two fashion rings. */
   featured: ["ER-001", "ER-004", "BR-016", "RG-003", "RG-011", "ER-011", "RG-010", "ER-015"],

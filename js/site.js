@@ -106,7 +106,13 @@
       intro: "Diamond pendants, tennis necklaces and solid gold chains, never hollow, each made to order in 10K, 14K or 18K gold.",
       chips: [["Pendants", "pendant"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
     },
-    all: { title: "All Jewelry", intro: "Every design we make, priced at today's gold.", chips: [], filter: () => true },
+    watches: {
+      // 2026-12-03: the houses' watches, men's and women's, at fixed prices (catalog priceUsd)
+      title: "Watches",
+      intro: "Rolex, Patek Philippe and Cartier watches for men and women, each checked by our watchmaker before it is offered.",
+      chips: [["Rolex", "rolex"], ["Patek Philippe", "patek"], ["Cartier", "cartier"], ["Men's", "men"], ["Women's", "women"]],
+    },
+    all: { title: "All Jewelry", intro: "Every design we make, priced at today's gold.", chips: [], filter: (p) => p.cat !== "watches" },
   };
   const inCat = (p, cat) => (CATS[cat] && CATS[cat].filter ? CATS[cat].filter(p) : p.cat === cat);
   /* Where a piece is shown (2026-12-03): the owners' ten center-stone "rings" (RG-001..010) are sold with the engagement rings;
@@ -152,6 +158,17 @@
         { title: "Chains", raw: [["All Chains", shopUrl("chains", "chain")], ["Cuban", shopUrl("chains", "cuban")], ["Rope", shopUrl("chains", "rope")], ["Figaro", shopUrl("chains", "figaro")], ["Paperclip", shopUrl("chains", "paperclip")], ["Franco", shopUrl("chains", "franco")], ["Station Chains", shopUrl("chains", "station")]] },
       ],
       promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
+    },
+    {
+      // 2026-12-03: the watch department, by house and by who wears it
+      label: "Watches", cat: "watches", feature: "rolex-datejust-41-126334",
+      cols: [
+        { title: "Rolex", raw: [["All Rolex", shopUrl("watches", "rolex")], ["Men's Rolex", shopUrl("watches", "rolex", "&for=Men")], ["Women's Rolex", shopUrl("watches", "rolex", "&for=Women")], ["Submariner", shopUrl("watches", "rolex", "&model=Submariner")], ["Datejust", shopUrl("watches", "rolex", "&model=Datejust")], ["GMT-Master II", shopUrl("watches", "rolex", "&model=GMT-Master")], ["Day-Date", shopUrl("watches", "rolex", "&model=Day-Date")]] },
+        { title: "Patek Philippe", raw: [["All Patek Philippe", shopUrl("watches", "patek")], ["Men's Patek Philippe", shopUrl("watches", "patek", "&for=Men")], ["Women's Patek Philippe", shopUrl("watches", "patek", "&for=Women")], ["Nautilus", shopUrl("watches", "patek", "&model=Nautilus")], ["Aquanaut", shopUrl("watches", "patek", "&model=Aquanaut")], ["Calatrava", shopUrl("watches", "patek", "&model=Calatrava")], ["Twenty~4", shopUrl("watches", "patek", "&model=Twenty~4")]] },
+        { title: "Cartier", raw: [["All Cartier", shopUrl("watches", "cartier")], ["Men's Cartier", shopUrl("watches", "cartier", "&for=Men")], ["Women's Cartier", shopUrl("watches", "cartier", "&for=Women")], ["Santos", shopUrl("watches", "cartier", "&model=Santos")], ["Tank", shopUrl("watches", "cartier", "&model=Tank")], ["Ballon Bleu", shopUrl("watches", "cartier", "&model=Ballon Bleu")], ["Panthère", shopUrl("watches", "cartier", "&model=Panthère")]] },
+        { title: "Shop by", raw: [["Men's Watches", shopUrl("watches", "men")], ["Women's Watches", shopUrl("watches", "women")], ["Steel", shopUrl("watches", "steel")], ["Gold", shopUrl("watches", "gold")], ["Diamond Set", shopUrl("watches", "diamond")], ["Under $10,000", shopUrl("watches", "", "&price=0-10000")], ["All Watches", shopUrl("watches")]] },
+      ],
+      promo: { title: "Time, well kept", text: "Rolex, Patek Philippe and Cartier for men and women, each inspected by our watchmaker and offered with its box and papers wherever stated.", href: shopUrl("watches"), cta: "Shop watches" },
     },
     {
       // About (2026-12-03): a page menu rather than a shop menu, in the manner of beyondcarat.com's; every link is a page or anchor this site has
@@ -206,6 +223,7 @@
 
   function specLine(p) {
     // One line under the card name; the karat choice is made on the product page, so it is not named here
+    if (p.type === "watch") return `${p.caseMm} mm · ${p.material.replace(/^Stainless steel$/, "Steel").replace(/^18K /, "")} · ${p.gender === "Men" ? "Men's" : "Women's"}`;
     if (p.carats) return `${p.shape} ${p.type === "pendant" ? "diamond" : "center"}, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct`;
     if (p.accentCtw) return `${p.accentCtw.toFixed(2)} ctw diamonds`;
     return `Solid gold, about ${grams(p.goldG)}`;
@@ -534,7 +552,7 @@
     const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
     return CATALOG.filter((p) => {
-      const hay = [p.name, p.cat, p.type, p.cls, p.sku, p.tags.join(" "), p.shape ? p.shape + " diamond" : "", p.accentCtw ? "diamond" : "gold", p.setting].join(" ").toLowerCase();
+      const hay = [p.name, p.cat, p.type, p.cls, p.sku, p.tags.join(" "), p.shape ? p.shape + " diamond" : "", p.accentCtw ? "diamond" : "gold", p.setting, p.brand, p.model, p.ref, p.gender, p.dial, p.material].join(" ").toLowerCase();
       return terms.every((t) => hay.includes(t));
     });
   }

@@ -421,6 +421,8 @@ p { margin: 0 0 1em; }
 .pdp-cat { font-size: 13px; color: var(--muted); }
 .pdp-cat a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .pdp-sku { font-size: 13px; color: var(--dim); }
+.pdp-cat span { margin: 0 6px; opacity: 0.6; }
+.pdp-ref { font-size: 13px; color: var(--muted); margin: 4px 0 2px; letter-spacing: 0.04em; } /* a watch's reference number (2026-12-03) */
 .pdp-price { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 4px; font-size: 26px; font-weight: 600; }
 .pdp-price s { font-size: 18px; color: var(--dim); font-weight: 400; }
 .pdp-price .now-sale { color: var(--sale); }
