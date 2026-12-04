@@ -10,7 +10,7 @@ window.STOCK = {
   "hz-col-rings": "assets/stock/pave-macro.webp", // no longer on the home page (the tile became Tennis bracelets, 2026-12-03)
   "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp", // no longer on the home page (the tile became Necklaces, 2026-12-03)
   "hz-col-tennis": "assets/stock/tile-tennis-olive-closed.webp", // 2026-12-03: emerald-cut tennis, clasp closed, on the olive ground (tile-tennis-emerald.webp is the stone-ledge version)
-  "hz-col-necklaces": "assets/stock/tile-necklace-olive.webp", // 2026-12-03: pear halo pendant on the wedding-band tile's olive ground
+  "hz-col-necklaces": "assets/stock/tile-necklace-held.webp", // 2026-12-03: pear halo pendant held up by its chain over the olive ground (chosen over standing, flat and angled takes)
   "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
