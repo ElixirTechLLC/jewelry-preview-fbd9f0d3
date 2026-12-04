@@ -9,8 +9,8 @@ window.STOCK = {
   "hz-col-wedding": "assets/stock/tile-bands.webp",
   "hz-col-rings": "assets/stock/pave-macro.webp", // no longer on the home page (the tile became Tennis bracelets, 2026-12-03)
   "hz-col-chains": "assets/stock/tile-tennis-velvet-wide.webp", // no longer on the home page (the tile became Necklaces, 2026-12-03)
-  "hz-col-tennis": "assets/stock/tile-tennis-stone.webp", // shot 2026-12-03 to match tile-solitaire (scripts/generate-stock.mjs)
-  "hz-col-necklaces": "assets/stock/tile-necklace-stone.webp", // same
+  "hz-col-tennis": "assets/stock/tile-tennis-emerald.webp", // 2026-12-03: emerald-cut tennis on the solitaire tile's stone ledge (scripts/generate-stock.mjs)
+  "hz-col-necklaces": "assets/stock/tile-necklace-olive.webp", // 2026-12-03: pear halo pendant on the wedding-band tile's olive ground
   "hz-col-custom": "assets/stock/custom-sketchbook.webp", // phone-only fifth tile (Create your own)
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",

@@ -106,6 +106,24 @@ const SLOTS = {
       "brilliants in four-prong settings on hinged links, lying along the top of the ledge in a gentle curve with part of it draped over the front " +
       "edge and its box clasp visible. No ring anywhere in the picture, no other jewelry." + QUALITY_NOTE,
   },
+  "tile-tennis-emerald": {
+    // the page already shows two round four-prong tennis bracelets further down, so the tile gets a step-cut design
+    size: "1536x1024",
+    ref: "tile-solitaire",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the pale sandstone ledge against a soft dark " +
+      "green background. Photograph a different piece there instead: an emerald-cut diamond tennis bracelet in " + GOLD + "one single row of " +
+      "equal rectangular step-cut emerald-cut diamonds (white diamonds, not green stones) set side by side in four-prong settings on hinged links, " +
+      "lying along the top of the ledge in a gentle curve with part of it draped over the front edge and its box clasp visible. Every stone is a " +
+      "rectangle with cut corners and long parallel step facets, none round. No ring anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-necklace-olive": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft " +
+      "reflection and the softly blurred green background. Photograph a different piece there instead: a diamond pendant necklace in " + GOLD +
+      "a pear-shaped diamond inside a halo of small round brilliants on a fine cable chain; the pendant stands upright on the ground, face to " +
+      "the camera, reflected softly beneath it, with the chain pooling behind in a loose loop. No rings anywhere in the picture, no other jewelry." + QUALITY_NOTE,
+  },
   "tile-necklace-stone": {
     size: "1536x1024",
     ref: "tile-solitaire",
