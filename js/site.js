@@ -81,8 +81,9 @@
   const CATS = {
     engagement: {
       title: "Engagement Rings",
-      intro: "Fifty settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
+      intro: "Settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
       chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]],
+      filter: (p) => p.cat === "engagement" || (p.cat === "rings" && p.cls === "center"), // the center-stone rings are shown here (2026-12-03)
     },
     wedding: {
       title: "Wedding Bands",
@@ -91,8 +92,9 @@
     },
     rings: {
       title: "Rings",
-      intro: "Center-stone rings, diamond accent rings and sculpted gold, each made to order in 10K, 14K or 18K.",
-      chips: [["Center Stone", "center"], ["Diamond Accents", "accent"], ["Plain Gold", "gold"], ["Halo", "halo"], ["Signet", "signet"], ["Bezel", "bezel"]],
+      intro: "Diamond rings and sculpted gold for every day, each made to order in 10K, 14K or 18K.",
+      chips: [["Diamond", "accent"], ["Plain Gold", "gold"], ["Signet", "signet"], ["Pavé", "pave"], ["Stacking", "stacking"], ["Bezel", "bezel"]],
+      filter: (p) => p.cat === "rings" && p.cls !== "center", // the center-stone rings moved to Engagement (2026-12-03)
     },
     bracelets: {
       title: "Bracelets",
@@ -107,6 +109,9 @@
     all: { title: "All Jewelry", intro: "Every design we make, priced at today's gold.", chips: [], filter: () => true },
   };
   const inCat = (p, cat) => (CATS[cat] && CATS[cat].filter ? CATS[cat].filter(p) : p.cat === cat);
+  /* Where a piece is shown (2026-12-03): the owners' ten center-stone "rings" (RG-001..010) are sold with the engagement rings;
+     their catalog category stays "rings" so they keep pricing exactly as the workbook does. */
+  const catOf = (p) => (p.cat === "rings" && p.cls === "center" ? "engagement" : p.cat);
   const shopUrl = (cat, tag, extra) => `shop.html?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
 
   const NAV = [
@@ -124,38 +129,42 @@
       cols: [
         { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"]] },
         { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"]] },
+        { title: "Everyday Rings", raw: [["All Rings", shopUrl("rings")], ["Diamond Rings", shopUrl("rings", "accent")], ["Plain Gold Rings", shopUrl("rings", "gold")], ["Signets", shopUrl("rings", "signet")], ["Stacking Rings", shopUrl("rings", "stacking")]] }, // the Rings tab left the header on 2026-12-03
         { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"]] },
       ],
       promo: { title: "Made to match", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
     },
     {
-      label: "Rings", cat: "rings", feature: "beacon-bezel-round-ring",
+      // 2026-12-03: the header follows the home page's collection tiles; the menu leads with the tennis range and keeps the link bracelets and cuffs a click away
+      label: "Tennis Bracelets", cat: "bracelets", feature: "palais-emerald-cut-tennis-bracelet",
       cols: [
-        { title: "Shop by Design", links: [["Center Stone", "center"], ["Diamond Accents", "accent"], ["Plain Gold", "gold"]] },
-        { title: "Shop by Style", links: [["Halo", "halo"], ["Bezel", "bezel"], ["Signet", "signet"], ["East-West", "east-west"], ["Dome", "dome"], ["Split Shank", "split"]] },
-        { title: "Gifts by Price", raw: [["Under $1,500", shopUrl("rings", "", "&max=1500")], ["Under $3,000", shopUrl("rings", "", "&max=3000")], ["All Rings", shopUrl("rings")]] },
+        { title: "Shop by Shape", raw: ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"].map((sh) => [sh, shopUrl("bracelets", "tennis", "&shape=" + sh)]) },
+        { title: "Shop by Style", links: [["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"]] },
+        { title: "More Bracelets", raw: [["All Tennis Bracelets", shopUrl("bracelets", "tennis")], ["Link Bracelets", shopUrl("bracelets", "gold")], ["Cuffs", shopUrl("bracelets", "cuff")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["All Bracelets", shopUrl("bracelets")]] },
       ],
-      promo: { title: "Center stones to five carats", text: "Ten center-stone rings, each in every shape's own setting.", href: shopUrl("rings", "center"), cta: "Shop center-stone rings" },
+      promo: { title: "A line of light", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
     },
     {
-      label: "Bracelets", cat: "bracelets", feature: "aurora-round-tennis-bracelet",
+      label: "Necklaces", cat: "chains", feature: "eudora-pear-swinging-halo-pendant",
       cols: [
-        { title: "Shop by Style", links: [["Link Bracelets", "gold"], ["Cuffs", "cuff"], ["Diamond Bracelets", "diamond"], ["Tennis", "tennis"]] },
-        { title: "Shop by Link", links: [["Cuban", "cuban"], ["Curb", "curb"], ["Figaro", "figaro"], ["Paperclip", "paperclip"], ["Rope", "rope"], ["Mariner", "mariner"]] },
-        { title: "Gifts by Price", raw: [["Under $1,500", shopUrl("bracelets", "", "&max=1500")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["All Bracelets", shopUrl("bracelets")]] },
+        { title: "Pendants", raw: [["All Pendants", shopUrl("chains", "pendant")], ["Solitaire", shopUrl("chains", "solitaire")], ["Halo", shopUrl("chains", "halo")], ["Bezel", shopUrl("chains", "bezel")], ["Three-Stone", shopUrl("chains", "three-stone")], ["East-West", shopUrl("chains", "east-west")], ["Drop", shopUrl("chains", "drop")]] },
+        { title: "Tennis Necklaces", raw: [["All Tennis Necklaces", shopUrl("chains", "tennis")], ...["Round", "Oval", "Emerald", "Cushion", "Pear", "Marquise", "Princess", "Heart"].map((sh) => [sh, shopUrl("chains", "tennis", "&shape=" + sh)])] },
+        { title: "Chains", raw: [["All Chains", shopUrl("chains", "chain")], ["Cuban", shopUrl("chains", "cuban")], ["Rope", shopUrl("chains", "rope")], ["Figaro", shopUrl("chains", "figaro")], ["Paperclip", shopUrl("chains", "paperclip")], ["Franco", shopUrl("chains", "franco")], ["Station Chains", shopUrl("chains", "station")]] },
       ],
-      promo: { title: "Solid gold, three lengths", text: "Every bracelet in 7, 7.5 or 8 inches, with a secure lobster or box clasp.", href: shopUrl("bracelets"), cta: "Shop bracelets" },
+      promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
     {
-      label: "Necklaces", cat: "chains", feature: "micro-cuban-chain",
+      // About (2026-12-03): a page menu rather than a shop menu, in the manner of beyondcarat.com's; every link is a page or anchor this site has
+      label: "About", cat: "about", href: "story.html", allLabel: "Our Story",
       cols: [
-        { title: "Shop by Link", links: [["Cuban", "cuban"], ["Rope", "rope"], ["Figaro", "figaro"], ["Curb", "curb"], ["Franco", "franco"], ["Paperclip", "paperclip"], ["Mariner", "mariner"], ["Cable", "cable"]] },
-        { title: "Diamond Chains", links: [["Station Chains", "station"], ["Bezel Chain", "bezel"], ["Pavé Segments", "pave"]] },
-        { title: "Gifts by Price", raw: [["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["All Chains", shopUrl("chains")]] },
+        { title: "About Us", raw: [["Our Story", "story.html"]] },
+        { title: "Contact", raw: [["Contact Us", "visit.html"], ["Book an Appointment", "visit.html#appointment"], [`Call ${S.contact.phone}`, `tel:+1${S.contact.phone.replace(/\D/g, "")}`]] },
+        { title: "Support", raw: [["Financing", "financing.html"], ["Ways to Pay", "financing.html#plans"], ["Ring Sizing & Care", "education.html#sizing"], ["Services & Repairs", "visit.html#services"], ["Custom Design", "custom.html"]] },
+        { title: "Education", raw: [["Natural or Lab-Grown", "education.html"], ["The 4Cs", "education.html#4cs"], ["Diamond Shapes", "education.html#shapes"], ["Questions", "education.html#questions"]] },
       ],
-      promo: { title: "Never hollow", text: "Solid links in 18, 20 or 22 inches, weighed before they leave the bench.", href: shopUrl("chains"), cta: "Shop chains" },
     },
   ];
+  const navHref = (n) => n.href || shopUrl(n.cat); // a menu item is a shop category unless it names its own page
 
   /* ---------- Line-art placeholders, shown until a piece has an image ---------- */
   const ART = {
@@ -322,7 +331,7 @@
           <div><h5>${item.promo.title}</h5><p>${item.promo.text}</p><span class="link-arrow">${item.promo.cta}</span></div>
         </a>`
       : "";
-    return `<div class="mega"><div class="wrap mega-inner">${cols}${promo}</div></div>`;
+    return `<div class="mega"><div class="wrap mega-inner" style="--mega-cols:${item.cols.length}">${cols}${promo}</div></div>`;
   }
 
   function renderChrome() {
@@ -338,7 +347,6 @@
           <div class="header-left">
             <button class="icon-btn menu-toggle" id="menuOpen" aria-label="Open menu">${ICON.menu}</button>
             <a class="header-link" href="custom.html">Custom Design</a>
-            <a class="header-link" href="financing.html">Financing</a>
           </div>
           <a class="logo" href="index.html" aria-label="${esc(S.brand)} home">
             <span class="logo-name">${esc(S.logoName || S.brand)}</span>
@@ -353,7 +361,7 @@
         </div>
         <nav class="main-nav" aria-label="Main"><div class="wrap"><ul>
           ${NAV.map((n) => `<li class="nav-item${n.sale ? " nav-item--sale" : ""}" data-cat="${n.cat}">
-              <a href="${shopUrl(n.cat)}">${n.label}</a>${megaHTML(n)}
+              <a href="${navHref(n)}">${n.label}</a>${megaHTML(n)}
             </li>`).join("")}
         </ul></div></nav>
       </header>
@@ -365,10 +373,10 @@
         <div class="drawer-body mobile-nav">
           ${NAV.map((n) => n.cols
             ? `<details><summary>${n.label}</summary><div class="sub">
-                <a href="${shopUrl(n.cat)}">Shop all ${n.label}</a>
-                ${n.cols.flatMap((c) => c.raw ? c.raw.filter(([, h]) => h !== shopUrl(n.cat)).map(([l, h]) => `<a href="${h}">${l}</a>`) : c.links.map(([l, t]) => `<a href="${shopUrl(n.cat, t)}">${l}</a>`)).join("")}
+                <a href="${navHref(n)}">${n.allLabel || "Shop all " + n.label}</a>
+                ${n.cols.flatMap((c) => c.raw ? c.raw.filter(([, h]) => h !== navHref(n)).map(([l, h]) => `<a href="${h}">${l}</a>`) : c.links.map(([l, t]) => `<a href="${shopUrl(n.cat, t)}">${l}</a>`)).join("")}
               </div></details>`
-            : `<a class="plain sale" href="${shopUrl(n.cat)}">${n.label}</a>`).join("")}
+            : `<a class="plain sale" href="${navHref(n)}">${n.label}</a>`).join("")}
           <a class="plain" href="custom.html">Custom Design</a>
           <a class="plain" href="education.html">Diamond Education</a>
           <a class="plain" href="story.html">Our Story</a>
@@ -413,7 +421,7 @@
           <p>Fine jewelry designed and made in our own workshop in Tappan, New York.</p>
         </div>
         <div><h4>Shop</h4><ul>
-          ${NAV.map((n) => `<li><a href="${shopUrl(n.cat)}">${n.label}</a></li>`).join("")}
+          ${NAV.filter((n) => !n.href).map((n) => `<li><a href="${shopUrl(n.cat)}">${n.label}</a></li>`).join("")}<li><a href="${shopUrl("rings")}">Rings</a></li>
         </ul></div>
         <div><h4>Services</h4><ul>
           <li><a href="custom.html">Custom Design</a></li>
@@ -446,7 +454,7 @@
   function markCurrent() {
     const { page, params } = JW.route;
     let cat = page === "shop" ? params.get("cat") : null;
-    if (page === "product") { const p = getProduct(params.get("id")); cat = p && p.cat; }
+    if (page === "product") { const p = getProduct(params.get("id")); cat = p && catOf(p); }
     $$(".nav-item").forEach((li) => li.classList.toggle("is-current", !!cat && li.dataset.cat === cat));
   }
 
@@ -541,7 +549,7 @@
       el.innerHTML = SHAPES.filter((sh) => CATALOG.some((p) => p.carats && p.shape === sh))
         .map((sh) => {
           // the tile shows a ring in that shape: a solitaire where we have one, so the stone reads clearly
-          const rings = CATALOG.filter((p) => p.cat === "engagement" && p.carats && p.shape === sh && imagesFor(p.id).length);
+          const rings = CATALOG.filter((p) => catOf(p) === "engagement" && p.carats && p.shape === sh && imagesFor(p.id).length);
           const pick = rings.find((p) => p.tags.includes("solitaire")) || rings[0];
           const img = pick ? `<img src="${small(imagesFor(pick.id)[0])}" alt="${esc(pick.name)}" loading="lazy">` : "";
           return `<a href="${shopUrl("engagement")}&shape=${sh}"><span class="sh-ico${img ? " has-img" : ""}">${img}<svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg></span><b>${sh}</b><small>${SHAPE_NOTE[sh] || ""}</small></a>`;
@@ -588,7 +596,7 @@
 
   const JW = (window.JW = {
     $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
-    specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, shopUrl, Bag, toast, search,
+    specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, catOf, shopUrl, Bag, toast, search,
     route: initialRoute, pages: {}, fillTokens, markCurrent,
   });
 

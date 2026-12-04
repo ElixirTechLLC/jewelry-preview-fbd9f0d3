@@ -2,7 +2,7 @@
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price. */
 window.JW.pages.product = function () {
-  const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, shopUrl, Bag, toast } = window.JW;
+  const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
   const F = S.financing;
   const PR = window.JW_PRICE;
@@ -21,10 +21,10 @@ window.JW.pages.product = function () {
     return;
   }
 
-  const cat = CATS[p.cat];
+  const cat = CATS[catOf(p)];
   const params = window.JW.route.params;
   document.title = `${p.name} | ${S.brand}`;
-  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(p.cat)}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
+  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
   const choice = PR.defaults(p);
@@ -52,7 +52,7 @@ window.JW.pages.product = function () {
   const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
   const myStyles = p.tags.filter((t) => STYLE_WORDS.includes(t));
   const sibling = (shape) => {
-    const same = window.CATALOG.filter((x) => x.cat === p.cat && x.carats && x.shape === shape && x.id !== p.id);
+    const same = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id);
     return same.sort((x, y) => y.tags.filter((t) => myStyles.includes(t)).length - x.tags.filter((t) => myStyles.includes(t)).length)[0] || null;
   };
   let engraving = "";
@@ -96,7 +96,7 @@ window.JW.pages.product = function () {
     </div>
 
     <div class="pdp-info">
-      <div class="pdp-cat"><a href="${shopUrl(p.cat)}">${esc(cat.title)}</a></div>
+      <div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a></div>
       <h1>${esc(p.name)}</h1>
       <div class="pdp-sku" id="vsku"></div>
       <div class="pdp-price"><span id="price"></span></div>
@@ -306,11 +306,11 @@ window.JW.pages.product = function () {
   });
 
   /* ----- Related ----- */
-  const related = window.CATALOG.filter((x) => x.cat === p.cat && x.id !== p.id)
+  const related = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.id !== p.id)
     .sort((a, b) => (b.cls === p.cls) - (a.cls === p.cls) || imagesFor(b.id).length - imagesFor(a.id).length)
     .slice(0, 4);
   $("#related").innerHTML = related.map(productCard).join("");
-  $("#relatedLink").href = shopUrl(p.cat);
+  $("#relatedLink").href = shopUrl(catOf(p));
   $("#relatedLink").textContent = `All ${cat.title}`;
 };
 if (!window.PREVIEW) {
