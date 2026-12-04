@@ -24,7 +24,7 @@ window.JW.pages.shop = function () {
   if (q) title = `Results for “${q}”`;
   else if (chip) title = cat === "engagement" ? `${chip[0]} Engagement Rings` : `${meta.title} · ${chip[0]}`;
   $("#shopTitle").textContent = title;
-  $("#shopIntro").textContent = q ? `${base.length} design${base.length === 1 ? "" : "s"} found.` : meta.intro;
+  $("#shopIntro").textContent = q ? `${base.length} design${base.length === 1 ? "" : "s"} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
   $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}`;
   document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.

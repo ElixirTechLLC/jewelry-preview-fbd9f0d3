@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <script src="js/theme.js?v=202612040158"></script>
-  <link rel="stylesheet" href="css/styles.css?v=202612040158">
-  <link rel="stylesheet" href="css/heritage.css?v=202612040158">
+  <script src="js/theme.js?v=202612040159"></script>
+  <link rel="stylesheet" href="css/styles.css?v=202612040159">
+  <link rel="stylesheet" href="css/heritage.css?v=202612040159">
 </head>
 <body>
 <main>
@@ -20,7 +20,7 @@
     <div class="wrap">
       <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
       <h1 id="shopTitle"></h1>
-      <p id="shopIntro"></p>
+      <p id="shopIntro" hidden></p><!-- the category intro left the shop pages on 2026-12-03; the line shows only for a search's result count -->
       <div class="shape-row hz-phone" id="shapeRow" hidden></div>
     </div>
   </section>
@@ -28,10 +28,11 @@
   <div class="wrap shop">
     <section>
       <div class="toolbar">
-        <div class="applied" id="applied"></div>
+        <div class="tools tools--left">
+          <button type="button" class="tool" id="filterToggle" aria-expanded="false" aria-controls="filters"><span>Filter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><b id="filterCount"></b></button>
+        </div>
         <span class="count" id="resultCount"></span>
         <div class="tools">
-          <button type="button" class="tool" id="filterToggle" aria-expanded="false" aria-controls="filters"><span>Filter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><b id="filterCount"></b></button>
           <label class="tool tool--sort"><span>Sort</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
             <select class="select" id="sort" aria-label="Sort by">
               <option value="featured">Featured</option>
@@ -42,6 +43,7 @@
             </select>
           </label>
         </div>
+        <div class="applied" id="applied"></div>
       </div>
       <div class="fpanel" id="filters" hidden></div>
       <div class="grid grid--3" id="results"></div>
@@ -50,13 +52,13 @@
   </div>
 </main>
 
-<script src="js/config.js?v=202612040158"></script>
-<script src="js/catalog.js?v=202612040158"></script>
+<script src="js/config.js?v=202612040159"></script>
+<script src="js/catalog.js?v=202612040159"></script>
 <script src="data/gold.js"></script>
-<script src="js/pricing.js?v=202612040158"></script>
-<script src="js/image-manifest.js?v=202612040158"></script>
-<script src="js/stock-manifest.js?v=202612040158"></script>
-<script src="js/site.js?v=202612040158"></script>
-<script src="js/shop.js?v=202612040158"></script>
+<script src="js/pricing.js?v=202612040159"></script>
+<script src="js/image-manifest.js?v=202612040159"></script>
+<script src="js/stock-manifest.js?v=202612040159"></script>
+<script src="js/site.js?v=202612040159"></script>
+<script src="js/shop.js?v=202612040159"></script>
 </body>
 </html>

@@ -407,6 +407,11 @@ html[data-theme="heritage"] .card-media .ph svg, html[data-theme="heritage"] .st
 
 /* Shop filters: tracked caps in the toolbar, brass accents in the panel */
 html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Shop pages (2026-12-03): a slightly smaller title with no intro line; Filter on the left, the count in the middle, Sort on the right */
+.shop-page .page-head h1, .page-head h1#shopTitle { font-size: clamp(26px, 2.5vw, 36px); }
+.toolbar .tools--left { justify-content: flex-start; }
+.toolbar .applied { grid-column: 1 / -1; }
+.toolbar .applied:empty { display: none; }
 html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
 html[data-theme="heritage"] .fgroup h4 { font-family: var(--caps); font-size: 13px; letter-spacing: 0.22em; font-weight: 500; }
 html[data-theme="heritage"] .fpanel { background: var(--bg); }

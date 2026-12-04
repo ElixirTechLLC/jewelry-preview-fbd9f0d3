@@ -396,9 +396,8 @@ p { margin: 0 0 1em; }
   .fpanel-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px max(16px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); margin: 0; }
   .fpanel-foot .btn { width: 100%; }
   body.fpanel-open { overflow: hidden; }
-  .toolbar { grid-template-columns: 1fr auto; }
+  .toolbar { grid-template-columns: auto 1fr auto; } /* Filter | count | Sort on small screens too (2026-12-03) */
   .toolbar .applied { grid-column: 1 / -1; order: 3; }
-  .toolbar .count { text-align: left; }
 }
 @media (max-width: 560px) { .fcols { grid-template-columns: 1fr; } .shapes, .styles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #resultCount { white-space: nowrap; }
