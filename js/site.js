@@ -22,7 +22,12 @@
   };
   /* Full-size original of a photo. Before launch the originals live on the Vercel Blob store (js/config.js →
      imageBase) and only the web-size copies are in the repo; with no imageBase the local file is used. */
-  const full = (src) => (S.imageBase && /^assets\/products\//.test(src) ? S.imageBase + src.replace(/^assets\/products\//, "products/") : src);
+  const VERSION = window.IMAGES_V || {}; // per piece, from the manifest: Blob keeps one URL per photo under a one-year cache
+  const full = (src) => {
+    if (!(S.imageBase && /^assets\/products\//.test(src))) return src;
+    const v = VERSION[src.split("/")[2]];
+    return S.imageBase + src.replace(/^assets\/products\//, "products/") + (v ? `?v=${v}` : "");
+  };
 
   /* Web-size copy of a photo when one exists (assets/products-sm, 800px); the original otherwise. */
   const SMALL = new Set(window.IMAGES_SMALL || []);
