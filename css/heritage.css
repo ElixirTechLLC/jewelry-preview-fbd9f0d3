@@ -402,7 +402,7 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .hz-hero .eyebrow, .story-hero .eyebrow { white-space: normal; letter-spacing: 0.22em; }
   .hz-hero h1 { font-size: clamp(38px, 11vw, 48px); }
   /* announcement bar: one short line, no flourishes */
-  html[data-theme="heritage"] .announce { font-size: 11px; letter-spacing: 0.1em; } /* the workshop line is the one shown on phones (2026-12-03); tighter so it stays on one line */
+  html[data-theme="heritage"] .announce { font-size: 10.5px; letter-spacing: 0.05em; white-space: nowrap; } /* the workshop line is the one shown on phones (2026-12-03); tight enough for one line at 375px */
   .announce .wrap > span:first-child::before, .announce .wrap > span:first-child::after { display: none; }
   /* perks strip on the product page: one per row, captions never clipped */
   .hz-perks .wrap { grid-template-columns: 1fr; }
