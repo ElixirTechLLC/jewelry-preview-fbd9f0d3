@@ -253,7 +253,7 @@ function describe(p) {
   // The owners resell the houses' own watches (2026-12-04): the photo shows the exact reference as the house makes it,
   // with its dial text, emblem and bezel markings, nothing redesigned, simplified or added
   if (p.type === "watch") return `the ${p.brand} ${p.model} reference ${p.ref}, exactly as ${p.brand} makes it, with its own dial printing, logo and emblem, hands, markers, bezel, crown and bracelet or strap, nothing redesigned, simplified or added: ${p.brief}; the watch standing upright or laid at a slight angle with the dial facing the camera, the bracelet or strap closed in a loop beneath it${RUN_NOTE ? ". " + RUN_NOTE : ""}`;
-  const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace", pendant: "pendant necklace" }[p.type] || p.type;
+  const kind = { ring: "ring", band: "wedding band", bracelet: p.cls === "cuff" ? "cuff bracelet" : "bracelet", chain: "chain necklace", pendant: "pendant necklace", earrings: "pair of earrings" }[p.type] || p.type;
   const detail = (p.brief || p.setting || "").replace(/\.$/, "");
   const parts = [`a ${kind} in polished 14K yellow gold (warm gold, not brassy bright yellow)`, detail];
   const fix = PIECE_NOTES[p.id] || {};
@@ -265,6 +265,7 @@ function describe(p) {
   if (p.widthMm) parts.push(`about ${p.widthMm} mm wide`);
   if (p.type === "chain") parts.push("20 inches long, laid in a loose loop");
   if (p.type === "pendant") parts.push("on an 18 inch fine cable chain, laid in a loose loop with the pendant at the centre, the pendant seen face on");
+  if (p.type === "earrings") parts.push("shown as the matched pair: the two identical earrings side by side a little apart, both face on and upright as they hang from the ear, their posts, hooks or hinges behind them and out of sight, nothing else in the frame"); // 2026-12-06
   if (p.type === "bracelet" && p.cls !== "cuff") parts.push("7.5 inches long, laid in a loose loop with the clasp visible");
   const text = parts.filter(Boolean).join(", ");
   const extra = [fix.note, RUN_NOTE].filter(Boolean).join(" ");

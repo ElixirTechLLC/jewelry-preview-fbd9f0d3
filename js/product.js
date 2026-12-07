@@ -83,7 +83,7 @@ window.JW.pages.product = function () {
         groups.push(`<div class="opt" data-group="dcolor"><h3>Diamond color <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
       }
     }
-    if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
+    if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : p.type === "earrings" ? "Total carat, the pair" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
     if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
     if (p.ringSize) groups.push(`<div class="opt opt--row"><label for="optSize"><h3>Ring size</h3></label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><a class="text-link size-guide" href="education.html#sizing">Find your ring size</a></div>`);
     groups.push(`<div class="opt opt--engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
@@ -184,7 +184,7 @@ window.JW.pages.product = function () {
     $("#goldLine").textContent = `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
-    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? "Diamond" : "Center diamond"]);
+    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? "Diamond" : p.type === "earrings" ? "Diamonds, the pair" : "Center diamond"]);
     else if (p.accentCtw) key.push([`${p.accentCtw.toFixed(2)} ctw`, "Diamonds"]);
     else key.push([`${p.widthMm} mm`, "Width"]);
     key.push([metal.replace(" Gold", ""), "Gold"]);
@@ -193,17 +193,21 @@ window.JW.pages.product = function () {
     const dia = q.diamond ? DIA[q.diamond] : null;
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
-      rows.push([p.type === "pendant" ? "Diamond" : "Center diamond", `${q.carat} ct ${p.shape}`, true]);
+      // a pair of earrings (2026-12-06): the carat choice is the pair's total, two matched stones of half that weight
+      if (p.type === "earrings") rows.push(["Diamonds, the pair", `${q.carat} ct ${p.shape} in all, two matched stones of ${q.carat / 2} ct`, true]);
+      else rows.push([p.type === "pendant" ? "Diamond" : "Center diamond", `${q.carat} ct ${p.shape}`, true]);
       rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
-      if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to the center`]);
-      rows.push(["Certification", dia.origin === "Lab" ? "IGI report (or current equivalent) for the center stone" : "GIA report for the center stone"]);
+      if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to ${p.type === "earrings" ? "the pair" : "the center"}`]);
+      const certFor = p.type === "earrings" ? "each of the two stones" : "the center stone";
+      rows.push(["Certification", dia.origin === "Lab" ? `IGI report (or current equivalent) for ${certFor}` : `GIA report for ${certFor}`]);
     } else if (p.accentCtw) {
       rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);
     if (p.ringSize) rows.push(["Reference ring size", "US 7; your size is set at order"]);
-    if (p.clasp) rows.push(["Clasp", p.clasp]);
+    if (p.type === "earrings") rows.push(["Sold as", "A pair"]);
+    if (p.clasp) rows.push([p.type === "earrings" ? "Backs" : "Clasp", p.clasp]);
     rows.push(["Finish", p.finish]);
     rows.push(["Item number", q.sku]);
     rows.push(["Price basis", `${PR.goldLine()}; made to order, confirmed before manufacture`]);

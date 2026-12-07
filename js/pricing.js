@@ -38,8 +38,10 @@
   };
 
   /* Loose center-stone retail reference, USD, by carat (DIAMOND BENCHMARKS).
-     1–5 ct are the owners' workbook figures; 0.5, 0.75 and 1.5 ct (2026-12-01) are site estimates for the pendant necklaces. */
+     1–5 ct are the owners' workbook figures; 0.5, 0.75 and 1.5 ct (2026-12-01) are site estimates for the pendant necklaces;
+     0.25 ct (2026-12-06) is a site estimate for the smallest earring pair, half a carat in all. */
   const BENCHMARKS = {
+    0.25: { Lab: 150, Natural: 450 },
     0.5: { Lab: 330, Natural: 1250 },
     0.75: { Lab: 510, Natural: 2300 },
     1: { Lab: 710, Natural: 3810 },
@@ -135,7 +137,11 @@
     }
     const dia = dia0 ? Object.assign({}, dia0, { mult }) : null;
     const carat = p.carats && c.carat ? Number(c.carat) : 0;
-    const over = Math.max(0, carat - 1);
+    // A pair of earrings (2026-12-06, catalog stones: 2): the carat choice is the pair's total, split over two matched stones, each priced
+    // from the benchmark at its own weight; the extra gold and labor per carat over 1 count per stone.
+    const stones = p.stones || 1;
+    const each = carat / stones;
+    const over = Math.max(0, each - 1) * stones;
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
     const laborUsd = p.labor + over * INPUTS.extraLaborUsdPerCtOver1;
     const meleeRate = dia ? (dia.origin === "Lab" ? INPUTS.labMeleeUsdPerCtw : INPUTS.naturalMeleeUsdPerCtw) : 0;
@@ -157,8 +163,8 @@
       goldUsd = goldG * goldUsdPerGram() * purity(k);
       laborRetail = laborUsd * INPUTS.laborRetailMultiple;
       if (dia && carat) {
-        const bench = (BENCHMARKS[carat] || {})[dia.origin] || 0;
-        centerUsd = bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance;
+        const bench = (BENCHMARKS[each] || {})[dia.origin] || 0;
+        centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance;
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
     }

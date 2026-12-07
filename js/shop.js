@@ -42,7 +42,11 @@ window.JW.pages.shop = function () {
   const STYLE_LABEL = { "three-stone": "Three-stone", "east-west": "East-west", "knife-edge": "Knife edge", pave: "Pavé",
     // watch styles (2026-12-03)
     "rose-gold": "Rose gold", "white-gold": "White gold", "two-tone": "Two-tone", "leather-strap": "Leather strap", "rubber-strap": "Composite strap", "bracelet-watch": "Bracelet watch",
-    "color-dial": "Coloured dial", "luxury-sport": "Luxury sport", integrated: "Integrated bracelet", gmt: "GMT", date: "Date", moonphase: "Moon phase", "diamond": "Diamond set" };
+    "color-dial": "Coloured dial", "luxury-sport": "Luxury sport", integrated: "Integrated bracelet", gmt: "GMT", date: "Date", moonphase: "Moon phase", "diamond": "Diamond set",
+    // earring styles (2026-12-06)
+    stud: "Studs", hoop: "Hoops", huggie: "Huggies", drop: "Drops", climber: "Climbers", "ear-cuff": "Ear cuffs", "inside-out": "Inside-out", "front-back": "Front-back", "toi-et-moi": "Toi et moi",
+    "double-halo": "Double halo", "hidden-halo": "Hidden halo", leverback: "Leverbacks", threader: "Threaders", "second-piercing": "Second piercing", "heart-motif": "Hearts", "oval-hoop": "Oval hoops",
+    "prong-set": "Prong set", chandelier: "Chandeliers", cluster: "Clusters", jacket: "Ear jackets", motif: "Motifs", celestial: "Celestial", mismatched: "Mismatched pairs", charm: "Charms", tube: "Tube hoops" };
   const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart",
     "watch", "rolex", "patek", "cartier", "men", "women", "steel", "gold", "two-tone", "square", "rectangular", "oval"]);
   if (isWatch) NOT_STYLE.delete("diamond"); // on a watch, "diamond" is a style (diamond-set bezel or dial), not a stone choice
@@ -146,7 +150,7 @@ window.JW.pages.shop = function () {
     ranges.push(`<div class="fgroup"><h4>Price</h4><div class="range" data-range="price" data-min="${PMIN}" data-max="${PMAX}" data-step="25">
       <div class="boxes"><output id="priceLo">${money(state.price[0])}</output><output id="priceHi">${money(state.price[1])}</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[0]}" data-end="0" aria-label="Lowest price"><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[1]}" data-end="1" aria-label="Highest price"></div></div></div>`);
-    if (hasCarat) ranges.push(`<div class="fgroup"><h4>Center carat</h4><div class="range" data-range="carat" data-min="${CMIN}" data-max="${CMAX}" data-step="${CSTEP}">
+    if (hasCarat) ranges.push(`<div class="fgroup"><h4>${cat === "earrings" ? "Carat, the pair" : cat === "chains" ? "Diamond carat" : "Center carat"}</h4><div class="range" data-range="carat" data-min="${CMIN}" data-max="${CMAX}" data-step="${CSTEP}">
       <div class="boxes"><output id="caratLo">${state.carat[0]} ct</output><output id="caratHi">${state.carat[1]} ct</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[0]}" data-end="0" aria-label="Smallest center carat"><input type="range" min="${CMIN}" max="${CMAX}" step="${CSTEP}" value="${state.carat[1]}" data-end="1" aria-label="Largest center carat"></div></div></div>`);
     if (hasCase) ranges.push(`<div class="fgroup"><h4>Case size</h4><div class="range" data-range="case" data-min="${CASEMIN}" data-max="${CASEMAX}" data-step="1">
