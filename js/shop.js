@@ -46,7 +46,10 @@ window.JW.pages.shop = function () {
     // earring styles (2026-12-06)
     stud: "Studs", hoop: "Hoops", huggie: "Huggies", drop: "Drops", climber: "Climbers", "ear-cuff": "Ear cuffs", "inside-out": "Inside-out", "front-back": "Front-back", "toi-et-moi": "Toi et moi",
     "double-halo": "Double halo", "hidden-halo": "Hidden halo", leverback: "Leverbacks", threader: "Threaders", "second-piercing": "Second piercing", "heart-motif": "Hearts", "oval-hoop": "Oval hoops",
-    "prong-set": "Prong set", chandelier: "Chandeliers", cluster: "Clusters", jacket: "Ear jackets", motif: "Motifs", celestial: "Celestial", mismatched: "Mismatched pairs", charm: "Charms", tube: "Tube hoops" };
+    "prong-set": "Prong set", chandelier: "Chandeliers", cluster: "Clusters", jacket: "Ear jackets", motif: "Motifs", celestial: "Celestial", mismatched: "Mismatched pairs", charm: "Charms", tube: "Tube hoops",
+    // coloured stones and fancy yellow diamonds (2026-12-07); "green-emerald" because "emerald" is the cut
+    gemstone: "Coloured stones", rainbow: "Rainbow sapphire", sapphire: "Blue sapphire", "pink-sapphire": "Pink sapphire", "teal-sapphire": "Teal sapphire", ruby: "Ruby", "green-emerald": "Emerald",
+    aquamarine: "Aquamarine", morganite: "Morganite", "multi-gem": "Sapphire, ruby and emerald", "fancy-yellow": "Fancy yellow diamond", "alternating-pear": "Alternating pear", ombre: "Ombré" };
   const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart",
     "watch", "rolex", "patek", "cartier", "men", "women", "steel", "gold", "two-tone", "square", "rectangular", "oval"]);
   if (isWatch) NOT_STYLE.delete("diamond"); // on a watch, "diamond" is a style (diamond-set bezel or dial), not a stone choice

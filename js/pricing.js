@@ -91,6 +91,49 @@
     },
     Lab: { "F–H": { f: 1, code: "FH", note: "Colorless to near colorless" } },
   };
+  /* Coloured stones and fancy yellow diamonds (2026-12-07, the owners' request: rainbow, emerald and ruby tennis bracelets, halo rings
+     with other centre stones, fancy yellow pieces). A record's gem names its featured stone. A centre gem prices from the diamond
+     benchmark at its carat times the gem's centre factor (natural fine sapphire near half a white diamond of the size, ruby more,
+     aquamarine and morganite a tenth or less, lab-created corundum and beryl a small fraction of a lab diamond); accent gems price
+     per total carat at the gem's melee rate. gemShare is the part of accentCtw that is the gem, the rest white diamonds: 1 on an
+     all-gem bracelet, 0.5 alternating, 0 on a halo ring whose halo is white. Every figure is a site estimate for the owners to set.
+     Coloured stones have one clarity and colour grade (fine, eye-clean); fancy yellows keep the diamond clarities and choose an
+     intensity instead of a colour grade. */
+  const GEM_CLARITY = { "Eye-clean": { f: 1, code: "EC", note: "Clean to the eye; the standard for fine coloured stones" } };
+  const GEM_COLOR = { Fine: { f: 1, code: "FN", note: "Well saturated, medium tone, matched by our gem buyer" } };
+  const YELLOW = {
+    Natural: {
+      "Fancy Light": { f: 0.7, code: "Y1", note: "A soft, pale yellow" },
+      "Fancy": { f: 1, code: "Y2", note: "A clear, even yellow" },
+      "Fancy Intense": { f: 1.5, code: "Y3", note: "A strong, saturated yellow" },
+      "Fancy Vivid": { f: 2.2, code: "Y4", note: "The deepest, brightest yellow" },
+    },
+    Lab: { "Fancy Vivid": { f: 1, code: "Y4", note: "Lab-grown yellows are grown to a vivid, even colour" } },
+  };
+  const GEMS = {
+    sapphire: { label: "Blue sapphire", plural: "blue sapphires", center: { Lab: 0.15, Natural: 0.45 }, accent: { Lab: 250, Natural: 900 }, code: "SA" },
+    "pink-sapphire": { label: "Pink sapphire", plural: "pink sapphires", center: { Lab: 0.15, Natural: 0.45 }, accent: { Lab: 250, Natural: 900 }, code: "PS" },
+    "teal-sapphire": { label: "Teal sapphire", plural: "teal sapphires", center: { Lab: 0.15, Natural: 0.4 }, accent: { Lab: 250, Natural: 850 }, code: "TS" },
+    ruby: { label: "Ruby", plural: "rubies", center: { Lab: 0.15, Natural: 0.7 }, accent: { Lab: 250, Natural: 1300 }, code: "RU" },
+    emerald: { label: "Emerald", plural: "emeralds", center: { Lab: 0.15, Natural: 0.5 }, accent: { Lab: 250, Natural: 1100 }, code: "EM" },
+    aquamarine: { label: "Aquamarine", plural: "aquamarines", center: { Natural: 0.1 }, accent: { Natural: 400 }, code: "AQ" },
+    morganite: { label: "Morganite", plural: "morganites", center: { Natural: 0.06 }, accent: { Natural: 300 }, code: "MO" },
+    rainbow: { label: "Rainbow sapphire", plural: "rainbow sapphires", accent: { Lab: 250, Natural: 850 }, code: "RB" },
+    multi: { label: "Sapphire, ruby and emerald", plural: "sapphires, rubies and emeralds", accent: { Lab: 250, Natural: 1100 }, code: "MG" },
+    "fancy-yellow": { label: "Fancy yellow diamond", plural: "fancy yellow diamonds", diamond: true, center: { Lab: 1, Natural: 0.9 }, accent: { Lab: 550, Natural: 2600 }, color: YELLOW, code: "FY" },
+  };
+  const gemOf = (p) => (p && p.gem && GEMS[p.gem]) || null;
+  /* The clarity and colour tables a piece chooses from, for an origin */
+  function grades(p, origin) {
+    const g = gemOf(p);
+    if (!g) return { C: CLARITY[origin], K: COLOR[origin] };
+    return { C: g.diamond ? CLARITY[origin] : GEM_CLARITY, K: g.color ? g.color[origin] || GEM_COLOR : g.diamond ? COLOR[origin] : GEM_COLOR };
+  }
+  /* The grade a gem piece starts on: the one priced at the benchmark (a natural fancy yellow opens on "Fancy", not "Fancy Light") */
+  const firstGrade = (T) => Object.keys(T).find((k) => T[k].f === 1) || Object.keys(T)[0];
+  /* The share of a piece's accentCtw that is its gem */
+  const gemShare = (p) => (gemOf(p) ? (p.gemShare != null ? p.gemShare : p.carats ? 0 : 1) : 0);
+
   /* The owners' selection that a clarity + color pair is, when it is one of theirs */
   const tierFor = (origin, clarity, color) => Object.keys(DIAMONDS).find((n) => DIAMONDS[n].origin === origin && DIAMONDS[n].clarity === clarity && DIAMONDS[n].color === color) || null;
   const KARATS = ["10K", "14K", "18K"];
@@ -112,7 +155,9 @@
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [];
     const ref = sizes.find((s) => p.sizes.options[s] === 1) || sizes[0] || null;
     const d0 = p.diamonds.length ? DIAMONDS[p.diamonds[0]] : null;
-    return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null, clarity: d0 ? d0.clarity : null, color: d0 ? d0.color : null };
+    const G = d0 ? grades(p, d0.origin) : null; // a coloured stone or fancy yellow has its own grades (2026-12-07)
+    return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null,
+      clarity: d0 ? (G.C[d0.clarity] ? d0.clarity : firstGrade(G.C)) : null, color: d0 ? (G.K[d0.color] ? d0.color : firstGrade(G.K)) : null };
   }
 
   /* Price one configuration. Returns the breakdown as well as the price. */
@@ -127,13 +172,15 @@
     // Clarity and color: the caller's when given and valid for the origin, else the selection's own; a pair that is one
     // of the owners' tiers becomes that tier (its name, multiplier and SKU code), any other pair multiplies the grade factors.
     let clarity = null, color = null, mult = 1, code = null, sel = c.diamond;
+    const g = gemOf(p);
     if (dia0) {
-      const C = CLARITY[dia0.origin], K = COLOR[dia0.origin];
+      const { C, K } = grades(p, dia0.origin);
       const given = choice && (choice.clarity != null || choice.color != null);
-      clarity = given && C[c.clarity] ? c.clarity : dia0.clarity;
-      color = given && K[c.color] ? c.color : dia0.color;
-      const tier = tierFor(dia0.origin, clarity, color);
+      clarity = given && C[c.clarity] ? c.clarity : C[dia0.clarity] ? dia0.clarity : firstGrade(C);
+      color = given && K[c.color] ? c.color : K[dia0.color] ? dia0.color : firstGrade(K);
+      const tier = g ? null : tierFor(dia0.origin, clarity, color);
       if (tier) { sel = tier; mult = DIAMONDS[tier].mult; code = DIAMONDS[tier].code; }
+      else if (g) { mult = C[clarity].f * K[color].f; code = dia0.origin[0] + g.code + (Object.keys(C).length > 1 ? C[clarity].code : "") + (Object.keys(K).length > 1 ? K[color].code : ""); }
       else { mult = C[clarity].f * K[color].f; code = dia0.origin[0] + C[clarity].code + K[color].code; }
     }
     const dia = dia0 ? Object.assign({}, dia0, { mult }) : null;
@@ -145,11 +192,14 @@
     const over = Math.max(0, each - 1) * stones;
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
     const laborUsd = p.labor + over * INPUTS.extraLaborUsdPerCtOver1;
-    const meleeRate = dia ? (dia.origin === "Lab" ? INPUTS.labMeleeUsdPerCtw : INPUTS.naturalMeleeUsdPerCtw) : 0;
+    const diamondMelee = dia ? (dia.origin === "Lab" ? INPUTS.labMeleeUsdPerCtw : INPUTS.naturalMeleeUsdPerCtw) : 0;
+    const share = dia ? gemShare(p) : 0;
+    const gemMelee = share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee;
+    const meleeRate = share * gemMelee + (1 - share) * diamondMelee; // coloured accents at the gem's rate, white ones at the diamond rate
     const accentUsd = p.accentCtw * meleeRate * INPUTS.accentRetailFactor;
     let price, goldUsd, centerUsd = 0, laborRetail;
 
-    if (p.cat === "engagement" && dia && dia.origin === "Lab" && carat) {
+    if (p.cat === "engagement" && dia && dia.origin === "Lab" && carat && !(g && !g.diamond)) {
       // Owner rule (2026-12-03): the band at a flat 14K price by its diamonds (plain 1,000 / small 1,300 / bigger 1,500–1,600),
       // plus $350 per lab carat; labor and accent stones are inside the band price. The 10K/18K metal difference is applied
       // to the design's gold weight. Higher lab clarities multiply the per-carat part by their factor (the owners' VS1–VS2 is 1).
@@ -165,7 +215,8 @@
       laborRetail = laborUsd * INPUTS.laborRetailMultiple;
       if (dia && carat) {
         const bench = (BENCHMARKS[each] || {})[dia.origin] || 0;
-        centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance;
+        const gemFactor = g ? (g.center && g.center[dia.origin]) || 0 : 1; // a coloured centre against the white diamond benchmark (2026-12-07)
+        centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance * gemFactor;
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
     }
@@ -233,7 +284,7 @@
   }
 
   window.JW_PRICE = {
-    INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS,
+    INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
     quote, range, defaults, configurations, variantSku,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },

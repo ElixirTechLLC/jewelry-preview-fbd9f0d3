@@ -34,8 +34,9 @@ window.JW.pages.product = function () {
   if (p.diamonds.includes(params.get("dia"))) choice.diamond = params.get("dia");
   if (choice.diamond) {
     const d0 = PR.DIAMONDS[choice.diamond];
-    choice.clarity = PR.CLARITY[d0.origin][params.get("cl")] ? params.get("cl") : d0.clarity;
-    choice.color = PR.COLOR[d0.origin][params.get("co")] ? params.get("co") : d0.color;
+    const T = PR.grades(p, d0.origin); // the piece's own tables: diamond grades, or a coloured stone's single grade, or a fancy yellow's intensities (2026-12-07)
+    choice.clarity = T.C[params.get("cl")] ? params.get("cl") : T.C[d0.clarity] ? d0.clarity : PR.firstGrade(T.C);
+    choice.color = T.K[params.get("co")] ? params.get("co") : T.K[d0.color] ? d0.color : PR.firstGrade(T.K);
   }
   if (p.carats && p.carats.includes(+params.get("ct"))) choice.carat = +params.get("ct");
   if (p.sizes && p.sizes.options[params.get("size")] != null) choice.size = params.get("size");
@@ -47,6 +48,17 @@ window.JW.pages.product = function () {
   const DIA = PR.DIAMONDS;
   /* Diamonds are chosen in two steps: origin (lab grown or natural), then clarity; each pair maps to one of the owners' selections */
   const ORIGIN_LABEL = { Lab: "Lab grown", Natural: "Natural" };
+  /* Coloured stones and fancy yellow diamonds (2026-12-07): the piece's gem names its featured stone; a coloured stone is
+     "lab created" rather than "lab grown", has one clarity and colour grade (so those tiles are not shown), and gets a gem
+     laboratory report rather than a GIA or IGI diamond report. */
+  const G = PR.gemOf(p);
+  const isGem = !!G && !G.diamond;
+  const originLabel = (o) => (isGem && o === "Lab" ? "Lab created" : ORIGIN_LABEL[o]);
+  const gemShare = PR.gemShare(p);
+  const stoneWord = G ? G.label.toLowerCase() : "diamond";            // "blue sapphire", "fancy yellow diamond", "diamond"
+  const stonesWord = G ? G.plural : "diamonds";                        // "blue sapphires", "diamonds"
+  const accentsWord = G && !p.carats ? (gemShare >= 1 ? stonesWord : gemShare > 0 ? `${stonesWord} and diamonds` : "diamonds") : "diamonds";
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const ofOrigin = (o) => p.diamonds.filter((n) => DIA[n].origin === o);
   const defaultFor = (o) => ofOrigin(o).find((n) => /Select$/.test(n)) || ofOrigin(o)[0];
   const { SHAPES, SHAPE_ICON } = window.JW;
@@ -54,7 +66,7 @@ window.JW.pages.product = function () {
   const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
   const myStyles = p.tags.filter((t) => STYLE_WORDS.includes(t));
   const sibling = (shape) => {
-    const same = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id);
+    const same = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id && (x.gem || null) === (p.gem || null)); // a sapphire ring swaps to sapphire rings
     return same.sort((x, y) => y.tags.filter((t) => myStyles.includes(t)).length - x.tags.filter((t) => myStyles.includes(t)).length)[0] || null;
   };
   let engraving = "";
@@ -75,12 +87,14 @@ window.JW.pages.product = function () {
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
-      groups.push(`<div class="opt" data-group="origin"><h3>Diamonds <span>${ORIGIN_LABEL[d.origin]}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, ORIGIN_LABEL[o], o === "Lab" ? "IGI report" : "GIA report", o === d.origin)).join("")}</div></div>`);
+      const originSub = (o) => (isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "GIA report");
+      groups.push(`<div class="opt" data-group="origin"><h3>${isGem ? cap(stonesWord) : "Diamonds"} <span>${originLabel(d.origin)}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, originLabel(o), originSub(o), o === d.origin)).join("")}</div></div>`);
       if (p.carats) {
-        // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade)
-        const C = PR.CLARITY[d.origin], K = PR.COLOR[d.origin];
-        groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
-        groups.push(`<div class="opt" data-group="dcolor"><h3>Diamond color <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
+        // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
+        // a coloured stone has one grade of each, so no tiles; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
+        const { C, K } = PR.grades(p, d.origin);
+        if (Object.keys(C).length > 1) groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
+        if (Object.keys(K).length > 1) groups.push(`<div class="opt" data-group="dcolor"><h3>${G && G.color ? "Yellow intensity" : "Diamond color"} <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
       }
     }
     if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : p.type === "earrings" ? "Total carat, the pair" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
@@ -123,7 +137,7 @@ window.JW.pages.product = function () {
         ${isWatch
           ? (WT.assure || []).map((t) => `<li>${esc(t)}</li>`).join("")
           : `<li>Made to order in our workshop. Final weight, dimensions and fit are confirmed before we start.</li>
-        <li>${p.diamonds.length ? "Diamond grades are targets; you receive the report for the stone actually set." : "Solid gold throughout; white gold is rhodium finished."}</li>`}
+        <li>${p.diamonds.length ? (isGem ? "Coloured stones are matched by eye to the colour described; natural stones come with a gem laboratory report on request." : "Diamond grades are targets; you receive the report for the stone actually set.") : "Solid gold throughout; white gold is rhodium finished."}</li>`}
         <li>Questions? Call <a class="text-link" href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
       </ul>
 
@@ -188,8 +202,8 @@ window.JW.pages.product = function () {
     $("#goldLine").textContent = `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
-    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? "Diamond" : p.type === "earrings" ? "Diamonds, the pair" : "Center diamond"]);
-    else if (p.accentCtw) key.push([`${p.accentCtw.toFixed(2)} ctw`, "Diamonds"]);
+    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? cap(stoneWord) : p.type === "earrings" ? `${cap(stonesWord)}, the pair` : `Center ${stoneWord}`]);
+    else if (p.accentCtw) key.push([`${p.accentCtw.toFixed(2)} ctw`, cap(accentsWord)]);
     else key.push([`${p.widthMm} mm`, "Width"]);
     key.push([metal.replace(" Gold", ""), "Gold"]);
     $("#keyspecs").innerHTML = key.map(([v, l], i) => `<div>${ICONS[i]}<b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
@@ -198,14 +212,18 @@ window.JW.pages.product = function () {
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
       // a pair of earrings (2026-12-06): the carat choice is the pair's total, two matched stones of half that weight
-      if (p.type === "earrings") rows.push(["Diamonds, the pair", `${q.carat} ct ${p.shape} in all, two matched stones of ${q.carat / 2} ct`, true]);
-      else rows.push([p.type === "pendant" ? "Diamond" : "Center diamond", `${q.carat} ct ${p.shape}`, true]);
-      rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
-      if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, round, matched to ${p.type === "earrings" ? "the pair" : "the center"}`]);
+      if (p.type === "earrings") rows.push([`${cap(stonesWord)}, the pair`, `${q.carat} ct ${p.shape} in all, two matched stones of ${q.carat / 2} ct`, true]);
+      else rows.push([p.type === "pendant" ? cap(stoneWord) : `Center ${stoneWord}`, `${q.carat} ct ${p.shape}`, true]);
+      if (isGem) rows.push([cap(stoneWord), `${originLabel(dia.origin)}, ${q.color.toLowerCase()} colour, ${q.clarity.toLowerCase()}`]);
+      else if (G) rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} yellow, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
+      else rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
+      if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, ${G ? "white, " : ""}round, matched to ${p.type === "earrings" ? "the pair" : "the center"}`]);
       const certFor = p.type === "earrings" ? "each of the two stones" : "the center stone";
-      rows.push(["Certification", dia.origin === "Lab" ? `IGI report (or current equivalent) for ${certFor}` : `GIA report for ${certFor}`]);
+      if (isGem) rows.push(["Certification", dia.origin === "Lab" ? `Identified as lab created on the invoice, for ${certFor}` : `Gem laboratory report on request for ${certFor}`]);
+      else rows.push(["Certification", dia.origin === "Lab" ? `IGI report (or current equivalent) for ${certFor}` : `GIA report for ${certFor}`]);
     } else if (p.accentCtw) {
-      rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
+      if (G) rows.push([cap(accentsWord), `about ${p.accentCtw.toFixed(2)} ctw in all${gemShare < 1 ? `, ${Math.round(gemShare * 100)}% ${stonesWord} and the rest white diamonds` : ""}, ${dia ? originLabel(dia.origin).toLowerCase() : ""}${isGem ? ", matched for colour" : dia ? `, ${dia.target}` : ""}`, true]);
+      else rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);
@@ -247,7 +265,7 @@ window.JW.pages.product = function () {
       const g = b.dataset.opt, v = b.dataset.value;
       if (g === "color") { color = v; paintGallery(); }
       else if (g === "karat") choice.karat = v;
-      else if (g === "origin") { choice.diamond = defaultFor(v); choice.clarity = DIA[choice.diamond].clarity; choice.color = DIA[choice.diamond].color; }
+      else if (g === "origin") { choice.diamond = defaultFor(v); const T = PR.grades(p, v); choice.clarity = T.C[DIA[choice.diamond].clarity] ? DIA[choice.diamond].clarity : PR.firstGrade(T.C); choice.color = T.K[DIA[choice.diamond].color] ? DIA[choice.diamond].color : PR.firstGrade(T.K); }
       else if (g === "clarity") choice.clarity = v;
       else if (g === "dcolor") choice.color = v;
       else if (g === "carat") choice.carat = +v;
@@ -288,7 +306,7 @@ window.JW.pages.product = function () {
     const size = $("#optSize");
     if (isWatch) return [`Reference ${p.ref}`, p.gender === "Men" ? "Men's" : "Women's", `${p.caseMm} mm ${p.material}`];
     const parts = [`${q.karat} ${color} Gold`];
-    if (q.diamond) parts.push(`${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${q.clarity} clarity, ${q.color} color`);
+    if (q.diamond) parts.push(G ? `${originLabel(DIA[q.diamond].origin)} ${q.carat ? `${stoneWord} ${q.carat} ct` : accentsWord}, ${q.color}${isGem ? "" : ` yellow, ${q.clarity} clarity`}` : `${ORIGIN_LABEL[DIA[q.diamond].origin]} diamond${q.carat ? ` ${q.carat} ct` : "s"}, ${q.clarity} clarity, ${q.color} color`);
     if (q.size) parts.push(q.size);
     if (size && size.value) parts.push(/^\d/.test(size.value) ? "Size " + size.value : size.value);
     if (engraving) parts.push(`Engraved “${engraving}”`);

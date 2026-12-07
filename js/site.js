@@ -87,13 +87,13 @@
     engagement: {
       title: "Engagement Rings",
       intro: "Settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
-      chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]],
+      chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
       filter: (p) => catOf(p) === "engagement", // the center-stone rings are shown here (2026-12-03)
     },
     wedding: {
       title: "Wedding Bands",
       intro: "Plain gold bands and diamond bands, made in our workshop in 10K, 14K or 18K gold.",
-      chips: [["Plain Gold", "gold"], ["Diamond", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Milgrain", "milgrain"], ["Hammered", "hammered"]],
+      chips: [["Plain Gold", "gold"], ["Diamond", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Alternating Pear", "alternating-pear"], ["Gemstone", "gemstone"]],
     },
     rings: {
       title: "Rings",
@@ -104,7 +104,7 @@
     bracelets: {
       title: "Bracelets",
       intro: "Solid gold link bracelets, cuffs and diamond bracelets in 10K, 14K or 18K gold, in 7, 7.5 or 8 inches.",
-      chips: [["Link", "gold"], ["Cuffs", "cuff"], ["Diamond", "diamond"], ["Tennis", "tennis"], ["Cuban", "cuban"]],
+      chips: [["Link", "gold"], ["Cuffs", "cuff"], ["Diamond", "diamond"], ["Tennis", "tennis"], ["Cuban", "cuban"], ["Rainbow", "rainbow"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
     },
     chains: {
       title: "Necklaces & Chains",
@@ -115,7 +115,7 @@
       // 2026-12-06: made in house like the rings; studs and drops with a carat choice for the pair, hoops, huggies and plain gold
       title: "Earrings",
       intro: "Diamond studs in every shape, hoops, huggies and drops, each pair made to order in 10K, 14K or 18K gold.",
-      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"]],
+      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
     },
     watches: {
       // 2026-12-03: the houses' watches, men's and women's; priced on inquiry since 2026-12-06 (catalog inquire: true), no figure shown
@@ -137,6 +137,8 @@
       cols: [
         { title: "Shop by Shape", links: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]] },
         { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Halo", "halo"], ["Three-Stone", "three-stone"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Vintage", "vintage"]] },
+        // coloured centre stones and fancy yellow diamonds (2026-12-07)
+        { title: "Coloured Stones", links: [["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Pink Sapphire", "pink-sapphire"], ["Aquamarine", "aquamarine"], ["Morganite", "morganite"], ["Yellow Diamond", "fancy-yellow"], ["All Gemstone Rings", "gemstone"]] },
         { title: "Services", raw: [["All Engagement Rings", shopUrl("engagement")], ["Natural or Lab-Grown", "education.html"], ["Design Your Own Ring", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Your stone, your setting", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
@@ -145,7 +147,7 @@
       label: "Wedding", cat: "wedding", feature: "infinity-full-eternity-band",
       cols: [
         { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"]] },
-        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"]] },
+        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Alternating Pear", "alternating-pear"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"], ["Rainbow", "rainbow"], ["Gemstone Bands", "gemstone"]] },
         { title: "Everyday Rings", raw: [["All Rings", shopUrl("rings")], ["Diamond Rings", shopUrl("rings", "accent")], ["Plain Gold Rings", shopUrl("rings", "gold")], ["Signets", shopUrl("rings", "signet")], ["Stacking Rings", shopUrl("rings", "stacking")]] }, // the Rings tab left the header on 2026-12-03
         { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"]] },
       ],
@@ -157,6 +159,8 @@
       cols: [
         { title: "Shop by Shape", raw: ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"].map((sh) => [sh, shopUrl("bracelets", "tennis", "&shape=" + sh)]) },
         { title: "Shop by Style", links: [["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"]] },
+        // coloured stones (2026-12-07): rainbow, emerald, ruby, sapphire and fancy yellow tennis bracelets
+        { title: "Coloured Stones", links: [["Rainbow", "rainbow"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Sapphire", "sapphire"], ["Pink Sapphire", "pink-sapphire"], ["Yellow Diamond", "fancy-yellow"], ["All Gemstone Bracelets", "gemstone"]] },
         { title: "More Bracelets", raw: [["All Tennis Bracelets", shopUrl("bracelets", "tennis")], ["Link Bracelets", shopUrl("bracelets", "gold")], ["Cuffs", shopUrl("bracelets", "cuff")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["All Bracelets", shopUrl("bracelets")]] },
       ],
       promo: { title: "A line of light", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
@@ -175,7 +179,7 @@
       label: "Earrings", cat: "earrings", feature: "seraphine-round-halo-studs",
       cols: [
         { title: "Studs by Shape", links: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]] },
-        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"]] },
+        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"], ["Yellow Diamond", "fancy-yellow"], ["Coloured Stones", "gemstone"]] },
         { title: "Plain Gold", raw: [["All Plain Gold", shopUrl("earrings", "gold")], ["Ball Studs", shopUrl("earrings", "ball")], ["Tube Hoops", shopUrl("earrings", "tube")], ["Croissant Hoops", shopUrl("earrings", "croissant")], ["Gold Huggies", shopUrl("earrings", "huggie", "&design=gold")]] },
         { title: "Services", raw: [["All Earrings", shopUrl("earrings")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
@@ -246,9 +250,12 @@
   function specLine(p) {
     // One line under the card name; the karat choice is made on the product page, so it is not named here
     if (p.type === "watch") return `${p.caseMm} mm · ${p.material.replace(/^Stainless steel$/, "Steel").replace(/^18K /, "")} · ${p.gender === "Men" ? "Men's" : "Women's"}`;
-    if (p.type === "earrings" && p.carats) return `${p.shape} diamonds, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct the pair`; // 2026-12-06: the carat choice is the pair's total
-    if (p.carats) return `${p.shape} ${p.type === "pendant" ? "diamond" : "center"}, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct`;
-    if (p.accentCtw) return `${p.accentCtw.toFixed(2)} ctw diamonds`;
+    // a coloured stone or fancy yellow piece (2026-12-07) names its stone
+    const G = window.JW_PRICE.gemOf(p), share = window.JW_PRICE.gemShare(p);
+    const stones = G ? G.plural : "diamonds";
+    if (p.type === "earrings" && p.carats) return `${p.shape} ${stones}, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct the pair`; // 2026-12-06: the carat choice is the pair's total
+    if (p.carats) return `${p.shape} ${G ? G.label.toLowerCase() : p.type === "pendant" ? "diamond" : "center"}, ${p.carats[0]}–${p.carats[p.carats.length - 1]} ct`;
+    if (p.accentCtw) return `${p.accentCtw.toFixed(2)} ctw ${G ? (share >= 1 ? stones : `${stones} and diamonds`) : "diamonds"}`;
     return `Solid gold, about ${grams(p.goldG)}`;
   }
 

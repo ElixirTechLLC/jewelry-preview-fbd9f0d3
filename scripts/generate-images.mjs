@@ -262,6 +262,7 @@ function describe(p) {
   else if (p.carats) parts.push(`with a single ${p.shape.toLowerCase()}-cut ${p.carats[0]} carat white diamond center stone${p.accentCtw ? ` and about ${p.accentCtw.toFixed(2)} ct of small round accent diamonds` : " and no other stones at all: the band, shoulders, gallery and under-setting are plain polished gold with no pavé, no hidden halo and no accent diamonds"}`);
   else if (p.accentCtw) parts.push(`set with about ${p.accentCtw.toFixed(2)} ct of small round white diamonds`);
   else parts.push(p.type === "chain" || p.type === "bracelet" ? "no gemstones and no pendant, charm, bead or other attachment: the chain alone with its clasp" : "no gemstones");
+  if (p.gem) parts.push("the coloured gemstones rendered in their true, saturated colour exactly as described and never as white diamonds; only the stones described as white diamonds are colourless"); // 2026-12-07
   if (p.widthMm) parts.push(`about ${p.widthMm} mm wide`);
   if (p.type === "chain") parts.push("20 inches long, laid in a loose loop");
   if (p.type === "pendant") parts.push("on an 18 inch fine cable chain, laid in a loose loop with the pendant at the centre, the pendant seen face on");
