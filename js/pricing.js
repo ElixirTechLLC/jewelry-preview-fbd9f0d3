@@ -117,8 +117,9 @@
 
   /* Price one configuration. Returns the breakdown as well as the price. */
   function quote(p, choice) {
-    // Watches (2026-12-03) carry a fixed price set by the shop: no gold, diamond or size arithmetic, one configuration, the parent SKU
-    if (p.priceUsd != null) return { price: p.priceUsd, fixed: true, goldG: 0, goldUsd: 0, laborUsd: 0, accentUsd: 0, centerUsd: 0, karat: null, size: null, diamond: null, clarity: null, color: null, carat: null, sku: p.sku, gold };
+    // Watches (2026-12-03) have no gold, diamond or size arithmetic: one configuration, the parent SKU. Since 2026-12-06 they show no
+    // figure at all (catalog inquire: true): the shop quotes the exact piece in stock on inquiry, so the price here is null.
+    if (p.inquire) return { price: null, inquire: true, fixed: true, goldG: 0, goldUsd: 0, laborUsd: 0, accentUsd: 0, centerUsd: 0, karat: null, size: null, diamond: null, clarity: null, color: null, carat: null, sku: p.sku, gold };
     const c = Object.assign(defaults(p), choice || {});
     const k = KARATS.includes(c.karat) ? c.karat : "14K";
     const sizeFactor = p.sizes && c.size && p.sizes.options[c.size] != null ? p.sizes.options[c.size] : 1;
@@ -182,7 +183,7 @@
 
   /* Every configuration of a piece */
   function configurations(p) {
-    if (p.priceUsd != null) return [{ karat: null, size: null, diamond: null, carat: null }]; // a fixed-price piece has one configuration
+    if (p.inquire) return [{ karat: null, size: null, diamond: null, carat: null }]; // a priced-on-inquiry piece has one configuration
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [null];
     const dias = p.diamonds.length ? p.diamonds : [null];
     const carats = p.carats || [null];
@@ -194,6 +195,7 @@
   /* Lowest and highest price of a piece across its configurations, optionally only those
      within limits: { karats: ["14K"], origins: ["Lab"], carats: [lo, hi] }. Null when none fit. */
   function range(p, limits) {
+    if (p.inquire) return { from: null, to: null, choice: null, single: true, inquire: true }; // no figure: the card and page say "Inquire for pricing"
     const L = limits || {};
     let lo = Infinity, hi = 0, loChoice = null, any = false;
     configurations(p).forEach((c) => {

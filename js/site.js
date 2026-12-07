@@ -80,7 +80,7 @@
     const r = apr / 100 / 12;
     return (price * r) / (1 - Math.pow(1 + r, -months));
   }
-  const finLine = (price) => `From ${money(Math.ceil(monthly(price)))}/mo*`;
+  const finLine = (price) => (price == null ? "" : `From ${money(Math.ceil(monthly(price)))}/mo*`);
 
   /* ---------- Category definitions (menus, shop page, chips) ---------- */
   const CATS = {
@@ -118,7 +118,7 @@
       chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"]],
     },
     watches: {
-      // 2026-12-03: the houses' watches, men's and women's, at fixed prices (catalog priceUsd)
+      // 2026-12-03: the houses' watches, men's and women's; priced on inquiry since 2026-12-06 (catalog inquire: true), no figure shown
       title: "Watches",
       intro: "Rolex, Patek Philippe and Cartier watches for men and women, each checked by our watchmaker before it is offered.",
       chips: [["Rolex", "rolex"], ["Patek Philippe", "patek"], ["Cartier", "cartier"], ["Men's", "men"], ["Women's", "women"]],
@@ -188,7 +188,7 @@
         { title: "Rolex", raw: [["All Rolex", shopUrl("watches", "rolex")], ["Men's Rolex", shopUrl("watches", "rolex", "&for=Men")], ["Women's Rolex", shopUrl("watches", "rolex", "&for=Women")], ["Submariner", shopUrl("watches", "rolex", "&model=Submariner")], ["Datejust", shopUrl("watches", "rolex", "&model=Datejust")], ["GMT-Master II", shopUrl("watches", "rolex", "&model=GMT-Master")], ["Day-Date", shopUrl("watches", "rolex", "&model=Day-Date")]] },
         { title: "Patek Philippe", raw: [["All Patek Philippe", shopUrl("watches", "patek")], ["Men's Patek Philippe", shopUrl("watches", "patek", "&for=Men")], ["Women's Patek Philippe", shopUrl("watches", "patek", "&for=Women")], ["Nautilus", shopUrl("watches", "patek", "&model=Nautilus")], ["Aquanaut", shopUrl("watches", "patek", "&model=Aquanaut")], ["Calatrava", shopUrl("watches", "patek", "&model=Calatrava")], ["Twenty~4", shopUrl("watches", "patek", "&model=Twenty~4")]] },
         { title: "Cartier", raw: [["All Cartier", shopUrl("watches", "cartier")], ["Men's Cartier", shopUrl("watches", "cartier", "&for=Men")], ["Women's Cartier", shopUrl("watches", "cartier", "&for=Women")], ["Santos", shopUrl("watches", "cartier", "&model=Santos")], ["Tank", shopUrl("watches", "cartier", "&model=Tank")], ["Ballon Bleu", shopUrl("watches", "cartier", "&model=Ballon Bleu")], ["Panthère", shopUrl("watches", "cartier", "&model=Panthère")]] },
-        { title: "Shop by", raw: [["Men's Watches", shopUrl("watches", "men")], ["Women's Watches", shopUrl("watches", "women")], ["Steel", shopUrl("watches", "steel")], ["Gold", shopUrl("watches", "gold")], ["Diamond Set", shopUrl("watches", "diamond")], ["Under $10,000", shopUrl("watches", "", "&price=0-10000")], ["All Watches", shopUrl("watches")]] },
+        { title: "Shop by", raw: [["Men's Watches", shopUrl("watches", "men")], ["Women's Watches", shopUrl("watches", "women")], ["Steel", shopUrl("watches", "steel")], ["Gold", shopUrl("watches", "gold")], ["Diamond Set", shopUrl("watches", "diamond")], ["All Watches", shopUrl("watches")]] },
       ],
       promo: { title: "Time, well kept", text: "Rolex, Patek Philippe and Cartier for men and women, each inspected by our watchmaker and offered with its box and papers wherever stated.", href: shopUrl("watches"), cta: "Shop watches" },
     },
@@ -265,7 +265,7 @@
   function productCard(p, limits, opts) {
     const r = priceRange(p, limits) || priceRange(p);
     const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
-    const price = r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`;
+    const price = r.inquire ? '<span class="inquire">Inquire for pricing</span>' : r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`; // watches (2026-12-06): no figure
     return `<a class="card" href="product.html?id=${p.id}">
       <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
       <div class="card-body">
@@ -297,7 +297,7 @@
     },
     lines() { return this.items.map((l) => ({ ...l, p: getProduct(l.id) })).filter((l) => l.p).map((l) => ({ ...l, price: l.price || priceFrom(l.p) })); },
     count() { return this.lines().reduce((n, l) => n + l.qty, 0); },
-    total() { return this.lines().reduce((n, l) => n + l.qty * l.price, 0); },
+    total() { return this.lines().reduce((n, l) => n + l.qty * (l.price || 0), 0); }, // a watch priced on inquiry counts nothing
   };
 
   function renderBag() {
@@ -321,13 +321,13 @@
             <div class="qty"><button data-bag="dec" data-i="${i}" aria-label="Decrease quantity">–</button><span>${l.qty}</span><button data-bag="inc" data-i="${i}" aria-label="Increase quantity">+</button></div>
             <button class="remove" data-bag="rm" data-i="${i}">Remove</button>
           </div>
-          <div class="price">${money(l.price * l.qty)}</div>
+          <div class="price">${l.price == null ? "On inquiry" : money(l.price * l.qty)}</div>
         </div>`)
       .join("");
     const total = Bag.total();
     const mail = [
       `Hello ${S.brand},`, "", "I would like to purchase the following:", "",
-      ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${money(l.price * l.qty)}`),
+      ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${l.price == null ? "on inquiry" : money(l.price * l.qty)}`),
       "", `Subtotal: ${money(total)}`, `Quoted at ${window.JW_PRICE.goldLine()}`, "", "Name:", "Phone:", "I am interested in financing: yes / no",
     ].join("\n");
     $("#bagFoot").hidden = false;
@@ -556,7 +556,7 @@
     $("#searchInput").addEventListener("input", (e) => {
       const hits = search(e.target.value).slice(0, 8);
       results.innerHTML = e.target.value.trim().length < 2 ? "" : hits.length
-        ? hits.map((p) => `<a class="search-hit" href="product.html?id=${p.id}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${money(p.price)} · ${esc(specLine(p))}</span></div></a>`).join("")
+        ? hits.map((p) => `<a class="search-hit" href="product.html?id=${p.id}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${p.price == null ? "Inquire for pricing" : money(p.price)} · ${esc(specLine(p))}</span></div></a>`).join("")
         : `<p class="muted">No matches. <a class="text-link" href="custom.html">Ask us to make it</a>.</p>`;
     });
 

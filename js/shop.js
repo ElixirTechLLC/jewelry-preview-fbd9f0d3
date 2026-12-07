@@ -32,7 +32,7 @@ window.JW.pages.shop = function () {
   $("#shopTitle").textContent = title;
   $("#shopIntro").textContent = q ? `${base.length} ${noun(base.length)} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
   $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
-  if (isWatch) $$("#sort option").forEach((o) => { if (o.value === "gold-desc" || o.value === "dia-desc") o.remove(); }); // gold and diamond weight mean nothing for a watch
+  if (isWatch) $$("#sort option").forEach((o) => { if (["gold-desc", "dia-desc", "price-asc", "price-desc"].includes(o.value)) o.remove(); }); // gold and diamond weight mean nothing for a watch, and watches show no price (2026-12-06)
   document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.
 
@@ -72,7 +72,7 @@ window.JW.pages.shop = function () {
   const styleLabel = (t) => STYLE_LABEL[t] || t.charAt(0).toUpperCase() + t.slice(1);
 
   /* Price bounds of this list, over every configuration, rounded to $25 */
-  const allFrom = base.map((p) => priceRange(p).from), allTo = base.map((p) => priceRange(p).to);
+  const allFrom = base.map((p) => priceRange(p).from).filter((v) => v != null), allTo = base.map((p) => priceRange(p).to).filter((v) => v != null); // watches have none
   const PMIN = Math.floor(Math.min(...allFrom) / 25) * 25 || 0, PMAX = Math.ceil(Math.max(...allTo) / 25) * 25 || 0;
 
   /* ----- Filter state, also kept in the address so a filtered list can be shared ----- */
@@ -109,6 +109,7 @@ window.JW.pages.shop = function () {
     if (caratActive() && !(p.carats && p.carats.some((c) => c >= state.carat[0] && c <= state.carat[1]))) return false;
     const r = priceRange(p, limits());
     if (!r) return false;
+    if (r.inquire) return true; // no figure to filter by
     return r.from >= state.price[0] && r.from <= state.price[1];
   }
   function current() {
@@ -147,7 +148,7 @@ window.JW.pages.shop = function () {
     cols.push(`<div class="fcol">${mid.join("")}</div>`);
     if (styles.length) cols.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
     const ranges = [];
-    ranges.push(`<div class="fgroup"><h4>Price</h4><div class="range" data-range="price" data-min="${PMIN}" data-max="${PMAX}" data-step="25">
+    if (!isWatch) ranges.push(`<div class="fgroup"><h4>Price</h4><div class="range" data-range="price" data-min="${PMIN}" data-max="${PMAX}" data-step="25">
       <div class="boxes"><output id="priceLo">${money(state.price[0])}</output><output id="priceHi">${money(state.price[1])}</output></div>
       <div class="sliders"><div class="track"><div class="fill"></div></div><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[0]}" data-end="0" aria-label="Lowest price"><input type="range" min="${PMIN}" max="${PMAX}" step="25" value="${state.price[1]}" data-end="1" aria-label="Highest price"></div></div></div>`);
     if (hasCarat) ranges.push(`<div class="fgroup"><h4>${cat === "earrings" ? "Carat, the pair" : cat === "chains" ? "Diamond carat" : "Center carat"}</h4><div class="range" data-range="carat" data-min="${CMIN}" data-max="${CMAX}" data-step="${CSTEP}">

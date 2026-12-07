@@ -110,12 +110,14 @@ window.JW.pages.product = function () {
 
       <div class="options options--pickers" id="pickers">${pickersHTML()}</div>
       <p class="pdp-gold" id="goldLine"></p>
-      <div class="pdp-actions">
-        <button class="btn btn--gold btn--block" id="addToBag">Add to cart</button>
-        <button class="btn btn--block" id="morePay">More payment options</button>
+      <div class="pdp-actions">${isWatch
+        ? `<a class="btn btn--gold btn--block" href="#" id="inquireBtn">Inquire for pricing</a>
+        <a class="btn btn--block" href="visit.html#appointment">See it in the showroom</a>`
+        : `<button class="btn btn--gold btn--block" id="addToBag">Add to cart</button>
+        <button class="btn btn--block" id="morePay">More payment options</button>`}
       </div>
 
-      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit.html#appointment">${isWatch ? "See it in the showroom" : "Book an appointment"}</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
+      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
 
       <ul class="pdp-assure">
         ${isWatch
@@ -166,10 +168,12 @@ window.JW.pages.product = function () {
   let q;
   function update() {
     q = PR.quote(p, choice);
-    $("#price").textContent = money(q.price);
-    $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
+    // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
+    $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
+    $(".pdp-fin").hidden = !!q.inquire;
+    if (!q.inquire) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
     $("#vsku").textContent = `Item ${q.sku}`;
-    $("#finRows").innerHTML = F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
+    $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">Watches</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
     if (isWatch) {
       // a watch: the house's figures, a fixed price
       $("#goldLine").textContent = WT.priceNote || "";
@@ -299,7 +303,7 @@ window.JW.pages.product = function () {
     window.JW.openBag();
     return true;
   }
-  $("#addToBag").addEventListener("click", addToBag);
+  if ($("#addToBag")) $("#addToBag").addEventListener("click", addToBag); // a watch has an Inquire button instead
 
   /* ----- More payment options: the Ways to pay panel (js/config.js payments), Pay over time or Pay in full, priced for this configuration ----- */
   const payHTML = () => {
@@ -312,7 +316,7 @@ window.JW.pages.product = function () {
       <div class="pay-pane" data-paypane="full" hidden>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p></div>
       <button type="button" class="btn btn--gold btn--block" id="payAdd">Add to cart</button>`;
   };
-  $("#morePay").addEventListener("click", () => window.JW.openPay(payHTML()));
+  if ($("#morePay")) $("#morePay").addEventListener("click", () => window.JW.openPay(payHTML()));
   $("#payModal").addEventListener("click", (e) => {
     const tab = e.target.closest("[data-paytab]");
     if (tab) {
@@ -323,16 +327,18 @@ window.JW.pages.product = function () {
   });
 
   /* ----- Ask about availability: an email to the shop with the piece as configured ----- */
-  $("#inquire").addEventListener("click", (e) => {
+  const inquireMail = (e) => {
     e.preventDefault();
     const parts = configured();
     const body = [
-      `Hello ${S.brand},`, "", "I would like to know whether this piece is available:", "",
-      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch ? `Listed at ${money(q.price)}` : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
+      `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : "I would like to know whether this piece is available:", "",
+      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch ? "Price on inquiry" : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
       `${location.origin}${location.pathname}?id=${p.id}`, "", "Name:", "Phone:", "Best time to reach me:",
     ].join("\n");
-    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent("Availability: " + p.name)}&body=${encodeURIComponent(body)}`;
-  });
+    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
+  };
+  $("#inquire").addEventListener("click", inquireMail);
+  if ($("#inquireBtn")) $("#inquireBtn").addEventListener("click", inquireMail); // watches (2026-12-06)
 
   /* ----- Related ----- */
   const related = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.id !== p.id)

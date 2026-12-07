@@ -66,7 +66,7 @@ window.SITE = {
   },
 
   /* WATCHES (2026-12-03) — the lines the watch pages show. Owners: please confirm the sourcing, warranty and service
-     wording below before launch; the catalog's watch prices are estimates near current list prices, set per piece in stock. */
+     wording below before launch. Watches show no price (2026-12-06, the user's rule): every watch is "Inquire for pricing", quoted for the exact piece in stock. */
   watches: {
     assure: [
       "Every watch is inspected and authenticated by our watchmaker before it is offered.",
@@ -74,8 +74,8 @@ window.SITE = {
     ],
     condition: "Watches are offered as unworn or pre-owned pieces. The listing describes the reference; we confirm the condition, service history and accessories (box, papers, links, extra strap) of the exact piece in stock before you buy.",
     service: "Bracelets are sized to your wrist in the showroom at no charge. Battery changes, pressure tests and servicing are arranged through our watchmaker; manufacturer service is available on request.",
-    priceNote: "Fixed price for the watch described, including sizing. Sales tax is added at checkout.",
-    priceBasis: "Fixed price for the piece described; confirmed with the piece in stock",
+    priceNote: "Pricing on inquiry: call or write and we quote the exact piece in stock, sizing included. Sales tax is added at checkout.",
+    priceBasis: "On inquiry; quoted for the exact piece in stock",
     imageNote: "Photographs are representative of the reference; the exact watch offered is photographed on request. Wolf's Fine Jewelry is an independent jeweler and is not an authorized dealer of the houses named.",
   },
 
