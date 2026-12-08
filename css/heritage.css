@@ -167,6 +167,7 @@ html[data-theme="heritage"] .btn--gold { box-shadow: none; }
 
 /* Header: tracked serif caps, "Book a consultation" with a calendar mark */
 html[data-theme="heritage"] .nav-item > a { font-family: var(--caps); font-size: 14px; letter-spacing: 0.22em; font-weight: 500; }
+@media (max-width: 1340px) { html[data-theme="heritage"] .nav-item > a { font-size: 13px; letter-spacing: 0.14em; } } /* nine tabs (2026-12-07) */
 html[data-theme="heritage"] .nav-item > a::after { background: var(--gold); height: 1px; bottom: 6px; }
 html[data-theme="heritage"] .header-link { font-family: var(--caps); font-size: 13px; letter-spacing: 0.18em; color: var(--text); }
 html[data-theme="heritage"] .header-link[href="custom.html"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: 1px; border: 1px solid var(--gold); transform: rotate(45deg); }

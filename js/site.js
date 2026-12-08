@@ -45,6 +45,7 @@
   };
 
   const SHAPES = ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; // birthstones (2026-12-07)
   const SHAPE_ICON = {
     Round: '<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8M7.5 7.5l6 6M18.5 18.5l6 6M24.5 7.5l-6 6M13.5 18.5l-6 6"/>',
     Oval: '<ellipse cx="16" cy="16" rx="9" ry="13"/><ellipse cx="16" cy="16" rx="4.5" ry="7"/><path d="M16 3v6M16 23v6M7 16h4.5M20.5 16H25"/>',
@@ -87,13 +88,13 @@
     engagement: {
       title: "Engagement Rings",
       intro: "Settings in every diamond shape, each made to order in 10K, 14K or 18K gold with a natural or lab-grown center stone from one to five carats.",
-      chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
+      chips: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"], ["Coloured Stones", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
       filter: (p) => catOf(p) === "engagement", // the center-stone rings are shown here (2026-12-03)
     },
     wedding: {
       title: "Wedding Bands",
       intro: "Plain gold bands and diamond bands, made in our workshop in 10K, 14K or 18K gold.",
-      chips: [["Plain Gold", "gold"], ["Diamond", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Alternating Pear", "alternating-pear"], ["Gemstone", "gemstone"]],
+      chips: [["Plain Gold", "gold"], ["Diamond", "diamond"], ["Eternity", "eternity"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Alternating Pear", "alternating-pear"], ["Coloured Stones", "gemstone"]],
     },
     rings: {
       title: "Rings",
@@ -104,7 +105,7 @@
     bracelets: {
       title: "Bracelets",
       intro: "Solid gold link bracelets, cuffs and diamond bracelets in 10K, 14K or 18K gold, in 7, 7.5 or 8 inches.",
-      chips: [["Link", "gold"], ["Cuffs", "cuff"], ["Diamond", "diamond"], ["Tennis", "tennis"], ["Cuban", "cuban"], ["Rainbow", "rainbow"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
+      chips: [["Link", "gold"], ["Cuffs", "cuff"], ["Diamond", "diamond"], ["Tennis", "tennis"], ["Cuban", "cuban"], ["Rainbow", "rainbow"], ["Coloured Stones", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
     },
     chains: {
       title: "Necklaces & Chains",
@@ -115,7 +116,7 @@
       // 2026-12-06: made in house like the rings; studs and drops with a carat choice for the pair, hoops, huggies and plain gold
       title: "Earrings",
       intro: "Diamond studs in every shape, hoops, huggies and drops, each pair made to order in 10K, 14K or 18K gold.",
-      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"], ["Birthstone", "birthstone"]],
+      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"], ["Coloured Stones", "gemstone"], ["Yellow Diamond", "fancy-yellow"], ["Birthstone", "birthstone"]],
     },
     watches: {
       // 2026-12-03: the houses' watches, men's and women's; priced on inquiry since 2026-12-06 (catalog inquire: true), no figure shown
@@ -132,62 +133,81 @@
   const shopUrl = (cat, tag, extra) => `shop.html?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
 
   const NAV = [
+    // 2026-12-07: the header reorganised in the manner of beyondcarat.com — nine tabs, each menu at most four columns and a promo card;
+    // a Shop by Shape column with icons, Shop by Style, Shop by Stone (diamond, yellow diamond, the coloured stones, birthstones) and services.
+    // Links are plain shop URLs (cat + tag), so nothing a bookmark or an old link points at has moved; megaHTML drops a link no piece answers to.
     {
       label: "Engagement", cat: "engagement", feature: "seraphina-cushion-halo-ring",
       cols: [
-        { title: "Shop by Shape", links: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]] },
-        { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Halo", "halo"], ["Three-Stone", "three-stone"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Vintage", "vintage"]] },
-        // coloured centre stones and fancy yellow diamonds (2026-12-07)
-        { title: "Coloured Stones", links: [["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Pink Sapphire", "pink-sapphire"], ["Aquamarine", "aquamarine"], ["Morganite", "morganite"], ["Yellow Diamond", "fancy-yellow"], ["All Gemstone Rings", "gemstone"]] },
-        { title: "Services", raw: [["All Engagement Rings", shopUrl("engagement")], ["Natural or Lab-Grown", "education.html"], ["Design Your Own Ring", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Shop by Shape", shapes: true, links: SHAPES.map((sh) => [sh, sh.toLowerCase()]), all: ["Shop all engagement rings", shopUrl("engagement")] },
+        { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Halo", "halo"], ["Hidden Halo", "hidden-halo"], ["Three-Stone", "three-stone"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Split Shank", "split"], ["East-West", "east-west"], ["Vintage", "vintage"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Pink Sapphire", "pink-sapphire"], ["Aquamarine", "aquamarine"], ["Morganite", "morganite"], ["All Coloured Stones", "gemstone"]] },
+        { title: "Diamond Education", raw: [["The 4Cs", "education.html#4cs"], ["Diamond Shapes", "education.html#shapes"], ["Natural or Lab-Grown", "education.html"], ["Ring Sizing", "education.html#sizing"], ["Design Your Own Ring", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Your stone, your setting", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
     },
     {
       label: "Wedding", cat: "wedding", feature: "infinity-full-eternity-band",
       cols: [
-        { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"]] },
-        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Alternating Pear", "alternating-pear"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"], ["Rainbow", "rainbow"], ["Gemstone Bands", "gemstone"]] },
-        { title: "Everyday Rings", raw: [["All Rings", shopUrl("rings")], ["Diamond Rings", shopUrl("rings", "accent")], ["Plain Gold Rings", shopUrl("rings", "gold")], ["Signets", shopUrl("rings", "signet")], ["Stacking Rings", shopUrl("rings", "stacking")], ["Birthstone Rings", shopUrl("rings", "birthstone")]] }, // the Rings tab left the header on 2026-12-03
-        { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"]] },
+        { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"], ["Men's Bands", "mens"]] },
+        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Half Eternity", "half-eternity"], ["Alternating Pear", "alternating-pear"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"], ["Curved", "curved"], ["Stacking", "stacking"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Rainbow", "rainbow"], ["All Gemstone Bands", "gemstone"]] },
+        { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Made to match", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
     },
     {
-      // 2026-12-03: the header follows the home page's collection tiles; the menu leads with the tennis range and keeps the link bracelets and cuffs a click away
-      label: "Tennis Bracelets", cat: "bracelets", feature: "palais-emerald-cut-tennis-bracelet",
+      // everyday rings have their own tab (2026-12-07); until now they hid in the Wedding menu
+      label: "Rings", cat: "rings", feature: "nova-pave-dome-ring",
       cols: [
-        { title: "Shop by Shape", raw: ["Round", "Oval", "Emerald", "Cushion", "Pear", "Radiant", "Marquise", "Princess", "Asscher", "Heart"].map((sh) => [sh, shopUrl("bracelets", "tennis", "&shape=" + sh)]) },
-        { title: "Shop by Style", links: [["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"]] },
-        // coloured stones (2026-12-07): rainbow, emerald, ruby, sapphire and fancy yellow tennis bracelets
-        { title: "Coloured Stones", links: [["Rainbow", "rainbow"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Sapphire", "sapphire"], ["Pink Sapphire", "pink-sapphire"], ["Yellow Diamond", "fancy-yellow"], ["All Gemstone Bracelets", "gemstone"]] },
-        { title: "More Bracelets", raw: [["All Tennis Bracelets", shopUrl("bracelets", "tennis")], ["Link Bracelets", shopUrl("bracelets", "gold")], ["Cuffs", shopUrl("bracelets", "cuff")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["All Bracelets", shopUrl("bracelets")]] },
+        { title: "Shop by Style", links: [["Diamond Rings", "accent"], ["Plain Gold", "gold"], ["Signets", "signet"], ["Stacking", "stacking"], ["Bezel", "bezel"], ["Pavé", "pave"], ["Statement", "statement"], ["Cluster", "cluster"], ["Dome", "dome"], ["Cocktail", "cocktail"]] },
+        { title: "Birthstone Rings", two: true, links: MONTHS.map((m) => [m, m.toLowerCase()]), all: ["All birthstone rings", shopUrl("rings", "birthstone")] },
+        { title: "Services", raw: [["All Rings", shopUrl("rings")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+      ],
+      promo: { title: "A ring for every day", text: "Diamond rings, signets, stacking rings and sculpted gold, each made to order in 10K, 14K or 18K.", href: shopUrl("rings"), cta: "Shop rings" },
+    },
+    {
+      // 2026-12-06: the earrings department, made in house; studs by shape swap between sister designs as the engagement rings do
+      label: "Earrings", cat: "earrings", feature: "seraphine-round-halo-studs",
+      cols: [
+        { title: "Studs by Shape", shapes: true, links: SHAPES.map((sh) => [sh, sh.toLowerCase()]), all: ["Shop all earrings", shopUrl("earrings")] },
+        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"], ["Chandeliers", "chandelier"], ["Plain Gold", "gold"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Birthstones", "birthstone"], ["All Coloured Stones", "gemstone"]] },
+        { title: "Services", raw: [["All Earrings", shopUrl("earrings")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+      ],
+      promo: { title: "A pair for every day", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
+    },
+    {
+      // 2026-12-03: the menu leads with the tennis range and keeps the link bracelets and cuffs a click away; the tab reads Bracelets since 2026-12-07
+      label: "Bracelets", cat: "bracelets", feature: "palais-emerald-cut-tennis-bracelet",
+      cols: [
+        { title: "Tennis by Shape", shapes: true, raw: SHAPES.map((sh) => [sh, shopUrl("bracelets", "tennis", "&shape=" + sh)]), all: ["Shop all tennis bracelets", shopUrl("bracelets", "tennis")] },
+        { title: "Shop by Style", links: [["Tennis", "tennis"], ["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"], ["Link Bracelets", "gold"], ["Cuffs", "cuff"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Rainbow", "rainbow"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Sapphire", "sapphire"], ["Pink Sapphire", "pink-sapphire"], ["Yellow Diamond", "fancy-yellow"], ["All Coloured Stones", "gemstone"]] },
+        { title: "More", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "A line of light", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
     },
     {
       label: "Necklaces", cat: "chains", feature: "eudora-pear-swinging-halo-pendant",
       cols: [
-        { title: "Pendants", raw: [["All Pendants", shopUrl("chains", "pendant")], ["Solitaire", shopUrl("chains", "solitaire")], ["Halo", shopUrl("chains", "halo")], ["Bezel", shopUrl("chains", "bezel")], ["Three-Stone", shopUrl("chains", "three-stone")], ["East-West", shopUrl("chains", "east-west")], ["Drop", shopUrl("chains", "drop")]] },
-        { title: "Tennis Necklaces", raw: [["All Tennis Necklaces", shopUrl("chains", "tennis")], ...["Round", "Oval", "Emerald", "Cushion", "Pear", "Marquise", "Princess", "Heart"].map((sh) => [sh, shopUrl("chains", "tennis", "&shape=" + sh)])] },
-        { title: "Chains", raw: [["All Chains", shopUrl("chains", "chain")], ["Cuban", shopUrl("chains", "cuban")], ["Rope", shopUrl("chains", "rope")], ["Figaro", shopUrl("chains", "figaro")], ["Paperclip", shopUrl("chains", "paperclip")], ["Franco", shopUrl("chains", "franco")], ["Station Chains", shopUrl("chains", "station")]] },
-        // birthstones (2026-12-07): the month's stone in two rings, two pairs of earrings and two pendants each
-        { title: "Birthstones", raw: [["All Birthstone Pendants", shopUrl("chains", "birthstone")], ["January", shopUrl("chains", "january")], ["February", shopUrl("chains", "february")], ["March", shopUrl("chains", "march")], ["April", shopUrl("chains", "april")], ["May", shopUrl("chains", "may")], ["June", shopUrl("chains", "june")], ["July", shopUrl("chains", "july")], ["August", shopUrl("chains", "august")], ["September", shopUrl("chains", "september")], ["October", shopUrl("chains", "october")], ["November", shopUrl("chains", "november")], ["December", shopUrl("chains", "december")]] },
+        { title: "Pendants by Shape", shapes: true, raw: SHAPES.map((sh) => [sh, shopUrl("chains", "pendant", "&shape=" + sh)]), all: ["Shop all necklaces", shopUrl("chains")] },
+        { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"]] },
+        { title: "Chains", links: [["All Chains", "chain"], ["Cuban", "cuban"], ["Rope", "rope"], ["Figaro", "figaro"], ["Paperclip", "paperclip"], ["Franco", "franco"], ["Mariner", "mariner"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Birthstones", "birthstone"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["All Coloured Stones", "gemstone"]] },
       ],
       promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
     {
-      // 2026-12-06: the earrings department, made in house; studs by shape swap between sister designs as the engagement rings do
-      label: "Earrings", cat: "earrings", feature: "seraphine-round-halo-studs",
+      // coloured stones and birthstones across every department (2026-12-07); the tab opens the whole gemstone range
+      label: "Gemstones", cat: "gemstones", href: shopUrl("all", "gemstone"), allLabel: "Shop all coloured stones", feature: "prism-rainbow-sapphire-tennis-bracelet",
       cols: [
-        { title: "Studs by Shape", links: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]] },
-        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"], ["Yellow Diamond", "fancy-yellow"], ["Coloured Stones", "gemstone"]] },
-        { title: "Plain Gold", raw: [["All Plain Gold", shopUrl("earrings", "gold")], ["Ball Studs", shopUrl("earrings", "ball")], ["Tube Hoops", shopUrl("earrings", "tube")], ["Croissant Hoops", shopUrl("earrings", "croissant")], ["Gold Huggies", shopUrl("earrings", "huggie", "&design=gold")]] },
-        // birthstones (2026-12-07): the month's stone in two rings, two pairs of earrings and two pendants each
-        { title: "Birthstones", raw: [["All Birthstone Earrings", shopUrl("earrings", "birthstone")], ["January", shopUrl("earrings", "january")], ["February", shopUrl("earrings", "february")], ["March", shopUrl("earrings", "march")], ["April", shopUrl("earrings", "april")], ["May", shopUrl("earrings", "may")], ["June", shopUrl("earrings", "june")], ["July", shopUrl("earrings", "july")], ["August", shopUrl("earrings", "august")], ["September", shopUrl("earrings", "september")], ["October", shopUrl("earrings", "october")], ["November", shopUrl("earrings", "november")], ["December", shopUrl("earrings", "december")]] },
-        { title: "Services", raw: [["All Earrings", shopUrl("earrings")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Shop by Stone", raw: [["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Pink Sapphire", "pink-sapphire"], ["Teal Sapphire", "teal-sapphire"], ["Aquamarine", "aquamarine"], ["Morganite", "morganite"], ["Yellow Diamond", "fancy-yellow"]].map(([l, t]) => [l, shopUrl("all", t)]), all: ["All coloured stones", shopUrl("all", "gemstone")] },
+        { title: "Birthstones", two: true, raw: MONTHS.map((m) => [m, shopUrl("all", m.toLowerCase())]), all: ["All birthstones", shopUrl("all", "birthstone")] },
+        { title: "Collections", raw: [["Rainbow", "rainbow"], ["Ombré", "ombre"], ["Alternating Pear", "alternating-pear"], ["Sapphire, Ruby and Emerald", "multi-gem"], ["Fancy Yellow Diamonds", "fancy-yellow"]].map(([l, t]) => [l, shopUrl("all", t)]) },
+        { title: "Shop by Piece", raw: [["Gemstone Rings", shopUrl("engagement", "gemstone")], ["Birthstone Rings", shopUrl("rings", "birthstone")], ["Gemstone Bands", shopUrl("wedding", "gemstone")], ["Gemstone Bracelets", shopUrl("bracelets", "gemstone")], ["Gemstone Earrings", shopUrl("earrings", "gemstone")], ["Birthstone Pendants", shopUrl("chains", "birthstone")]] },
       ],
-      promo: { title: "A pair for every day", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
+      promo: { title: "Colour, matched by hand", text: "Sapphires, emeralds, rubies and the birthstone of every month, set in our workshop in 10K, 14K or 18K gold.", href: shopUrl("all", "gemstone"), cta: "Shop coloured stones" },
     },
     {
       // 2026-12-03: the watch department, by house and by who wears it
@@ -368,14 +388,19 @@
 
   function megaHTML(item) {
     if (!item.cols) return "";
+    // 2026-12-07: a column may show shape icons (shapes), run in two sub-columns (two) and end in a Shop all link (all); a tag link that no
+    // piece in the category answers to is left out, so the menus never lead to an empty page
+    const answers = (cat, t) => !CATS[cat] || CATALOG.some((p) => inCat(p, cat) && (p.tags.includes(t) || p.type === t || p.cls === t || (p.shape || "").toLowerCase() === t));
+    const icon = (l) => (SHAPE_ICON[l] ? `<svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[l]}</svg>` : "");
     const cols = item.cols
       .map((c) => {
-        const links = c.raw
-          ? c.raw.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`)
-          : c.links.map(([l, t]) => `<li><a href="${shopUrl(item.cat, t)}">${l}</a></li>`);
-        return `<div><h4>${c.title}</h4><ul>${links.join("")}</ul></div>`;
+        const pairs = c.raw ? c.raw : c.links.filter(([, t]) => answers(item.cat, t)).map(([l, t]) => [l, shopUrl(item.cat, t)]);
+        const links = pairs.map(([l, h]) => `<li><a href="${h}">${c.shapes ? icon(l) : ""}${l}</a></li>`);
+        const all = c.all ? `<a class="mega-all" href="${c.all[1]}">${c.all[0]}</a>` : "";
+        return `<div${c.shapes || c.two ? ' class="mega-col--wide"' : ""}><h4>${c.title}</h4><ul${c.shapes ? ' class="mega-shapes"' : c.two ? ' class="mega-two"' : ""}>${links.join("")}</ul>${all}</div>`;
       })
       .join("");
+    const tpl = item.cols.map((c) => (c.shapes || c.two ? "minmax(200px, 236px)" : "minmax(140px, 190px)")).join(" ") + " 1fr";
     const fp = getProduct(item.feature);
     const promo = item.promo
       ? `<a class="mega-feature" href="${item.promo.href}">
@@ -383,7 +408,7 @@
           <div><h5>${item.promo.title}</h5><p>${item.promo.text}</p><span class="link-arrow">${item.promo.cta}</span></div>
         </a>`
       : "";
-    return `<div class="mega"><div class="wrap mega-inner" style="--mega-cols:${item.cols.length}">${cols}${promo}</div></div>`;
+    return `<div class="mega"><div class="wrap mega-inner" style="--mega-cols:${item.cols.length};--mega-tpl:${tpl}">${cols}${promo}</div></div>`;
   }
 
   function renderChrome() {
@@ -470,7 +495,7 @@
           <p>Fine jewelry designed and made in our own workshop in Tappan, New York.</p>
         </div>
         <div><h4>Shop</h4><ul>
-          ${NAV.filter((n) => !n.href).map((n) => `<li><a href="${shopUrl(n.cat)}">${n.label}</a></li>`).join("")}<li><a href="${shopUrl("rings")}">Rings</a></li>
+          ${NAV.filter((n) => !n.href || n.cat === "gemstones").map((n) => `<li><a href="${navHref(n)}">${n.label}</a></li>`).join("")}
         </ul></div>
         <div><h4>Services</h4><ul>
           <li><a href="custom.html">Custom Design</a></li>

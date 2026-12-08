@@ -51,8 +51,12 @@ window.JW.pages.shop = function () {
     gemstone: "Coloured stones", rainbow: "Rainbow sapphire", sapphire: "Blue sapphire", "pink-sapphire": "Pink sapphire", "teal-sapphire": "Teal sapphire", ruby: "Ruby", "green-emerald": "Emerald",
     aquamarine: "Aquamarine", morganite: "Morganite", "multi-gem": "Sapphire, ruby and emerald", "fancy-yellow": "Fancy yellow diamond", "alternating-pear": "Alternating pear", ombre: "Ombré",
     // birthstones (2026-12-07)
-    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders" };
-  const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart",
+    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "hidden-halo": "Hidden halo", "double-halo": "Double halo", "ear-cuff": "Ear cuff", "inside-out": "Inside-out", "toi-et-moi": "Toi et moi" };
+  // 2026-12-07: the coloured stones and the birth months are facets of their own (Stone, Birth month), not styles
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const MONTH_TAGS = MONTHS.map((m) => m.toLowerCase());
+  const STONE_TAGS = ["fancy-yellow", "sapphire", "pink-sapphire", "teal-sapphire", "green-emerald", "ruby", "aquamarine", "morganite", "alexandrite", "garnet", "amethyst", "peridot", "pink-tourmaline", "citrine", "blue-topaz", "rainbow", "multi-gem"];
+  const NOT_STYLE = new Set(["plain", "accent", "center", "diamond", "cuff", "round", "oval", "emerald", "cushion", "pear", "radiant", "marquise", "princess", "asscher", "heart", "gemstone", "birthstone", ...STONE_TAGS, ...MONTH_TAGS,
     "watch", "rolex", "patek", "cartier", "men", "women", "steel", "gold", "two-tone", "square", "rectangular", "oval"]);
   if (isWatch) NOT_STYLE.delete("diamond"); // on a watch, "diamond" is a style (diamond-set bezel or dial), not a stone choice
   /* Watches: house, who wears it, case metal and case size (2026-12-03) */
@@ -74,14 +78,29 @@ window.JW.pages.shop = function () {
   const styleCounts = {};
   base.forEach((p) => p.tags.forEach((t) => { if (!NOT_STYLE.has(t)) styleCounts[t] = (styleCounts[t] || 0) + 1; }));
   const styles = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([t]) => t);
+  const hasGem = !isWatch && base.some((p) => p.gem);
+  const stones = hasGem ? [...(base.some((p) => !p.gem && p.diamonds.length) ? ["diamond"] : []), ...STONE_TAGS.filter((t) => base.some((p) => p.tags.includes(t)))] : []; // "diamond" = white diamonds, no coloured stone
+  const stoneOf = (p, t) => (t === "diamond" ? !p.gem && p.diamonds.length > 0 : p.tags.includes(t));
+  const months = MONTH_TAGS.filter((t) => base.some((p) => p.tags.includes(t)));
   const styleLabel = (t) => STYLE_LABEL[t] || t.charAt(0).toUpperCase() + t.slice(1);
+  // 2026-12-07: a list narrowed by a tag the category has no chip for is named for the tag, so "All Jewelry" no longer heads the birthstone and
+  // coloured-stone pages; with a category it reads "Rings · Birthstone", on its own "Birthstones" or "July Birthstones"
+  const TAG_TITLE = { gemstone: "Coloured Stones", birthstone: "Birthstones", rainbow: "Rainbow Sapphire", "fancy-yellow": "Fancy Yellow Diamonds", "alternating-pear": "Alternating Pear Bands", ombre: "Ombré Sapphire", "multi-gem": "Sapphire, Ruby and Emerald", sapphire: "Blue Sapphire", "green-emerald": "Emerald", ruby: "Ruby", "pink-sapphire": "Pink Sapphire", "teal-sapphire": "Teal Sapphire", aquamarine: "Aquamarine", morganite: "Morganite" };
+  if (!q && !chip && tag && !(isWatch && model)) {
+    const mi = MONTH_TAGS.indexOf(tag), inCat = catGiven && catGiven !== "all";
+    const tl = mi >= 0 ? (inCat ? MONTHS[mi] : `${MONTHS[mi]} Birthstones`) : TAG_TITLE[tag] || styleLabel(tag);
+    title = inCat ? `${meta.title} · ${tl}` : tl;
+    $("#shopTitle").textContent = title;
+    document.title = `${title} | ${window.SITE.brand}`;
+    $("#crumbs").innerHTML = inCat ? `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a><span>/</span>${esc(tl)}` : `<a href="index.html">Home</a><span>/</span>${esc(tl)}`;
+  }
 
   /* Price bounds of this list, over every configuration, rounded to $25 */
   const allFrom = base.map((p) => priceRange(p).from).filter((v) => v != null), allTo = base.map((p) => priceRange(p).to).filter((v) => v != null); // watches have none
   const PMIN = Math.floor(Math.min(...allFrom) / 25) * 25 || 0, PMAX = Math.ceil(Math.max(...allTo) / 25) * 25 || 0;
 
   /* ----- Filter state, also kept in the address so a filtered list can be shared ----- */
-  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), brand: new Set(), gender: new Set(), metal: new Set(), carat: [CMIN, CMAX], price: [PMIN, PMAX], case: [CASEMIN, CASEMAX] };
+  const state = { shape: new Set(), cls: new Set(), origin: new Set(), karat: new Set(), style: new Set(), stone: new Set(), month: new Set(), brand: new Set(), gender: new Set(), metal: new Set(), carat: [CMIN, CMAX], price: [PMIN, PMAX], case: [CASEMIN, CASEMAX] };
   const list = (k) => (params.get(k) || "").split(",").filter(Boolean);
   list("brand").forEach((v) => BRANDS.includes(v) && state.brand.add(v));
   list("for").forEach((v) => GENDERS.includes(v) && state.gender.add(v));
@@ -91,6 +110,8 @@ window.JW.pages.shop = function () {
   list("dia").forEach((v) => ["Lab", "Natural"].includes(v) && state.origin.add(v));
   list("karat").forEach((v) => KARATS.includes(v) && state.karat.add(v));
   list("style").forEach((v) => styles.includes(v) && state.style.add(v));
+  list("stone").forEach((v) => stones.includes(v) && state.stone.add(v));
+  list("month").forEach((v) => months.includes(v) && state.month.add(v));
   const span = (k, lo, hi) => { const m = /^([\d.]+)-([\d.]+)$/.exec(params.get(k) || ""); return m ? [Math.max(lo, +m[1]), Math.min(hi, +m[2])] : [lo, hi]; };
   state.carat = span("ct", CMIN, CMAX);
   state.price = span("price", PMIN, PMAX);
@@ -100,7 +121,7 @@ window.JW.pages.shop = function () {
   const caratActive = () => state.carat[0] > CMIN || state.carat[1] < CMAX;
   const limits = () => ({ karats: [...state.karat], origins: [...state.origin], carats: caratActive() ? state.carat : null });
   const priceActive = () => state.price[0] > PMIN || state.price[1] < PMAX;
-  const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + state.brand.size + state.gender.size + state.metal.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0) + (caseActive() ? 1 : 0);
+  const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + state.stone.size + state.month.size + state.brand.size + state.gender.size + state.metal.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0) + (caseActive() ? 1 : 0);
 
   function matches(p) {
     if (state.brand.size && !state.brand.has(p.brand)) return false;
@@ -111,6 +132,8 @@ window.JW.pages.shop = function () {
     if (state.cls.size && !state.cls.has(p.cls)) return false;
     if (state.origin.size && !p.diamonds.some((d) => state.origin.has(PR.DIAMONDS[d].origin))) return false;
     if (state.style.size && !p.tags.some((t) => state.style.has(t))) return false;
+    if (state.stone.size && ![...state.stone].some((t) => stoneOf(p, t))) return false;
+    if (state.month.size && !p.tags.some((t) => state.month.has(t))) return false;
     if (caratActive() && !(p.carats && p.carats.some((c) => c >= state.carat[0] && c <= state.carat[1]))) return false;
     const r = priceRange(p, limits());
     if (!r) return false;
@@ -151,7 +174,12 @@ window.JW.pages.shop = function () {
       if (hasDia) mid.push(`<div class="fgroup"><h4>Diamonds</h4>${check("origin", "Lab", "Lab grown")}${check("origin", "Natural", "Natural")}</div>`);
     }
     cols.push(`<div class="fcol">${mid.join("")}</div>`);
-    if (styles.length) cols.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
+    // 2026-12-07: Stone (white diamond or a coloured stone) and Birth month stand apart from Style, in the same column of the panel
+    const styleGroups = [];
+    if (styles.length) styleGroups.push(`<div class="fgroup fgroup--styles"><h4>Style</h4><div class="styles">${styles.map((t) => check("style", t, styleLabel(t))).join("")}</div></div>`);
+    if (stones.length > 1) styleGroups.push(`<div class="fgroup fgroup--styles"><h4>Stone</h4><div class="styles">${stones.map((t) => check("stone", t, t === "diamond" ? "Diamond" : styleLabel(t))).join("")}</div></div>`);
+    if (months.length) styleGroups.push(`<div class="fgroup fgroup--styles"><h4>Birth month</h4><div class="styles">${months.map((t) => check("month", t, t.charAt(0).toUpperCase() + t.slice(1))).join("")}</div></div>`);
+    if (styleGroups.length) cols.push(styleGroups.length > 1 ? `<div class="fcol">${styleGroups.join("")}</div>` : styleGroups[0]);
     const ranges = [];
     if (!isWatch) ranges.push(`<div class="fgroup"><h4>Price</h4><div class="range" data-range="price" data-min="${PMIN}" data-max="${PMAX}" data-step="25">
       <div class="boxes"><output id="priceLo">${money(state.price[0])}</output><output id="priceHi">${money(state.price[1])}</output></div>
@@ -199,6 +227,8 @@ window.JW.pages.shop = function () {
     state.karat.forEach((v) => chips.push(["karat", v, v + " gold"]));
     state.origin.forEach((v) => chips.push(["origin", v, v === "Lab" ? "Lab grown" : "Natural"]));
     state.style.forEach((v) => chips.push(["style", v, styleLabel(v)]));
+    state.stone.forEach((v) => chips.push(["stone", v, v === "diamond" ? "Diamond" : styleLabel(v)]));
+    state.month.forEach((v) => chips.push(["month", v, v.charAt(0).toUpperCase() + v.slice(1)]));
     if (caratActive()) chips.push(["carat", "", `${state.carat[0]}–${state.carat[1]} ct`]);
     if (priceActive()) chips.push(["price", "", `${money(state.price[0])}–${money(state.price[1])}`]);
     if (caseActive()) chips.push(["case", "", `${state.case[0]}–${state.case[1]} mm`]);
@@ -216,7 +246,7 @@ window.JW.pages.shop = function () {
     const u = new URL(location.href);
     const set = (k, v) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
     set("shape", [...state.shape].join(",")); set("design", [...state.cls].join(",")); set("dia", [...state.origin].join(","));
-    set("karat", [...state.karat].join(",")); set("style", [...state.style].join(","));
+    set("karat", [...state.karat].join(",")); set("style", [...state.style].join(",")); set("stone", [...state.stone].join(",")); set("month", [...state.month].join(","));
     set("brand", [...state.brand].join(",")); set("for", [...state.gender].join(",")); set("metal", [...state.metal].join(","));
     set("ct", caratActive() ? state.carat.join("-") : ""); set("price", priceActive() ? state.price.join("-") : ""); set("case", caseActive() ? state.case.join("-") : "");
     history.replaceState(null, "", u);
@@ -295,7 +325,7 @@ window.JW.pages.shop = function () {
     if (e.target.closest("#aReset")) reset();
   });
   function reset() {
-    ["shape", "cls", "origin", "karat", "style", "brand", "gender", "metal"].forEach((k) => state[k].clear());
+    ["shape", "cls", "origin", "karat", "style", "stone", "month", "brand", "gender", "metal"].forEach((k) => state[k].clear());
     state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX]; state.case = [CASEMIN, CASEMAX];
     panel.innerHTML = panelHTML(); apply();
   }
