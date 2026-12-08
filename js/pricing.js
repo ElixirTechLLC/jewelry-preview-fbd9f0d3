@@ -111,16 +111,24 @@
     Lab: { "Fancy Vivid": { f: 1, code: "Y4", note: "Lab-grown yellows are grown to a vivid, even colour" } },
   };
   const GEMS = {
-    sapphire: { label: "Blue sapphire", plural: "blue sapphires", center: { Lab: 0.15, Natural: 0.45 }, accent: { Lab: 250, Natural: 900 }, code: "SA" },
+    sapphire: { label: "Blue sapphire", plural: "blue sapphires", center: { Lab: 0.15, Natural: 0.45 }, accent: { Lab: 250, Natural: 900 }, code: "SA", month: "September" },
     "pink-sapphire": { label: "Pink sapphire", plural: "pink sapphires", center: { Lab: 0.15, Natural: 0.45 }, accent: { Lab: 250, Natural: 900 }, code: "PS" },
     "teal-sapphire": { label: "Teal sapphire", plural: "teal sapphires", center: { Lab: 0.15, Natural: 0.4 }, accent: { Lab: 250, Natural: 850 }, code: "TS" },
-    ruby: { label: "Ruby", plural: "rubies", center: { Lab: 0.15, Natural: 0.7 }, accent: { Lab: 250, Natural: 1300 }, code: "RU" },
-    emerald: { label: "Emerald", plural: "emeralds", center: { Lab: 0.15, Natural: 0.5 }, accent: { Lab: 250, Natural: 1100 }, code: "EM" },
-    aquamarine: { label: "Aquamarine", plural: "aquamarines", center: { Natural: 0.1 }, accent: { Natural: 400 }, code: "AQ" },
+    ruby: { label: "Ruby", plural: "rubies", center: { Lab: 0.15, Natural: 0.7 }, accent: { Lab: 250, Natural: 1300 }, code: "RU", month: "July" },
+    emerald: { label: "Emerald", plural: "emeralds", center: { Lab: 0.15, Natural: 0.5 }, accent: { Lab: 250, Natural: 1100 }, code: "EM", month: "May" },
+    aquamarine: { label: "Aquamarine", plural: "aquamarines", center: { Natural: 0.1 }, accent: { Natural: 400 }, code: "AQ", month: "March" },
     morganite: { label: "Morganite", plural: "morganites", center: { Natural: 0.06 }, accent: { Natural: 300 }, code: "MO" },
     rainbow: { label: "Rainbow sapphire", plural: "rainbow sapphires", accent: { Lab: 250, Natural: 850 }, code: "RB" },
     multi: { label: "Sapphire, ruby and emerald", plural: "sapphires, rubies and emeralds", accent: { Lab: 250, Natural: 1100 }, code: "MG" },
     "fancy-yellow": { label: "Fancy yellow diamond", plural: "fancy yellow diamonds", diamond: true, center: { Lab: 1, Natural: 0.9 }, accent: { Lab: 550, Natural: 2600 }, color: YELLOW, code: "FY" },
+    // Birthstones (2026-12-07): the months not covered above; aquamarine (March), emerald (May), ruby (July) and sapphire (September) carry a month too, April is the white diamond
+    garnet: { label: "Garnet", plural: "garnets", center: { Natural: 0.05 }, accent: { Natural: 150 }, code: "GA", month: "January" },
+    amethyst: { label: "Amethyst", plural: "amethysts", center: { Natural: 0.04 }, accent: { Natural: 120 }, code: "AM", month: "February" },
+    alexandrite: { label: "Alexandrite", plural: "alexandrites", center: { Lab: 0.12, Natural: 1.6 }, accent: { Lab: 250, Natural: 4000 }, code: "AX", month: "June" },
+    peridot: { label: "Peridot", plural: "peridots", center: { Natural: 0.04 }, accent: { Natural: 120 }, code: "PE", month: "August" },
+    "pink-tourmaline": { label: "Pink tourmaline", plural: "pink tourmalines", center: { Natural: 0.08 }, accent: { Natural: 220 }, code: "PT", month: "October" },
+    citrine: { label: "Citrine", plural: "citrines", center: { Natural: 0.03 }, accent: { Natural: 100 }, code: "CI", month: "November" },
+    "blue-topaz": { label: "Blue topaz", plural: "blue topazes", center: { Natural: 0.03 }, accent: { Natural: 100 }, code: "BT", month: "December" },
   };
   const gemOf = (p) => (p && p.gem && GEMS[p.gem]) || null;
   /* The clarity and colour tables a piece chooses from, for an origin */

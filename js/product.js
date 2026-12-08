@@ -218,6 +218,7 @@ window.JW.pages.product = function () {
       else if (G) rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} yellow, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
       else rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
       if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, ${G ? "white, " : ""}round, matched to ${p.type === "earrings" ? "the pair" : "the center"}`]);
+      if (p.birthstone) rows.push(["Birthstone", `${p.birthstone}'s stone, the ${stoneWord}`]); // 2026-12-07
       const certFor = p.type === "earrings" ? "each of the two stones" : "the center stone";
       if (isGem) rows.push(["Certification", dia.origin === "Lab" ? `Identified as lab created on the invoice, for ${certFor}` : `Gem laboratory report on request for ${certFor}`]);
       else rows.push(["Certification", dia.origin === "Lab" ? `IGI report (or current equivalent) for ${certFor}` : `GIA report for ${certFor}`]);

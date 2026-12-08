@@ -98,7 +98,7 @@
     rings: {
       title: "Rings",
       intro: "Diamond rings and sculpted gold for every day, each made to order in 10K, 14K or 18K.",
-      chips: [["Diamond", "accent"], ["Plain Gold", "gold"], ["Signet", "signet"], ["Pavé", "pave"], ["Stacking", "stacking"], ["Bezel", "bezel"]],
+      chips: [["Diamond", "accent"], ["Plain Gold", "gold"], ["Signet", "signet"], ["Pavé", "pave"], ["Stacking", "stacking"], ["Bezel", "bezel"], ["Birthstone", "birthstone"]],
       filter: (p) => catOf(p) === "rings", // the center-stone rings moved to Engagement (2026-12-03), signets excepted
     },
     bracelets: {
@@ -109,13 +109,13 @@
     chains: {
       title: "Necklaces & Chains",
       intro: "Diamond pendants, tennis necklaces and solid gold chains, never hollow, each made to order in 10K, 14K or 18K gold.",
-      chips: [["Pendants", "pendant"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
+      chips: [["Pendants", "pendant"], ["Birthstone", "birthstone"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
     },
     earrings: {
       // 2026-12-06: made in house like the rings; studs and drops with a carat choice for the pair, hoops, huggies and plain gold
       title: "Earrings",
       intro: "Diamond studs in every shape, hoops, huggies and drops, each pair made to order in 10K, 14K or 18K gold.",
-      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"]],
+      chips: [["Studs", "stud"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Halo", "halo"], ["Plain Gold", "gold"], ["Gemstone", "gemstone"], ["Yellow Diamond", "fancy-yellow"], ["Birthstone", "birthstone"]],
     },
     watches: {
       // 2026-12-03: the houses' watches, men's and women's; priced on inquiry since 2026-12-06 (catalog inquire: true), no figure shown
@@ -128,7 +128,7 @@
   const inCat = (p, cat) => (CATS[cat] && CATS[cat].filter ? CATS[cat].filter(p) : p.cat === cat);
   /* Where a piece is shown (2026-12-03): the owners' ten center-stone "rings" (RG-001..010) are sold with the engagement rings;
      their catalog category stays "rings" so they keep pricing exactly as the workbook does. */
-  const catOf = (p) => (p.cat === "rings" && p.cls === "center" && !p.tags.includes("signet") ? "engagement" : p.cat); // a signet is an everyday ring (the Flare Radiant Signet, 2026-12-03)
+  const catOf = (p) => (p.cat === "rings" && p.cls === "center" && !p.tags.includes("signet") && !p.tags.includes("birthstone") ? "engagement" : p.cat); // a signet is an everyday ring (the Flare Radiant Signet, 2026-12-03); so is a birthstone ring (2026-12-07)
   const shopUrl = (cat, tag, extra) => `shop.html?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
 
   const NAV = [
@@ -148,7 +148,7 @@
       cols: [
         { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"]] },
         { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Alternating Pear", "alternating-pear"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"], ["Rainbow", "rainbow"], ["Gemstone Bands", "gemstone"]] },
-        { title: "Everyday Rings", raw: [["All Rings", shopUrl("rings")], ["Diamond Rings", shopUrl("rings", "accent")], ["Plain Gold Rings", shopUrl("rings", "gold")], ["Signets", shopUrl("rings", "signet")], ["Stacking Rings", shopUrl("rings", "stacking")]] }, // the Rings tab left the header on 2026-12-03
+        { title: "Everyday Rings", raw: [["All Rings", shopUrl("rings")], ["Diamond Rings", shopUrl("rings", "accent")], ["Plain Gold Rings", shopUrl("rings", "gold")], ["Signets", shopUrl("rings", "signet")], ["Stacking Rings", shopUrl("rings", "stacking")], ["Birthstone Rings", shopUrl("rings", "birthstone")]] }, // the Rings tab left the header on 2026-12-03
         { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"]] },
       ],
       promo: { title: "Made to match", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
@@ -171,6 +171,8 @@
         { title: "Pendants", raw: [["All Pendants", shopUrl("chains", "pendant")], ["Solitaire", shopUrl("chains", "solitaire")], ["Halo", shopUrl("chains", "halo")], ["Bezel", shopUrl("chains", "bezel")], ["Three-Stone", shopUrl("chains", "three-stone")], ["East-West", shopUrl("chains", "east-west")], ["Drop", shopUrl("chains", "drop")]] },
         { title: "Tennis Necklaces", raw: [["All Tennis Necklaces", shopUrl("chains", "tennis")], ...["Round", "Oval", "Emerald", "Cushion", "Pear", "Marquise", "Princess", "Heart"].map((sh) => [sh, shopUrl("chains", "tennis", "&shape=" + sh)])] },
         { title: "Chains", raw: [["All Chains", shopUrl("chains", "chain")], ["Cuban", shopUrl("chains", "cuban")], ["Rope", shopUrl("chains", "rope")], ["Figaro", shopUrl("chains", "figaro")], ["Paperclip", shopUrl("chains", "paperclip")], ["Franco", shopUrl("chains", "franco")], ["Station Chains", shopUrl("chains", "station")]] },
+        // birthstones (2026-12-07): the month's stone in two rings, two pairs of earrings and two pendants each
+        { title: "Birthstones", raw: [["All Birthstone Pendants", shopUrl("chains", "birthstone")], ["January", shopUrl("chains", "january")], ["February", shopUrl("chains", "february")], ["March", shopUrl("chains", "march")], ["April", shopUrl("chains", "april")], ["May", shopUrl("chains", "may")], ["June", shopUrl("chains", "june")], ["July", shopUrl("chains", "july")], ["August", shopUrl("chains", "august")], ["September", shopUrl("chains", "september")], ["October", shopUrl("chains", "october")], ["November", shopUrl("chains", "november")], ["December", shopUrl("chains", "december")]] },
       ],
       promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
@@ -181,6 +183,8 @@
         { title: "Studs by Shape", links: [["Round", "round"], ["Oval", "oval"], ["Emerald", "emerald"], ["Cushion", "cushion"], ["Pear", "pear"], ["Radiant", "radiant"], ["Marquise", "marquise"], ["Princess", "princess"], ["Asscher", "asscher"], ["Heart", "heart"]] },
         { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"], ["Yellow Diamond", "fancy-yellow"], ["Coloured Stones", "gemstone"]] },
         { title: "Plain Gold", raw: [["All Plain Gold", shopUrl("earrings", "gold")], ["Ball Studs", shopUrl("earrings", "ball")], ["Tube Hoops", shopUrl("earrings", "tube")], ["Croissant Hoops", shopUrl("earrings", "croissant")], ["Gold Huggies", shopUrl("earrings", "huggie", "&design=gold")]] },
+        // birthstones (2026-12-07): the month's stone in two rings, two pairs of earrings and two pendants each
+        { title: "Birthstones", raw: [["All Birthstone Earrings", shopUrl("earrings", "birthstone")], ["January", shopUrl("earrings", "january")], ["February", shopUrl("earrings", "february")], ["March", shopUrl("earrings", "march")], ["April", shopUrl("earrings", "april")], ["May", shopUrl("earrings", "may")], ["June", shopUrl("earrings", "june")], ["July", shopUrl("earrings", "july")], ["August", shopUrl("earrings", "august")], ["September", shopUrl("earrings", "september")], ["October", shopUrl("earrings", "october")], ["November", shopUrl("earrings", "november")], ["December", shopUrl("earrings", "december")]] },
         { title: "Services", raw: [["All Earrings", shopUrl("earrings")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "A pair for every day", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
