@@ -15,7 +15,7 @@ window.STOCK = {
   // 2026-12-07: four more collection tiles, from the product photos (the 800px copies in assets/products-sm)
   "hz-col-earrings": "assets/products-sm/seraphine-round-halo-studs/1.webp",
   "hz-col-gemstones": "assets/products-sm/prism-rainbow-sapphire-tennis-bracelet/1.webp",
-  "hz-col-birthstones": "assets/products-sm/celeste-oval-sapphire-halo-ring/1.webp", // until the birthstone photos are in
+  "hz-col-birthstones": "assets/products-sm/september-sapphire-oval-halo-pendant/1.webp"
   "hz-emerald": "assets/stock/emerald-velvet.webp",
   // hz-d-*: the "Discover Wolf's" row, removed from the home page on 2026-12-03 (kept for undoing)
   "hz-d-engagement": "assets/stock/tile-engagement-velvet.webp",
