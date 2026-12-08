@@ -386,6 +386,23 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
   body.fpanel-open { overflow: hidden; }
 }
 
+/* 2026-12-08: the home page runs full width in the manner of grownbrilliance.com; its boxed sections open out to the window with a gutter */
+.hz-home .section > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
+.hz-home .grid { gap: 40px 24px; }
+/* the shape strip on desktop: ten across, full width */
+@media (min-width: 761px) {
+  .hz-shapes-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 18px; }
+  .hz-shapes-row a { color: var(--text); text-decoration: none; text-align: center; }
+  .hz-shapes-row .sh-ico { display: grid; place-items: center; aspect-ratio: 1; border-radius: 18px; background: #e9dfcb; margin-bottom: 12px; overflow: hidden; }
+  .hz-shapes-row .sh-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hz-shapes-row .sh-ico.has-img svg { display: none; }
+  .hz-shapes-row svg { width: 56px; height: 56px; fill: none; stroke: #20291d; stroke-width: 0.9; stroke-linejoin: round; }
+  .hz-shapes-row b { display: block; font-family: "Cormorant Garamond", serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+  .hz-shapes-row small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .hz-shapes-row a:hover .sh-ico { outline: 1px solid var(--gold); }
+}
+@media (min-width: 761px) and (max-width: 1100px) { .hz-shapes-row { grid-template-columns: repeat(5, 1fr); } }
+
 @media (max-width: 760px) {
   .hz-hero .sub { font-size: 13px; letter-spacing: 0.2em; line-height: 1.7; max-width: none; }
 }

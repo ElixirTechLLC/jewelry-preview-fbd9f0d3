@@ -497,6 +497,16 @@
         <div><h4>Shop</h4><ul>
           ${NAV.filter((n) => !n.href || n.cat === "gemstones").map((n) => `<li><a href="${navHref(n)}">${n.label}</a></li>`).join("")}
         </ul></div>
+        <div><h4>Collections</h4><ul>
+          <li><a href="${shopUrl("all", "gemstone")}">Coloured Stones</a></li>
+          <li><a href="${shopUrl("all", "birthstone")}">Birthstones</a></li>
+          <li><a href="${shopUrl("all", "rainbow")}">Rainbow Sapphire</a></li>
+          <li><a href="${shopUrl("all", "fancy-yellow")}">Yellow Diamonds</a></li>
+          <li><a href="${shopUrl("bracelets", "tennis")}">Tennis Bracelets</a></li>
+          <li><a href="${shopUrl("chains", "pendant")}">Pendants</a></li>
+          <li><a href="${shopUrl("earrings", "stud")}">Diamond Studs</a></li>
+          <li><a href="${shopUrl("wedding", "alternating-pear")}">Alternating Pear Bands</a></li>
+        </ul></div>
         <div><h4>Services</h4><ul>
           <li><a href="custom.html">Custom Design</a></li>
           <li><a href="education.html">Diamond Education</a></li>

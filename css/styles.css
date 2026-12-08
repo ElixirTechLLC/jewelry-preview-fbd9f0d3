@@ -494,7 +494,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--black); border-top: 1px solid var(--line); padding: 52px 0 26px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.4fr; gap: 40px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr) 1.4fr; gap: 36px; } /* a Collections column since 2026-12-08 */
 .site-footer h4 { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
 .site-footer li a { display: block; padding: 3px 0; color: var(--muted); font-size: 14px; }
 .site-footer li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
