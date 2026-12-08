@@ -51,7 +51,7 @@ window.JW.pages.shop = function () {
     gemstone: "Coloured stones", rainbow: "Rainbow sapphire", sapphire: "Blue sapphire", "pink-sapphire": "Pink sapphire", "teal-sapphire": "Teal sapphire", ruby: "Ruby", "green-emerald": "Emerald",
     aquamarine: "Aquamarine", morganite: "Morganite", "multi-gem": "Sapphire, ruby and emerald", "fancy-yellow": "Fancy yellow diamond", "alternating-pear": "Alternating pear", ombre: "Ombré",
     // birthstones (2026-12-07)
-    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "hidden-halo": "Hidden halo", "double-halo": "Double halo", "ear-cuff": "Ear cuff", "inside-out": "Inside-out", "toi-et-moi": "Toi et moi" };
+    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "three-quarter": "Three-quarter" };
   // 2026-12-07: the coloured stones and the birth months are facets of their own (Stone, Birth month), not styles
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const MONTH_TAGS = MONTHS.map((m) => m.toLowerCase());

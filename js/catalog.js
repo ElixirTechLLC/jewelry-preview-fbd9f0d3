@@ -33692,5 +33692,42 @@ window.CATALOG = [
       "brief": "an oval blue topaz framed by a slim halo of white pave with a pave bail, on a fine cable chain",
       "prompt": "Product studio render brief: December Blue Topaz Oval Halo Pendant; an oval blue topaz framed by a slim halo of white pave with a pave bail, on a fine cable chain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the oval blue topaz in its true colour and accurate setting. Not an existing item photo.",
       "render": "a pendant with a single oval 0.75 carat bright Swiss-blue topaz as the featured stone inside a halo of tiny round white diamonds, with a small white pave bail, hanging from a fine cable chain"
+    },
+  {
+      "id": "cadence-alternating-pear-three-quarter-eternity-band",
+      "sku": "WB-087",
+      "name": "Cadence Alternating Pear Three-Quarter Eternity Band",
+      "cat": "wedding",
+      "type": "band",
+      "cls": "accent",
+      "tags": [
+        "accent",
+        "diamond",
+        "pear",
+        "eternity",
+        "three-quarter",
+        "alternating-pear",
+        "east-west"
+      ],
+      "shape": "Pear",
+      "goldG": 4,
+      "widthMm": 4.5,
+      "accentCtw": 1.5,
+      "labor": 370,
+      "ringSize": true,
+      "sizes": null,
+      "diamonds": [
+        "Lab Select",
+        "Natural Select"
+      ],
+      "carats": null,
+      "setting": "pear-shaped diamonds across three quarters of the band, each turned the opposite way to its neighbour so the points alternate up and down, with a plain polished quarter underneath for sizing and comfort",
+      "clasp": null,
+      "finish": "Polished unless specified; white gold may require rhodium finish",
+      "blurb": "Cadence Alternating Pear Three-Quarter Eternity Band: pear-shaped diamonds across three quarters of the band, each turned the opposite way to its neighbour so the points alternate up and down, with a plain polished quarter underneath for sizing and comfort, set with approximately 1.50 total carats of diamonds.",
+      "desc": "The Cadence Alternating Pear Three-Quarter Eternity Band features pear-shaped diamonds across three quarters of the band, each turned the opposite way to its neighbour so the points alternate up and down, with a plain polished quarter underneath for sizing and comfort. A reference design with approximately 1.50 total carats of diamonds. Select lab-grown or natural diamonds and 10K, 14K or 18K solid gold. Exact carat weight, stone count and dimensions depend on the approved final size and manufacturing design. Ring size is collected separately; the quoted price assumes reference size 7.",
+      "brief": "pear-shaped diamonds across three quarters of the band, each turned the opposite way to its neighbour so the points alternate up and down, with a plain polished quarter underneath for sizing and comfort",
+      "prompt": "Product studio render brief: Cadence Alternating Pear Three-Quarter Eternity Band; pear-shaped diamonds across three quarters of the band, each turned the opposite way to its neighbour so the points alternate up and down, with a plain polished quarter underneath for sizing and comfort; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, on-hand scale, clean realistic reflections; create matching white- and rose-gold views; show the stones in their true colour and to scale. Not an existing item photo.",
+      "render": "set across three quarters of the band with about 1.50 ct of colourless white pear-shaped diamonds, each stone pointing the opposite way to the one before it so the points alternate up and down and the rounded ends nest together, the remaining quarter of the band plain polished gold"
     }
 ];
