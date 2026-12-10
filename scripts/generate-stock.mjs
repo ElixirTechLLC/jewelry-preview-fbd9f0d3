@@ -245,6 +245,79 @@ const SLOTS = {
       "chandelier, glass display cases with cream necklace busts, a grey velvet bench, white hydrangeas in a brass urn on a marble " +
       "side table in the foreground, a curved glass case at right with a diamond necklace on a bust." + QUALITY_NOTE,
   },
+
+  /* Home page collection tiles, 2026-12-09 (the owners: every tile on the same olive reflective ground; these four pieces by name) */
+  "tile-rings-olive": {
+    size: "1536x1024",
+    refs: ["tile-bands", "assets/products/cascade-bypass-diamond-ring/1.webp"],
+    prompt: "The first attached photograph gives only the setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. The second attached photograph shows the exact piece of jewelry to photograph there, in the same warm yellow gold: reproduce its design faithfully, the Cascade bypass ring: two overlapping curved arms of polished gold that cross over without meeting, each arm tipped with an arc of small round brilliant diamonds, about 0.55 carats in all, no centre stone. The ring stands upright on the ground facing the camera, filling the middle of the frame, softly reflected beneath it. One ring only, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-earrings-olive": {
+    size: "1536x1024",
+    refs: ["tile-bands", "assets/products/aurora-cushion-solitaire-studs/1.webp"],
+    prompt: "The first attached photograph gives only the setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. The second attached photograph shows the exact piece of jewelry to photograph there, in the same warm yellow gold: reproduce its design faithfully, the Aurora cushion solitaire studs: a matched pair of stud earrings, each a single cushion-cut colourless white diamond of about half a carat held in four rounded prongs on a low open basket, no other stones. The two earrings sit upright side by side a little apart, face on to the camera, their posts hidden behind them, softly reflected beneath them. Nothing else in the picture." + QUALITY_NOTE,
+  },
+  "tile-gemstones-olive": {
+    size: "1536x1024",
+    refs: ["tile-bands", "assets/products/crimson-ruby-tennis-bracelet/1.webp"],
+    prompt: "The first attached photograph gives only the setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. The second attached photograph shows the exact piece of jewelry to photograph there, in the same warm yellow gold: reproduce its design faithfully, the Crimson ruby tennis bracelet: a single line of matched round vivid pigeon-blood red rubies, every stone the same deep red, each in four prongs, about 4.50 carats in all, no white diamonds anywhere. The bracelet lies on the ground in a loose open loop with its box clasp closed, softly reflected beneath it. One bracelet only, no other jewelry." + QUALITY_NOTE,
+  },
+  "tile-birthstones-olive": {
+    size: "1536x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph loose gemstones there instead of jewelry: the twelve birthstones as a dozen loose, faceted, unmounted gems of about one carat each, lying face up on the ground in a casual scattered cluster across the middle of the frame, each softly reflected beneath it. One of each: a deep red garnet, a purple amethyst, a pale sea-blue aquamarine, a colourless white diamond, a rich green emerald, a teal-to-purple alexandrite, a vivid red ruby, a lime-green peridot, a royal blue sapphire, a hot pink tourmaline, a golden citrine and a sky-blue topaz, in a mix of oval, cushion, round and pear cuts. No metal, no settings, no rings, no jewelry, no hands: loose stones only." + QUALITY_NOTE,
+  },
+  /* Home page "Shop by shape" strip, 2026-12-09 (the owners: the loose stone alone, no ring), square */
+  "shape-round": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a round brilliant cut: a perfectly circular outline with a brilliant faceted crown and a small round table, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-oval": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in an oval brilliant cut: a smooth elongated oval outline, brilliant faceting, lying lengthwise, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-emerald": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in an emerald cut: a rectangle with cut corners and long parallel step facets, a broad open table, lying lengthwise, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-cushion": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a cushion cut: a square with softly rounded, pillowed corners and brilliant faceting, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-pear": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a pear cut: a teardrop outline, rounded at one end and coming to a single point at the other, brilliant faceting, lying lengthwise, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-radiant": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a radiant cut: a rectangle with trimmed, bevelled corners and brilliant crushed-ice faceting, lying lengthwise, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-marquise": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a marquise cut: a long boat-shaped outline pointed at both ends, brilliant faceting, lying lengthwise, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-princess": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a princess cut: a sharp true square outline with pointed corners and brilliant faceting, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-asscher": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in an Asscher cut: a square with deeply cut corners (an octagonal outline) and concentric square step facets like a hall of mirrors, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
+  "shape-heart": {
+    size: "1024x1024",
+    ref: "tile-bands",
+    prompt: "Use the attached photograph only for its setting, palette, lighting and camera angle: the dark olive-green ground with its soft reflection and the softly blurred green background. Photograph one loose stone there instead of jewelry: a single unmounted colourless white diamond of about two carats in a heart cut: a clear heart outline with a cleft at the top and a point at the bottom, brilliant faceting, point down, lying face up flat on the ground, exactly centred, filling about half the width of the square frame, sharp and crisp with realistic fire, softly reflected beneath it. No ring, no metal, no setting, no other stones, nothing else in the picture." + QUALITY_NOTE,
+  },
 };
 
 const args = process.argv.slice(2);
@@ -271,13 +344,14 @@ function rankModels(ids) {
 }
 
 async function edit(key, model, prompt, size, ref, attemptSet = 0) {
+  const refs = Array.isArray(ref) ? ref : [ref]; // 2026-12-09: several references (the setting first, then the piece(s) to photograph there)
   const sets = [{ size, quality: "high", output_format: "webp" }, { size }, {}];
   const form = new FormData();
   form.append("model", model);
   form.append("prompt", prompt);
   form.append("n", "1");
   for (const [k, v] of Object.entries(sets[attemptSet])) form.append(k, String(v));
-  form.append("image", new Blob([fs.readFileSync(ref)], { type: "image/webp" }), path.basename(ref));
+  for (const r of refs) form.append(refs.length > 1 ? "image[]" : "image", new Blob([fs.readFileSync(r)], { type: "image/webp" }), path.basename(r));
   const res = await fetch(`${API}/images/edits`, { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
   if (!res.ok) {
     const text = await res.text();
@@ -288,8 +362,11 @@ async function edit(key, model, prompt, size, ref, attemptSet = 0) {
   return item.b64_json ? Buffer.from(item.b64_json, "base64") : Buffer.from(await (await fetch(item.url)).arrayBuffer());
 }
 
+/* A slot's reference photos: ref (a stock name), refs (stock names or paths from the repo root), else its own current file. */
+const refsOf = (name, s) => (s.refs || [s.ref || name]).map((r) => (r.includes("/") ? path.join(ROOT, r) : path.join(STOCK, `${r}.webp`)));
+
 if (flag("--dry-run")) {
-  for (const [name, s] of jobs) console.log(`${name}: ${s.size}, reference assets/stock/${s.ref || name}.webp -> reference/stock-new/${name}.webp\n   ${s.prompt.slice(0, 160)}…`);
+  for (const [name, s] of jobs) console.log(`${name}: ${s.size}, reference ${refsOf(name, s).map((r) => path.relative(ROOT, r)).join(" + ")} -> reference/stock-new/${name}.webp\n   ${s.prompt.slice(0, 160)}…`);
   console.log(`${jobs.length} photo(s). No key needed for this listing.`);
   process.exit(0);
 }
@@ -305,8 +382,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 let ok = 0, failed = 0;
 for (const [name, s] of jobs) {
-  const ref = path.join(STOCK, `${s.ref || name}.webp`); // a slot may borrow another photo as its reference (new tiles)
-  if (!fs.existsSync(ref)) { console.log(`  skip ${name}: no reference at ${ref}`); continue; }
+  const ref = refsOf(name, s); // a slot may borrow another photo as its reference (new tiles), or several (refs)
+  const missing = ref.find((r) => !fs.existsSync(r));
+  if (missing) { console.log(`  skip ${name}: no reference at ${missing}`); continue; }
   process.stdout.write(`  ${name} (${s.size}) … `);
   let done = false;
   for (const model of models.slice(0, 3)) {
@@ -314,7 +392,7 @@ for (const [name, s] of jobs) {
       try {
         const buf = await edit(key, model, s.prompt, s.size, ref);
         fs.writeFileSync(path.join(OUT, `${name}.webp`), buf);
-        fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ model, size: s.size, quality: "high", prompt: s.prompt, reference: `assets/stock/${s.ref || name}.webp`, createdAt: new Date().toISOString() }, null, 2));
+        fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ model, size: s.size, quality: "high", prompt: s.prompt, reference: ref.map((r) => path.relative(ROOT, r)), createdAt: new Date().toISOString() }, null, 2));
         console.log(`ok (${model}, ${(buf.length / 1024).toFixed(0)} KB)`); ok++; done = true;
       } catch (err) {
         const retry = err.status === 429 && !/insufficient_quota|billing|quota/i.test(err.message) || err.status >= 500 || !err.status;

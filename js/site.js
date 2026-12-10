@@ -632,10 +632,12 @@
     $$("[data-shapes]", root).forEach((el) => {
       el.innerHTML = SHAPES.filter((sh) => CATALOG.some((p) => p.carats && p.shape === sh))
         .map((sh) => {
-          // the tile shows a ring in that shape: a solitaire where we have one, so the stone reads clearly
+          // the tile shows the loose stone in that shape (a stock photo, slot shape-<shape>, 2026-12-09: the owners want the gem
+          // without the ring); where there is none yet, a ring in that shape: a solitaire where we have one, so the stone reads clearly
+          const loose = (window.STOCK || {})[`shape-${sh.toLowerCase()}`];
           const rings = CATALOG.filter((p) => catOf(p) === "engagement" && p.carats && p.shape === sh && imagesFor(p.id).length);
           const pick = rings.find((p) => p.tags.includes("solitaire")) || rings[0];
-          const img = pick ? `<img src="${small(imagesFor(pick.id)[0])}" alt="${esc(pick.name)}" loading="lazy">` : "";
+          const img = loose ? `<img src="${loose}" alt="${esc(sh)} cut diamond" loading="lazy">` : pick ? `<img src="${small(imagesFor(pick.id)[0])}" alt="${esc(pick.name)}" loading="lazy">` : "";
           return `<a href="${shopUrl("engagement")}&shape=${sh}"><span class="sh-ico${img ? " has-img" : ""}">${img}<svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg></span><b>${sh}</b><small>${SHAPE_NOTE[sh] || ""}</small></a>`;
         }).join("");
     });
