@@ -211,6 +211,10 @@ function loadCatalog() {
 /* Per-piece corrections from the owners' and the user's photo review (2026-11-23). `center` replaces the centre-stone
    sentence; `note` is appended to every prompt for that piece. These survive any regeneration. */
 const PIECE_NOTES = {
+  // Camille (2026-12-09): the owners want one baguette on each side and nothing else; two shoots kept adding rounds
+  "camille-emerald-single-baguette-ring": {
+    note: "STRICTLY THREE STONES IN TOTAL: the emerald-cut centre and ONE tapered baguette on each side of it. Beyond each baguette the band is bare, smooth, unset polished gold: NO small round diamonds, NO pave, NO accent stones of any kind anywhere on the band or shoulders.",
+  },
   "luna-east-west-emerald-ring": {
     center: "with a natural green emerald centre stone, emerald cut, about 1 carat, set horizontally (east-west) in a low full bezel, and a few small round white diamonds on each shoulder of the band",
     note: "The centre stone is a GREEN emerald, never a white diamond. Small white diamonds sit on the shoulders, as in the owners' reference.",
