@@ -689,7 +689,7 @@
   }
 
   // 2026-12-10: the home page's collection tiles run in one row that drifts across the screen and loops (the tiles are
-  // doubled so the wrap is seamless). Hovering, scrolling or touching holds it; the arrows step it a tile at a time.
+  // doubled so the wrap is seamless). It keeps moving under the pointer (the owners asked); a wheel, a touch or an arrow holds it briefly.
   function initReels(root) {
     if (matchMedia("(max-width: 760px)").matches) return; // phones keep their own category scroller
     $$(".hz-home .hz-tiles--4", root).forEach((track) => {
@@ -703,7 +703,7 @@
       const hold = (ms) => { paused = true; clearTimeout(timer); if (!still) timer = setTimeout(() => { paused = false; pos = track.scrollLeft; }, ms); };
       const frame = (t) => {
         if (!paused && last) {
-          pos += Math.min(48, t - last) * 0.028; // about 28px a second
+          pos += Math.min(48, t - last) * 0.065; // about 65px a second (the owners: faster)
           if (pos >= half()) pos -= half();
           track.scrollLeft = pos;
         }
@@ -711,15 +711,13 @@
       };
       requestAnimationFrame(frame);
       track.addEventListener("scroll", () => { if (paused) { pos = track.scrollLeft; if (pos >= half()) { pos -= half(); track.scrollLeft = pos; } } }, { passive: true });
-      track.addEventListener("pointerenter", () => { paused = true; clearTimeout(timer); });
-      track.addEventListener("pointerleave", () => hold(1200));
-      track.addEventListener("wheel", () => hold(4000), { passive: true });
-      track.addEventListener("touchstart", () => hold(6000), { passive: true });
+      track.addEventListener("wheel", () => hold(1500), { passive: true });
+      track.addEventListener("touchstart", () => hold(3000), { passive: true });
       track.addEventListener("focusin", () => { paused = true; clearTimeout(timer); });
       track.addEventListener("focusout", () => hold(2000));
       const tileW = () => tiles[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 22);
       $$("[data-reel-prev], [data-reel-next]", track.parentElement).forEach((btn) => btn.addEventListener("click", () => {
-        hold(5000);
+        hold(2500);
         const dir = btn.hasAttribute("data-reel-next") ? 1 : -1;
         if (dir < 0 && track.scrollLeft < tileW()) track.scrollLeft += half();
         track.scrollBy({ left: dir * tileW(), behavior: "smooth" });
