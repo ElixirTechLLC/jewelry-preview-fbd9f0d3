@@ -145,7 +145,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("engagement", "diamond")], ["Lab-Grown Diamond", shopUrl("engagement", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("engagement", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("engagement", "fancy-yellow")], ["Sapphire", shopUrl("engagement", "sapphire")], ["Emerald", shopUrl("engagement", "green-emerald")], ["Ruby", shopUrl("engagement", "ruby")], ["Pink Sapphire", shopUrl("engagement", "pink-sapphire")], ["Aquamarine", shopUrl("engagement", "aquamarine")], ["Morganite", shopUrl("engagement", "morganite")]], all: ["All coloured stones", shopUrl("engagement", "gemstone")] },
         { title: "Featured", raw: [["Under $2,500", shopUrl("engagement", "", "&max=2500")], ["Under $5,000", shopUrl("engagement", "", "&max=5000")], ["Two Carats and Up", shopUrl("engagement", "", "&ct=2-5")], ["Design Your Own Ring", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["The 4Cs", "education.html#4cs"], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "Your stone, your setting", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
+      promo: { title: "Start with the stone", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
     },
     {
       label: "Wedding", cat: "wedding", feature: "infinity-full-eternity-band",
@@ -192,7 +192,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("bracelets", "diamond")], ["Lab-Grown Diamond", shopUrl("bracelets", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("bracelets", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("bracelets", "fancy-yellow")], ["Rainbow", shopUrl("bracelets", "rainbow")], ["Sapphire", shopUrl("bracelets", "sapphire")], ["Emerald", shopUrl("bracelets", "green-emerald")], ["Ruby", shopUrl("bracelets", "ruby")], ["Pink Sapphire", shopUrl("bracelets", "pink-sapphire")]], all: ["All coloured stones", shopUrl("bracelets", "gemstone")] },
         { title: "Featured", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Under $5,000", shopUrl("bracelets", "", "&max=5000")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "A line of light", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
+      promo: { title: "Tennis bracelets", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
     },
     {
       label: "Necklaces", cat: "chains", feature: "eudora-pear-swinging-halo-pendant",
@@ -214,7 +214,7 @@
         { title: "Collections", raw: [["Rainbow", "rainbow"], ["Ombré", "ombre"], ["Alternating Pear", "alternating-pear"], ["Sapphire, Ruby and Emerald", "multi-gem"], ["Fancy Yellow Diamonds", "fancy-yellow"]].map(([l, t]) => [l, shopUrl("all", t)]) },
         { title: "Shop by Piece", raw: [["Gemstone Rings", shopUrl("engagement", "gemstone")], ["Birthstone Rings", shopUrl("rings", "birthstone")], ["Gemstone Bands", shopUrl("wedding", "gemstone")], ["Gemstone Bracelets", shopUrl("bracelets", "gemstone")], ["Gemstone Earrings", shopUrl("earrings", "gemstone")], ["Birthstone Pendants", shopUrl("chains", "birthstone")]] },
       ],
-      promo: { title: "Colour, matched by hand", text: "Sapphires, emeralds, rubies and the birthstone of every month, set in our workshop in 10K, 14K or 18K gold.", href: shopUrl("all", "gemstone"), cta: "Shop coloured stones" },
+      promo: { title: "Coloured stones", text: "Sapphires, emeralds, rubies and the birthstone of every month, set in our workshop in 10K, 14K or 18K gold.", href: shopUrl("all", "gemstone"), cta: "Shop coloured stones" },
     },
     {
       // 2026-12-03: the watch department, by house and by who wears it
@@ -225,7 +225,7 @@
         { title: "Cartier", raw: [["All Cartier", shopUrl("watches", "cartier")], ["Men's Cartier", shopUrl("watches", "cartier", "&for=Men")], ["Women's Cartier", shopUrl("watches", "cartier", "&for=Women")], ["Santos", shopUrl("watches", "cartier", "&model=Santos")], ["Tank", shopUrl("watches", "cartier", "&model=Tank")], ["Ballon Bleu", shopUrl("watches", "cartier", "&model=Ballon Bleu")], ["Panthère", shopUrl("watches", "cartier", "&model=Panthère")]] },
         { title: "Shop by", raw: [["Men's Watches", shopUrl("watches", "men")], ["Women's Watches", shopUrl("watches", "women")], ["Steel", shopUrl("watches", "steel")], ["Gold", shopUrl("watches", "gold")], ["Diamond Set", shopUrl("watches", "diamond")], ["All Watches", shopUrl("watches")]] },
       ],
-      promo: { title: "Time, well kept", text: "Rolex, Patek Philippe and Cartier for men and women, each inspected by our watchmaker and offered with its box and papers wherever stated.", href: shopUrl("watches"), cta: "Shop watches" },
+      promo: { title: "Watches", text: "Rolex, Patek Philippe and Cartier for men and women, each inspected by our watchmaker and offered with its box and papers wherever stated.", href: shopUrl("watches"), cta: "Shop watches" },
     },
     {
       // About (2026-12-03): a page menu rather than a shop menu, in the manner of beyondcarat.com's; every link is a page or anchor this site has
@@ -498,7 +498,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="logo" href="index.html"><span class="logo-name">${esc(S.logoName || S.brand)}</span><span class="logo-tag">${esc(S.logoSub || "")}</span></a>
-          <span class="footer-tagline">A Legacy of Elegance.</span>
+          <span class="footer-tagline">Tappan, New York</span>
           <p>Fine jewelry designed and made in our own workshop in Tappan, New York.</p>
         </div>
         <div><h4>Shop</h4><ul>

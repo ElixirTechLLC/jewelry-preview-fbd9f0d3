@@ -11,7 +11,7 @@ owners offer for it (gold purity, size or length, diamond selection, center cara
 Re-run it whenever the owners send a new workbook; edit js/catalog.js by hand for
 small changes (names, descriptions, featured pieces).
 """
-import json, re, sys
+import json, os, re, sys
 from collections import OrderedDict, defaultdict
 
 try:
@@ -28622,6 +28622,10 @@ header = """/* -----------------------------------------------------------------
    using the day's gold price. Nothing here is a price.
 ------------------------------------------------------------------- */
 window.CATALOG = """
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from copy_text import plain_copy  # 2026-12-10: the blurb and desc are written from the facts, not taken from the workbook
+for item in out:
+    plain_copy(item)
 body = json.dumps(out, indent=2, ensure_ascii=False)
 open("js/catalog.js", "w", encoding="utf-8").write(header + body + ";\n")
 print(f"wrote js/catalog.js with {len(out)} designs")
