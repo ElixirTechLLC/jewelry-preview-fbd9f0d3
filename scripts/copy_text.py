@@ -113,12 +113,12 @@ def plain_copy(p):
         else:
             desc2 = f"The centre stone comes in {figures(carats)}, {grades}"
         if accent:
-            desc2 += f"; the smaller diamonds around it add about {ct(accent)} carats"
-        desc2 += ". In-between sizes are quoted on request."
+            desc2 += f"; the accent diamonds add approximately {ct(accent)} carats"
+        desc2 += ". Intermediate sizes are quoted on request."
     elif accent:
         plural = GEM[gem][1] if gem else "diamonds"
-        blurb2 = f"About {ct(accent)} carats of {plural}{the_pair}."
-        desc2 = f"Set with about {ct(accent)} carats of {plural}{the_pair}, {gem_grades if gem and gem != 'fancy-yellow' else diamond_grades}. The exact count and weight follow the finished size."
+        blurb2 = f"Approximately {ct(accent)} carats of {plural}{the_pair}."
+        desc2 = f"Set with approximately {ct(accent)} carats of {plural}{the_pair}, {gem_grades if gem and gem != 'fancy-yellow' else diamond_grades}. The exact count and weight follow the finished size."
     else:
         blurb2 = "Solid gold, never hollow, in 10K, 14K or 18K." if chain else "Solid 10K, 14K or 18K gold."
         desc2 = ""
@@ -129,7 +129,7 @@ def plain_copy(p):
     # ---- fit, length, clasp ----
     clasp = p.get("clasp")
     if ring:
-        fit = "The price shown is for a size 7; we make it in your size when you order."
+        fit = "The price shown is for a size 7; the ring is made in your size when you order."
     elif sizes and sizes.get("label") == "Length":
         opts = [o.replace(" in", "") for o in sizes["options"]]
         lengths = ", ".join(opts[:-1]) + " or " + opts[-1]
@@ -144,8 +144,8 @@ def plain_copy(p):
     else:
         fit = ""
 
-    last = ("We confirm the finished weight and the fit with you before we start." if not (carats or accent)
-            else "We confirm the stones, the finished weight and the fit with you before we start.")
+    last = ("The finished weight and the fit are confirmed with you before work begins." if not (carats or accent)
+            else "The stones, the finished weight and the fit are confirmed with you before work begins.")
 
     p["blurb"] = f"{first} {blurb2}".strip()
     p["desc"] = " ".join(s for s in [first, desc2, gold, fit, last] if s)

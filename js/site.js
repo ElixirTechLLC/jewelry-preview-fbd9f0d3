@@ -145,7 +145,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("engagement", "diamond")], ["Lab-Grown Diamond", shopUrl("engagement", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("engagement", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("engagement", "fancy-yellow")], ["Sapphire", shopUrl("engagement", "sapphire")], ["Emerald", shopUrl("engagement", "green-emerald")], ["Ruby", shopUrl("engagement", "ruby")], ["Pink Sapphire", shopUrl("engagement", "pink-sapphire")], ["Aquamarine", shopUrl("engagement", "aquamarine")], ["Morganite", shopUrl("engagement", "morganite")]], all: ["All coloured stones", shopUrl("engagement", "gemstone")] },
         { title: "Featured", raw: [["Under $2,500", shopUrl("engagement", "", "&max=2500")], ["Under $5,000", shopUrl("engagement", "", "&max=5000")], ["Two Carats and Up", shopUrl("engagement", "", "&ct=2-5")], ["Design Your Own Ring", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["The 4Cs", "education.html#4cs"], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "Start with the stone", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
+      promo: { title: "Engagement rings", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
     },
     {
       label: "Wedding", cat: "wedding", feature: "infinity-full-eternity-band",
@@ -156,7 +156,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("wedding", "diamond")], ["Lab-Grown Diamond", shopUrl("wedding", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("wedding", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("wedding", "fancy-yellow")], ["Sapphire", shopUrl("wedding", "sapphire")], ["Emerald", shopUrl("wedding", "green-emerald")], ["Ruby", shopUrl("wedding", "ruby")], ["Rainbow", shopUrl("wedding", "rainbow")]], all: ["All gemstone bands", shopUrl("wedding", "gemstone")] },
         { title: "Featured", raw: [["All Wedding Bands", shopUrl("wedding")], ["Under $1,000", shopUrl("wedding", "", "&max=1000")], ["Under $2,500", shopUrl("wedding", "", "&max=2500")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "Made to match", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
+      promo: { title: "Wedding bands", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
     },
     {
       // everyday rings have their own tab (2026-12-07); until now they hid in the Wedding menu
@@ -168,7 +168,7 @@
         { title: "Birthstone Rings", two: true, links: MONTHS.map((m) => [m, m.toLowerCase()]), all: ["All birthstone rings", shopUrl("rings", "birthstone")] },
         { title: "Featured", raw: [["All Rings", shopUrl("rings")], ["Under $1,000", shopUrl("rings", "", "&max=1000")], ["Under $2,500", shopUrl("rings", "", "&max=2500")], ["Lab-Grown Diamonds", shopUrl("rings", "diamond", "&dia=Lab")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "A ring for every day", text: "Diamond rings, signets, stacking rings and sculpted gold, each made to order in 10K, 14K or 18K.", href: shopUrl("rings"), cta: "Shop rings" },
+      promo: { title: "Rings", text: "Diamond rings, signets, stacking rings and sculpted gold, each made to order in 10K, 14K or 18K.", href: shopUrl("rings"), cta: "Shop rings" },
     },
     {
       // 2026-12-06: the earrings department, made in house; studs by shape swap between sister designs as the engagement rings do
@@ -180,7 +180,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("earrings", "diamond")], ["Lab-Grown Diamond", shopUrl("earrings", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("earrings", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("earrings", "fancy-yellow")], ["Sapphire", shopUrl("earrings", "sapphire")], ["Emerald", shopUrl("earrings", "green-emerald")], ["Ruby", shopUrl("earrings", "ruby")], ["Birthstones", shopUrl("earrings", "birthstone")]], all: ["All coloured stones", shopUrl("earrings", "gemstone")] },
         { title: "Featured", raw: [["All Earrings", shopUrl("earrings")], ["Under $1,000", shopUrl("earrings", "", "&max=1000")], ["Under $2,500", shopUrl("earrings", "", "&max=2500")], ["One Carat and Up, the Pair", shopUrl("earrings", "stud", "&ct=1-3")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "A pair for every day", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
+      promo: { title: "Earrings", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
     },
     {
       // 2026-12-03: the menu leads with the tennis range and keeps the link bracelets and cuffs a click away; the tab reads Bracelets since 2026-12-07
@@ -203,7 +203,7 @@
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("chains", "diamond")], ["Lab-Grown Diamond", shopUrl("chains", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("chains", "diamond", "&dia=Natural")], ["Birthstones", shopUrl("chains", "birthstone")], ["Sapphire", shopUrl("chains", "sapphire")], ["Emerald", shopUrl("chains", "green-emerald")], ["Ruby", shopUrl("chains", "ruby")]], all: ["All coloured stones", shopUrl("chains", "gemstone")] },
         { title: "Featured", raw: [["All Necklaces", shopUrl("chains")], ["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["Two Carats", shopUrl("chains", "pendant", "&ct=2-2")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
-      promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
+      promo: { title: "Pendants and chains", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
     {
       // coloured stones and birthstones across every department (2026-12-07); the tab opens the whole gemstone range
@@ -499,7 +499,7 @@
         <div class="footer-brand">
           <a class="logo" href="index.html"><span class="logo-name">${esc(S.logoName || S.brand)}</span><span class="logo-tag">${esc(S.logoSub || "")}</span></a>
           <span class="footer-tagline">Tappan, New York</span>
-          <p>Showroom in Tappan, New York. Every piece designed and made in our own workshop in New York.</p>
+          <p>Showroom in Tappan, New York. Every piece designed and made in our own New York workshop.</p>
         </div>
         <div><h4>Shop</h4><ul>
           ${NAV.filter((n) => !n.href || n.cat === "gemstones").map((n) => `<li><a href="${navHref(n)}">${n.label}</a></li>`).join("")}
