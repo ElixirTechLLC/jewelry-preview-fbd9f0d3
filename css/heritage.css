@@ -392,6 +392,10 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
 .hz-wide .page-head > .wrap, .hz-wide .section > .wrap, .hz-wide .cta-band > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-wide .page-head p, .hz-wide .section-head p { max-width: 720px; }
 .hz-wide .faq { max-width: none; } /* the question drawers run the width of the page (the owners, 2026-12-10) */
+/* 2026-12-10: custom, financing and visit join the wide pages; their two-column sections keep paragraphs at a reading measure */
+.hz-wide .hz-concierge > .wrap, .hz-wide .hz-band > .wrap, .hz-wide .hz-perks > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
+.hz-wide .visit-grid p, .hz-wide .appt > div > p, .hz-wide .split .text p, .hz-wide .prose p { max-width: 640px; }
+.hz-wide .hz-process-head p { max-width: 60ch; }
 /* Our Story (2026-12-10): full width like the home page, larger letters, the text column kept to a reading measure */
 .hz-story .story-hero .over { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-story .story-hero .lead { font-size: clamp(19px, 1.4vw, 23px); max-width: 540px; line-height: 1.5; }
