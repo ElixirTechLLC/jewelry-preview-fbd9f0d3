@@ -391,6 +391,14 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
 /* 2026-12-10: an inner page with body.hz-wide opens out to the window width with the same gutter as the home page (first the education page) */
 .hz-wide .page-head > .wrap, .hz-wide .section > .wrap, .hz-wide .cta-band > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-wide .page-head p, .hz-wide .section-head p { max-width: 720px; }
+/* Our Story (2026-12-10): full width like the home page, larger letters, the text column kept to a reading measure */
+.hz-story .story-hero .over { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
+.hz-story .story-hero .lead { font-size: clamp(19px, 1.4vw, 23px); max-width: 540px; line-height: 1.5; }
+.hz-story .ed-split .text { max-width: 640px; justify-self: center; }
+.hz-story .ed-split h2 { font-size: clamp(32px, 3vw, 50px); margin-bottom: 18px; }
+.hz-story .ed-split p { font-size: clamp(18px, 1.25vw, 21px); line-height: 1.6; }
+.hz-story .ed-split .stock { --ar: 5 / 4; }
+.hz-story .hz-band p.lead, .hz-story .cta-band p.muted { font-size: clamp(18px, 1.25vw, 21px); }
 .hz-home .grid { gap: 40px 24px; }
 /* the shape strip on desktop: ten across, full width */
 @media (min-width: 761px) {
