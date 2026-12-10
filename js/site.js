@@ -150,10 +150,11 @@
     {
       label: "Wedding", cat: "wedding", feature: "infinity-full-eternity-band",
       cols: [
-        { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"], ["Men's Bands", "mens"]] },
-        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Half Eternity", "half-eternity"], ["Alternating Pear", "alternating-pear"], ["Baguette", "baguette"], ["Pavé", "pave"], ["Channel", "channel"], ["Curved", "curved"], ["Stacking", "stacking"]] },
-        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Rainbow", "rainbow"], ["All Gemstone Bands", "gemstone"]] },
-        { title: "Services", raw: [["All Wedding Bands", shopUrl("wedding")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        // 2026-12-10: in the manner of the Engagement menu — diamond bands first in selling order, lab or natural, price points
+        { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Half Eternity", "half-eternity"], ["Three-Quarter", "three-quarter"], ["Pavé", "pave"], ["Baguette", "baguette"], ["Alternating Pear", "alternating-pear"], ["Channel", "channel"], ["Curved", "curved"], ["Stacking", "stacking"]] },
+        { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"], ["Knife Edge", "knife-edge"], ["Men's Bands", "mens"]] },
+        { title: "Shop by Stone", raw: [["Diamond", shopUrl("wedding", "diamond")], ["Lab-Grown Diamond", shopUrl("wedding", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("wedding", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("wedding", "fancy-yellow")], ["Sapphire", shopUrl("wedding", "sapphire")], ["Emerald", shopUrl("wedding", "green-emerald")], ["Ruby", shopUrl("wedding", "ruby")], ["Rainbow", shopUrl("wedding", "rainbow")]], all: ["All gemstone bands", shopUrl("wedding", "gemstone")] },
+        { title: "Featured", raw: [["All Wedding Bands", shopUrl("wedding")], ["Under $1,000", shopUrl("wedding", "", "&max=1000")], ["Under $2,500", shopUrl("wedding", "", "&max=2500")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Made to match", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
     },
@@ -174,9 +175,10 @@
       label: "Earrings", cat: "earrings", feature: "seraphine-round-halo-studs",
       cols: [
         { title: "Studs by Shape", shapes: true, links: SHAPES.map((sh) => [sh, sh.toLowerCase()]), all: ["Shop all earrings", shopUrl("earrings")] },
-        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Ear Cuffs", "ear-cuff"], ["Chandeliers", "chandelier"], ["Plain Gold", "gold"]] },
-        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Birthstones", "birthstone"], ["All Coloured Stones", "gemstone"]] },
-        { title: "Services", raw: [["All Earrings", shopUrl("earrings")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        // 2026-12-10: styles in selling order, lab or natural, price points
+        { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Front-Back", "front-back"], ["Ear Cuffs", "ear-cuff"], ["Chandeliers", "chandelier"], ["Ear Jackets", "jacket"], ["Plain Gold", "gold"]] },
+        { title: "Shop by Stone", raw: [["Diamond", shopUrl("earrings", "diamond")], ["Lab-Grown Diamond", shopUrl("earrings", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("earrings", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("earrings", "fancy-yellow")], ["Sapphire", shopUrl("earrings", "sapphire")], ["Emerald", shopUrl("earrings", "green-emerald")], ["Ruby", shopUrl("earrings", "ruby")], ["Birthstones", shopUrl("earrings", "birthstone")]], all: ["All coloured stones", shopUrl("earrings", "gemstone")] },
+        { title: "Featured", raw: [["All Earrings", shopUrl("earrings")], ["Under $1,000", shopUrl("earrings", "", "&max=1000")], ["Under $2,500", shopUrl("earrings", "", "&max=2500")], ["One Carat and Up, the Pair", shopUrl("earrings", "stud", "&ct=1-3")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "A pair for every day", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
     },
@@ -185,9 +187,10 @@
       label: "Bracelets", cat: "bracelets", feature: "palais-emerald-cut-tennis-bracelet",
       cols: [
         { title: "Tennis by Shape", shapes: true, raw: SHAPES.map((sh) => [sh, shopUrl("bracelets", "tennis", "&shape=" + sh)]), all: ["Shop all tennis bracelets", shopUrl("bracelets", "tennis")] },
-        { title: "Shop by Style", links: [["Tennis", "tennis"], ["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"], ["Link Bracelets", "gold"], ["Cuffs", "cuff"]] },
-        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Rainbow", "rainbow"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Sapphire", "sapphire"], ["Pink Sapphire", "pink-sapphire"], ["Yellow Diamond", "fancy-yellow"], ["All Coloured Stones", "gemstone"]] },
-        { title: "More", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        // 2026-12-10: styles in selling order, lab or natural, price points
+        { title: "Shop by Style", links: [["Tennis", "tennis"], ["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"], ["Cuban", "cuban"], ["Link Bracelets", "gold"], ["Cuffs", "cuff"]] },
+        { title: "Shop by Stone", raw: [["Diamond", shopUrl("bracelets", "diamond")], ["Lab-Grown Diamond", shopUrl("bracelets", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("bracelets", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("bracelets", "fancy-yellow")], ["Rainbow", shopUrl("bracelets", "rainbow")], ["Sapphire", shopUrl("bracelets", "sapphire")], ["Emerald", shopUrl("bracelets", "green-emerald")], ["Ruby", shopUrl("bracelets", "ruby")], ["Pink Sapphire", shopUrl("bracelets", "pink-sapphire")]], all: ["All coloured stones", shopUrl("bracelets", "gemstone")] },
+        { title: "Featured", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Under $5,000", shopUrl("bracelets", "", "&max=5000")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "A line of light", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
     },
@@ -195,9 +198,10 @@
       label: "Necklaces", cat: "chains", feature: "eudora-pear-swinging-halo-pendant",
       cols: [
         { title: "Pendants by Shape", shapes: true, raw: SHAPES.map((sh) => [sh, shopUrl("chains", "pendant", "&shape=" + sh)]), all: ["Shop all necklaces", shopUrl("chains")] },
-        { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"]] },
-        { title: "Chains", links: [["All Chains", "chain"], ["Cuban", "cuban"], ["Rope", "rope"], ["Figaro", "figaro"], ["Paperclip", "paperclip"], ["Franco", "franco"], ["Mariner", "mariner"]] },
-        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Birthstones", "birthstone"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["All Coloured Stones", "gemstone"]] },
+        // 2026-12-10: one Style column, pendants first and the chain types after them (as the page itself now orders), lab or natural, price points
+        { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"], ["Drops", "drop"], ["All Chains", "chain"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Figaro", "figaro"], ["Franco", "franco"], ["Mariner", "mariner"]] },
+        { title: "Shop by Stone", raw: [["Diamond", shopUrl("chains", "diamond")], ["Lab-Grown Diamond", shopUrl("chains", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("chains", "diamond", "&dia=Natural")], ["Birthstones", shopUrl("chains", "birthstone")], ["Sapphire", shopUrl("chains", "sapphire")], ["Emerald", shopUrl("chains", "green-emerald")], ["Ruby", shopUrl("chains", "ruby")]], all: ["All coloured stones", shopUrl("chains", "gemstone")] },
+        { title: "Featured", raw: [["All Necklaces", shopUrl("chains")], ["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["Two Carats", shopUrl("chains", "pendant", "&ct=2-2")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Pendants to two carats", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
@@ -229,7 +233,7 @@
       cols: [
         { title: "About Us", raw: [["Our Story", "story.html"]] },
         { title: "Contact", raw: [["Contact Us", "visit.html"], ["Book an Appointment", "visit.html#appointment"], [`Call ${S.contact.phone}`, `tel:+1${S.contact.phone.replace(/\D/g, "")}`]] },
-        { title: "Support", raw: [["Financing", "financing.html"], ["Ways to Pay", "financing.html#plans"], ["Ring Sizing & Care", "education.html#sizing"], ["Services & Repairs", "visit.html#services"], ["Custom Design", "custom.html"]] },
+        { title: "Support", raw: [["Financing", "financing.html"], ["Ring Sizing & Care", "education.html#sizing"], ["Services & Repairs", "visit.html#services"], ["Custom Design", "custom.html"]] },
         { title: "Education", raw: [["Natural or Lab-Grown", "education.html"], ["The 4Cs", "education.html#4cs"], ["Diamond Shapes", "education.html#shapes"], ["Questions", "education.html#questions"]] },
       ],
     },

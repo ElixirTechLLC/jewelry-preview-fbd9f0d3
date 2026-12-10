@@ -160,14 +160,19 @@ window.JW.pages.shop = function () {
     if (typeof p.rank === "number") s = 1e9 - p.rank;
     else {
       const pc = POP_CATS.find((k) => inCat(p, k));
-      const order = POP[pc] || [];
-      const i = order.findIndex((t) => p.tags.includes(t) || p.type === t || p.cls === t);
-      s = (i < 0 ? 0 : order.length - i) * 100;
-      if (pc === "chains") s += p.type === "pendant" ? 5000 : p.tags.includes("tennis") ? 3000 : 0;
-      if (p.shape) s += (POP.shape[p.shape] || 0) * 10;
-      if (p.gem) s -= 30;
-      if (p.tags.includes("birthstone")) s -= 60; // the birthstone sets follow the diamond pieces of the same style
-      if (p.tags.includes("fancy-yellow")) s -= 10;
+      s = cat === "chains" ? (p.type === "pendant" ? 5000 : p.tags.includes("tennis") ? 3000 : 0) : 0; // the Necklaces page: pendants, tennis necklaces, then chains
+      if (p.tags.includes("birthstone")) {
+        // the birthstone sets run January to December (the owners, 2026-12-10), sitting after the diamond pieces of their category
+        const mi = MONTH_TAGS.findIndex((t) => p.tags.includes(t));
+        s += 1000 - (mi < 0 ? 12 : mi) * 10;
+      } else {
+        const order = POP[pc] || [];
+        const i = order.findIndex((t) => p.tags.includes(t) || p.type === t || p.cls === t);
+        s += (i < 0 ? 0 : order.length - i) * 100;
+        if (p.shape) s += (POP.shape[p.shape] || 0) * 10;
+        if (p.gem) s -= 30;
+        if (p.tags.includes("fancy-yellow")) s -= 10;
+      }
       if (imagesFor(p.id).length) s += 5;
       if (p.featured) s += 4;
     }
