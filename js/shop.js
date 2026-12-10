@@ -32,7 +32,7 @@ window.JW.pages.shop = function () {
   $("#shopTitle").textContent = title;
   $("#shopIntro").textContent = q ? `${base.length} ${noun(base.length)} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
   $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
-  if (isWatch) $$("#sort option").forEach((o) => { if (["gold-desc", "dia-desc", "price-asc", "price-desc"].includes(o.value)) o.remove(); }); // gold and diamond weight mean nothing for a watch, and watches show no price (2026-12-06)
+  if (isWatch) $$("#sort option").forEach((o) => { if (["popular", "gold-desc", "dia-desc", "price-asc", "price-desc"].includes(o.value)) o.remove(); }); // gold and diamond weight mean nothing for a watch, and watches show no price (2026-12-06)
   document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.
 
@@ -51,7 +51,10 @@ window.JW.pages.shop = function () {
     gemstone: "Coloured stones", rainbow: "Rainbow sapphire", sapphire: "Blue sapphire", "pink-sapphire": "Pink sapphire", "teal-sapphire": "Teal sapphire", ruby: "Ruby", "green-emerald": "Emerald",
     aquamarine: "Aquamarine", morganite: "Morganite", "multi-gem": "Sapphire, ruby and emerald", "fancy-yellow": "Fancy yellow diamond", "alternating-pear": "Alternating pear", ombre: "Ombré",
     // birthstones (2026-12-07)
-    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "three-quarter": "Three-quarter" };
+    birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "three-quarter": "Three-quarter",
+    // the curated style lists (2026-12-10)
+    "side-stones": "Side stones", "split-shank": "Split shank", wide: "Wide bands", open: "Open rings", cigar: "Cigar bands", bead: "Bead set", "chain-link": "Chain link", flower: "Flowers",
+    pendant: "Pendants", cuban: "Cuban link", "double-row": "Double row", mens: "Men's bands", comfort: "Comfort fit", "half-eternity": "Half eternity", signet: "Signets", alternating: "Alternating cuts" };
   // 2026-12-07: the coloured stones and the birth months are facets of their own (Stone, Birth month), not styles
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const MONTH_TAGS = MONTHS.map((m) => m.toLowerCase());
@@ -77,7 +80,17 @@ window.JW.pages.shop = function () {
   const clsKeys = [...new Set(base.map((p) => p.cls))];
   const styleCounts = {};
   base.forEach((p) => p.tags.forEach((t) => { if (!NOT_STYLE.has(t)) styleCounts[t] = (styleCounts[t] || 0) + 1; }));
-  const styles = Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([t]) => t);
+  // 2026-12-10: each category's Style facet is a curated list in selling order (as brilliantearth.com and bluenile.com arrange theirs) rather than the
+  // twelve most frequent tags; only styles some piece in the list answers to appear. Lists without a curated set keep the frequency order.
+  const STYLE_ORDER = {
+    engagement: ["solitaire", "hidden-halo", "halo", "three-stone", "pave", "side-stones", "bezel", "cathedral", "vintage", "east-west", "toi-et-moi", "split-shank", "twist", "bypass"],
+    rings: ["stacking", "pave", "bezel", "solitaire", "accent-shoulders", "statement", "dome", "signet", "cluster", "cocktail", "crossover", "twist", "open", "wide"],
+    wedding: ["eternity", "half-eternity", "three-quarter", "pave", "baguette", "alternating-pear", "channel", "curved", "stacking", "comfort", "milgrain", "hammered", "brushed", "knife-edge", "mens"],
+    earrings: ["stud", "halo", "bezel", "hoop", "huggie", "drop", "climber", "front-back", "inside-out", "ear-cuff", "chandelier", "jacket", "threader", "leverback", "cluster", "three-stone", "toi-et-moi"],
+    bracelets: ["tennis", "bezel", "east-west", "alternating", "graduated", "double-row", "dainty", "bold", "cuban", "rope", "figaro", "paperclip", "franco", "mariner"],
+    chains: ["pendant", "solitaire", "halo", "bezel", "three-stone", "station", "tennis", "drop", "toi-et-moi", "cluster", "cuban", "rope", "figaro", "paperclip", "franco", "mariner"],
+  };
+  const styles = STYLE_ORDER[cat] ? STYLE_ORDER[cat].filter((t) => styleCounts[t]) : Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([t]) => t);
   const hasGem = !isWatch && base.some((p) => p.gem);
   const stones = hasGem ? [...(base.some((p) => !p.gem && p.diamonds.length) ? ["diamond"] : []), ...STONE_TAGS.filter((t) => base.some((p) => p.tags.includes(t)))] : []; // "diamond" = white diamonds, no coloured stone
   const stoneOf = (p, t) => (t === "diamond" ? !p.gem && p.diamonds.length > 0 : p.tags.includes(t));
@@ -115,6 +128,7 @@ window.JW.pages.shop = function () {
   const span = (k, lo, hi) => { const m = /^([\d.]+)-([\d.]+)$/.exec(params.get(k) || ""); return m ? [Math.max(lo, +m[1]), Math.min(hi, +m[2])] : [lo, hi]; };
   state.carat = span("ct", CMIN, CMAX);
   state.price = span("price", PMIN, PMAX);
+  if (params.get("max") || params.get("min")) state.price = [Math.max(PMIN, +params.get("min") || PMIN), Math.min(PMAX, +params.get("max") || PMAX)]; // the menus' "Under $2,500" (2026-12-10)
   state.case = span("case", CASEMIN, CASEMAX);
   const caseActive = () => hasCase && (state.case[0] > CASEMIN || state.case[1] < CASEMAX);
 
@@ -122,6 +136,43 @@ window.JW.pages.shop = function () {
   const limits = () => ({ karats: [...state.karat], origins: [...state.origin], carats: caratActive() ? state.carat : null });
   const priceActive = () => state.price[0] > PMIN || state.price[1] < PMAX;
   const activeCount = () => state.shape.size + state.cls.size + state.origin.size + state.karat.size + state.style.size + state.stone.size + state.month.size + state.brand.size + state.gender.size + state.metal.size + (caratActive() ? 1 : 0) + (priceActive() ? 1 : 0) + (caseActive() ? 1 : 0);
+
+  /* ----- Popularity (2026-12-10) ----- */
+  // There is no sales history yet, so "Most popular" follows what the trade sells most: in each category the styles below in order (the first
+  // one a piece has counts), then the centre-stone shape (round and oval ahead of the rest), white diamonds a little ahead of coloured stones,
+  // then pieces with photos and featured pieces. In Necklaces the pendants come first, then tennis necklaces, then the chains (the owners:
+  // women's necklaces before men's chains). A record's own rank (a number, lowest first) overrides all of it, so the owners can pin an order.
+  const POP = {
+    shape: { Round: 10, Oval: 9, Emerald: 8, Cushion: 7, Pear: 6, Radiant: 5, Princess: 4, Marquise: 3, Asscher: 2, Heart: 1 },
+    engagement: ["solitaire", "hidden-halo", "halo", "three-stone", "pave", "side-stones", "bezel", "cathedral", "vintage", "east-west", "toi-et-moi", "split-shank", "twist", "cluster", "bypass"],
+    wedding: ["eternity", "pave", "half-eternity", "three-quarter", "comfort", "diamond", "baguette", "alternating-pear", "milgrain", "channel", "curved", "stacking", "hammered", "brushed"],
+    rings: ["stacking", "pave", "bezel", "solitaire", "accent-shoulders", "statement", "dome", "signet", "cluster", "crossover", "cocktail", "birthstone", "twist", "flower", "wide", "plain"],
+    earrings: ["stud", "huggie", "hoop", "halo", "drop", "bezel", "climber", "front-back", "ear-cuff", "chandelier", "jacket"],
+    bracelets: ["tennis", "bezel", "east-west", "double-row", "alternating", "graduated", "rainbow", "cuban", "gold", "cuff"],
+    chains: ["solitaire", "halo", "bezel", "birthstone", "three-stone", "station", "tennis", "drop", "cuban", "rope", "paperclip", "figaro", "franco", "mariner"],
+    watches: ["rolex", "patek", "cartier"],
+  };
+  const POP_CATS = ["engagement", "wedding", "rings", "earrings", "bracelets", "chains", "watches"];
+  const popCache = new Map();
+  function popScore(p) {
+    if (popCache.has(p.id)) return popCache.get(p.id);
+    let s;
+    if (typeof p.rank === "number") s = 1e9 - p.rank;
+    else {
+      const pc = POP_CATS.find((k) => inCat(p, k));
+      const order = POP[pc] || [];
+      const i = order.findIndex((t) => p.tags.includes(t) || p.type === t || p.cls === t);
+      s = (i < 0 ? 0 : order.length - i) * 100;
+      if (pc === "chains") s += p.type === "pendant" ? 5000 : p.tags.includes("tennis") ? 3000 : 0;
+      if (p.shape) s += (POP.shape[p.shape] || 0) * 10;
+      if (p.gem) s -= 30;
+      if (p.tags.includes("birthstone")) s -= 60; // the birthstone sets follow the diamond pieces of the same style
+      if (p.tags.includes("fancy-yellow")) s -= 10;
+      if (imagesFor(p.id).length) s += 5;
+      if (p.featured) s += 4;
+    }
+    popCache.set(p.id, s); return s;
+  }
 
   function matches(p) {
     if (state.brand.size && !state.brand.has(p.brand)) return false;
@@ -148,6 +199,7 @@ window.JW.pages.shop = function () {
     const diaWeight = (p) => (p.carats ? Math.max(...p.carats) + p.accentCtw : p.accentCtw);
     const score = (p) => (imagesFor(p.id).length ? 2 : 0) + (p.featured ? 1 : 0);
     const by = {
+      popular: (a, b) => popScore(b) - popScore(a),
       "price-asc": (a, b) => from(a) - from(b),
       "price-desc": (a, b) => from(b) - from(a),
       "gold-desc": (a, b) => (b.goldG || 0) - (a.goldG || 0) || (b.caseMm || 0) - (a.caseMm || 0),
@@ -249,6 +301,8 @@ window.JW.pages.shop = function () {
     set("karat", [...state.karat].join(",")); set("style", [...state.style].join(",")); set("stone", [...state.stone].join(",")); set("month", [...state.month].join(","));
     set("brand", [...state.brand].join(",")); set("for", [...state.gender].join(",")); set("metal", [...state.metal].join(","));
     set("ct", caratActive() ? state.carat.join("-") : ""); set("price", priceActive() ? state.price.join("-") : ""); set("case", caseActive() ? state.case.join("-") : "");
+    u.searchParams.delete("max"); u.searchParams.delete("min"); // folded into price above
+    set("sort", $("#sort").value !== $("#sort").options[0].value ? $("#sort").value : "");
     history.replaceState(null, "", u);
   }
   /* Results come 25 at a time (2026-12-03): the first page, then a Load more button that says how many are left */
@@ -329,6 +383,7 @@ window.JW.pages.shop = function () {
     state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX]; state.case = [CASEMIN, CASEMAX];
     panel.innerHTML = panelHTML(); apply();
   }
+  const sortParam = params.get("sort"); if (sortParam && $(`#sort option[value="${sortParam}"]`)) $("#sort").value = sortParam; // a sort kept in the address (2026-12-10)
   $("#sort").addEventListener("change", apply);
   PR.onGold(() => { window.JW.resetPrices(); apply(); });
 

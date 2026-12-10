@@ -140,9 +140,10 @@
       label: "Engagement", cat: "engagement", feature: "seraphina-cushion-halo-ring",
       cols: [
         { title: "Shop by Shape", shapes: true, links: SHAPES.map((sh) => [sh, sh.toLowerCase()]), all: ["Shop all engagement rings", shopUrl("engagement")] },
-        { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Halo", "halo"], ["Hidden Halo", "hidden-halo"], ["Three-Stone", "three-stone"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Split Shank", "split"], ["East-West", "east-west"], ["Vintage", "vintage"]] },
-        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Yellow Diamond", "fancy-yellow"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Pink Sapphire", "pink-sapphire"], ["Aquamarine", "aquamarine"], ["Morganite", "morganite"], ["All Coloured Stones", "gemstone"]] },
-        { title: "Diamond Education", raw: [["The 4Cs", "education.html#4cs"], ["Diamond Shapes", "education.html#shapes"], ["Natural or Lab-Grown", "education.html"], ["Ring Sizing", "education.html#sizing"], ["Design Your Own Ring", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        // 2026-12-10: the styles in the order the trade sells them (brilliantearth.com, bluenile.com lead the same way), the pavé, side-stone and twist settings added
+        { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Hidden Halo", "hidden-halo"], ["Halo", "halo"], ["Three-Stone", "three-stone"], ["Pavé", "pave"], ["Side Stones", "side-stones"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Vintage", "vintage"], ["East-West", "east-west"], ["Toi et Moi", "toi-et-moi"], ["Split Shank", "split-shank"], ["Twist", "twist"], ["Bypass", "bypass"]] },
+        { title: "Shop by Stone", raw: [["Diamond", shopUrl("engagement", "diamond")], ["Lab-Grown Diamond", shopUrl("engagement", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("engagement", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("engagement", "fancy-yellow")], ["Sapphire", shopUrl("engagement", "sapphire")], ["Emerald", shopUrl("engagement", "green-emerald")], ["Ruby", shopUrl("engagement", "ruby")], ["Pink Sapphire", shopUrl("engagement", "pink-sapphire")], ["Aquamarine", shopUrl("engagement", "aquamarine")], ["Morganite", shopUrl("engagement", "morganite")]], all: ["All coloured stones", shopUrl("engagement", "gemstone")] },
+        { title: "Featured", raw: [["Under $2,500", shopUrl("engagement", "", "&max=2500")], ["Under $5,000", shopUrl("engagement", "", "&max=5000")], ["Two Carats and Up", shopUrl("engagement", "", "&ct=2-5")], ["Design Your Own Ring", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["The 4Cs", "education.html#4cs"], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Your stone, your setting", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
     },
@@ -160,9 +161,11 @@
       // everyday rings have their own tab (2026-12-07); until now they hid in the Wedding menu
       label: "Rings", cat: "rings", feature: "nova-pave-dome-ring",
       cols: [
-        { title: "Shop by Style", links: [["Diamond Rings", "accent"], ["Plain Gold", "gold"], ["Signets", "signet"], ["Stacking", "stacking"], ["Bezel", "bezel"], ["Pavé", "pave"], ["Statement", "statement"], ["Cluster", "cluster"], ["Dome", "dome"], ["Cocktail", "cocktail"]] },
+        // 2026-12-10: styles in the order they sell (stacking and diamond bands first), a Shop by Stone column, price points in Featured
+        { title: "Shop by Style", links: [["Stacking Rings", "stacking"], ["Diamond Bands", "pave"], ["Bezel", "bezel"], ["Solitaire", "solitaire"], ["Statement", "statement"], ["Dome", "dome"], ["Signets", "signet"], ["Cluster", "cluster"], ["Cocktail", "cocktail"], ["Crossover", "crossover"], ["Twist", "twist"], ["Plain Gold", "gold"]] },
+        { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Birthstones", "birthstone"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Yellow Diamond", "fancy-yellow"], ["All Coloured Stones", "gemstone"]] },
         { title: "Birthstone Rings", two: true, links: MONTHS.map((m) => [m, m.toLowerCase()]), all: ["All birthstone rings", shopUrl("rings", "birthstone")] },
-        { title: "Services", raw: [["All Rings", shopUrl("rings")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Rings", shopUrl("rings")], ["Under $1,000", shopUrl("rings", "", "&max=1000")], ["Under $2,500", shopUrl("rings", "", "&max=2500")], ["Lab-Grown Diamonds", shopUrl("rings", "diamond", "&dia=Lab")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "A ring for every day", text: "Diamond rings, signets, stacking rings and sculpted gold, each made to order in 10K, 14K or 18K.", href: shopUrl("rings"), cta: "Shop rings" },
     },
