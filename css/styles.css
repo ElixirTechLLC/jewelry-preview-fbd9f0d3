@@ -336,10 +336,11 @@ p { margin: 0 0 1em; }
 .page-head { padding: 34px 0 26px; border-bottom: 1px solid var(--line); }
 .page-head h1 { font-size: clamp(30px, 3.2vw, 44px); margin-top: 10px; }
 .page-head p { max-width: 640px; margin: 10px 0 0; color: var(--muted); }
-.crumbs { font-size: 13px; color: var(--dim); }
+/* 2026-12-10: the breadcrumb row in the manner of the larger houses: 15px, thin bar separators, the current page in the text colour */
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; font-size: 15px; letter-spacing: 0.01em; color: var(--text); padding: 6px 0; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.crumbs span { margin: 0 6px; }
+.crumbs span { display: inline-block; width: 1px; height: 15px; margin: 0 14px; background: var(--line-strong); font-size: 0; color: transparent; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
 
 /* ---------- Shop page ---------- */
