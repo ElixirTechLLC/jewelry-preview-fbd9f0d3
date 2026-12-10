@@ -499,7 +499,7 @@
         <div class="footer-brand">
           <a class="logo" href="index.html"><span class="logo-name">${esc(S.logoName || S.brand)}</span><span class="logo-tag">${esc(S.logoSub || "")}</span></a>
           <span class="footer-tagline">Tappan, New York</span>
-          <p>Fine jewelry designed and made in our own workshop in Tappan, New York.</p>
+          <p>Showroom in Tappan, New York. Every piece designed and made in our own workshop in New York.</p>
         </div>
         <div><h4>Shop</h4><ul>
           ${NAV.filter((n) => !n.href || n.cat === "gemstones").map((n) => `<li><a href="${navHref(n)}">${n.label}</a></li>`).join("")}
