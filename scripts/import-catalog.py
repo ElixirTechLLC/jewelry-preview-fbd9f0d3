@@ -695,7 +695,7 @@ ADDED = [
     "shape": "Emerald",
     "goldG": 4.7,
     "widthMm": 1.8,
-    "accentCtw": 0.1,
+    "accentCtw": 0.2,
     "labor": 320.0,
     "ringSize": True,
     "sizes": None,
@@ -712,13 +712,13 @@ ADDED = [
       4,
       5
     ],
-    "setting": "emerald-cut center in slim claws with one tapered baguette set beside it on one side only, the rest of the rounded band left plain",
+    "setting": "emerald-cut center in slim claws with a slim tapered baguette set beside it on each side, the rest of the rounded band left plain",
     "clasp": None,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Camille Emerald Single Baguette Ring: emerald-cut center in slim claws with one tapered baguette set beside it on one side only, the rest of the rounded band left plain. Choose your gold purity and a 1–5 ct emerald-cut center diamond.",
-    "desc": "The Camille Emerald Single Baguette Ring brings emerald-cut center in slim claws with one tapered baguette set beside it on one side only, the rest of the rounded band left plain to a distinctive fine-jewelry silhouette. The emerald-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
-    "brief": "emerald-cut center in slim claws with one tapered baguette set beside it on one side only, the rest of the rounded band left plain",
-    "prompt": "Product studio render brief: Camille Emerald Single Baguette Ring; emerald-cut center in slim claws with one tapered baguette set beside it on one side only, the rest of the rounded band left plain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
+    "blurb": "Camille Emerald Single Baguette Ring: emerald-cut center in slim claws with a slim tapered baguette set beside it on each side, the rest of the rounded band left plain. Choose your gold purity and a 1–5 ct emerald-cut center diamond.",
+    "desc": "The Camille Emerald Single Baguette Ring brings emerald-cut center in slim claws with a slim tapered baguette set beside it on each side, the rest of the rounded band left plain to a distinctive fine-jewelry silhouette. The emerald-cut center stone is offered in 1, 2, 3, 4 and 5 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, ring fit and metal color are confirmed through a personal quote. Ring size is collected separately; the quoted price assumes reference size 7.",
+    "brief": "emerald-cut center in slim claws with a slim tapered baguette set beside it on each side, the rest of the rounded band left plain",
+    "prompt": "Product studio render brief: Camille Emerald Single Baguette Ring; emerald-cut center in slim claws with a slim tapered baguette set beside it on each side, the rest of the rounded band left plain; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
     "render": None
   },
   {
