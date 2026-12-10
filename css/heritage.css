@@ -388,6 +388,9 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
 
 /* 2026-12-08: the home page runs full width in the manner of grownbrilliance.com; its boxed sections open out to the window with a gutter */
 .hz-home .section > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
+/* 2026-12-10: an inner page with body.hz-wide opens out to the window width with the same gutter as the home page (first the education page) */
+.hz-wide .page-head > .wrap, .hz-wide .section > .wrap, .hz-wide .cta-band > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
+.hz-wide .page-head p, .hz-wide .section-head p { max-width: 720px; }
 .hz-home .grid { gap: 40px 24px; }
 /* the shape strip on desktop: ten across, full width */
 @media (min-width: 761px) {
