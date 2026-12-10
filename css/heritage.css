@@ -391,6 +391,7 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
 /* 2026-12-10: an inner page with body.hz-wide opens out to the window width with the same gutter as the home page (first the education page) */
 .hz-wide .page-head > .wrap, .hz-wide .section > .wrap, .hz-wide .cta-band > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-wide .page-head p, .hz-wide .section-head p { max-width: 720px; }
+.hz-wide .faq { max-width: none; } /* the question drawers run the width of the page (the owners, 2026-12-10) */
 /* Our Story (2026-12-10): full width like the home page, larger letters, the text column kept to a reading measure */
 .hz-story .story-hero .over { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-story .story-hero .lead { font-size: clamp(19px, 1.4vw, 23px); max-width: 540px; line-height: 1.5; }
