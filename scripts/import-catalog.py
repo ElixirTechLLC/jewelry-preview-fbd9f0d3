@@ -54,6 +54,10 @@ RENAMES = {"BR-005": ("Atlas Cuban Bracelet", "Miami Cuban Bracelet", "miami-cub
 REMOVED_DIAMONDS = {"Lab Premium"}
 FEATURED = ["ER-001", "ER-004", "ER-011", "WB-012", "WB-001", "BR-005", "BR-016", "CH-004", "CH-007", "RG-003", "RG-011", "BR-011"]
 
+# the chains of a man's weight (curb, Cuban, Figaro, mariner, rope, Franco); the cable, trace and paperclip chains are fine chains for everyone
+MENS_CHAINS = {"CH-003", "CH-004", "CH-005", "CH-006", "CH-007", "CH-014"}
+FINE_CHAINS = {"CH-001", "CH-002", "CH-013"}  # the cable, trace and paperclip chains: fine chains worn with or without a pendant
+
 def tags_for(p):
     title = p["Product Title"].lower().replace("pavé", "pave")
     t = []
@@ -100,6 +104,10 @@ for sku, p in products.items():
     item["type"] = typ
     item["cls"] = p["Design Class"]
     item["tags"] = tags_for(p)
+    if sku in MENS_CHAINS:
+        item["tags"].append("mens")
+    if sku in FINE_CHAINS:
+        item["tags"].append("fine")  # 2026-12-10: the men's-weight chains, so the Necklaces menu can offer one Men's Chains link
     if sku in FEATURED:
         item["featured"] = True
     item["shape"] = None if p["Center Stone Shape"] in (None, "None") else p["Center Stone Shape"]

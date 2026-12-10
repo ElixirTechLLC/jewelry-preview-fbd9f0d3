@@ -480,7 +480,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "cable"
+      "cable",
+      "fine"
     ],
     "shape": null,
     "goldG": 7.0,
@@ -515,7 +516,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "trace"
+      "trace",
+      "fine"
     ],
     "shape": null,
     "goldG": 3.8,
@@ -550,7 +552,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "curb"
+      "curb",
+      "mens"
     ],
     "shape": null,
     "goldG": 13.0,
@@ -585,7 +588,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "cuban"
+      "cuban",
+      "mens"
     ],
     "featured": true,
     "shape": null,
@@ -621,7 +625,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "figaro"
+      "figaro",
+      "mens"
     ],
     "shape": null,
     "goldG": 14.0,
@@ -656,7 +661,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "mariner"
+      "mariner",
+      "mens"
     ],
     "shape": null,
     "goldG": 15.0,
@@ -691,7 +697,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "rope"
+      "rope",
+      "mens"
     ],
     "featured": true,
     "shape": null,
@@ -727,7 +734,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "paperclip"
+      "paperclip",
+      "fine"
     ],
     "shape": null,
     "goldG": 15.5,
@@ -762,7 +770,8 @@ window.CATALOG = [
     "cls": "gold",
     "tags": [
       "plain",
-      "franco"
+      "franco",
+      "mens"
     ],
     "shape": null,
     "goldG": 22.0,

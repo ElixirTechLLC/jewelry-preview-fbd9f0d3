@@ -110,7 +110,7 @@
     chains: {
       title: "Necklaces & Chains",
       intro: "Diamond pendants, tennis necklaces and solid gold chains, never hollow, each made to order in 10K, 14K or 18K gold.",
-      chips: [["Pendants", "pendant"], ["Birthstone", "birthstone"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
+      chips: [["Pendants", "pendant"], ["Birthstone", "birthstone"], ["Tennis", "tennis"], ["Diamond", "diamond"], ["Chains", "chain"], ["Fine Chains", "fine"], ["Men's Chains", "mens"], ["Plain Gold", "gold"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Franco", "franco"]],
     },
     earrings: {
       // 2026-12-06: made in house like the rings; studs and drops with a carat choice for the pair, hoops, huggies and plain gold
@@ -199,7 +199,7 @@
       cols: [
         { title: "Pendants by Shape", shapes: true, raw: SHAPES.map((sh) => [sh, shopUrl("chains", "pendant", "&shape=" + sh)]), all: ["Shop all necklaces", shopUrl("chains")] },
         // 2026-12-10: one Style column, pendants first and the chain types after them (as the page itself now orders), lab or natural, price points
-        { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"], ["Drops", "drop"], ["All Chains", "chain"], ["Cuban", "cuban"], ["Rope", "rope"], ["Paperclip", "paperclip"], ["Figaro", "figaro"], ["Franco", "franco"], ["Mariner", "mariner"]] },
+        { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"], ["Drops", "drop"], ["Fine Chains", "fine"], ["Men's Chains", "mens"]] }, // the chain types (Cuban, rope …) are filters on those two pages, not menu lines (the owners, 2026-12-10)
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("chains", "diamond")], ["Lab-Grown Diamond", shopUrl("chains", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("chains", "diamond", "&dia=Natural")], ["Birthstones", shopUrl("chains", "birthstone")], ["Sapphire", shopUrl("chains", "sapphire")], ["Emerald", shopUrl("chains", "green-emerald")], ["Ruby", shopUrl("chains", "ruby")]], all: ["All coloured stones", shopUrl("chains", "gemstone")] },
         { title: "Featured", raw: [["All Necklaces", shopUrl("chains")], ["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["Two Carats", shopUrl("chains", "pendant", "&ct=2-2")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
       ],

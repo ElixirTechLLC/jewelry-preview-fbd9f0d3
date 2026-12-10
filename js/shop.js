@@ -54,7 +54,7 @@ window.JW.pages.shop = function () {
     birthstone: "Birthstone", "pink-tourmaline": "Pink tourmaline", "blue-topaz": "Blue topaz", "accent-shoulders": "Diamond shoulders", "three-quarter": "Three-quarter",
     // the curated style lists (2026-12-10)
     "side-stones": "Side stones", "split-shank": "Split shank", wide: "Wide bands", open: "Open rings", cigar: "Cigar bands", bead: "Bead set", "chain-link": "Chain link", flower: "Flowers",
-    pendant: "Pendants", cuban: "Cuban link", "double-row": "Double row", mens: "Men's bands", comfort: "Comfort fit", "half-eternity": "Half eternity", signet: "Signets", alternating: "Alternating cuts" };
+    pendant: "Pendants", cuban: "Cuban link", "double-row": "Double row", mens: "Men's bands", comfort: "Comfort fit", "half-eternity": "Half eternity", signet: "Signets", alternating: "Alternating cuts", fine: "Fine chains" };
   // 2026-12-07: the coloured stones and the birth months are facets of their own (Stone, Birth month), not styles
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const MONTH_TAGS = MONTHS.map((m) => m.toLowerCase());
@@ -88,14 +88,14 @@ window.JW.pages.shop = function () {
     wedding: ["eternity", "half-eternity", "three-quarter", "pave", "baguette", "alternating-pear", "channel", "curved", "stacking", "comfort", "milgrain", "hammered", "brushed", "knife-edge", "mens"],
     earrings: ["stud", "halo", "bezel", "hoop", "huggie", "drop", "climber", "front-back", "inside-out", "ear-cuff", "chandelier", "jacket", "threader", "leverback", "cluster", "three-stone", "toi-et-moi"],
     bracelets: ["tennis", "bezel", "east-west", "alternating", "graduated", "double-row", "dainty", "bold", "cuban", "rope", "figaro", "paperclip", "franco", "mariner"],
-    chains: ["pendant", "solitaire", "halo", "bezel", "three-stone", "station", "tennis", "drop", "toi-et-moi", "cluster", "cuban", "rope", "figaro", "paperclip", "franco", "mariner"],
+    chains: ["pendant", "solitaire", "halo", "bezel", "three-stone", "station", "tennis", "drop", "fine", "mens", "cuban", "rope", "figaro", "mariner", "franco", "paperclip", "cable", "trace"],
   };
   const styles = STYLE_ORDER[cat] ? STYLE_ORDER[cat].filter((t) => styleCounts[t]) : Object.entries(styleCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([t]) => t);
   const hasGem = !isWatch && base.some((p) => p.gem);
   const stones = hasGem ? [...(base.some((p) => !p.gem && p.diamonds.length) ? ["diamond"] : []), ...STONE_TAGS.filter((t) => base.some((p) => p.tags.includes(t)))] : []; // "diamond" = white diamonds, no coloured stone
   const stoneOf = (p, t) => (t === "diamond" ? !p.gem && p.diamonds.length > 0 : p.tags.includes(t));
   const months = MONTH_TAGS.filter((t) => base.some((p) => p.tags.includes(t)));
-  const styleLabel = (t) => STYLE_LABEL[t] || t.charAt(0).toUpperCase() + t.slice(1);
+  const styleLabel = (t) => (t === "mens" && cat === "chains" ? "Men's chains" : STYLE_LABEL[t] || t.charAt(0).toUpperCase() + t.slice(1));
   // 2026-12-07: a list narrowed by a tag the category has no chip for is named for the tag, so "All Jewelry" no longer heads the birthstone and
   // coloured-stone pages; with a category it reads "Rings · Birthstone", on its own "Birthstones" or "July Birthstones"
   const TAG_TITLE = { gemstone: "Coloured Stones", birthstone: "Birthstones", rainbow: "Rainbow Sapphire", "fancy-yellow": "Fancy Yellow Diamonds", "alternating-pear": "Alternating Pear Bands", ombre: "Ombré Sapphire", "multi-gem": "Sapphire, Ruby and Emerald", sapphire: "Blue Sapphire", "green-emerald": "Emerald", ruby: "Ruby", "pink-sapphire": "Pink Sapphire", "teal-sapphire": "Teal Sapphire", aquamarine: "Aquamarine", morganite: "Morganite" };
