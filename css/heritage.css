@@ -605,3 +605,7 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
 /* Bag (2026-12-11): the second, outline button under "Pay by card" must read on the dark drawer */
 html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold) { color: #f0e4d0; border-color: rgba(240, 228, 208, 0.45); background: transparent; }
 html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold):hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+/* Meet the owner (2026-12-11): the name set large, on its own, until a portrait and words arrive */
+.owner { max-width: 640px; }
+.owner-name { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-style: italic; margin: 6px 0 0; color: var(--gold); }

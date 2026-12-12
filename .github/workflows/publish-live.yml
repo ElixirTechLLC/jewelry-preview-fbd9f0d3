@@ -1,0 +1,90 @@
+name: Publish the live site
+
+# Publishes the LIVE site (wolfsfinejewelry.com, repo ElixirTechLLC/wolfsfinejewelry) from this staging repo (2026-12-11).
+#   - What goes live is the `live` branch of this repo: move it to the commit you want released, then run this workflow
+#     (Actions → Publish the live site → Run workflow), or wait for the nightly run.
+#   - The nightly run keeps the live site's gold price current: it takes data/gold.js from main (the gold-price workflow
+#     commits there each morning) and republishes the same `live` commit with it.
+#   - On the way out: the "noindex" tag is removed from every page except order.html, and CNAME, robots.txt and
+#     sitemap.xml are added. Nothing else differs between staging and live; the site itself decides by hostname
+#     (js/config.js liveHosts) what to show, e.g. natural stones on inquiry.
+# Needs the repository secret LIVE_DEPLOY_KEY: the private half of a write deploy key on the live repo.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 11 * * *"   # 30 minutes after the gold-price workflow
+
+permissions:
+  contents: read
+
+concurrency: publish-live
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      LIVE_REPO: ElixirTechLLC/wolfsfinejewelry
+      DOMAIN: wolfsfinejewelry.com
+    steps:
+      - name: Check out the live branch (or main when there is none yet)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: live
+          path: src
+      - name: Check out main for today's gold price
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: today
+          sparse-checkout: data/gold.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: Build the live tree
+        run: |
+          set -e
+          rm -rf out && mkdir out
+          # the site's files, nothing else (no workflows, scripts, docs or references)
+          rsync -a src/ out/ --exclude .git --exclude .github --exclude scripts --exclude design-api --exclude reference --exclude docs --exclude README.md --exclude CLAUDE.md --exclude .gitignore --exclude .claude --exclude image-prompts.md
+          cp today/data/gold.js out/data/gold.js
+          node - <<'EOF'
+          const fs = require("fs");
+          const pages = fs.readdirSync("out").filter((n) => n.endsWith(".html"));
+          for (const f of pages) {
+            if (f === "order.html") continue; // a customer's confirmation page stays out of search
+            const p = "out/" + f;
+            const s = fs.readFileSync(p, "utf8").replace(/^\s*<meta name="robots" content="noindex, nofollow">\n/m, "");
+            fs.writeFileSync(p, s);
+          }
+          const domain = process.env.DOMAIN;
+          fs.writeFileSync("out/CNAME", domain + "\n");
+          fs.writeFileSync("out/robots.txt", `User-agent: *\nAllow: /\nDisallow: /order.html\nSitemap: https://${domain}/sitemap.xml\n`);
+          // the sitemap: every page, then every product page (the catalog is window.CATALOG in js/catalog.js)
+          const w = {}; global.window = w; require(process.cwd() + "/out/js/catalog.js");
+          const today = new Date().toISOString().slice(0, 10);
+          const url = (u, pri) => `  <url><loc>https://${domain}/${u}</loc><lastmod>${today}</lastmod><priority>${pri}</priority></url>`;
+          const top = pages.filter((f) => f !== "order.html" && f !== "product.html").map((f) => url(f === "index.html" ? "" : f, f === "index.html" ? "1.0" : "0.8"));
+          const products = (w.CATALOG || []).map((p) => url(`product.html?id=${encodeURIComponent(p.id)}`, "0.6"));
+          fs.writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...top, ...products].join("\n")}\n</urlset>\n`);
+          console.log(`pages ${pages.length}, products ${products.length}, noindex removed, CNAME ${domain}`);
+          EOF
+          grep -L 'name="robots"' out/*.html | wc -l
+      - name: Push to the live repo
+        env:
+          KEY: ${{ secrets.LIVE_DEPLOY_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/live_key && chmod 600 ~/.ssh/live_key
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          cd out
+          git init -q -b main
+          git config user.name "publish-live bot"
+          git config user.email "publish-live@users.noreply.github.com"
+          git add -A
+          SRC=$(git -C ../src rev-parse --short HEAD)
+          git commit -q -m "Live site from staging $SRC, gold price of $(date -u +%Y-%m-%d)"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/live_key -o IdentitiesOnly=yes" git push -q --force "git@github.com:${LIVE_REPO}.git" main
+          echo "published staging $SRC to ${LIVE_REPO}"
+          rm -f ~/.ssh/live_key
