@@ -333,7 +333,9 @@ window.JW.pages.product = function () {
     return `<div class="pay-price">${money(q.price)}</div>
       ${FIN_ON ? `<div class="pay-tabs" role="tablist"><button type="button" class="on" data-paytab="time" role="tab" aria-selected="true">Pay over time</button><button type="button" data-paytab="full" role="tab" aria-selected="false">Pay in full</button></div>` : ""}
       ${FIN_ON ? `<div class="pay-pane" data-paypane="time">${PM.overTime.map(opt).join("")}<p class="pay-note">${esc(PM.note)}</p></div>` : ""}
-      <div class="pay-pane" data-paypane="full" ${FIN_ON ? "hidden" : ""}>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p></div>
+      <div class="pay-pane" data-paypane="full" ${FIN_ON ? "hidden" : ""}>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p>
+        <a class="btn btn--block" id="payReserve" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Reservation request")}&body=${encodeURIComponent(Bag.reserveMail([{ p, vsku: q.sku, opts: configured().join(" · "), qty: 1, price: q.price }]))}">Reserve to pay in the showroom</a>
+        <p class="pay-note pay-note--reserve">Paying by bank transfer or in person? Reserve and a jeweler sets the piece aside and writes back within one business day.</p></div>
       <button type="button" class="btn btn--gold btn--block" id="payAdd">Add to cart</button>`;
   };
   if ($("#morePay")) $("#morePay").addEventListener("click", () => window.JW.openPay(payHTML()));

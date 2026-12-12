@@ -352,6 +352,18 @@
     lines() { return this.items.map((l) => ({ ...l, p: getProduct(l.id) })).filter((l) => l.p).map((l) => ({ ...l, price: l.price || priceFrom(l.p) || null })); },
     count() { return this.lines().reduce((n, l) => n + l.qty, 0); },
     total() { return this.lines().reduce((n, l) => n + l.qty * (l.price || 0), 0); }, // a watch priced on inquiry counts nothing
+    // The reservation email (2026-12-12): the lines as configured, the subtotal and the day's gold line, then the
+    // customer's details and the way they mean to pay. The product page passes a single line for the piece shown.
+    reserveMail(lines, purchase = false) { // purchase: the plain request used when the bag cannot be paid online
+      const total = lines.reduce((n, l) => n + l.qty * (l.price || 0), 0);
+      return [
+        `Hello ${S.brand},`, "", purchase ? "I would like to purchase the following:" : "Please reserve the following for me:", "",
+        ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${l.price == null ? "on inquiry" : money(l.price * l.qty)}`),
+        "", `Subtotal: ${money(total)} (sales tax to be added)`, `Quoted at ${window.JW_PRICE.goldLine()}`, "",
+        ...(purchase ? [] : ["I would like to pay by: bank transfer / in the showroom", ""]), "Name:", "Phone:", "Best day and time to visit or be called:",
+        ...(FIN_ON ? ["I am interested in financing: yes / no"] : []),
+      ].join("\n");
+    },
   };
 
   function renderBag() {
@@ -379,13 +391,12 @@
         </div>`)
       .join("");
     const total = Bag.total();
-    const mail = [
-      `Hello ${S.brand},`, "", "I would like to purchase the following:", "",
-      ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${l.price == null ? "on inquiry" : money(l.price * l.qty)}`),
-      "", `Subtotal: ${money(total)}`, `Quoted at ${window.JW_PRICE.goldLine()}`, "", "Name:", "Phone:", ...(FIN_ON ? ["I am interested in financing: yes / no"] : []),
-    ].join("\n");
     const payable = Checkout.ready && lines.every((l) => l.price != null); // a watch priced on inquiry keeps the bag on the email request
-    const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Request a quote by email" : "Request to purchase"}</a>`;
+    const mail = Bag.reserveMail(lines, !payable);
+    // Reserve (2026-12-12, the owners): a customer paying by bank transfer or in the showroom asks the shop to set the
+    // piece aside; the request goes to the inquiry address with the bag as configured. A bag that cannot be paid online
+    // (a watch on inquiry, or card payment off) uses the same email as its only way to buy.
+    const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent(payable ? "Reservation request" : "Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Reserve to pay in the showroom" : "Request to purchase"}</a>`;
     $("#bagFoot").hidden = false;
     $("#bagFoot").innerHTML = `
       ${payable && !Checkout.autoTax ? `<label class="bag-ship"><span>Deliver to</span><select class="select" id="bagState" aria-label="Delivery state">${US_STATES.map(([c, n]) => `<option value="${c}"${c === Bag.state() ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}
@@ -396,7 +407,7 @@
       ${FIN_ON ? `<div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing">Details</a></div>` : ""}
       ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; shipping details are taken there.</p>` : ""}
       ${mailBtn}
-      <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in the showroom? Send us your bag and a jeweler will confirm sizing, timing and payment.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
+      <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in person? Reserve and a jeweler sets the piece aside and writes back within one business day with the transfer details or a showroom time.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
     if (Checkout.ready == null) Checkout.check(); // first open: ask the API once whether card payment is on, then draw again
   }
 

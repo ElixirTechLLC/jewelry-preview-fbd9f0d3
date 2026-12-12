@@ -63,8 +63,8 @@ window.SITE = {
     note: "Rates range from 0–36% APR based on eligibility, and a down payment may be needed. Estimates don't include tax. You'll see your exact terms at checkout before confirming.",
     inFull: [
       { name: "Credit or debit card", note: "Visa, Mastercard, American Express and Discover, through our secure checkout (Stripe). Apple Pay and Google Pay are accepted there too." },
-      { name: "Bank transfer", note: "ACH or wire for any amount; the details come with your order confirmation." },
-      { name: "In the showroom", note: "Pay in person in Tappan by card, check or cash, at your appointment or when you collect." },
+      { name: "Bank transfer", note: "ACH or wire for any amount. Reserve the piece and we send the transfer details." },
+      { name: "In the showroom", note: "Reserve the piece and pay in person in Tappan by card, check or cash, at your appointment or when you collect." },
     ],
     inFullNote: "Sales tax is added at checkout. Made-to-order pieces are confirmed by a jeweler after payment; sizing and timing are agreed with you before work begins.",
   },

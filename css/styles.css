@@ -487,6 +487,8 @@ html.no-fin [data-fin] { display: none !important; } /* the live site shows no f
 .pdp-specs .acc summary { padding: 26px 0; font-size: 22px; font-weight: 500; }
 .pdp-specs .acc summary::after { font-size: 28px; }
 .pdp-specs .acc .acc-body { max-width: 900px; padding-bottom: 30px; }
+.pay-pane #payReserve { margin-top: 14px; }
+.pay-note--reserve { margin-top: 8px; }
 .acc .acc-body--specs .fine { color: var(--muted); }
 
 /* ---------- Forms ---------- */
