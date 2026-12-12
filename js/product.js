@@ -115,7 +115,6 @@ window.JW.pages.product = function () {
     <div class="pdp-info">
       ${isWatch ? `<div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span><a href="${shopUrl("watches", p.tags[1])}">${esc(p.brand)}</a></div>` : ""}
       <h1>${esc(p.name)}</h1>${isWatch ? `<div class="pdp-ref">Reference ${esc(p.ref)} · ${p.gender === "Men" ? "Men's" : "Women's"}</div>` : ""}
-      <div class="pdp-sku" id="vsku"></div>
       <div class="pdp-price"><span id="price"></span></div>
       <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing">Details</a></div>
       <p class="pdp-blurb">${esc(p.blurb)}</p>
@@ -189,7 +188,7 @@ window.JW.pages.product = function () {
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
     $(".pdp-fin").hidden = !!q.inquire || !FIN_ON;
     if (!q.inquire && FIN_ON) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
-    $("#vsku").textContent = `Item ${q.sku}`;
+    // 2026-12-12: the item number is internal; it appears only in the Details table (Item number row), not under the title
     if (!isWatch) { // natural stones on the live site (2026-12-11): a quote request in place of the cart
       $("#addToBag").hidden = !!q.inquire; $("#morePay").hidden = !!q.inquire;
       $("#inquireBtn").hidden = !q.inquire; $("#seeBtn").hidden = !q.inquire;

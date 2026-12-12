@@ -371,7 +371,7 @@
           <a class="thumb" href="product?id=${l.p.id}">${mediaHTML(l.p)}</a>
           <div>
             <h4><a href="product?id=${l.p.id}">${esc(l.p.name)}</a></h4>
-            <div class="meta">${esc(l.opts)}</div><div class="meta">Item ${esc(l.vsku || l.p.sku)}</div>
+            <div class="meta">${esc(l.opts)}</div>
             <div class="qty"><button data-bag="dec" data-i="${i}" aria-label="Decrease quantity">–</button><span>${l.qty}</span><button data-bag="inc" data-i="${i}" aria-label="Increase quantity">+</button></div>
             <button class="remove" data-bag="rm" data-i="${i}">Remove</button>
           </div>
