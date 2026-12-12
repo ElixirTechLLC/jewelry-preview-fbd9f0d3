@@ -590,9 +590,14 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© ${new Date().getFullYear()} ${esc(S.brand)}. ${esc(S.imageNote)}</p>
+        <ul class="footer-legal">
+          <li>© ${new Date().getFullYear()} ${esc(S.brand)}</li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="privacy.html#choices">Do Not Sell My Information</a></li>
+          <li><a href="visit.html">Contact</a></li>
+        </ul>
+        <p>${esc(S.imageNote)}</p>
         <p>*${esc(F.disclosure)}</p>
-        <p class="footer-legal"><a href="privacy.html">Privacy Policy</a></p>
       </div>
     </div>`;
     document.body.appendChild(footer);

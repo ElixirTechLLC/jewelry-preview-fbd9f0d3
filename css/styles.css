@@ -512,6 +512,10 @@ html.no-fin [data-fin] { display: none !important; } /* the live site shows no f
 .footer-note { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 1.4em; }
 .footer-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); display: grid; gap: 6px; }
 .footer-bottom p { margin: 0; max-width: 900px; }
+/* The legal row (2026-12-12): copyright and the policy links, centred like the rest of the fine print's peers. */
+.footer-legal { list-style: none; margin: 0 0 14px; padding: 0 0 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 34px; font-size: 13.5px; color: var(--muted); }
+.footer-legal a { color: var(--text); }
+.footer-legal a:hover { color: var(--gold); }
 
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: var(--gold); color: var(--black); padding: 12px 20px; font-size: 14px; font-weight: 500; z-index: 120; opacity: 0; transition: opacity 0.25s, transform 0.25s var(--ease); pointer-events: none; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
