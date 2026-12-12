@@ -81,8 +81,9 @@
         const img = p && JW.imagesFor(p.id)[0];
         return img ? `<img class="order-thumb" src="${JW.small(img)}" alt="">` : `<span class="order-thumb order-thumb--none"></span>`;
       };
-      const rows = (o.items || []).map((i) => `<div class="order-line"><span>${thumb(i.sku)}<span>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}${i.sku ? `<small>Item ${esc(i.sku)}</small>` : ""}</span></span><b>${money(i.amount)}</b></div>`).join("");
+      const rows = (o.items || []).map((i) => `<div class="order-line"><span>${thumb(i.sku)}<span>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}${i.sku ? `<small>Item ${esc(i.sku)}</small>` : ""}</span></span><b>${amt(i.amount)}</b></div>`).join("");
       const first = (o.name || "").trim().split(/\s+/)[0];
+      const amt = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? money(n) : "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); // cents only when tax makes them (money() rounds to whole dollars)
       box.innerHTML = `
         <div class="order-card">
           <div class="order-head">
@@ -93,8 +94,8 @@
             <p class="order-no">Order ${esc(o.number)}${o.livemode ? "" : " <small>(test payment)</small>"}</p>
           </div>
           <div class="order-lines">${rows}
-            ${o.tax ? `<div class="order-line order-line--sub"><span>Sales tax</span><b>${money(o.tax)}</b></div>` : ""}
-            <div class="order-line order-line--total"><span>Paid</span><b>${money(o.total)}</b></div>
+            ${o.tax ? `<div class="order-line order-line--sub"><span>Sales tax</span><b>${amt(o.tax)}</b></div>` : ""}
+            <div class="order-line order-line--total"><span>Paid</span><b>${amt(o.total)}</b></div>
           </div>
           <dl class="order-dl order-dl--grid">
             ${o.email ? `<div><dt>Receipt</dt><dd>Your receipt from Stripe goes to ${esc(o.email)}.</dd></div>` : ""}
