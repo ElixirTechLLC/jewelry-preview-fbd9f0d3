@@ -64,7 +64,7 @@ jobs:
           const w = {}; global.window = w; require(process.cwd() + "/out/js/catalog.js");
           const today = new Date().toISOString().slice(0, 10);
           const url = (u, pri) => `  <url><loc>https://${domain}/${u}</loc><lastmod>${today}</lastmod><priority>${pri}</priority></url>`;
-          const top = pages.filter((f) => f !== "order.html" && f !== "product.html").map((f) => url(f === "index.html" ? "" : f, f === "index.html" ? "1.0" : "0.8"));
+          const top = pages.filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered on the live site yet (config financing.liveOffered).map((f) => url(f === "index.html" ? "" : f, f === "index.html" ? "1.0" : "0.8"));
           const products = (w.CATALOG || []).map((p) => url(`product.html?id=${encodeURIComponent(p.id)}`, "0.6"));
           fs.writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...top, ...products].join("\n")}\n</urlset>\n`);
           console.log(`pages ${pages.length}, products ${products.length}, noindex removed, CNAME ${domain}`);

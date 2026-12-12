@@ -5,6 +5,7 @@ window.JW.pages.product = function () {
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
   const F = S.financing;
+  const FIN_ON = JW.financingOn; // no financing on the live site until Affirm approves (js/config.js financing.liveOffered)
   const PR = window.JW_PRICE;
   const p = getProduct(window.JW.route.params.get("id"));
   // A shape switch re-runs this page in place: drop the previous run's listeners first
@@ -152,14 +153,14 @@ window.JW.pages.product = function () {
             <p class="fine" style="margin-top:14px">${esc(isWatch ? WT.imageNote || "" : S.imageNote)}</p>
           </div>
         </details>
-        <details class="acc">
+        ${FIN_ON ? `<details class="acc">
           <summary>Financing</summary>
           <div class="acc-body">
             <p>This piece can be financed through ${esc(F.provider)}. Example plans for the configuration shown:</p>
             <table class="spec-table"><tbody id="finRows"></tbody></table>
             <p class="fine" style="margin-top:12px">*${esc(F.disclosure)}</p>
           </div>
-        </details>
+        </details>` : ""}
         ${isWatch
           ? `<details class="acc">
           <summary>Condition and accessories</summary>
@@ -186,14 +187,14 @@ window.JW.pages.product = function () {
     q = PR.quote(p, choice);
     // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
-    $(".pdp-fin").hidden = !!q.inquire;
-    if (!q.inquire) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
+    $(".pdp-fin").hidden = !!q.inquire || !FIN_ON;
+    if (!q.inquire && FIN_ON) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
     $("#vsku").textContent = `Item ${q.sku}`;
     if (!isWatch) { // natural stones on the live site (2026-12-11): a quote request in place of the cart
       $("#addToBag").hidden = !!q.inquire; $("#morePay").hidden = !!q.inquire;
       $("#inquireBtn").hidden = !q.inquire; $("#seeBtn").hidden = !q.inquire;
     }
-    $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">${isWatch ? "Watches" : "This piece"}</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
+    if (FIN_ON) $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">${isWatch ? "Watches" : "This piece"}</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
     if (isWatch) {
       // a watch: the house's figures, a fixed price
       $("#goldLine").textContent = WT.priceNote || "";
@@ -337,9 +338,9 @@ window.JW.pages.product = function () {
     const perMo = money(Math.ceil(monthly(q.price, F.exampleTermMonths, F.exampleApr)));
     const opt = (o) => `<div class="pay-opt">${o.logo ? `<span class="pay-logo pay-logo--${o.logo}">${esc(o.logo)}</span>` : ""}<div><small>${esc(o.name)}</small><b>${o.key === "affirm" ? `Starting at ${perMo}/mo or 0% APR` : esc(o.headline || "")}</b><p>${esc(o.detail || o.note || "")}</p></div>${o.plansUrl ? `<a class="text-link" href="${o.plansUrl}">See plans</a>` : ""}</div>`;
     return `<div class="pay-price">${money(q.price)}</div>
-      <div class="pay-tabs" role="tablist"><button type="button" class="on" data-paytab="time" role="tab" aria-selected="true">Pay over time</button><button type="button" data-paytab="full" role="tab" aria-selected="false">Pay in full</button></div>
-      <div class="pay-pane" data-paypane="time">${PM.overTime.map(opt).join("")}<p class="pay-note">${esc(PM.note)}</p></div>
-      <div class="pay-pane" data-paypane="full" hidden>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p></div>
+      ${FIN_ON ? `<div class="pay-tabs" role="tablist"><button type="button" class="on" data-paytab="time" role="tab" aria-selected="true">Pay over time</button><button type="button" data-paytab="full" role="tab" aria-selected="false">Pay in full</button></div>` : ""}
+      ${FIN_ON ? `<div class="pay-pane" data-paypane="time">${PM.overTime.map(opt).join("")}<p class="pay-note">${esc(PM.note)}</p></div>` : ""}
+      <div class="pay-pane" data-paypane="full" ${FIN_ON ? "hidden" : ""}>${PM.inFull.map((o) => `<div class="pay-opt pay-opt--plain"><div><b>${esc(o.name)}</b><p>${esc(o.note)}</p></div></div>`).join("")}<p class="pay-note">${esc(PM.inFullNote)}</p></div>
       <button type="button" class="btn btn--gold btn--block" id="payAdd">Add to cart</button>`;
   };
   if ($("#morePay")) $("#morePay").addEventListener("click", () => window.JW.openPay(payHTML()));

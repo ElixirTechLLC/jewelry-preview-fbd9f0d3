@@ -5,6 +5,7 @@
   const S = window.SITE;
 
   JW.pages.financing = function () {
+    if (!JW.financingOn) { location.replace("index.html"); return; } // no financing on the live site yet
     const F = S.financing;
     const sample = 5000;
     $("#planPrice").textContent = money(sample);
@@ -44,7 +45,7 @@
       const v = (id) => $("#" + id).value.trim();
       const body = [
         `Name: ${v("cName")}`, `Phone: ${v("cPhone")}`, `Piece: ${v("cType")}`, `Budget: ${v("cBudget")}`, `Gold: ${v("cMetal")}`,
-        v("cRef") ? `Based on: ${v("cRef")}` : "", `Interested in financing: ${$("#cFin").checked ? "Yes" : "No"}`, "", v("cIdea"),
+        v("cRef") ? `Based on: ${v("cRef")}` : "", ...(JW.financingOn ? [`Interested in financing: ${$("#cFin").checked ? "Yes" : "No"}`] : []), "", v("cIdea"),
       ].filter((l, i) => l !== "" || i > 5).join("\n");
       location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent("Custom design request — " + v("cType"))}&body=${encodeURIComponent(body)}`;
     });

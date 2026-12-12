@@ -114,7 +114,7 @@ Launch day, once the GoDaddy DNS records point at GitHub Pages: in the live repo
 - [x] `noindex` is removed by the publish workflow on the way to the live site (staging stays out of search)
 
 - [x] Real phone, email, address and hours in `js/config.js` (hours confirmed 2026-12-11)
-- [ ] Real financing provider and terms in `js/config.js`, then set `financing.isPlaceholder` to `false` (removes every "placeholder" notice) and complete the bracketed `[…]` text in `financing.html`
+- [ ] Financing is OFF on the live site until Affirm approves the shop (`js/config.js financing.liveOffered: false`, 2026-12-12; staging keeps the sample program). When approved: real provider and terms in `js/config.js`, set `financing.liveOffered` to `true` and `financing.isPlaceholder` to `false` (removes every "placeholder" notice) and complete the bracketed `[…]` text in `financing.html`
 - [ ] Owners approve the pricing model: supplier quotes against the diamond benchmarks, the multiples in `js/pricing.js`, and whether five-carat fashion rings should be offered online at all
 - [ ] Replace the estimated gold weights in `js/catalog.js` with CAD or finished weights as designs are produced
 - [ ] Product images for every piece (see above)

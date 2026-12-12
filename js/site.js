@@ -81,7 +81,10 @@
     const r = apr / 100 / 12;
     return (price * r) / (1 - Math.pow(1 + r, -months));
   }
-  const finLine = (price) => (price == null ? "" : `From ${money(Math.ceil(monthly(price)))}/mo*`);
+  // Financing is shown on staging, and on the live site only once the owners set financing.liveOffered (Affirm approval pending, 2026-12-12)
+  const FIN_ON = !(window.JW_PRICE && window.JW_PRICE.rules && window.JW_PRICE.rules.live) || !!S.financing.liveOffered;
+  document.documentElement.classList.toggle("no-fin", !FIN_ON);
+  const finLine = (price) => (price == null || !FIN_ON ? "" : `From ${money(Math.ceil(monthly(price)))}/mo*`);
 
   /* ---------- Category definitions (menus, shop page, chips) ---------- */
   const CATS = {
@@ -143,7 +146,7 @@
         // 2026-12-10: the styles in the order the trade sells them (brilliantearth.com, bluenile.com lead the same way), the pavé, side-stone and twist settings added
         { title: "Shop by Style", links: [["Solitaire", "solitaire"], ["Hidden Halo", "hidden-halo"], ["Halo", "halo"], ["Three-Stone", "three-stone"], ["Pavé", "pave"], ["Side Stones", "side-stones"], ["Bezel", "bezel"], ["Cathedral", "cathedral"], ["Vintage", "vintage"], ["East-West", "east-west"], ["Toi et Moi", "toi-et-moi"], ["Split Shank", "split-shank"], ["Twist", "twist"], ["Bypass", "bypass"]] },
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("engagement", "diamond")], ["Lab-Grown Diamond", shopUrl("engagement", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("engagement", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("engagement", "fancy-yellow")], ["Sapphire", shopUrl("engagement", "sapphire")], ["Emerald", shopUrl("engagement", "green-emerald")], ["Ruby", shopUrl("engagement", "ruby")], ["Pink Sapphire", shopUrl("engagement", "pink-sapphire")], ["Aquamarine", shopUrl("engagement", "aquamarine")], ["Morganite", shopUrl("engagement", "morganite")]], all: ["All coloured stones", shopUrl("engagement", "gemstone")] },
-        { title: "Featured", raw: [["Under $2,500", shopUrl("engagement", "", "&max=2500")], ["Under $5,000", shopUrl("engagement", "", "&max=5000")], ["Two Carats and Up", shopUrl("engagement", "", "&ct=2-5")], ["Design Your Own Ring", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["The 4Cs", "education.html#4cs"], ["Natural or Lab-Grown", "education.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["Under $2,500", shopUrl("engagement", "", "&max=2500")], ["Under $5,000", shopUrl("engagement", "", "&max=5000")], ["Two Carats and Up", shopUrl("engagement", "", "&ct=2-5")], ["Design Your Own Ring", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["The 4Cs", "education.html#4cs"], ["Natural or Lab-Grown", "education.html"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Engagement rings", text: "Every ring in 10K, 14K or 18K gold, with a natural or lab-grown center from one to five carats.", href: shopUrl("engagement"), cta: "Start with a shape" },
     },
@@ -154,7 +157,7 @@
         { title: "Diamond Bands", links: [["All Diamond Bands", "diamond"], ["Eternity", "eternity"], ["Half Eternity", "half-eternity"], ["Three-Quarter", "three-quarter"], ["Pavé", "pave"], ["Baguette", "baguette"], ["Alternating Pear", "alternating-pear"], ["Channel", "channel"], ["Curved", "curved"], ["Stacking", "stacking"]] },
         { title: "Plain Gold", links: [["All Plain Bands", "gold"], ["Comfort Fit", "comfort"], ["Milgrain", "milgrain"], ["Hammered", "hammered"], ["Brushed", "brushed"], ["Knife Edge", "knife-edge"], ["Men's Bands", "mens"]] },
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("wedding", "diamond")], ["Lab-Grown Diamond", shopUrl("wedding", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("wedding", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("wedding", "fancy-yellow")], ["Sapphire", shopUrl("wedding", "sapphire")], ["Emerald", shopUrl("wedding", "green-emerald")], ["Ruby", shopUrl("wedding", "ruby")], ["Rainbow", shopUrl("wedding", "rainbow")]], all: ["All gemstone bands", shopUrl("wedding", "gemstone")] },
-        { title: "Featured", raw: [["All Wedding Bands", shopUrl("wedding")], ["Under $1,000", shopUrl("wedding", "", "&max=1000")], ["Under $2,500", shopUrl("wedding", "", "&max=2500")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Wedding Bands", shopUrl("wedding")], ["Under $1,000", shopUrl("wedding", "", "&max=1000")], ["Under $2,500", shopUrl("wedding", "", "&max=2500")], ["Matching Bands", "custom.html"], ["Ring Sizing", "education.html#sizing"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Wedding bands", text: "We shape any band to sit flush against your engagement ring.", href: "custom.html", cta: "Custom design" },
     },
@@ -166,7 +169,7 @@
         { title: "Shop by Style", links: [["Stacking Rings", "stacking"], ["Diamond Bands", "pave"], ["Bezel", "bezel"], ["Solitaire", "solitaire"], ["Statement", "statement"], ["Dome", "dome"], ["Signets", "signet"], ["Cluster", "cluster"], ["Cocktail", "cocktail"], ["Crossover", "crossover"], ["Twist", "twist"], ["Plain Gold", "gold"]] },
         { title: "Shop by Stone", links: [["Diamond", "diamond"], ["Birthstones", "birthstone"], ["Sapphire", "sapphire"], ["Emerald", "green-emerald"], ["Ruby", "ruby"], ["Yellow Diamond", "fancy-yellow"], ["All Coloured Stones", "gemstone"]] },
         { title: "Birthstone Rings", two: true, links: MONTHS.map((m) => [m, m.toLowerCase()]), all: ["All birthstone rings", shopUrl("rings", "birthstone")] },
-        { title: "Featured", raw: [["All Rings", shopUrl("rings")], ["Under $1,000", shopUrl("rings", "", "&max=1000")], ["Under $2,500", shopUrl("rings", "", "&max=2500")], ["Lab-Grown Diamonds", shopUrl("rings", "diamond", "&dia=Lab")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Rings", shopUrl("rings")], ["Under $1,000", shopUrl("rings", "", "&max=1000")], ["Under $2,500", shopUrl("rings", "", "&max=2500")], ["Lab-Grown Diamonds", shopUrl("rings", "diamond", "&dia=Lab")], ["Ring Sizing", "education.html#sizing"], ["Custom Design", "custom.html"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Rings", text: "Diamond rings, signets, stacking rings and sculpted gold, each made to order in 10K, 14K or 18K.", href: shopUrl("rings"), cta: "Shop rings" },
     },
@@ -178,7 +181,7 @@
         // 2026-12-10: styles in selling order, lab or natural, price points
         { title: "Shop by Style", links: [["Studs", "stud"], ["Halo", "halo"], ["Bezel", "bezel"], ["Hoops", "hoop"], ["Huggies", "huggie"], ["Drops", "drop"], ["Climbers", "climber"], ["Front-Back", "front-back"], ["Ear Cuffs", "ear-cuff"], ["Chandeliers", "chandelier"], ["Ear Jackets", "jacket"], ["Plain Gold", "gold"]] },
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("earrings", "diamond")], ["Lab-Grown Diamond", shopUrl("earrings", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("earrings", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("earrings", "fancy-yellow")], ["Sapphire", shopUrl("earrings", "sapphire")], ["Emerald", shopUrl("earrings", "green-emerald")], ["Ruby", shopUrl("earrings", "ruby")], ["Birthstones", shopUrl("earrings", "birthstone")]], all: ["All coloured stones", shopUrl("earrings", "gemstone")] },
-        { title: "Featured", raw: [["All Earrings", shopUrl("earrings")], ["Under $1,000", shopUrl("earrings", "", "&max=1000")], ["Under $2,500", shopUrl("earrings", "", "&max=2500")], ["One Carat and Up, the Pair", shopUrl("earrings", "stud", "&ct=1-3")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Earrings", shopUrl("earrings")], ["Under $1,000", shopUrl("earrings", "", "&max=1000")], ["Under $2,500", shopUrl("earrings", "", "&max=2500")], ["One Carat and Up, the Pair", shopUrl("earrings", "stud", "&ct=1-3")], ["Natural or Lab-Grown", "education.html"], ["Custom Earrings", "custom.html"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Earrings", text: "Diamond studs in every shape from half a carat to three carats the pair, hoops and huggies, each made to order in 10K, 14K or 18K gold.", href: shopUrl("earrings", "stud"), cta: "Shop studs" },
     },
@@ -190,7 +193,7 @@
         // 2026-12-10: styles in selling order, lab or natural, price points
         { title: "Shop by Style", links: [["Tennis", "tennis"], ["Bezel Set", "bezel"], ["East-West", "east-west"], ["Alternating Cuts", "alternating"], ["Graduated", "graduated"], ["Double Row", "double-row"], ["Dainty", "dainty"], ["Bold", "bold"], ["Cuban", "cuban"], ["Link Bracelets", "gold"], ["Cuffs", "cuff"]] },
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("bracelets", "diamond")], ["Lab-Grown Diamond", shopUrl("bracelets", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("bracelets", "diamond", "&dia=Natural")], ["Yellow Diamond", shopUrl("bracelets", "fancy-yellow")], ["Rainbow", shopUrl("bracelets", "rainbow")], ["Sapphire", shopUrl("bracelets", "sapphire")], ["Emerald", shopUrl("bracelets", "green-emerald")], ["Ruby", shopUrl("bracelets", "ruby")], ["Pink Sapphire", shopUrl("bracelets", "pink-sapphire")]], all: ["All coloured stones", shopUrl("bracelets", "gemstone")] },
-        { title: "Featured", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Under $5,000", shopUrl("bracelets", "", "&max=5000")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Bracelets", shopUrl("bracelets")], ["Under $3,000", shopUrl("bracelets", "", "&max=3000")], ["Under $5,000", shopUrl("bracelets", "", "&max=5000")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Tennis bracelets", text: "Tennis bracelets in every diamond shape, in 7, 7.5 or 8 inches, each with a box clasp and safety catch.", href: shopUrl("bracelets", "tennis"), cta: "Shop tennis bracelets" },
     },
@@ -201,7 +204,7 @@
         // 2026-12-10: one Style column, pendants first and the chain types after them (as the page itself now orders), lab or natural, price points
         { title: "Shop by Style", links: [["Pendants", "pendant"], ["Solitaire", "solitaire"], ["Halo", "halo"], ["Bezel", "bezel"], ["Three-Stone", "three-stone"], ["Station", "station"], ["Tennis Necklaces", "tennis"], ["Drops", "drop"], ["Fine Chains", "fine"], ["Men's Chains", "mens"]] }, // the chain types (Cuban, rope …) are filters on those two pages, not menu lines (the owners, 2026-12-10)
         { title: "Shop by Stone", raw: [["Diamond", shopUrl("chains", "diamond")], ["Lab-Grown Diamond", shopUrl("chains", "diamond", "&dia=Lab")], ["Natural Diamond", shopUrl("chains", "diamond", "&dia=Natural")], ["Birthstones", shopUrl("chains", "birthstone")], ["Sapphire", shopUrl("chains", "sapphire")], ["Emerald", shopUrl("chains", "green-emerald")], ["Ruby", shopUrl("chains", "ruby")]], all: ["All coloured stones", shopUrl("chains", "gemstone")] },
-        { title: "Featured", raw: [["All Necklaces", shopUrl("chains")], ["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["Two Carats", shopUrl("chains", "pendant", "&ct=2-2")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ["Financing", "financing.html"], ["Book an Appointment", "visit.html#appointment"]] },
+        { title: "Featured", raw: [["All Necklaces", shopUrl("chains")], ["Under $1,000", shopUrl("chains", "", "&max=1000")], ["Under $2,500", shopUrl("chains", "", "&max=2500")], ["Two Carats", shopUrl("chains", "pendant", "&ct=2-2")], ["Natural or Lab-Grown", "education.html"], ["Custom Design", "custom.html"], ...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Book an Appointment", "visit.html#appointment"]] },
       ],
       promo: { title: "Pendants and chains", text: "A pendant in every shape on a fine chain in 16, 18 or 20 inches, and solid gold chains that are never hollow.", href: shopUrl("chains", "pendant"), cta: "Shop pendants" },
     },
@@ -233,7 +236,7 @@
       cols: [
         { title: "About Us", raw: [["Our Story", "story.html"]] },
         { title: "Contact", raw: [["Contact Us", "visit.html"], ["Book an Appointment", "visit.html#appointment"], [`Call ${S.contact.phone}`, `tel:+1${S.contact.phone.replace(/\D/g, "")}`]] },
-        { title: "Support", raw: [["Financing", "financing.html"], ["Ring Sizing & Care", "education.html#sizing"], ["Services & Repairs", "visit.html#services"], ["Custom Design", "custom.html"]] },
+        { title: "Support", raw: [...(FIN_ON ? [["Financing", "financing.html"]] : []), ["Ring Sizing & Care", "education.html#sizing"], ["Services & Repairs", "visit.html#services"], ["Custom Design", "custom.html"]] },
         { title: "Education", raw: [["Natural or Lab-Grown", "education.html"], ["The 4Cs", "education.html#4cs"], ["Diamond Shapes", "education.html#shapes"], ["Questions", "education.html#questions"]] },
       ],
     },
@@ -368,14 +371,14 @@
     const mail = [
       `Hello ${S.brand},`, "", "I would like to purchase the following:", "",
       ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${l.price == null ? "on inquiry" : money(l.price * l.qty)}`),
-      "", `Subtotal: ${money(total)}`, `Quoted at ${window.JW_PRICE.goldLine()}`, "", "Name:", "Phone:", "I am interested in financing: yes / no",
+      "", `Subtotal: ${money(total)}`, `Quoted at ${window.JW_PRICE.goldLine()}`, "", "Name:", "Phone:", ...(FIN_ON ? ["I am interested in financing: yes / no"] : []),
     ].join("\n");
     const payable = Checkout.ready && lines.every((l) => l.price != null); // a watch priced on inquiry keeps the bag on the email request
     const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Request a quote by email" : "Request to purchase"}</a>`;
     $("#bagFoot").hidden = false;
     $("#bagFoot").innerHTML = `
       <div class="bag-total"><span>Subtotal</span><strong>${money(total)}</strong></div>
-      <div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing.html">Details</a></div>
+      ${FIN_ON ? `<div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing.html">Details</a></div>` : ""}
       ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; sales tax and shipping details are taken there.</p>` : ""}
       ${mailBtn}
       <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in the showroom? Send us your bag and a jeweler will confirm sizing, timing and payment.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
@@ -511,7 +514,7 @@
           <a class="plain" href="custom.html">Custom Design</a>
           <a class="plain" href="education.html">Diamond Education</a>
           <a class="plain" href="story.html">Our Story</a>
-          <a class="plain" href="financing.html">Financing</a>
+          ${FIN_ON ? `<a class="plain" href="financing.html">Financing</a>` : ""}
           <a class="plain" href="visit.html">Visit Us</a>
         </div>
       </aside>
@@ -567,7 +570,7 @@
         <div><h4>Services</h4><ul>
           <li><a href="custom.html">Custom Design</a></li>
           <li><a href="education.html">Diamond Education</a></li>
-          <li><a href="financing.html">Financing</a></li>
+          ${FIN_ON ? `<li><a href="financing.html">Financing</a></li>` : ""}
           <li><a href="visit.html#appointment">Book an appointment</a></li>
           <li><a href="visit.html#services">Sizing and repairs</a></li>
           <li><a href="story.html">Our Story</a></li>
@@ -780,7 +783,7 @@
   const JW = (window.JW = {
     $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
     specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, catOf, shopUrl, Bag, toast, search,
-    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API,
+    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API, financingOn: FIN_ON,
   });
 
   renderChrome();

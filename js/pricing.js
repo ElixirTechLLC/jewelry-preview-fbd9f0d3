@@ -165,8 +165,8 @@
       mode = sessionStorage.getItem("jw_pricing");
     } catch (e) { /* storage blocked */ }
     const live = (window.SITE.liveHosts || []).includes(location.hostname);
-    rules.naturalOnInquiry = mode ? mode === "live" : live;
-    rules.live = live;
+    rules.live = mode ? mode === "live" : live; // live behaviour: the live hosts, or ?pricing=live on staging (also drives the financing switch in site.js)
+    rules.naturalOnInquiry = rules.live;
   })();
   const onInquiry = (p, origin) => !!(rules.naturalOnInquiry && origin === "Natural" && !p.price);
 
