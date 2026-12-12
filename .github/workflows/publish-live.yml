@@ -5,7 +5,7 @@ name: Publish the live site
 #     (Actions → Publish the live site → Run workflow), or wait for the nightly run.
 #   - The nightly run keeps the live site's gold price current: it takes data/gold.js from main (the gold-price workflow
 #     commits there each morning) and republishes the same `live` commit with it.
-#   - On the way out: the "noindex" tag is removed from every page except order.html and the redirect stubs, a canonical
+#   - On the way out: a share page per piece is written (p/<id>, scripts/build-share-pages.mjs), the "noindex" tag is removed from every page except order.html and the redirect stubs, a canonical
 #     link (the address without .html) is added, and CNAME, robots.txt and
 #     sitemap.xml are added. Nothing else differs between staging and live; the site itself decides by hostname
 #     (js/config.js liveHosts) what to show, e.g. natural stones on inquiry.
@@ -49,6 +49,8 @@ jobs:
           # the site's files, nothing else (no workflows, scripts, docs or references)
           rsync -a src/ out/ --exclude .git --exclude .github --exclude scripts --exclude design-api --exclude reference --exclude docs --exclude README.md --exclude CLAUDE.md --exclude .gitignore --exclude .claude --exclude image-prompts.md
           cp today/data/gold.js out/data/gold.js
+          # one page per piece for sharing (p/<id>): the piece's own title, description and photo in the head
+          node src/scripts/build-share-pages.mjs --src out --out out --site-url "https://$DOMAIN" --live
           node - <<'EOF'
           const fs = require("fs");
           const all = fs.readdirSync("out").filter((n) => n.endsWith(".html"));
@@ -74,7 +76,7 @@ jobs:
           const top = pages
             .filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered on the live site yet (config financing.liveOffered)
             .map((f) => url(clean(f), f === "index.html" ? "1.0" : "0.8"));
-          const products = (w.CATALOG || []).filter((p) => !p.hidden).map((p) => url(`product?id=${encodeURIComponent(p.id)}`, "0.6"));
+          const products = (w.CATALOG || []).filter((p) => !p.hidden).map((p) => url(`p/${encodeURIComponent(p.id)}`, "0.6")); // the share pages (scripts/build-share-pages.mjs), one address per piece
           fs.writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...top, ...products].join("\n")}\n</urlset>\n`);
           console.log(`pages ${pages.length} (+${all.length - pages.length} redirect stubs), products ${products.length}, noindex removed, CNAME ${domain}`);
           EOF

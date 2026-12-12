@@ -133,7 +133,7 @@ window.JW.pages.product = function () {
         <a class="btn btn--block" href="visit#appointment" id="seeBtn" hidden>See it in the showroom</a>`}
       </div>
 
-      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom-design?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
+      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom-design?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a><span>·</span><a class="text-link" href="#" id="share">Share</a></p>
 
       <ul class="pdp-assure">
         ${isWatch
@@ -249,6 +249,19 @@ window.JW.pages.product = function () {
     if (focusId && $("#" + focusId)) $("#" + focusId).focus();
     update();
   }
+  /* ----- Share (2026-12-12): the piece's own address, p/<id>, which previews with the piece's photo in iMessage and the
+     like (scripts/build-share-pages.mjs writes those pages for the live site; elsewhere the product?id= address is shared).
+     A phone gets its share sheet; a computer gets the address on the clipboard. ----- */
+  $("#share").addEventListener("click", async (e) => {
+    e.preventDefault();
+    const live = (S.liveHosts || []).includes(location.hostname);
+    const url = new URL(live ? `p/${encodeURIComponent(p.id)}` : `product?id=${encodeURIComponent(p.id)}`, document.baseURI).href;
+    try {
+      if (navigator.share) await navigator.share({ title: p.name, text: `${p.name} at ${S.brand}`, url });
+      else { await navigator.clipboard.writeText(url); toast("Link copied"); }
+    } catch (err) { if (err && err.name !== "AbortError") { try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch (e2) { prompt("Copy this address", url); } } }
+  });
+
   root.addEventListener("click", (e) => {
     const sh = e.target.closest(".shape-tile");
     if (sh) {

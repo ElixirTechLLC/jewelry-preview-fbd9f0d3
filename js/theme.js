@@ -5,8 +5,10 @@
   // GitHub Pages cannot send frame-ancestors, so the page leaves any frame it is put in (clickjacking, 2026-12-11)
   try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) { /* cross-origin frame: cannot read top */ }
   document.documentElement.setAttribute("data-theme", "heritage");
-  var slug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
-  var page = { "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" }[slug] || slug || "index";
+  var parts = location.pathname.split("/");
+  var slug = (parts.pop() || "").replace(/\.html$/, "");
+  // /p/<id> is a piece's own share page (scripts/build-share-pages.mjs): the product page for that id
+  var page = parts.pop() === "p" ? "product" : { "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" }[slug] || slug || "index";
   document.documentElement.setAttribute("data-page", page);
   // The page draws all at once (2026-12-12, the owner): the body stays invisible (css/styles.css html[data-loading])
   // until the scripts at the end of the body have built the header, footer and page and the web fonts are in

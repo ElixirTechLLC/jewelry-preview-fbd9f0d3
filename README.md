@@ -100,6 +100,7 @@ GitHub rebuilds the site a minute or two after each push.
 ## Publishing a change
 
 GitHub Pages and browsers cache files for ten minutes. Before committing a change to `css/` or `js/`, run `node scripts/stamp-assets.mjs`: it adds a fresh `?v=` stamp to every stylesheet and script link in the HTML pages so a plain reload fetches the new files.
+- `scripts/build-share-pages.mjs` — one page per piece for sharing, `p/<id>` (2026-12-12): product.html with the piece's own title, description and photo in the head, so a link previews with the piece's picture in iMessage, WhatsApp, Facebook or Google. Git-ignored here; the publish workflow writes them for the live site (and the sitemap lists them). The product page's Share link shares that address on the live hosts.
 
 ## Staging and the live site (2026-12-11)
 

@@ -17,11 +17,19 @@
   const grams = (n) => Number(n).toFixed(1) + " g";
   const getProduct = (id) => ALL.find((p) => p.id === id);
   // Which page we are on and its ?query values.
-  const initialRoute = {
+  const initialRoute = (() => {
     // The address without .html (shop, product, custom-design…); the readable names map onto the page keys the code uses.
-    page: ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[(location.pathname.split("/").pop() || "").replace(/\.html$/, "")] || (location.pathname.split("/").pop() || "").replace(/\.html$/, "") || "index",
-    params: new URLSearchParams(location.search),
-  };
+    // A piece's share page, /p/<id> (scripts/build-share-pages.mjs), is the product page with the id in the path.
+    const parts = location.pathname.split("/");
+    const slug = (parts.pop() || "").replace(/\.html$/, "");
+    const share = parts.pop() === "p";
+    const params = new URLSearchParams(location.search);
+    if (share && !params.get("id")) params.set("id", decodeURIComponent(slug));
+    return {
+      page: share ? "product" : ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[slug] || slug || "index",
+      params, share,
+    };
+  })();
   /* Full-size original of a photo. Before launch the originals live on the Vercel Blob store (js/config.js →
      imageBase) and only the web-size copies are in the repo; with no imageBase the local file is used. */
   const VERSION = window.IMAGES_V || {}; // per piece, from the manifest: Blob keeps one URL per photo under a one-year cache
