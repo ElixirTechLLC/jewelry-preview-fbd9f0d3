@@ -7,11 +7,17 @@
   const root = $("#studioRoot");
   if (!root) return;
 
-  // For local testing: custom.html?api=http://localhost:8787 (remembered in this browser)
-  const param = new URLSearchParams(location.search).get("api");
-  try { if (param) localStorage.setItem("jw_api", param); } catch (e) { /* ignore */ }
+  // For local testing only (the site served from localhost): custom.html?api=http://localhost:8787, remembered for the browser
+  // session. On any other host the address is the configured one, so a link cannot point the studio at another server (2026-12-11).
   let API = S.designApi;
-  try { API = param || localStorage.getItem("jw_api") || S.designApi; } catch (e) { /* ignore */ }
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    try {
+      const param = new URLSearchParams(location.search).get("api");
+      if (param && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(param)) sessionStorage.setItem("jw_api", param);
+      localStorage.removeItem("jw_api"); // earlier builds kept it here
+      API = sessionStorage.getItem("jw_api") || S.designApi;
+    } catch (e) { /* ignore */ }
+  }
   API = String(API || "").replace(/\/$/, "");
 
   if (!API) {

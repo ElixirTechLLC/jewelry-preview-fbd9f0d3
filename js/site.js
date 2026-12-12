@@ -387,8 +387,8 @@
     if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return S.paymentsApi;
     try {
       const param = new URLSearchParams(location.search).get("api");
-      if (param) sessionStorage.setItem("jw_api", param);
-      return sessionStorage.getItem("jw_api") || localStorage.getItem("jw_api") || S.paymentsApi;
+      if (param && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(param)) sessionStorage.setItem("jw_api", param);
+      return sessionStorage.getItem("jw_api") || S.paymentsApi;
     } catch (e) { return S.paymentsApi; }
   })();
   const Checkout = {

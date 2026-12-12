@@ -73,6 +73,7 @@
       if (!r.ok) throw new Error(o.error || "The order could not be read.");
       if (o.paymentStatus !== "paid" && o.paymentStatus !== "no_payment_required") return fail("The payment has not gone through yet. Nothing has been charged; your bag is still here.");
       JW.Bag.clear();
+      try { history.replaceState(null, "", "order.html"); } catch (e) { /* ignore */ } // the order's id stays out of history, bookmarks and screenshots
       const rows = (o.items || []).map((i) => `<div class="order-line"><span>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}${i.sku ? `<small>Item ${esc(i.sku)}</small>` : ""}</span><b>${money(i.amount)}</b></div>`).join("");
       box.innerHTML = `
         <p class="order-no">Order ${esc(o.number)}${o.livemode ? "" : " <small>(test payment)</small>"}</p>

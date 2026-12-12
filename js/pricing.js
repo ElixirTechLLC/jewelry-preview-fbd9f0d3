@@ -315,7 +315,10 @@
       const r = await fetch(LIVE_FEED, { cache: "no-store" });
       if (!r.ok) return gold;
       const j = await r.json();
-      if (j && j.price > 1000 && j.price < 20000) setGold({ usdPerOz: j.price, asOf: j.updatedAt || new Date().toISOString(), source: "gold-api.com, live" });
+      // The feed is a free, unauthenticated service: a wrong or hijacked answer may move the day's committed figure by at most
+      // 8% (gold rarely moves 3% in a day), so no price on the site, nor at checkout, can be slashed by a bad feed (2026-12-11).
+      const base = Number((window.GOLD_SPOT && window.GOLD_SPOT.usdPerOz) || FALLBACK.usdPerOz);
+      if (j && typeof j.price === "number" && j.price > 1000 && j.price < 20000 && Math.abs(j.price - base) <= base * 0.08) setGold({ usdPerOz: j.price, asOf: String(j.updatedAt || new Date().toISOString()).slice(0, 40), source: "gold-api.com, live" });
     } catch (e) { /* offline or blocked: keep the daily value */ }
     return gold;
   }

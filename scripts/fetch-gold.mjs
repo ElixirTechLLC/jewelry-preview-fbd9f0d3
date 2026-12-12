@@ -38,7 +38,13 @@ if (!result) {
 
 const path = "data/gold.js";
 const before = readFileSync(path, "utf8");
-const after = before.replace(/window\.GOLD_SPOT = \{.*\};/, `window.GOLD_SPOT = ${JSON.stringify(result)};`);
+if (typeof result.asOf !== "string" || !/^[\dT:.Z+-]{10,40}$/.test(result.asOf)) result.asOf = new Date().toISOString(); // the feed's text never reaches the file unchecked
+const prev = Number((/"usdPerOz":\s*([\d.]+)/.exec(before) || [])[1]);
+if (prev && Math.abs(result.usdPerOz - prev) > prev * 0.15) { // a feed answer far from yesterday's is a feed fault, not a market move
+  console.error(`Refusing $${result.usdPerOz}/oz: more than 15% from the last figure ($${prev}/oz). Check the feed and run by hand if it is right.`);
+  process.exit(1);
+}
+const after = before.replace(/window\.GOLD_SPOT = \{.*\};/, () => `window.GOLD_SPOT = ${JSON.stringify(result)};`);
 if (after === before) {
   console.log(`unchanged: $${result.usdPerOz}/oz (${result.source})`);
 } else {

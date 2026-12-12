@@ -389,7 +389,7 @@ window.JW.pages.shop = function () {
     state.carat = [CMIN, CMAX]; state.price = [PMIN, PMAX]; state.case = [CASEMIN, CASEMAX];
     panel.innerHTML = panelHTML(); apply();
   }
-  const sortParam = params.get("sort"); if (sortParam && $(`#sort option[value="${sortParam}"]`)) $("#sort").value = sortParam; // a sort kept in the address (2026-12-10)
+  const sortParam = params.get("sort"); if (sortParam && [...$("#sort").options].some((o) => o.value === sortParam)) $("#sort").value = sortParam; // a sort kept in the address (2026-12-10)
   $("#sort").addEventListener("change", apply);
   PR.onGold(() => { window.JW.resetPrices(); apply(); });
 
