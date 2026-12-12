@@ -388,9 +388,10 @@
     const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Request a quote by email" : "Request to purchase"}</a>`;
     $("#bagFoot").hidden = false;
     $("#bagFoot").innerHTML = `
-      ${payable ? `<label class="bag-ship"><span>Deliver to</span><select class="select" id="bagState" aria-label="Delivery state">${US_STATES.map(([c, n]) => `<option value="${c}"${c === Bag.state() ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}
-      <div class="bag-total${payable ? " bag-total--sub" : ""}"><span>Subtotal</span><strong>${money(total)}</strong></div>
-      ${payable ? `<div class="bag-tax"><span>Sales tax${Bag.state() === TAX.state ? ` (${esc(TAX.stateName)}, ${TAX.percent}%)` : ""}</span><b>${Bag.state() === TAX.state ? sum(Bag.tax(total)) : `none outside ${esc(TAX.stateName)}`}</b></div>
+      ${payable && !Checkout.autoTax ? `<label class="bag-ship"><span>Deliver to</span><select class="select" id="bagState" aria-label="Delivery state">${US_STATES.map(([c, n]) => `<option value="${c}"${c === Bag.state() ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}
+      <div class="bag-total${payable && !Checkout.autoTax ? " bag-total--sub" : ""}"><span>Subtotal</span><strong>${money(total)}</strong></div>
+      ${payable && Checkout.autoTax ? `<div class="bag-tax"><span>Sales tax is calculated at checkout from your delivery address.</span></div>` : ""}
+      ${payable && !Checkout.autoTax ? `<div class="bag-tax"><span>Sales tax${Bag.state() === TAX.state ? ` (${esc(TAX.stateName)}, ${TAX.percent}%)` : ""}</span><b>${Bag.state() === TAX.state ? sum(Bag.tax(total)) : `none outside ${esc(TAX.stateName)}`}</b></div>
       <div class="bag-total bag-total--due"><span>Total</span><strong>${sum(total + Bag.tax(total))}</strong></div>` : ""}
       ${FIN_ON ? `<div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing">Details</a></div>` : ""}
       ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; shipping details are taken there.</p>` : ""}
@@ -417,6 +418,7 @@
         const r = await fetch(`${PAY_API}/api/checkout?status=1`, { cache: "no-store" });
         const j = r.ok ? await r.json() : {};
         this.ready = !!j.ready;
+        this.autoTax = !!j.tax; // Stripe Tax on: tax comes from the address Stripe collects, the bag asks no state
       } catch (e) { this.ready = false; }
       renderBag();
     },
