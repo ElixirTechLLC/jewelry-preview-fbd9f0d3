@@ -55,7 +55,8 @@ for (const p of catalog) {
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
     .replace(/<meta property="og:image" content="[^"]*">\n\s*<meta property="og:image:width" content="\d+">\n\s*<meta property="og:image:height" content="\d+">/, `<meta property="og:image" content="${esc(img)}">\n  <meta property="og:image:alt" content="${esc(p.name)}">`)
     .replace(/<meta name="twitter:card" content="[^"]*">/, `<meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:title" content="${esc(p.name)}">\n  <meta name="twitter:image" content="${esc(img)}">`)
-    .replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <base href="../">`);
+    .replace(/<base href="\.\/">(<!--.*?-->)?/, `<base href="../">`);
+  if (!/<base href="\.\.\/">/.test(s)) s = s.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <base href="../">`);
   if (live) s = s.replace(/^\s*<meta name="robots" content="noindex, nofollow">\n/m, "").replace("</head>", `  <link rel="canonical" href="${esc(url)}">\n</head>`);
   if (!/<base href/.test(s) || !s.includes(`og:url`)) throw new Error(`template did not take the tags for ${p.id}`);
   writeFileSync(join(out, "p", `${p.id}.html`), s);

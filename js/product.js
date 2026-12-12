@@ -7,7 +7,13 @@ window.JW.pages.product = function () {
   const F = S.financing;
   const FIN_ON = JW.financingOn; // no financing on the live site until Affirm approves (js/config.js financing.liveOffered)
   const PR = window.JW_PRICE;
-  const p = getProduct(window.JW.route.params.get("id"));
+  const p = getProduct(JW.routeId());
+  // On the live hosts the address bar shows the piece's own address, p/<id> (2026-12-12), whatever link brought the
+  // visitor here, so an address copied from the bar previews with the piece's photo when pasted. Options stay in the query.
+  if (p && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) {
+    const q = new URLSearchParams(location.search); q.delete("id");
+    history.replaceState(history.state, "", new URL(JW.productUrl(p.id, q.toString()), document.baseURI).href);
+  }
   // A shape switch re-runs this page in place: drop the previous run's listeners first
   if (window.__pdpUnsub) { window.__pdpUnsub(); window.__pdpUnsub = null; }
   const oldRoot = $("#pdp");
@@ -82,7 +88,7 @@ window.JW.pages.product = function () {
       groups.push(`<div class="opt" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
         const on = sh === p.shape; const sib = on ? null : sibling(sh);
         if (!on && !sib) return "";
-        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : `product?id=${sib.id}&karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
+        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(sib.id, `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`)}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
       }).join("")}</div><p class="opt-note">Other shapes open the closest design in that shape, with your choices kept.</p></div>`);
     }
     if (p.diamonds.length) {
@@ -254,8 +260,7 @@ window.JW.pages.product = function () {
      A phone gets its share sheet; a computer gets the address on the clipboard. ----- */
   $("#share").addEventListener("click", async (e) => {
     e.preventDefault();
-    const live = (S.liveHosts || []).includes(location.hostname);
-    const url = new URL(live ? `p/${encodeURIComponent(p.id)}` : `product?id=${encodeURIComponent(p.id)}`, document.baseURI).href;
+    const url = new URL(JW.productUrl(p.id), document.baseURI).href;
     try {
       if (navigator.share) await navigator.share({ title: p.name, text: `${p.name} at ${S.brand}`, url });
       else { await navigator.clipboard.writeText(url); toast("Link copied"); }

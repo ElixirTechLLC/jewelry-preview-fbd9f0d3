@@ -30,6 +30,18 @@
       params, share,
     };
   })();
+  // A piece's address (2026-12-12). On the live hosts it is the piece's own share page, p/<id>, which previews with the
+  // piece's photo wherever the link is pasted; elsewhere (staging, a local preview) the share pages do not exist and the
+  // product?id= form is used. Extra query (karat=…, color=…) is appended either way. routeId() reads the id from the
+  // address at any moment: the query on product?id=, the path on p/<id>.
+  const LIVE_HOST = (S.liveHosts || []).includes(location.hostname);
+  const productUrl = (id, q = "") => (LIVE_HOST ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`);
+  const routeId = () => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("id")) return params.get("id");
+    const parts = location.pathname.split("/"); const slug = (parts.pop() || "").replace(/\.html$/, "");
+    return parts.pop() === "p" ? decodeURIComponent(slug) : null;
+  };
   /* Full-size original of a photo. Before launch the originals live on the Vercel Blob store (js/config.js →
      imageBase) and only the web-size copies are in the repo; with no imageBase the local file is used. */
   const VERSION = window.IMAGES_V || {}; // per piece, from the manifest: Blob keeps one URL per photo under a one-year cache
@@ -318,7 +330,7 @@
     const r = priceRange(p, limits) || priceRange(p);
     const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     const price = r.inquire ? '<span class="inquire">Inquire for pricing</span>' : r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`; // watches (2026-12-06): no figure
-    return `<a class="card" href="product?id=${p.id}">
+    return `<a class="card" href="${productUrl(p.id)}">
       <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
       <div class="card-body">
         <div class="card-name">${esc(p.name)}</div>
@@ -388,9 +400,9 @@
     }
     body.innerHTML = lines
       .map((l, i) => `<div class="bag-line">
-          <a class="thumb" href="product?id=${l.p.id}">${mediaHTML(l.p)}</a>
+          <a class="thumb" href="${productUrl(l.p.id)}">${mediaHTML(l.p)}</a>
           <div>
-            <h4><a href="product?id=${l.p.id}">${esc(l.p.name)}</a></h4>
+            <h4><a href="${productUrl(l.p.id)}">${esc(l.p.name)}</a></h4>
             <div class="meta">${esc(l.opts)}</div>
             <div class="qty"><button data-bag="dec" data-i="${i}" aria-label="Decrease quantity">–</button><span>${l.qty}</span><button data-bag="inc" data-i="${i}" aria-label="Increase quantity">+</button></div>
             <button class="remove" data-bag="rm" data-i="${i}">Remove</button>
@@ -639,7 +651,7 @@
   function markCurrent() {
     const { page, params } = JW.route;
     let cat = page === "shop" ? params.get("cat") : null;
-    if (page === "product") { const p = getProduct(params.get("id")); cat = p && catOf(p); }
+    if (page === "product") { const p = getProduct(routeId()); cat = p && catOf(p); }
     $$(".nav-item").forEach((li) => li.classList.toggle("is-current", !!cat && li.dataset.cat === cat));
   }
 
@@ -706,7 +718,7 @@
     $("#searchInput").addEventListener("input", (e) => {
       const hits = search(e.target.value).slice(0, 8);
       results.innerHTML = e.target.value.trim().length < 2 ? "" : hits.length
-        ? hits.map((p) => `<a class="search-hit" href="product?id=${p.id}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${p.price == null ? "Inquire for pricing" : money(p.price)} · ${esc(specLine(p))}</span></div></a>`).join("")
+        ? hits.map((p) => `<a class="search-hit" href="${productUrl(p.id)}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${p.price == null ? "Inquire for pricing" : money(p.price)} · ${esc(specLine(p))}</span></div></a>`).join("")
         : `<p class="muted">No matches. <a class="text-link" href="custom-design">Ask us to make it</a>.</p>`;
     });
 
@@ -825,7 +837,7 @@
   const JW = (window.JW = {
     $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
     specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, catOf, shopUrl, Bag, toast, search,
-    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API, financingOn: FIN_ON,
+    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API, financingOn: FIN_ON, productUrl, routeId, liveHost: LIVE_HOST,
   });
 
   renderChrome();
@@ -839,7 +851,7 @@
     if (img && dot.dataset.src) img.src = dot.dataset.src;
     $$(".cswatch", card).forEach((x) => x.classList.toggle("on", x === dot));
     const u = new URL(card.getAttribute("href"), location.href); u.searchParams.set("color", dot.dataset.color);
-    card.setAttribute("href", u.pathname.split("/").pop() + u.search);
+    card.setAttribute("href", u.pathname.replace(/^.*?\/(p\/)?([^/]*)$/, "$1$2") + u.search); // keeps the p/<id> form of a live address
   });
   wireChrome();
   renderBag();
