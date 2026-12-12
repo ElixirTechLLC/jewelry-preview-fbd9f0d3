@@ -75,6 +75,7 @@
       if (o.paymentStatus !== "paid" && o.paymentStatus !== "no_payment_required") return fail("The payment has not gone through yet. Nothing has been charged; your bag is still here.");
       JW.Bag.clear();
       try { history.replaceState(null, "", "order"); } catch (e) { /* ignore */ } // the order's id stays out of history, bookmarks and screenshots
+      const amt = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? money(n) : "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); // cents only when tax makes them (money() rounds to whole dollars)
       // Each line's photo: the order SKU is the catalog SKU plus the chosen options (TEST-001-14K-NO-STD → TEST-001).
       const thumb = (sku) => {
         const p = sku && (window.CATALOG || []).find((c) => c.sku && (sku === c.sku || sku.startsWith(c.sku + "-")));
@@ -83,7 +84,6 @@
       };
       const rows = (o.items || []).map((i) => `<div class="order-line"><span>${thumb(i.sku)}<span>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}${i.sku ? `<small>Item ${esc(i.sku)}</small>` : ""}</span></span><b>${amt(i.amount)}</b></div>`).join("");
       const first = (o.name || "").trim().split(/\s+/)[0];
-      const amt = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? money(n) : "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); // cents only when tax makes them (money() rounds to whole dollars)
       box.innerHTML = `
         <div class="order-card">
           <div class="order-head">
