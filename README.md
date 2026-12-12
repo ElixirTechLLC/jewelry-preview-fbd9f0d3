@@ -20,7 +20,7 @@ Then open http://localhost:4173.
 | Today's gold price | `data/gold.js` (written daily by the gold-price workflow) |
 | Header, mega menu, footer, shopping bag, search | `js/site.js` |
 | Colors and layout | `css/styles.css` |
-| Pages | `index.html`, `shop.html`, `product.html`, `financing.html`, `custom.html`, `visit.html`, `story.html`, `education.html` |
+| Pages | `index.html`, `shop.html`, `product.html`, `financing.html`, `custom.html`, `visit.html`, `story.html`, `education.html`, `order.html` (Stripe return), `privacy.html` (Privacy Policy, 2026-12-12; a Terms of Sale page is pending the owners' answers to the questionnaire) |
 | Product photos | `assets/products/<product id>/1.webp`, `2.webp`, … (none yet for the 100 designs) |
 
 ## Design studio (Custom Design page)
