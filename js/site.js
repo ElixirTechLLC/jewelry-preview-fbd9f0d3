@@ -839,4 +839,11 @@
   markCurrent();
   // a live gold quote re-prices the cards and the bag
   window.JW_PRICE.onGold(() => { resetPrices(); renderGrids(); renderBag(); $$("[data-gold-line]").forEach((el) => (el.textContent = goldText())); });
+
+  // Show the page in one go (2026-12-12): js/theme.js hid the body before the first paint; it appears once every
+  // script at the end of the body has run (DOMContentLoaded comes after them, so the page scripts have drawn too)
+  // and the web fonts have arrived, so the type does not change under the reader. theme.js's timer caps the wait.
+  const domReady = new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([domReady, fontsReady]).then(() => document.documentElement.removeAttribute("data-loading"));
 })();

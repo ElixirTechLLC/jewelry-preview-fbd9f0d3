@@ -3,6 +3,7 @@
    photo-led, gold used only for the logo, the main button and
    active states.
 ================================================================== */
+html[data-loading] body { visibility: hidden; } /* js/theme.js sets it before the first paint; js/site.js lifts it once the page is built and the fonts are in */
 :root {
   color-scheme: dark;
   /* Hunter green panelling, brass, candlelight cream */

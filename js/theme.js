@@ -8,4 +8,9 @@
   var slug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
   var page = { "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" }[slug] || slug || "index";
   document.documentElement.setAttribute("data-page", page);
+  // The page draws all at once (2026-12-12, the owner): the body stays invisible (css/styles.css html[data-loading])
+  // until the scripts at the end of the body have built the header, footer and page and the web fonts are in
+  // (js/site.js lifts the attribute). The timer is the safety net: whatever happens, the page shows within 2.5 s.
+  document.documentElement.setAttribute("data-loading", "");
+  setTimeout(function () { document.documentElement.removeAttribute("data-loading"); }, 2500);
 })();
