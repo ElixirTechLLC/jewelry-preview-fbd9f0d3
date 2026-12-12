@@ -1,4 +1,4 @@
-/* Category / search listing page (shop.html?cat=…&tag=…&q=… plus filter params)
+/* Category / search listing page (shop?cat=…&tag=…&q=… plus filter params)
    Filters live in a panel that opens from the Filter button in the toolbar; nothing is
    shown until it is opened. Applied filters appear as chips beside the count. Each card
    shows the piece's lowest price for the configurations the filters allow (gold purity,
@@ -31,7 +31,7 @@ window.JW.pages.shop = function () {
   else if (chip) title = cat === "engagement" ? `${chip[0]} Engagement Rings` : isWatch ? `${chip[0]} Watches` : `${meta.title} · ${chip[0]}`;
   $("#shopTitle").textContent = title;
   $("#shopIntro").textContent = q ? `${base.length} ${noun(base.length)} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
-  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
+  $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
   if (isWatch) $$("#sort option").forEach((o) => { if (["popular", "gold-desc", "dia-desc", "price-asc", "price-desc"].includes(o.value)) o.remove(); }); // gold and diamond weight mean nothing for a watch, and watches show no price (2026-12-06)
   document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.
@@ -105,7 +105,7 @@ window.JW.pages.shop = function () {
     title = inCat ? `${meta.title} · ${tl}` : tl;
     $("#shopTitle").textContent = title;
     document.title = `${title} | ${window.SITE.brand}`;
-    $("#crumbs").innerHTML = inCat ? `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a><span>/</span>${esc(tl)}` : `<a href="index.html">Home</a><span>/</span>${esc(tl)}`;
+    $("#crumbs").innerHTML = inCat ? `<a href="./">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a><span>/</span>${esc(tl)}` : `<a href="./">Home</a><span>/</span>${esc(tl)}`;
   }
 
   /* Price bounds of this list, over every configuration, rounded to $25 */
@@ -335,8 +335,8 @@ window.JW.pages.shop = function () {
     $("#results").innerHTML = items.length
       ? items.slice(0, shown).map((p) => productCard(p, L)).join("")
       : isWatch
-        ? `<div class="empty"><h3>No watches match those filters.</h3><p>Loosen a filter, or tell us the watch you are looking for and we will source it.</p><p style="margin-top:22px"><a class="btn" href="visit.html#appointment">Ask about a watch</a></p></div>`
-        : `<div class="empty"><h3>No designs match those filters.</h3><p>Loosen a filter, or tell us what you are looking for and we will make it.</p><p style="margin-top:22px"><a class="btn" href="custom.html">Request a custom piece</a></p></div>`;
+        ? `<div class="empty"><h3>No watches match those filters.</h3><p>Loosen a filter, or tell us the watch you are looking for and we will source it.</p><p style="margin-top:22px"><a class="btn" href="visit#appointment">Ask about a watch</a></p></div>`
+        : `<div class="empty"><h3>No designs match those filters.</h3><p>Loosen a filter, or tell us what you are looking for and we will make it.</p><p style="margin-top:22px"><a class="btn" href="custom-design">Request a custom piece</a></p></div>`;
     paintMore();
     paintApplied(items.length);
     fills();

@@ -1,4 +1,4 @@
-/* Product detail page (product.html?id=…)
+/* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price. */
 window.JW.pages.product = function () {
@@ -17,7 +17,7 @@ window.JW.pages.product = function () {
 
   if (!p) {
     root.style.display = "block";
-    root.innerHTML = `<div class="empty" style="margin:40px 0"><h3>That piece was not found.</h3><p>It may no longer be available. We can make a similar piece to order.</p><p style="margin-top:22px"><a class="btn" href="shop.html?cat=all">Shop all jewelry</a></p></div>`;
+    root.innerHTML = `<div class="empty" style="margin:40px 0"><h3>That piece was not found.</h3><p>It may no longer be available. We can make a similar piece to order.</p><p style="margin-top:22px"><a class="btn" href="shop?cat=all">Shop all jewelry</a></p></div>`;
     $("#relatedSection").remove();
     return;
   }
@@ -27,7 +27,7 @@ window.JW.pages.product = function () {
   const WT = S.watches || {};
   const params = window.JW.route.params;
   document.title = `${p.name} | ${S.brand}`;
-  $("#crumbs").innerHTML = `<a href="index.html">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
+  $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
   const choice = PR.defaults(p);
@@ -82,7 +82,7 @@ window.JW.pages.product = function () {
       groups.push(`<div class="opt" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
         const on = sh === p.shape; const sib = on ? null : sibling(sh);
         if (!on && !sib) return "";
-        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : `product.html?id=${sib.id}&karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
+        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : `product?id=${sib.id}&karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
       }).join("")}</div><p class="opt-note">Other shapes open the closest design in that shape, with your choices kept.</p></div>`);
     }
     if (p.diamonds.length) {
@@ -100,7 +100,7 @@ window.JW.pages.product = function () {
     }
     if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : p.type === "earrings" ? "Total carat, the pair" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
     if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
-    if (p.ringSize) groups.push(`<div class="opt opt--row"><label for="optSize"><h3>Ring size</h3></label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><a class="text-link size-guide" href="education.html#sizing">Find your ring size</a></div>`);
+    if (p.ringSize) groups.push(`<div class="opt opt--row"><label for="optSize"><h3>Ring size</h3></label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></div>`);
     groups.push(`<div class="opt opt--engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
@@ -118,7 +118,7 @@ window.JW.pages.product = function () {
       <h1>${esc(p.name)}</h1>${isWatch ? `<div class="pdp-ref">Reference ${esc(p.ref)} · ${p.gender === "Men" ? "Men's" : "Women's"}</div>` : ""}
       <div class="pdp-sku" id="vsku"></div>
       <div class="pdp-price"><span id="price"></span></div>
-      <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing.html">Details</a></div>
+      <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing">Details</a></div>
       <p class="pdp-blurb">${esc(p.blurb)}</p>
 
       <div class="keyspecs" id="keyspecs"></div>
@@ -127,14 +127,14 @@ window.JW.pages.product = function () {
       <p class="pdp-gold" id="goldLine"></p>
       <div class="pdp-actions">${isWatch
         ? `<a class="btn btn--gold btn--block" href="#" id="inquireBtn">Inquire for pricing</a>
-        <a class="btn btn--block" href="visit.html#appointment">See it in the showroom</a>`
+        <a class="btn btn--block" href="visit#appointment">See it in the showroom</a>`
         : `<button class="btn btn--gold btn--block" id="addToBag">Add to cart</button>
         <button class="btn btn--block" id="morePay">More payment options</button>
         <a class="btn btn--gold btn--block" href="#" id="inquireBtn" hidden>Request a quote</a>
-        <a class="btn btn--block" href="visit.html#appointment" id="seeBtn" hidden>See it in the showroom</a>`}
+        <a class="btn btn--block" href="visit#appointment" id="seeBtn" hidden>See it in the showroom</a>`}
       </div>
 
-      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
+      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom-design?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
 
       <ul class="pdp-assure">
         ${isWatch
@@ -172,7 +172,7 @@ window.JW.pages.product = function () {
         </details>`
           : `<details class="acc">
           <summary>Sizing and changes</summary>
-          <div class="acc-body"><p>${p.ringSize ? "Prices are for a US size 7; most sizes cost the same, and we quote large differences before starting. " : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom.html?piece=${p.id}">Ask about changes</a></p></div>
+          <div class="acc-body"><p>${p.ringSize ? "Prices are for a US size 7; most sizes cost the same, and we quote large differences before starting. " : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom-design?piece=${p.id}">Ask about changes</a></p></div>
         </details>
         <details class="acc">
           <summary>Care and service</summary>

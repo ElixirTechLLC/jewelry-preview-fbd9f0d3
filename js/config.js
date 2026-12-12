@@ -54,7 +54,7 @@ window.SITE = {
      arrangements and should be confirmed by the owners. The Affirm line's "$X/mo" comes from the financing block above. */
   payments: {
     overTime: [
-      { key: "affirm", name: "Affirm", logo: "affirm", detail: "Up to 36 monthly payments · 0–36% APR", plansUrl: "financing.html" },
+      { key: "affirm", name: "Affirm", logo: "affirm", detail: "Up to 36 monthly payments · 0–36% APR", plansUrl: "financing" },
       { key: "shoppay", name: "Shop Pay Installments", logo: "shop", headline: "3, 6, or 12 monthly payments", detail: "0–36% APR · For orders $150 to $30,000" },
     ],
     note: "Rates range from 0–36% APR based on eligibility, and a down payment may be needed. Estimates don't include tax. You'll see your exact terms at checkout before confirming.",

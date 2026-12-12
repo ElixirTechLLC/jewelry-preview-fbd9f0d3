@@ -1,4 +1,4 @@
-/* Design studio on custom.html: sign in with an email, answer a few questions,
+/* Design studio on the custom-design page: sign in with an email, answer a few questions,
    generate a picture of the piece, submit it to the shop. Talks to the design API
    (SITE.designApi), which holds the OpenAI key and the visitor's designs. */
 (function () {
@@ -7,7 +7,7 @@
   const root = $("#studioRoot");
   if (!root) return;
 
-  // For local testing only (the site served from localhost): custom.html?api=http://localhost:8787, remembered for the browser
+  // For local testing only (the site served from localhost): custom-design?api=http://localhost:8787, remembered for the browser
   // session. On any other host the address is the configured one, so a link cannot point the studio at another server (2026-12-11).
   let API = S.designApi;
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {

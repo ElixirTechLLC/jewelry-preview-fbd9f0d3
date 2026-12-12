@@ -5,6 +5,7 @@
   // GitHub Pages cannot send frame-ancestors, so the page leaves any frame it is put in (clickjacking, 2026-12-11)
   try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) { /* cross-origin frame: cannot read top */ }
   document.documentElement.setAttribute("data-theme", "heritage");
-  var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  var slug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  var page = { "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" }[slug] || slug || "index";
   document.documentElement.setAttribute("data-page", page);
 })();

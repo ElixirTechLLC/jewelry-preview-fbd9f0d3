@@ -5,7 +5,8 @@ name: Publish the live site
 #     (Actions → Publish the live site → Run workflow), or wait for the nightly run.
 #   - The nightly run keeps the live site's gold price current: it takes data/gold.js from main (the gold-price workflow
 #     commits there each morning) and republishes the same `live` commit with it.
-#   - On the way out: the "noindex" tag is removed from every page except order.html, and CNAME, robots.txt and
+#   - On the way out: the "noindex" tag is removed from every page except order.html and the redirect stubs, a canonical
+#     link (the address without .html) is added, and CNAME, robots.txt and
 #     sitemap.xml are added. Nothing else differs between staging and live; the site itself decides by hostname
 #     (js/config.js liveHosts) what to show, e.g. natural stones on inquiry.
 # Needs the repository secret LIVE_DEPLOY_KEY: the private half of a write deploy key on the live repo.
@@ -50,24 +51,32 @@ jobs:
           cp today/data/gold.js out/data/gold.js
           node - <<'EOF'
           const fs = require("fs");
-          const pages = fs.readdirSync("out").filter((n) => n.endsWith(".html"));
+          const all = fs.readdirSync("out").filter((n) => n.endsWith(".html"));
+          const domain = process.env.DOMAIN;
+          // Addresses have no .html (2026-12-12): GitHub Pages serves shop.html at /shop. Old names (custom, story,
+          // education, privacy) are redirect stubs; they keep noindex and stay out of the sitemap.
+          const isStub = (f) => /http-equiv="refresh"/.test(fs.readFileSync("out/" + f, "utf8"));
+          const pages = all.filter((f) => !isStub(f));
+          const clean = (f) => (f === "index.html" ? "" : f.replace(/\.html$/, ""));
           for (const f of pages) {
             if (f === "order.html") continue; // a customer's confirmation page stays out of search
             const p = "out/" + f;
-            const s = fs.readFileSync(p, "utf8").replace(/^\s*<meta name="robots" content="noindex, nofollow">\n/m, "");
+            let s = fs.readFileSync(p, "utf8").replace(/^\s*<meta name="robots" content="noindex, nofollow">\n/m, "");
+            if (f !== "product.html" && !/rel="canonical"/.test(s)) s = s.replace("</head>", `  <link rel="canonical" href="https://${domain}/${clean(f)}">\n</head>`);
             fs.writeFileSync(p, s);
           }
-          const domain = process.env.DOMAIN;
           fs.writeFileSync("out/CNAME", domain + "\n");
-          fs.writeFileSync("out/robots.txt", `User-agent: *\nAllow: /\nDisallow: /order.html\nSitemap: https://${domain}/sitemap.xml\n`);
+          fs.writeFileSync("out/robots.txt", `User-agent: *\nAllow: /\nDisallow: /order\nDisallow: /order.html\nSitemap: https://${domain}/sitemap.xml\n`);
           // the sitemap: every page, then every product page (the catalog is window.CATALOG in js/catalog.js)
           const w = {}; global.window = w; require(process.cwd() + "/out/js/catalog.js");
           const today = new Date().toISOString().slice(0, 10);
           const url = (u, pri) => `  <url><loc>https://${domain}/${u}</loc><lastmod>${today}</lastmod><priority>${pri}</priority></url>`;
-          const top = pages.filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered on the live site yet (config financing.liveOffered).map((f) => url(f === "index.html" ? "" : f, f === "index.html" ? "1.0" : "0.8"));
-          const products = (w.CATALOG || []).filter((p) => !p.hidden).map((p) => url(`product.html?id=${encodeURIComponent(p.id)}`, "0.6"));
+          const top = pages
+            .filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered on the live site yet (config financing.liveOffered)
+            .map((f) => url(clean(f), f === "index.html" ? "1.0" : "0.8"));
+          const products = (w.CATALOG || []).filter((p) => !p.hidden).map((p) => url(`product?id=${encodeURIComponent(p.id)}`, "0.6"));
           fs.writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...top, ...products].join("\n")}\n</urlset>\n`);
-          console.log(`pages ${pages.length}, products ${products.length}, noindex removed, CNAME ${domain}`);
+          console.log(`pages ${pages.length} (+${all.length - pages.length} redirect stubs), products ${products.length}, noindex removed, CNAME ${domain}`);
           EOF
           grep -L 'name="robots"' out/*.html | wc -l
       - name: Push to the live repo

@@ -5,7 +5,7 @@
   const S = window.SITE;
 
   JW.pages.financing = function () {
-    if (!JW.financingOn) { location.replace("index.html"); return; } // no financing on the live site yet
+    if (!JW.financingOn) { location.replace("./"); return; } // no financing on the live site yet
     const F = S.financing;
     const sample = 5000;
     $("#planPrice").textContent = money(sample);
@@ -66,7 +66,7 @@
   JW.pages.order = async function () {
     const box = $("#orderBox");
     const sid = JW.route.params.get("session");
-    const fail = (msg) => { box.innerHTML = `<div class="order-card"><div class="order-head"><p class="order-eyebrow">Order</p><h1>We could not read your order</h1><p class="order-fail">${esc(msg)}</p></div><p class="order-actions"><a class="btn btn--gold" href="shop.html?cat=all">Continue shopping</a></p></div>`; };
+    const fail = (msg) => { box.innerHTML = `<div class="order-card"><div class="order-head"><p class="order-eyebrow">Order</p><h1>We could not read your order</h1><p class="order-fail">${esc(msg)}</p></div><p class="order-actions"><a class="btn btn--gold" href="shop?cat=all">Continue shopping</a></p></div>`; };
     if (!sid || !JW.paymentsApi) return fail("No order was found. If you were charged, call us and we will put it right.");
     try {
       const r = await fetch(`${JW.paymentsApi}/api/checkout?session=${encodeURIComponent(sid)}`, { cache: "no-store" });
@@ -74,7 +74,7 @@
       if (!r.ok) throw new Error(o.error || "The order could not be read.");
       if (o.paymentStatus !== "paid" && o.paymentStatus !== "no_payment_required") return fail("The payment has not gone through yet. Nothing has been charged; your bag is still here.");
       JW.Bag.clear();
-      try { history.replaceState(null, "", "order.html"); } catch (e) { /* ignore */ } // the order's id stays out of history, bookmarks and screenshots
+      try { history.replaceState(null, "", "order"); } catch (e) { /* ignore */ } // the order's id stays out of history, bookmarks and screenshots
       // Each line's photo: the order SKU is the catalog SKU plus the chosen options (TEST-001-14K-NO-STD → TEST-001).
       const thumb = (sku) => {
         const p = sku && (window.CATALOG || []).find((c) => c.sku && (sku === c.sku || sku.startsWith(c.sku + "-")));
@@ -102,8 +102,8 @@
             <div class="full"><dt>What happens next</dt><dd>A jeweler will contact you within one business day to confirm sizing and timing before work begins. Made-to-order pieces take two to four weeks. Each piece is weighed, inspected and insured before it ships, with a signature required on delivery.</dd></div>
             <div class="full"><dt>Questions</dt><dd>Call <a data-tel href="#"><span data-phone></span></a> or write to <a data-mailto href="#"><span data-email></span></a> and quote the order number.</dd></div>
           </dl>
-          <p class="order-actions"><a class="btn btn--gold" href="shop.html?cat=all">Continue shopping</a></p>
-          <p class="order-foot">Your details are used only to make and deliver your piece. <a href="privacy.html">Privacy policy</a></p>
+          <p class="order-actions"><a class="btn btn--gold" href="shop?cat=all">Continue shopping</a></p>
+          <p class="order-foot">Your details are used only to make and deliver your piece. <a href="privacy-policy">Privacy policy</a></p>
         </div>`;
       JW.fillTokens(box);
     } catch (e) {

@@ -28627,7 +28627,7 @@ ADDED = [
     "prompt": "Product studio render brief: Eleanor Round Tennis Bracelet; 4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
     "render": "set with about 8.50 ct of round-cut white diamonds, all the same size"
   },
-  # 2026-12-12: hidden $1 item for testing card payment (product.html?id=checkout-test; remove when done)
+  # 2026-12-12: hidden $1 item for testing card payment (product?id=checkout-test; remove when done)
 {
     "id": "checkout-test",
     "sku": "TEST-001",
