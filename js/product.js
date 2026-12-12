@@ -105,7 +105,6 @@ window.JW.pages.product = function () {
     return groups.join("");
   }
 
-  const ICONS = ['<svg viewBox="0 0 32 32"><circle cx="16" cy="19" r="8"/><path d="M12 11l4-6 4 6M12 11h8"/></svg>', '<svg viewBox="0 0 32 32"><path d="M6 12l5-6h10l5 6-10 14z"/><path d="M6 12h20M11 6l5 20 5-20"/></svg>', '<svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24M8 8l16 16M24 8L8 24"/><circle cx="16" cy="16" r="3"/></svg>'];
 
   root.innerHTML = `
     <div class="gallery">
@@ -114,14 +113,14 @@ window.JW.pages.product = function () {
     </div>
 
     <div class="pdp-info">
-      <div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a>${isWatch ? `<span>/</span><a href="${shopUrl("watches", p.tags[1])}">${esc(p.brand)}</a>` : ""}</div>
+      ${isWatch ? `<div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span><a href="${shopUrl("watches", p.tags[1])}">${esc(p.brand)}</a></div>` : ""}
       <h1>${esc(p.name)}</h1>${isWatch ? `<div class="pdp-ref">Reference ${esc(p.ref)} · ${p.gender === "Men" ? "Men's" : "Women's"}</div>` : ""}
       <div class="pdp-sku" id="vsku"></div>
       <div class="pdp-price"><span id="price"></span></div>
       <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing">Details</a></div>
       <p class="pdp-blurb">${esc(p.blurb)}</p>
 
-      <div class="keyspecs" id="keyspecs"></div>
+      ${isWatch ? `<div class="keyspecs" id="keyspecs"></div>` : ""}
 
       <div class="options options--pickers" id="pickers">${pickersHTML()}</div>
       <p class="pdp-gold" id="goldLine"></p>
@@ -144,7 +143,9 @@ window.JW.pages.product = function () {
         <li>Questions? Call <a class="text-link" href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
       </ul>
 
-      <div class="specs" style="margin-top:26px">
+    </div>
+
+    <div class="specs pdp-specs">
         <details class="acc">
           <summary>Details</summary>
           <div class="acc-body acc-body--specs">
@@ -178,7 +179,6 @@ window.JW.pages.product = function () {
           <summary>Care and service</summary>
           <div class="acc-body"><p>Bring your piece in for cleaning and a check of the settings. Sizing, polishing and repairs are done in our shop.</p></div>
         </details>`}
-      </div>
     </div>`;
 
   /* ----- Recompute everything that depends on the configuration or the gold price ----- */
@@ -208,12 +208,6 @@ window.JW.pages.product = function () {
     const metal = `${q.karat} ${color} Gold`;
     $("#goldLine").textContent = q.inquire ? "Natural stones are priced for the exact stones we source for you. Request a quote and a jeweler will answer within one business day." : q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
-    const key = [[grams(q.goldG), "Gold weight (est.)"]];
-    if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? cap(stoneWord) : p.type === "earrings" ? `${cap(stonesWord)}, the pair` : `Center ${stoneWord}`]);
-    else if (p.accentCtw) key.push([`${p.accentCtw.toFixed(2)} ctw`, cap(accentsWord)]);
-    else key.push([`${p.widthMm} mm`, "Width"]);
-    key.push([metal.replace(" Gold", ""), "Gold"]);
-    $("#keyspecs").innerHTML = key.map(([v, l], i) => `<div>${ICONS[i]}<b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 
     const dia = q.diamond ? DIA[q.diamond] : null;
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
