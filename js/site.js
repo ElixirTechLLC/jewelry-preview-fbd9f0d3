@@ -592,6 +592,7 @@
       <div class="footer-bottom">
         <p>© ${new Date().getFullYear()} ${esc(S.brand)}. ${esc(S.imageNote)}</p>
         <p>*${esc(F.disclosure)}</p>
+        <p class="footer-legal"><a href="privacy.html">Privacy Policy</a></p>
       </div>
     </div>`;
     document.body.appendChild(footer);
