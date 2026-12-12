@@ -83,7 +83,7 @@
           <div class="order-line order-line--total"><span>Paid</span><b>${money(o.total)}</b></div>
         </div>
         <dl class="order-dl">
-          ${o.email ? `<div><dt>Receipt</dt><dd>Stripe has emailed a receipt to ${esc(o.email)}.</dd></div>` : ""}
+          ${o.email ? `<div><dt>Receipt</dt><dd>Your receipt from Stripe goes to ${esc(o.email)}.</dd></div>` : ""}
           ${o.shipTo ? `<div><dt>Deliver to</dt><dd>${esc(o.shipTo)}</dd></div>` : ""}
           <div><dt>What happens next</dt><dd>A jeweler will contact you within one business day to confirm sizing and timing before work begins. Made-to-order pieces take two to four weeks; the bracelet or ring is weighed, inspected and insured before it ships, with a signature required on delivery.</dd></div>
           <div><dt>Questions</dt><dd>Call <a data-tel href="#"><span data-phone></span></a> or write to <a data-mailto href="#"><span data-email></span></a> and quote the order number.</dd></div>
