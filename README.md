@@ -101,13 +101,21 @@ GitHub rebuilds the site a minute or two after each push.
 
 GitHub Pages and browsers cache files for ten minutes. Before committing a change to `css/` or `js/`, run `node scripts/stamp-assets.mjs`: it adds a fresh `?v=` stamp to every stylesheet and script link in the HTML pages so a plain reload fetches the new files.
 
+## Staging and the live site (2026-12-11)
+
+Two sites, one set of files. **Staging** is this repo's `main` on GitHub Pages (the preview address above): every price shows, including natural stones. **Live** is wolfsfinejewelry.com, served from the repo `ElixirTechLLC/wolfsfinejewelry`, which nobody edits by hand: the workflow **Publish the live site** (`.github/workflows/publish-live.yml`) builds it from this repo's `live` branch, with today's `data/gold.js` from `main`, removes the `noindex` tag (except on order.html) and adds CNAME, robots.txt and sitemap.xml. The site decides by hostname what to show (`js/config.js liveHosts`): on the live domain natural stones are "Inquire for pricing" until the owners set their figures.
+
+To release: move `live` to the commit you want (`git push origin main:live` releases everything on main), then run the workflow from the Actions tab, or wait for the nightly run at 6:45 am New York, which also refreshes the gold price. Preview the live behaviour on staging with `?pricing=live`.
+
+Launch day, once the GoDaddy DNS records point at GitHub Pages: in the live repo's Pages settings turn on **Enforce HTTPS** when the certificate is ready; in Vercel (project jewelry-design-api) add `https://wolfsfinejewelry.com,https://www.wolfsfinejewelry.com` to `ALLOWED_ORIGINS` and set `SITE_BASE=https://wolfsfinejewelry.com/`, then redeploy.
+
 ## Before go-live
 
-- [ ] Remove the `<meta name="robots" content="noindex, nofollow">` line from all six pages so search engines can find the live site
+- [x] `noindex` is removed by the publish workflow on the way to the live site (staging stays out of search)
 
-- [ ] Real phone, email and hours in `js/config.js` (name and address are in)
+- [x] Real phone, email, address and hours in `js/config.js` (hours confirmed 2026-12-11)
 - [ ] Real financing provider and terms in `js/config.js`, then set `financing.isPlaceholder` to `false` (removes every "placeholder" notice) and complete the bracketed `[…]` text in `financing.html`
 - [ ] Owners approve the pricing model: supplier quotes against the diamond benchmarks, the multiples in `js/pricing.js`, and whether five-carat fashion rings should be offered online at all
 - [ ] Replace the estimated gold weights in `js/catalog.js` with CAD or finished weights as designs are produced
 - [ ] Product images for every piece (see above)
-- [ ] Online checkout — the bag currently sends a "Request to Purchase" email; connect a payment provider when ready
+- [x] Online checkout: Stripe Checkout through the design API (`design-api/README.md`, Card payments); the button appears once the owners add the Stripe key on Vercel
