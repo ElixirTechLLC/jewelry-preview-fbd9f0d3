@@ -88,7 +88,8 @@ window.JW.pages.product = function () {
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
-      const originSub = (o) => (isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "GIA report") + (PR.onInquiry(p, o) ? ", priced on inquiry" : "");
+      // the Natural diamond tile carries no report line (2026-12-12, the owner); the certification row in Details still says what comes with the stone
+      const originSub = (o) => [isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "", PR.onInquiry(p, o) ? "priced on inquiry" : ""].filter(Boolean).join(", ");
       groups.push(`<div class="opt" data-group="origin"><h3>${isGem ? cap(stonesWord) : "Diamonds"} <span>${originLabel(d.origin)}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, originLabel(o), originSub(o), o === d.origin)).join("")}</div></div>`);
       if (p.carats) {
         // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
