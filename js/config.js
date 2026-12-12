@@ -58,11 +58,11 @@ window.SITE = {
     ],
     note: "Rates range from 0–36% APR based on eligibility, and a down payment may be needed. Estimates don't include tax. You'll see your exact terms at checkout before confirming.",
     inFull: [
-      { name: "Credit or debit card", note: "Visa, Mastercard, American Express and Discover, charged once your piece is confirmed." },
+      { name: "Credit or debit card", note: "Visa, Mastercard, American Express and Discover, through our secure checkout (Stripe). Apple Pay and Google Pay are accepted there too." },
       { name: "Bank transfer", note: "ACH or wire for any amount; the details come with your order confirmation." },
       { name: "In the showroom", note: "Pay in person in Tappan by card, check or cash, at your appointment or when you collect." },
     ],
-    inFullNote: "Sales tax is added at checkout. Made-to-order and custom pieces are confirmed by a jeweler before any payment is taken.",
+    inFullNote: "Sales tax is added at checkout. Made-to-order pieces are confirmed by a jeweler after payment; sizing and timing are agreed with you before work begins.",
   },
 
   /* WATCHES (2026-12-03) — the lines the watch pages show. Owners: please confirm the sourcing, warranty and service
@@ -86,6 +86,9 @@ window.SITE = {
   /* DESIGN STUDIO — the address of the design API once it is deployed on Vercel,
      e.g. "https://jewelry-design-api.vercel.app". Empty = the studio shows a "coming soon" note. */
   designApi: "",
+  /* CARD PAYMENTS (2026-12-11, the owners chose Stripe) — the same API serves /api/checkout. The bag shows "Pay by card"
+     only once the API answers that Stripe is set up (STRIPE_SECRET_KEY on Vercel); until then it offers the email request alone. */
+  paymentsApi: "https://jewelry-design-api.vercel.app",
   // Full-size product photos. Before launch they live on the Vercel Blob store and only the 800px web copies
   // (assets/products-sm) are in this repo; the product page builds originals' URLs from this base + "products/<id>/<file>".
   // Empty = load originals from assets/products locally. Change at go-live when the photos move to their final host.

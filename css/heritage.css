@@ -601,3 +601,7 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   html[data-theme="heritage"] .mega-feature .thumb, .hz-tiles .stock, .wrap .hz-split .stock, .ed-split .stock, .edu-grid .stock, .process .stock, .founder-photo, .thumb { border-radius: 18px; overflow: hidden; }
   .hz-tiles--in .stock::after { border-radius: 18px; }
 }
+
+/* Bag (2026-12-11): the second, outline button under "Pay by card" must read on the dark drawer */
+html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold) { color: #f0e4d0; border-color: rgba(240, 228, 208, 0.45); background: transparent; }
+html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold):hover { background: var(--gold); color: var(--black); border-color: var(--gold); }

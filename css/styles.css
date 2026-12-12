@@ -195,6 +195,8 @@ p { margin: 0 0 1em; }
 .bag-total strong { font-size: 20px; font-weight: 600; }
 .bag-fin { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 .bag-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.bag-note--pay { margin: 8px 0 12px; }
+.bag-note.is-error { color: #b4443a; }
 
 .mobile-nav details { border-bottom: 1px solid var(--line); }
 .mobile-nav summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 0; font-size: 15px; font-weight: 500; cursor: pointer; }
@@ -710,3 +712,19 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .engrave-field input { width: 100%; max-width: 360px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
 .pdp-actions .btn--gold { font-size: 14px; letter-spacing: 0.22em; padding: 18px 20px; }
 @media (max-width: 560px) { .tiles--dia { grid-template-columns: 1fr 1fr; } .tiles--5 .tile b { font-size: 14px; } }
+
+/* Order confirmation (2026-12-11): the page Stripe returns the customer to */
+.order { max-width: 640px; }
+.order-no { font-family: var(--serif); font-size: 26px; margin: 0 0 18px; }
+.order-no small { font-size: 14px; color: var(--muted); font-family: var(--sans); }
+.order-lines { border-top: 1px solid var(--line); margin-bottom: 26px; }
+.order-line { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.order-line small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.order-line--sub { color: var(--muted); }
+.order-line--total { font-size: 17px; border-bottom: 2px solid var(--line-strong); }
+.order-line--total b { font-size: 20px; }
+.order-dl { margin: 0 0 28px; }
+.order-dl div { padding: 10px 0; }
+.order-dl dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.order-dl dd { margin: 0; line-height: 1.55; }
+.order-fail { color: #b4443a; margin-bottom: 18px; }

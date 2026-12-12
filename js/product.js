@@ -318,7 +318,7 @@ window.JW.pages.product = function () {
   function addToBag() {
     const size = $("#optSize");
     if (size && !size.value) { size.focus(); toast("Please select a ring size"); return false; }
-    Bag.add(p.id, configured().join(" · "), q.price, q.sku);
+    Bag.add(p.id, configured().join(" · "), q.price, q.sku, { karat: q.karat, size: q.size, diamond: q.diamond, carat: q.carat, clarity: q.clarity, color: q.color });
     window.JW.openBag();
     return true;
   }

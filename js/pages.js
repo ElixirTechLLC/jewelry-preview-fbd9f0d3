@@ -60,7 +60,41 @@
     });
   };
 
+  /* Order confirmation (2026-12-11): Stripe sends the customer back here with ?session=; the payments API returns the paid
+     order's summary (and records it), and the bag is emptied. Nothing about the card is ever on this site. */
+  JW.pages.order = async function () {
+    const box = $("#orderBox");
+    const sid = JW.route.params.get("session");
+    const fail = (msg) => { box.innerHTML = `<p class="order-fail">${esc(msg)}</p><p><a class="btn btn--gold" href="shop.html?cat=all">Continue shopping</a></p>`; };
+    if (!sid || !JW.paymentsApi) return fail("No order was found. If you were charged, call us and we will put it right.");
+    try {
+      const r = await fetch(`${JW.paymentsApi}/api/checkout?session=${encodeURIComponent(sid)}`, { cache: "no-store" });
+      const o = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(o.error || "The order could not be read.");
+      if (o.paymentStatus !== "paid" && o.paymentStatus !== "no_payment_required") return fail("The payment has not gone through yet. Nothing has been charged; your bag is still here.");
+      JW.Bag.clear();
+      const rows = (o.items || []).map((i) => `<div class="order-line"><span>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}${i.sku ? `<small>Item ${esc(i.sku)}</small>` : ""}</span><b>${money(i.amount)}</b></div>`).join("");
+      box.innerHTML = `
+        <p class="order-no">Order ${esc(o.number)}${o.livemode ? "" : " <small>(test payment)</small>"}</p>
+        <div class="order-lines">${rows}
+          ${o.tax ? `<div class="order-line order-line--sub"><span>Sales tax</span><b>${money(o.tax)}</b></div>` : ""}
+          <div class="order-line order-line--total"><span>Paid</span><b>${money(o.total)}</b></div>
+        </div>
+        <dl class="order-dl">
+          ${o.email ? `<div><dt>Receipt</dt><dd>Stripe has emailed a receipt to ${esc(o.email)}.</dd></div>` : ""}
+          ${o.shipTo ? `<div><dt>Deliver to</dt><dd>${esc(o.shipTo)}</dd></div>` : ""}
+          <div><dt>What happens next</dt><dd>A jeweler will contact you within one business day to confirm sizing and timing before work begins. Made-to-order pieces take two to four weeks; the bracelet or ring is weighed, inspected and insured before it ships, with a signature required on delivery.</dd></div>
+          <div><dt>Questions</dt><dd>Call <a data-tel href="#"><span data-phone></span></a> or write to <a data-mailto href="#"><span data-email></span></a> and quote the order number.</dd></div>
+        </dl>
+        <p><a class="btn btn--gold" href="shop.html?cat=all">Continue shopping</a></p>`;
+      JW.fillTokens(box);
+    } catch (e) {
+      const msg = e instanceof TypeError ? "The order service could not be reached." : e.message;
+      fail(`${msg} If you were charged, call us with the time of the payment and we will put it right.`);
+    }
+  };
+
   // On the normal multi-page site, run the one that belongs to this page.
-  const own = ["financing", "custom", "visit"];
+  const own = ["financing", "custom", "visit", "order"];
   if (!window.PREVIEW && own.includes(JW.route.page)) JW.pages[JW.route.page]();
 })();

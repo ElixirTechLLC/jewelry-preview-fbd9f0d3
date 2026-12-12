@@ -326,13 +326,15 @@
       try { localStorage.setItem(BAG_KEY, JSON.stringify(this.items)); } catch (e) { /* private mode */ }
       renderBag();
     },
-    // price and variant SKU are those quoted when the piece was added (today's gold)
-    add(id, opts = "", price, vsku) {
+    // price and variant SKU are those quoted when the piece was added (today's gold); choice (2026-12-11) is the
+    // configuration itself, so the checkout can price the line again on the server
+    add(id, opts = "", price, vsku, choice) {
       const line = this.items.find((l) => l.id === id && l.opts === opts);
-      if (line) { line.qty += 1; line.price = price; line.vsku = vsku; }
-      else this.items.push({ id, opts, qty: 1, price, vsku });
+      if (line) { line.qty += 1; line.price = price; line.vsku = vsku; if (choice) line.choice = choice; }
+      else this.items.push({ id, opts, qty: 1, price, vsku, choice: choice || undefined });
       this.save();
     },
+    clear() { this.items = []; this.save(); },
     lines() { return this.items.map((l) => ({ ...l, p: getProduct(l.id) })).filter((l) => l.p).map((l) => ({ ...l, price: l.price || priceFrom(l.p) })); },
     count() { return this.lines().reduce((n, l) => n + l.qty, 0); },
     total() { return this.lines().reduce((n, l) => n + l.qty * (l.price || 0), 0); }, // a watch priced on inquiry counts nothing
@@ -368,13 +370,61 @@
       ...lines.map((l) => `- ${l.p.name} (${l.vsku || l.p.sku})${l.opts ? ", " + l.opts : ""}, qty ${l.qty}: ${l.price == null ? "on inquiry" : money(l.price * l.qty)}`),
       "", `Subtotal: ${money(total)}`, `Quoted at ${window.JW_PRICE.goldLine()}`, "", "Name:", "Phone:", "I am interested in financing: yes / no",
     ].join("\n");
+    const payable = Checkout.ready && lines.every((l) => l.price != null); // a watch priced on inquiry keeps the bag on the email request
+    const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Request a quote by email" : "Request to purchase"}</a>`;
     $("#bagFoot").hidden = false;
     $("#bagFoot").innerHTML = `
       <div class="bag-total"><span>Subtotal</span><strong>${money(total)}</strong></div>
       <div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing.html">Details</a></div>
-      <a class="btn btn--gold btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">Request to purchase</a>
-      <p class="bag-note">Online checkout is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment. You can also call ${esc(S.contact.phone)}.</p>`;
+      ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; sales tax and shipping details are taken there.</p>` : ""}
+      ${mailBtn}
+      <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in the showroom? Send us your bag and a jeweler will confirm sizing, timing and payment.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
+    if (Checkout.ready == null) Checkout.check(); // first open: ask the API once whether card payment is on, then draw again
   }
+
+  /* ---------- Card payment (2026-12-11): Stripe Checkout through the payments API; every line is priced again on the server ---------- */
+  const PAY_API = (() => { // local testing only (the site served from localhost): ?api=http://localhost:8787 is remembered for the session, as for the design studio
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return S.paymentsApi;
+    try {
+      const param = new URLSearchParams(location.search).get("api");
+      if (param) sessionStorage.setItem("jw_api", param);
+      return sessionStorage.getItem("jw_api") || localStorage.getItem("jw_api") || S.paymentsApi;
+    } catch (e) { return S.paymentsApi; }
+  })();
+  const Checkout = {
+    ready: PAY_API ? null : false, // null = not asked yet
+    async check() {
+      if (!PAY_API) return;
+      this.ready = false;
+      try {
+        const r = await fetch(`${PAY_API}/api/checkout?status=1`, { cache: "no-store" });
+        const j = r.ok ? await r.json() : {};
+        this.ready = !!j.ready;
+      } catch (e) { this.ready = false; }
+      renderBag();
+    },
+    async start(btn) {
+      const lines = Bag.lines().map((l) => ({ id: l.id, vsku: l.vsku, qty: l.qty, choice: l.choice, opts: l.opts }));
+      if (!lines.length) return;
+      btn.disabled = true;
+      const note = $("#bagPayNote");
+      const was = btn.textContent;
+      btn.textContent = "Opening secure checkout…";
+      try {
+        const r = await fetch(`${PAY_API}/api/checkout`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lines, returnUrl: location.href }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.url) throw new Error(j.error || "The checkout could not be opened. Please try again or call the showroom.");
+        location.href = j.url;
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = was;
+        if (note) { note.textContent = e.message; note.classList.add("is-error"); }
+      }
+    },
+  };
 
   function toast(msg) {
     let t = $(".toast");
@@ -593,6 +643,8 @@
     document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-close]")) closeAll();
+      const pay = e.target.closest("#bagPay");
+      if (pay) { Checkout.start(pay); return; }
       const b = e.target.closest("[data-bag]");
       if (b) {
         const i = +b.dataset.i;
@@ -728,7 +780,7 @@
   const JW = (window.JW = {
     $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
     specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, catOf, shopUrl, Bag, toast, search,
-    route: initialRoute, pages: {}, fillTokens, markCurrent,
+    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API,
   });
 
   renderChrome();
