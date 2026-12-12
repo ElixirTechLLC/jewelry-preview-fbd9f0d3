@@ -52,6 +52,9 @@ window.SITE = {
   /* WAYS TO PAY — the "More payment options" panel on the product page (2026-12-03, in the manner of beyondcarat.com).
      Affirm: application submitted. Shop Pay Installments: expected to follow. The Pay in full tab is the shop's own
      arrangements and should be confirmed by the owners. The Affirm line's "$X/mo" comes from the financing block above. */
+  // Sales tax shown in the bag and charged at checkout (2026-12-12, the owners): New York deliveries at 8.75%, none elsewhere
+  // until Stripe Tax is registered. The payments API applies the same rate (design-api NY_TAX_PERCENT; keep the two equal).
+  tax: { state: "NY", stateName: "New York", percent: 8.75 },
   payments: {
     overTime: [
       { key: "affirm", name: "Affirm", logo: "affirm", detail: "Up to 36 monthly payments · 0–36% APR", plansUrl: "financing" },

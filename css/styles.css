@@ -193,6 +193,15 @@ p { margin: 0 0 1em; }
 .remove:hover { color: var(--sale); }
 .bag-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; margin-bottom: 4px; }
 .bag-total strong { font-size: 20px; font-weight: 600; }
+/* Delivery state and sales tax before Pay by card (2026-12-12) */
+.bag-ship { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; margin: 0 0 12px; }
+.bag-ship .select { width: auto; max-width: 60%; padding: 7px 30px 7px 10px; font-size: 13.5px; }
+html[data-theme="heritage"] .bag-ship .select { background-color: var(--bg-2); color: var(--text); border: 1px solid var(--line-strong); }
+.bag-total--sub { font-size: 14px; color: var(--muted); }
+.bag-total--sub strong { font-size: 15px; font-weight: 500; color: var(--muted); }
+.bag-tax { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.bag-tax b { font-weight: 500; }
+.bag-total--due { padding-top: 8px; border-top: 1px solid var(--line); margin-bottom: 12px; }
 .bag-fin { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 .bag-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
 .bag-note--pay { margin: 8px 0 12px; }

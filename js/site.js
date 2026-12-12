@@ -324,6 +324,11 @@
 
   /* ---------- Shopping bag (saved in the browser) ---------- */
   const BAG_KEY = "jw_bag_v2";
+  const SHIP_KEY = "jw_ship_state"; // where the order is delivered, for the sales-tax line (2026-12-12); Stripe collects the full address
+  const US_STATES = [["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"]];
+  const TAX = S.tax || { state: "NY", stateName: "New York", percent: 8.75 };
+  const cents = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sum = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? money(n) : cents(n)); // whole dollars as elsewhere, cents only when tax makes them
   const Bag = {
     items: (() => {
       try { return JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch (e) { return []; }
@@ -332,6 +337,9 @@
       try { localStorage.setItem(BAG_KEY, JSON.stringify(this.items)); } catch (e) { /* private mode */ }
       renderBag();
     },
+    state() { try { return localStorage.getItem(SHIP_KEY) || TAX.state; } catch (e) { return TAX.state; } },
+    setState(v) { try { localStorage.setItem(SHIP_KEY, v); } catch (e) { /* private mode */ } renderBag(); },
+    tax(total) { return this.state() === TAX.state ? Math.round(total * TAX.percent) / 100 : 0; },
     // price and variant SKU are those quoted when the piece was added (today's gold); choice (2026-12-11) is the
     // configuration itself, so the checkout can price the line again on the server
     add(id, opts = "", price, vsku, choice) {
@@ -380,9 +388,12 @@
     const mailBtn = `<a class="btn ${payable ? "" : "btn--gold "}btn--block" href="mailto:${esc(S.contact.email)}?subject=${encodeURIComponent("Purchase request")}&body=${encodeURIComponent(mail)}">${payable ? "Request a quote by email" : "Request to purchase"}</a>`;
     $("#bagFoot").hidden = false;
     $("#bagFoot").innerHTML = `
-      <div class="bag-total"><span>Subtotal</span><strong>${money(total)}</strong></div>
+      ${payable ? `<label class="bag-ship"><span>Deliver to</span><select class="select" id="bagState" aria-label="Delivery state">${US_STATES.map(([c, n]) => `<option value="${c}"${c === Bag.state() ? " selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}
+      <div class="bag-total${payable ? " bag-total--sub" : ""}"><span>Subtotal</span><strong>${money(total)}</strong></div>
+      ${payable ? `<div class="bag-tax"><span>Sales tax${Bag.state() === TAX.state ? ` (${esc(TAX.stateName)}, ${TAX.percent}%)` : ""}</span><b>${Bag.state() === TAX.state ? sum(Bag.tax(total)) : `none outside ${esc(TAX.stateName)}`}</b></div>
+      <div class="bag-total bag-total--due"><span>Total</span><strong>${sum(total + Bag.tax(total))}</strong></div>` : ""}
       ${FIN_ON ? `<div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing">Details</a></div>` : ""}
-      ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; sales tax and shipping details are taken there.</p>` : ""}
+      ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; shipping details are taken there.</p>` : ""}
       ${mailBtn}
       <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in the showroom? Send us your bag and a jeweler will confirm sizing, timing and payment.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
     if (Checkout.ready == null) Checkout.check(); // first open: ask the API once whether card payment is on, then draw again
@@ -419,7 +430,7 @@
       try {
         const r = await fetch(`${PAY_API}/api/checkout`, {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lines, returnUrl: location.href }),
+          body: JSON.stringify({ lines, state: Bag.state(), returnUrl: location.href }), // state: the sales-tax line, see Bag.tax
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.url) throw new Error(j.error || "The checkout could not be opened. Please try again or call the showroom.");
@@ -653,6 +664,7 @@
     $("#searchOpen").addEventListener("click", () => open("search"));
     scrim.addEventListener("click", closeAll);
     document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
+    document.addEventListener("change", (e) => { const s = e.target.closest("#bagState"); if (s) Bag.setState(s.value); });
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-close]")) closeAll();
       const pay = e.target.closest("#bagPay");
