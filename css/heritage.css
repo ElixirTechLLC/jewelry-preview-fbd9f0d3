@@ -608,4 +608,4 @@ html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold):hover { ba
 
 /* Meet the owner (2026-12-11): the name set large, on its own, until a portrait and words arrive */
 .owner { max-width: 640px; }
-.owner-name { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-style: italic; margin: 6px 0 0; color: var(--gold); }
+.hz-story .ed-split .text .owner-name, .ed-split .text .owner-name { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-style: italic; line-height: 1.2; margin: 8px 0 0; color: inherit; }
