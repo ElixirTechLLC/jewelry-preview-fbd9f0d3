@@ -335,7 +335,7 @@
       this.save();
     },
     clear() { this.items = []; this.save(); },
-    lines() { return this.items.map((l) => ({ ...l, p: getProduct(l.id) })).filter((l) => l.p).map((l) => ({ ...l, price: l.price || priceFrom(l.p) })); },
+    lines() { return this.items.map((l) => ({ ...l, p: getProduct(l.id) })).filter((l) => l.p).map((l) => ({ ...l, price: l.price || priceFrom(l.p) || null })); },
     count() { return this.lines().reduce((n, l) => n + l.qty, 0); },
     total() { return this.lines().reduce((n, l) => n + l.qty * (l.price || 0), 0); }, // a watch priced on inquiry counts nothing
   };

@@ -85,6 +85,10 @@ window.SITE = {
 
   /* DESIGN STUDIO — the address of the design API once it is deployed on Vercel,
      e.g. "https://jewelry-design-api.vercel.app". Empty = the studio shows a "coming soon" note. */
+  /* LIVE SITE vs STAGING (2026-12-11). The same files serve both. On these hosts the site is live: natural stones are
+     "Inquire for pricing" until the owners set their figures (js/pricing.js, rules). Everywhere else (the GitHub Pages
+     preview, localhost) is staging and shows every price. Preview the live behaviour on staging with ?pricing=live. */
+  liveHosts: ["wolfsfinejewelry.com", "www.wolfsfinejewelry.com"],
   designApi: "",
   /* CARD PAYMENTS (2026-12-11, the owners chose Stripe) — the same API serves /api/checkout. The bag shows "Pay by card"
      only once the API answers that Stripe is set up (STRIPE_SECRET_KEY on Vercel); until then it offers the email request alone. */

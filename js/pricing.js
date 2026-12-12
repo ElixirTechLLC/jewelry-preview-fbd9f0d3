@@ -150,6 +150,26 @@
   const tierFor = (origin, clarity, color) => Object.keys(DIAMONDS).find((n) => DIAMONDS[n].origin === origin && DIAMONDS[n].clarity === clarity && DIAMONDS[n].color === color) || null;
   const KARATS = ["10K", "14K", "18K"];
 
+  /* Owners' rule (2026-12-11): on the live site, natural stones are priced on inquiry; the owners have a settled idea of what
+     lab pieces cost, so those stay priced. A configuration whose stones are natural quotes price: null, inquire: true, unless
+     the piece has a set price (catalog price). Staging shows every figure, so the owners can keep working on the natural
+     prices; ?pricing=live (kept for the browser session) previews the live behaviour there, ?pricing=staging undoes it.
+     The checkout API switches the rule on whatever the host, so no natural piece is ever paid for at an engine price. */
+  const rules = { naturalOnInquiry: false };
+  (function initRules() {
+    if (typeof window === "undefined" || typeof location === "undefined" || !window.SITE) return;
+    let mode = null;
+    try {
+      const q = new URLSearchParams(location.search).get("pricing");
+      if (q === "live" || q === "staging") sessionStorage.setItem("jw_pricing", q);
+      mode = sessionStorage.getItem("jw_pricing");
+    } catch (e) { /* storage blocked */ }
+    const live = (window.SITE.liveHosts || []).includes(location.hostname);
+    rules.naturalOnInquiry = mode ? mode === "live" : live;
+    rules.live = live;
+  })();
+  const onInquiry = (p, origin) => !!(rules.naturalOnInquiry && origin === "Natural" && !p.price);
+
   /* The gold price. data/gold.js sets window.GOLD_SPOT before this file runs;
      refresh() replaces it with a live quote when the browser can reach the feed. */
   const FALLBACK = { usdPerOz: 3738.2, asOf: "2026-11-18T18:27:00Z", source: "Kitco (owners' workbook)" };
@@ -233,7 +253,8 @@
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
       if (p.price) price = p.price; // a set price (2026-12-11): the owners' figure for a specific piece; gold, purity and length choices do not change it
     }
-    return { price, fixed: !!p.price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
+    const inquire = !!dia && onInquiry(p, dia.origin); // natural stones on the live site (2026-12-11): no figure, the configuration kept for the quote request
+    return { price: inquire ? null : price, inquire, fixed: !!p.price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
   }
 
   /* The owners' variant SKU, e.g. ER-001-14K-LS-2CT, BR-001-10K-NO-7P5IN, WB-011-18K-NS-STD */
@@ -261,7 +282,7 @@
   function range(p, limits) {
     if (p.inquire) return { from: null, to: null, choice: null, single: true, inquire: true }; // no figure: the card and page say "Inquire for pricing"
     const L = limits || {};
-    let lo = Infinity, hi = 0, loChoice = null, any = false;
+    let lo = Infinity, hi = 0, loChoice = null, any = false, priced = false, someInquire = false;
     configurations(p).forEach((c) => {
       if (L.karats && L.karats.length && !L.karats.includes(c.karat)) return;
       if (L.origins && L.origins.length) {
@@ -271,11 +292,14 @@
       if (L.carats && c.carat != null && (c.carat < L.carats[0] || c.carat > L.carats[1])) return;
       any = true;
       const q = quote(p, c);
+      if (q.inquire) { someInquire = true; return; } // a natural configuration on the live site: no figure
+      priced = true;
       if (q.price < lo) { lo = q.price; loChoice = c; }
       if (q.price > hi) hi = q.price;
     });
     if (!any) return null;
-    return { from: lo, to: hi, choice: loChoice, single: lo === hi };
+    if (!priced) return { from: null, to: null, choice: null, single: true, inquire: true }; // every fitting configuration is on inquiry
+    return { from: lo, to: hi, choice: loChoice, single: lo === hi, someInquire };
   }
 
   const listeners = new Set();
@@ -298,7 +322,7 @@
 
   window.JW_PRICE = {
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, range, defaults, configurations, variantSku,
+    quote, range, defaults, configurations, variantSku, rules, onInquiry,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {

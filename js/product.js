@@ -87,7 +87,7 @@ window.JW.pages.product = function () {
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
-      const originSub = (o) => (isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "GIA report");
+      const originSub = (o) => (isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "GIA report") + (PR.onInquiry(p, o) ? ", priced on inquiry" : "");
       groups.push(`<div class="opt" data-group="origin"><h3>${isGem ? cap(stonesWord) : "Diamonds"} <span>${originLabel(d.origin)}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, originLabel(o), originSub(o), o === d.origin)).join("")}</div></div>`);
       if (p.carats) {
         // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
@@ -128,7 +128,9 @@ window.JW.pages.product = function () {
         ? `<a class="btn btn--gold btn--block" href="#" id="inquireBtn">Inquire for pricing</a>
         <a class="btn btn--block" href="visit.html#appointment">See it in the showroom</a>`
         : `<button class="btn btn--gold btn--block" id="addToBag">Add to cart</button>
-        <button class="btn btn--block" id="morePay">More payment options</button>`}
+        <button class="btn btn--block" id="morePay">More payment options</button>
+        <a class="btn btn--gold btn--block" href="#" id="inquireBtn" hidden>Request a quote</a>
+        <a class="btn btn--block" href="visit.html#appointment" id="seeBtn" hidden>See it in the showroom</a>`}
       </div>
 
       <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom.html?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit.html#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a></p>
@@ -187,7 +189,11 @@ window.JW.pages.product = function () {
     $(".pdp-fin").hidden = !!q.inquire;
     if (!q.inquire) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
     $("#vsku").textContent = `Item ${q.sku}`;
-    $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">Watches</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
+    if (!isWatch) { // natural stones on the live site (2026-12-11): a quote request in place of the cart
+      $("#addToBag").hidden = !!q.inquire; $("#morePay").hidden = !!q.inquire;
+      $("#inquireBtn").hidden = !q.inquire; $("#seeBtn").hidden = !q.inquire;
+    }
+    $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">${isWatch ? "Watches" : "This piece"}</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
     if (isWatch) {
       // a watch: the house's figures, a fixed price
       $("#goldLine").textContent = WT.priceNote || "";
@@ -199,7 +205,7 @@ window.JW.pages.product = function () {
       return;
     }
     const metal = `${q.karat} ${color} Gold`;
-    $("#goldLine").textContent = q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
+    $("#goldLine").textContent = q.inquire ? "Natural stones are priced for the exact stones we source for you. Request a quote and a jeweler will answer within one business day." : q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
     if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? cap(stoneWord) : p.type === "earrings" ? `${cap(stonesWord)}, the pair` : `Center ${stoneWord}`]);
@@ -233,7 +239,7 @@ window.JW.pages.product = function () {
     if (p.clasp) rows.push([p.type === "earrings" ? "Backs" : "Clasp", p.clasp]);
     rows.push(["Finish", p.finish]);
     rows.push(["Item number", q.sku]);
-    rows.push(["Price basis", q.fixed ? "Set price; details confirmed before manufacture" : `${PR.goldLine()}; made to order, confirmed before manufacture`]);
+    rows.push(["Price basis", q.inquire ? "On inquiry; quoted for the stones sourced for you" : q.fixed ? "Set price; details confirmed before manufacture" : `${PR.goldLine()}; made to order, confirmed before manufacture`]);
     $("#specRows").innerHTML = rows.map(([k, v, hl]) => `<tr${hl ? ' class="hl"' : ""}><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
   }
   update();
@@ -316,6 +322,7 @@ window.JW.pages.product = function () {
 
   /* ----- Add to cart (back on 2026-12-03): the configured piece goes into the bag, saved in the browser; the shop arranges checkout ----- */
   function addToBag() {
+    if (q.inquire) { inquireMail(new Event("click")); return false; } // natural stones on the live site: a quote request instead
     const size = $("#optSize");
     if (size && !size.value) { size.focus(); toast("Please select a ring size"); return false; }
     Bag.add(p.id, configured().join(" · "), q.price, q.sku, { karat: q.karat, size: q.size, diamond: q.diamond, carat: q.carat, clarity: q.clarity, color: q.color });
@@ -350,11 +357,11 @@ window.JW.pages.product = function () {
     e.preventDefault();
     const parts = configured();
     const body = [
-      `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : "I would like to know whether this piece is available:", "",
-      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch ? "Price on inquiry" : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
+      `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : q.inquire ? "I would like a quote for this piece:" : "I would like to know whether this piece is available:", "",
+      `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch || q.inquire ? "Price on inquiry" : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
       `${location.origin}${location.pathname}?id=${p.id}`, "", "Name:", "Phone:", "Best time to reach me:",
     ].join("\n");
-    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : q.inquire ? "Quote request: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
   };
   $("#inquire").addEventListener("click", inquireMail);
   if ($("#inquireBtn")) $("#inquireBtn").addEventListener("click", inquireMail); // watches (2026-12-06)

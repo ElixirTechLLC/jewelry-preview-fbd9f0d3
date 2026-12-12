@@ -201,12 +201,13 @@ window.JW.pages.shop = function () {
     const found = base.filter(matches);
     const sort = $("#sort").value;
     const from = (p) => priceRange(p, L).from;
+    const byPrice = (a, b, dir) => { const x = from(a), y = from(b); return x == null || y == null ? (x == null) - (y == null) : dir * (x - y); }; // on inquiry (no figure) last, either way
     const diaWeight = (p) => (p.carats ? Math.max(...p.carats) + p.accentCtw : p.accentCtw);
     const score = (p) => (imagesFor(p.id).length ? 2 : 0) + (p.featured ? 1 : 0);
     const by = {
       popular: (a, b) => popScore(b) - popScore(a),
-      "price-asc": (a, b) => from(a) - from(b),
-      "price-desc": (a, b) => from(b) - from(a),
+      "price-asc": (a, b) => byPrice(a, b, 1),
+      "price-desc": (a, b) => byPrice(a, b, -1),
       "gold-desc": (a, b) => (b.goldG || 0) - (a.goldG || 0) || (b.caseMm || 0) - (a.caseMm || 0),
       "dia-desc": (a, b) => diaWeight(b) - diaWeight(a),
       featured: (a, b) => score(b) - score(a),
