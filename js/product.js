@@ -67,7 +67,7 @@ window.JW.pages.product = function () {
   const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
   const myStyles = p.tags.filter((t) => STYLE_WORDS.includes(t));
   const sibling = (shape) => {
-    const same = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id && (x.gem || null) === (p.gem || null)); // a sapphire ring swaps to sapphire rings
+    const same = window.CATALOG.filter((x) => !x.hidden && catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id && (x.gem || null) === (p.gem || null)); // a sapphire ring swaps to sapphire rings
     return same.sort((x, y) => y.tags.filter((t) => myStyles.includes(t)).length - x.tags.filter((t) => myStyles.includes(t)).length)[0] || null;
   };
   let engraving = "";
@@ -368,7 +368,7 @@ window.JW.pages.product = function () {
   if ($("#inquireBtn")) $("#inquireBtn").addEventListener("click", inquireMail); // watches (2026-12-06)
 
   /* ----- Related ----- */
-  const related = window.CATALOG.filter((x) => catOf(x) === catOf(p) && x.id !== p.id)
+  const related = window.CATALOG.filter((x) => !x.hidden && catOf(x) === catOf(p) && x.id !== p.id)
     .sort((a, b) => (isWatch ? ((b.brand === p.brand) + (b.gender === p.gender)) - ((a.brand === p.brand) + (a.gender === p.gender)) : (b.cls === p.cls) - (a.cls === p.cls)) || imagesFor(b.id).length - imagesFor(a.id).length)
     .slice(0, 4);
   $("#related").innerHTML = related.map(productCard).join("");

@@ -4,7 +4,8 @@
 ------------------------------------------------------------------- */
 (function () {
   const S = window.SITE;
-  const CATALOG = window.CATALOG || [];
+  const ALL = window.CATALOG || [];
+  const CATALOG = ALL.filter((p) => !p.hidden); // a hidden piece (e.g. the $1 checkout test) is reachable by URL only
   const IMAGES = window.IMAGES || {};
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -14,7 +15,7 @@
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const ctw = (n) => Number(n).toFixed(2);
   const grams = (n) => Number(n).toFixed(1) + " g";
-  const getProduct = (id) => CATALOG.find((p) => p.id === id);
+  const getProduct = (id) => ALL.find((p) => p.id === id);
   // Which page we are on (file name without .html) and its ?query values.
   const initialRoute = {
     page: (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index",
@@ -38,7 +39,8 @@
 
   /* Photos for a piece in a gold colour ("Yellow" | "White" | "Rose"); falls back to yellow, then to whatever exists. */
   const imagesFor = (id, color) => {
-    const set = IMAGES[id];
+    const own = getProduct(id);
+    const set = IMAGES[id] || (own && own.imageOf ? IMAGES[own.imageOf] : undefined); // a piece may borrow another's photos (imageOf)
     if (!set) return [];
     if (Array.isArray(set)) return set;
     return set[color] || set.Yellow || Object.values(set)[0] || [];

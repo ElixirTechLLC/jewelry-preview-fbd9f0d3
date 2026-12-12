@@ -17,7 +17,7 @@ window.JW.pages.shop = function () {
   const noun = (n) => (isWatch ? (n === 1 ? "watch" : "watches") : n === 1 ? "design" : "designs");
 
   /* ----- Base list from the URL ----- */
-  let base = q ? search(q) : window.CATALOG.slice();
+  let base = q ? search(q) : window.CATALOG.filter((p) => !p.hidden);
   if (!q || catGiven) base = base.filter((p) => inCat(p, cat)); // a search with no category looks through everything, watches included
   const tagMatch = (p, t) => p.tags.includes(t) || p.type === t || p.cls === t || (p.shape || "").toLowerCase() === t;
   if (tag) base = base.filter((p) => tagMatch(p, tag));

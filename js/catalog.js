@@ -34184,5 +34184,37 @@ window.CATALOG = [
     "brief": "4.3 mm round brilliants in four-prong baskets, a single line end to end; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
     "prompt": "Product studio render brief: Eleanor Round Tennis Bracelet; 4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
     "render": "set with about 8.50 ct of round-cut white diamonds, all the same size"
+  },
+  // 2026-12-12: hidden $1 item for testing card payment (reachable by URL only; remove when done)
+  {
+    "id": "checkout-test",
+    "sku": "TEST-001",
+    "price": 1,
+    "hidden": true,
+    "imageOf": "eleanor-round-tennis-bracelet",
+    "name": "Checkout Test",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "gold",
+    "tags": [
+      "test"
+    ],
+    "shape": null,
+    "goldG": 0.1,
+    "widthMm": 1,
+    "accentCtw": 0,
+    "labor": 0,
+    "ringSize": false,
+    "sizes": null,
+    "diamonds": [],
+    "carats": null,
+    "setting": "",
+    "clasp": null,
+    "finish": "",
+    "blurb": "A one-dollar item for testing card payment. Not for sale.",
+    "desc": "A one-dollar item the shop uses to test its card payment. If you reached this page by accident, nothing will be shipped; the payment is refunded.",
+    "brief": "",
+    "prompt": "",
+    "render": ""
   }
 ];
