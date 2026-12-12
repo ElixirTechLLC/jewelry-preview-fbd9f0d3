@@ -752,8 +752,11 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
   .order-dl--grid { grid-template-columns: 1fr; }
 }
 
-/* Legal pages (privacy, terms): one readable column. */
-.legal { max-width: 720px; }
+/* Legal pages (privacy, terms): one readable column, centred on the page, under a centred head. */
+.page-head--center { text-align: center; }
+.page-head--center .crumbs { justify-content: center; }
+.page-head--center p { margin-left: auto; margin-right: auto; }
+.legal { max-width: 720px; margin: 0 auto; }
 .legal h2 { font-size: 24px; margin: 38px 0 12px; }
 .legal h2:first-child { margin-top: 0; }
 .legal p, .legal li { line-height: 1.65; }
