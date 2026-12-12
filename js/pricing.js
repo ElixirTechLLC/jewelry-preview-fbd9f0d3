@@ -231,8 +231,9 @@
         centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance * gemFactor;
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
+      if (p.price) price = p.price; // a set price (2026-12-11): the owners' figure for a specific piece; gold, purity and length choices do not change it
     }
-    return { price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
+    return { price, fixed: !!p.price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
   }
 
   /* The owners' variant SKU, e.g. ER-001-14K-LS-2CT, BR-001-10K-NO-7P5IN, WB-011-18K-NS-STD */

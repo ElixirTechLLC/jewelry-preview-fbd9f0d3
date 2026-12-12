@@ -199,7 +199,7 @@ window.JW.pages.product = function () {
       return;
     }
     const metal = `${q.karat} ${color} Gold`;
-    $("#goldLine").textContent = `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
+    $("#goldLine").textContent = q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
     const key = [[grams(q.goldG), "Gold weight (est.)"]];
     if (p.carats) key.push([`${q.carat} ct ${p.shape}`, p.type === "pendant" ? cap(stoneWord) : p.type === "earrings" ? `${cap(stonesWord)}, the pair` : `Center ${stoneWord}`]);
@@ -233,7 +233,7 @@ window.JW.pages.product = function () {
     if (p.clasp) rows.push([p.type === "earrings" ? "Backs" : "Clasp", p.clasp]);
     rows.push(["Finish", p.finish]);
     rows.push(["Item number", q.sku]);
-    rows.push(["Price basis", `${PR.goldLine()}; made to order, confirmed before manufacture`]);
+    rows.push(["Price basis", q.fixed ? "Set price; details confirmed before manufacture" : `${PR.goldLine()}; made to order, confirmed before manufacture`]);
     $("#specRows").innerHTML = rows.map(([k, v, hl]) => `<tr${hl ? ' class="hl"' : ""}><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
   }
   update();

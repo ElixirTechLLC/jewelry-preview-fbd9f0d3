@@ -34145,6 +34145,7 @@ window.CATALOG = [
   {
     "id": "eleanor-round-tennis-bracelet",
     "sku": "BR-102",
+    "price": 4000,
     "name": "Eleanor Round Tennis Bracelet",
     "cat": "bracelets",
     "type": "bracelet",
