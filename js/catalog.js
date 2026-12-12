@@ -34141,5 +34141,47 @@ window.CATALOG = [
     "brief": "pear-shaped sapphires in rainbow order across the top of the finger, the points alternating up and down, the rest of the band plain polished",
     "prompt": "Product studio render brief: Cadence Alternating Pear Rainbow Half Eternity Band; pear-shaped sapphires in rainbow order across the top of the finger, the points alternating up and down, the rest of the band plain polished; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, on-hand scale, clean realistic reflections; create matching white- and rose-gold views; show the stones in their true colour and to scale. Not an existing item photo.",
     "render": "set across the top half of the band with about 1.00 ct of pear-shaped sapphires in a full rainbow spectrum progressing smoothly from red through orange, yellow, green and blue to violet, each stone pointing the opposite way to the one before it so the points alternate up and down, no white diamonds, the rest of the band plain polished gold"
+  },
+  {
+    "id": "eleanor-round-tennis-bracelet",
+    "sku": "BR-102",
+    "name": "Eleanor Round Tennis Bracelet",
+    "cat": "bracelets",
+    "type": "bracelet",
+    "cls": "accent",
+    "tags": [
+      "accent",
+      "diamond",
+      "round",
+      "tennis",
+      "bold",
+      "natural"
+    ],
+    "shape": "Round",
+    "goldG": 14.5,
+    "widthMm": 4.3,
+    "accentCtw": 8.5,
+    "labor": 480,
+    "ringSize": false,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "7 in": 0.933333,
+        "7.5 in": 1,
+        "8 in": 1.066667
+      }
+    },
+    "diamonds": [
+      "Natural Classic"
+    ],
+    "carats": null,
+    "setting": "4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch",
+    "clasp": "Box clasp with safety catch",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch. Approximately 8.5 carats of diamonds.",
+    "desc": "4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch. Set with approximately 8.5 carats of diamonds, natural. The exact count and weight follow the finished size. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. In 7, 7.5 or 8 inches, with a box clasp and safety catch. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "4.3 mm round brilliants in four-prong baskets, a single line end to end; flexible hinged links; stones matched for size and colour; box clasp with safety catch",
+    "prompt": "Product studio render brief: Eleanor Round Tennis Bracelet; 4.3 mm round brilliants in four-prong baskets, a single line end to end, with a box clasp and safety catch; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the round diamonds to scale. Not an existing item photo.",
+    "render": "set with about 8.50 ct of round-cut white diamonds, all the same size"
   }
 ];

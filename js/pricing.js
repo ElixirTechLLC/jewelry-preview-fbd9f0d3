@@ -62,6 +62,9 @@
   const DIAMONDS = {
     "Lab Select": { origin: "Lab", mult: 1, clarity: "VS1–VS2", color: "F–H", target: "IGI target F–H color, VS1–VS2 clarity", code: "LS" },
     "Natural Value": { origin: "Natural", mult: 0.72, clarity: "SI1–SI2", color: "I–J", eyeClean: true, target: "GIA target I–J color, SI1–SI2 clarity, eye-clean", code: "NV" },
+    // 2026-12-11: a commercial grade for a client's 8.5 ct tennis bracelet (I–J colour, SI3–I1 clarity). The multiplier is a site estimate
+    // (between the I1–I2 and SI1–SI2 factors at I–J colour) for the owners to set; only pieces that list it offer it.
+    "Natural Classic": { origin: "Natural", mult: 0.56, clarity: "SI3–I1", color: "I–J", target: "GIA target I–J color, SI3–I1 clarity", code: "NC" },
     "Natural Select": { origin: "Natural", mult: 1, clarity: "VS2–SI1", color: "G–H", target: "GIA target G–H color, VS2–SI1 clarity", code: "NS" },
     "Natural Premium": { origin: "Natural", mult: 1.6, clarity: "VS1–VVS2", color: "D–F", target: "GIA target D–F color, VS1–VVS2 clarity", code: "NP" },
   };
@@ -76,6 +79,7 @@
       "SI1–SI2": { f: 0.8, code: "SI", note: "Eye-clean; inclusions under 10×" },
       "VS2–SI1": { f: 1, code: "VS", note: "Minor inclusions under 10×" },
       "VS1–VVS2": { f: 1.28, code: "VV", note: "Very slight; hard to find under 10×" },
+      "SI3–I1": { f: 0.62, code: "S3", note: "Small inclusions, some visible to the eye", hidden: true }, // only on pieces whose tier names it (2026-12-11)
     },
     Lab: {
       "VS1–VS2": { f: 1, code: "VS", note: "Minor inclusions under 10×" },

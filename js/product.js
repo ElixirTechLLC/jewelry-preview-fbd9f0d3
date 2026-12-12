@@ -93,7 +93,7 @@ window.JW.pages.product = function () {
         // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
         // a coloured stone has one grade of each, so no tiles; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
         const { C, K } = PR.grades(p, d.origin);
-        if (Object.keys(C).length > 1) groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
+        if (Object.keys(C).length > 1) groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).filter((g) => !C[g].hidden || g === choice.clarity).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
         if (Object.keys(K).length > 1) groups.push(`<div class="opt" data-group="dcolor"><h3>${G && G.color ? "Yellow intensity" : "Diamond color"} <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
       }
     }
