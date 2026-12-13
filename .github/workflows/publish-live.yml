@@ -5,7 +5,8 @@ name: Publish the live site
 #     (Actions → Publish the live site → Run workflow), or wait for the nightly run.
 #   - The nightly run keeps the live site's gold price current: it takes data/gold.js from main (the gold-price workflow
 #     commits there each morning) and republishes the same `live` commit with it.
-#   - On the way out: a share page per piece is written (p/<id>, scripts/build-share-pages.mjs), the "noindex" tag is removed from every page except order.html and the redirect stubs, a canonical
+#   - On the way out: a share page per piece is written (p/<id>, scripts/build-share-pages.mjs), 404.html gets the live
+#     root as its base, the "noindex" tag is removed from every page except order.html, 404.html and the redirect stubs, a canonical
 #     link (the address without .html) is added, and CNAME, robots.txt and
 #     sitemap.xml are added. Nothing else differs between staging and live; the site itself decides by hostname
 #     (js/config.js liveHosts) what to show, e.g. natural stones on inquiry.
@@ -58,7 +59,9 @@ jobs:
           // Addresses have no .html (2026-12-12): GitHub Pages serves shop.html at /shop. Old names (custom, story,
           // education, privacy) are redirect stubs; they keep noindex and stay out of the sitemap.
           const isStub = (f) => /http-equiv="refresh"/.test(fs.readFileSync("out/" + f, "utf8"));
-          const pages = all.filter((f) => !isStub(f));
+          // 404.html is shown for any missing address: its base becomes the live root; it keeps noindex and stays out of the sitemap
+          fs.writeFileSync("out/404.html", fs.readFileSync("out/404.html", "utf8").replace(/<base href="[^"]*">/, '<base href="/">'));
+          const pages = all.filter((f) => !isStub(f) && f !== "404.html");
           const clean = (f) => (f === "index.html" ? "" : f.replace(/\.html$/, ""));
           for (const f of pages) {
             if (f === "order.html") continue; // a customer's confirmation page stays out of search

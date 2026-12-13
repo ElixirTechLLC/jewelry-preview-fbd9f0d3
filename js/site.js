@@ -22,11 +22,12 @@
     // A piece's share page, /p/<id> (scripts/build-share-pages.mjs), is the product page with the id in the path.
     const parts = location.pathname.split("/");
     const slug = (parts.pop() || "").replace(/\.html$/, "");
-    const share = parts.pop() === "p";
+    const notFound = document.documentElement.getAttribute("data-page") === "404"; // 404.html is shown for any missing address, whatever it looks like
+    const share = !notFound && parts.pop() === "p";
     const params = new URLSearchParams(location.search);
     if (share && !params.get("id")) params.set("id", decodeURIComponent(slug));
     return {
-      page: share ? "product" : ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[slug] || slug || "index",
+      page: notFound ? "404" : share ? "product" : ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[slug] || slug || "index",
       params, share,
     };
   })();

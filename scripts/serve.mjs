@@ -29,7 +29,12 @@ const resolve = (urlPath) => {
 
 http.createServer((req, res) => {
   const file = resolve(new URL(req.url, "http://localhost").pathname);
-  if (!file) { res.writeHead(404, { "Content-Type": "text/plain" }); res.end("Not found"); return; }
+  if (!file) { // the site's own 404 page, as GitHub Pages shows it, with its base at this server's root
+    const page = path.join(root, "404.html");
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(fs.existsSync(page) ? fs.readFileSync(page, "utf8").replace(/<base href="[^"]*">/, '<base href="/">') : "Not found");
+    return;
+  }
   res.writeHead(200, { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
   if (req.method === "HEAD") { res.end(); return; }
   fs.createReadStream(file).pipe(res);
