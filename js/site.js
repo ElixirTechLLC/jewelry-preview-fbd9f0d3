@@ -35,7 +35,9 @@
   // product?id= form is used. Extra query (karat=…, color=…) is appended either way. routeId() reads the id from the
   // address at any moment: the query on product?id=, the path on p/<id>.
   const LIVE_HOST = (S.liveHosts || []).includes(location.hostname);
-  const productUrl = (id, q = "") => (LIVE_HOST ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`);
+  // A hidden piece (the shop's $1 Checkout Test) has no share page, so it keeps the query address everywhere (2026-12-12)
+  const hiddenPiece = (id) => { const p = (window.CATALOG || []).find((x) => x.id === id); return !!(p && p.hidden); };
+  const productUrl = (id, q = "") => (LIVE_HOST && !hiddenPiece(id) ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`);
   const routeId = () => {
     const params = new URLSearchParams(location.search);
     if (params.get("id")) return params.get("id");

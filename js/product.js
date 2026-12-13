@@ -10,7 +10,7 @@ window.JW.pages.product = function () {
   const p = getProduct(JW.routeId());
   // On the live hosts the address bar shows the piece's own address, p/<id> (2026-12-12), whatever link brought the
   // visitor here, so an address copied from the bar previews with the piece's photo when pasted. Options stay in the query.
-  if (p && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) {
+  if (p && !p.hidden && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) { // a hidden piece has no p/ page to reload
     const q = new URLSearchParams(location.search); q.delete("id");
     history.replaceState(history.state, "", new URL(JW.productUrl(p.id, q.toString()), document.baseURI).href);
   }
