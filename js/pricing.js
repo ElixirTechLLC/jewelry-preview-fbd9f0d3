@@ -153,7 +153,7 @@
   /* Owners' rule (2026-12-11): on the live site, natural stones are priced on inquiry; the owners have a settled idea of what
      lab pieces cost, so those stay priced. A configuration whose stones are natural quotes price: null, inquire: true, unless
      the piece has a set price (catalog price). Staging shows every figure, so the owners can keep working on the natural
-     prices; ?pricing=live (kept for the browser session) previews the live behaviour there, ?pricing=staging undoes it.
+     prices; ?pricing=live (kept for the browser session) previews the live behaviour there, ?pricing=staging undoes it (on staging only).
      The checkout API switches the rule on whatever the host, so no natural piece is ever paid for at an engine price. */
   const rules = { naturalOnInquiry: false };
   (function initRules() {
@@ -165,7 +165,9 @@
       mode = sessionStorage.getItem("jw_pricing");
     } catch (e) { /* storage blocked */ }
     const live = (window.SITE.liveHosts || []).includes(location.hostname);
-    rules.live = mode ? mode === "live" : live; // live behaviour: the live hosts, or ?pricing=live on staging (also drives the financing switch in site.js)
+    // The live hosts are always live (2026-12-12): ?pricing=staging used to switch the rule off there too, so anyone could
+    // put the natural figures and the sample financing on the live site. The switch now works on staging only.
+    rules.live = live || mode === "live"; // live behaviour: the live hosts, or ?pricing=live on staging (also drives the financing switch in site.js)
     rules.naturalOnInquiry = rules.live;
   })();
   const onInquiry = (p, origin) => !!(rules.naturalOnInquiry && origin === "Natural" && !p.price);
