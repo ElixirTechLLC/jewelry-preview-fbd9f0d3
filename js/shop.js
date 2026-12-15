@@ -29,11 +29,15 @@ window.JW.pages.shop = function () {
   if (q) title = `Results for “${q}”`;
   else if (isWatch && model) title = chip ? `${chip[0]} ${model}` : `${model} Watches`;
   else if (chip) title = cat === "engagement" ? `${chip[0]} Engagement Rings` : isWatch ? `${chip[0]} Watches` : `${meta.title} · ${chip[0]}`;
+  // A category page with its own address (js/config.js shopPages, 2026-12-14) keeps the heading its page was written with,
+  // and the title in its head (the two are what search engines index), unless a search was typed
+  const ownPage = !q && window.JW.route.shopPage && (window.SITE.shopPages || {})[window.JW.route.shopPage];
+  if (ownPage) title = ownPage.title;
   $("#shopTitle").textContent = title;
   $("#shopIntro").textContent = q ? `${base.length} ${noun(base.length)} found.` : ""; $("#shopIntro").hidden = !q; // the category intro no longer shows (2026-12-03)
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a>${chip ? `<span>/</span>${esc(chip[0])}` : ""}${model ? `<span>/</span>${esc(model)}` : ""}`;
   if (isWatch) $$("#sort option").forEach((o) => { if (["popular", "gold-desc", "dia-desc", "price-asc", "price-desc"].includes(o.value)) o.remove(); }); // gold and diamond weight mean nothing for a watch, and watches show no price (2026-12-06)
-  document.title = `${title} | ${window.SITE.brand}`;
+  if (!ownPage) document.title = `${title} | ${window.SITE.brand}`;
   // The quick-link chips under the heading are gone; the Filter panel covers them. Menu links with a tag still narrow the list.
 
   /* ----- What can be filtered in this list ----- */
@@ -102,9 +106,9 @@ window.JW.pages.shop = function () {
   if (!q && !chip && tag && !(isWatch && model)) {
     const mi = MONTH_TAGS.indexOf(tag), inCat = catGiven && catGiven !== "all";
     const tl = mi >= 0 ? (inCat ? MONTHS[mi] : `${MONTHS[mi]} Birthstones`) : TAG_TITLE[tag] || styleLabel(tag);
-    title = inCat ? `${meta.title} · ${tl}` : tl;
+    title = ownPage ? ownPage.title : inCat ? `${meta.title} · ${tl}` : tl;
     $("#shopTitle").textContent = title;
-    document.title = `${title} | ${window.SITE.brand}`;
+    if (!ownPage) document.title = `${title} | ${window.SITE.brand}`;
     $("#crumbs").innerHTML = inCat ? `<a href="./">Home</a><span>/</span><a href="${shopUrl(cat)}">${esc(meta.title)}</a><span>/</span>${esc(tl)}` : `<a href="./">Home</a><span>/</span>${esc(tl)}`;
   }
 

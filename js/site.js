@@ -24,11 +24,15 @@
     const slug = (parts.pop() || "").replace(/\.html$/, "");
     const notFound = document.documentElement.getAttribute("data-page") === "404"; // 404.html is shown for any missing address, whatever it looks like
     const share = !notFound && parts.pop() === "p";
-    const params = new URLSearchParams(location.search);
+    // A category page with its own address (/engagement-rings …, scripts/build-category-pages.mjs, 2026-12-14) names its
+    // listing in data-shop ("cat=engagement&tag=round"); the address's own query (filters, sort) comes on top of it.
+    const shopPreset = document.documentElement.getAttribute("data-shop");
+    const params = new URLSearchParams(shopPreset || "");
+    new URLSearchParams(location.search).forEach((v, k) => params.set(k, v));
     if (share && !params.get("id")) params.set("id", decodeURIComponent(slug));
     return {
-      page: notFound ? "404" : share ? "product" : ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[slug] || slug || "index",
-      params, share,
+      page: notFound ? "404" : share ? "product" : shopPreset !== null ? "shop" : ({ "custom-design": "custom", "our-story": "story", "diamond-education": "education", "privacy-policy": "privacy" })[slug] || slug || "index",
+      params, share, shopPage: shopPreset !== null ? slug : null,
     };
   })();
   // A piece's address (2026-12-12). On the live hosts it is the piece's own share page, p/<id>, which previews with the
@@ -159,7 +163,12 @@
   /* Where a piece is shown (2026-12-03): the owners' ten center-stone "rings" (RG-001..010) are sold with the engagement rings;
      their catalog category stays "rings" so they keep pricing exactly as the workbook does. */
   const catOf = (p) => (p.cat === "rings" && p.cls === "center" && !p.tags.includes("signet") && !p.tags.includes("birthstone") ? "engagement" : p.cat); // a signet is an everyday ring (the Flare Radiant Signet, 2026-12-03); so is a birthstone ring (2026-12-07)
-  const shopUrl = (cat, tag, extra) => `shop?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
+  // A listing's address. On the live hosts a listing that has a page of its own (js/config.js shopPages: engagement-rings,
+  // tennis-bracelets …) is linked at that address, so search engines find the category pages from every menu (2026-12-14);
+  // a listing with extra parameters, and every listing on staging, keeps the shop?cat= form.
+  const SLUG_OF = {};
+  Object.entries(S.shopPages || {}).forEach(([slug, d]) => { SLUG_OF[`${d.cat}|${d.tag || ""}`] = slug; });
+  const shopUrl = (cat, tag, extra) => (LIVE_HOST && !extra && SLUG_OF[`${cat}|${tag || ""}`]) || `shop?cat=${cat}${tag ? "&tag=" + tag : ""}${extra || ""}`;
 
   const NAV = [
     // 2026-12-07: the header reorganised in the manner of beyondcarat.com — nine tabs, each menu at most four columns and a promo card;

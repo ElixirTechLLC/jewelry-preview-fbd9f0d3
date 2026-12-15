@@ -5,7 +5,9 @@ name: Publish the live site
 #     (Actions → Publish the live site → Run workflow), or wait for the nightly run.
 #   - The nightly run keeps the live site's gold price current: it takes data/gold.js from main (the gold-price workflow
 #     commits there each morning) and republishes the same `live` commit with it.
-#   - On the way out: a share page per piece is written (p/<id>, scripts/build-share-pages.mjs), 404.html gets the live
+#   - On the way out: a share page per piece is written (p/<id>, scripts/build-share-pages.mjs, with the piece's content, price and
+#     Product structured data in the page), a page per category listing (/engagement-rings …, scripts/build-category-pages.mjs,
+#     from js/config.js shopPages; both for search, 2026-12-14), 404.html gets the live
 #     root as its base, the "noindex" tag is removed from every page except order.html, 404.html and the redirect stubs, a canonical
 #     link (the address without .html) is added, and CNAME, robots.txt and
 #     sitemap.xml are added. Nothing else differs between staging and live; the site itself decides by hostname
@@ -50,8 +52,10 @@ jobs:
           # the site's files, nothing else (no workflows, scripts, docs or references)
           rsync -a src/ out/ --exclude .git --exclude .github --exclude scripts --exclude design-api --exclude reference --exclude docs --exclude README.md --exclude CLAUDE.md --exclude .gitignore --exclude .claude --exclude image-prompts.md
           cp today/data/gold.js out/data/gold.js
-          # one page per piece for sharing (p/<id>): the piece's own title, description and photo in the head
+          # one page per piece for sharing (p/<id>): the piece's own title, description, photo, price and facts, with Product structured data
           node src/scripts/build-share-pages.mjs --src out --out out --site-url "https://$DOMAIN" --live
+          # the category pages with their own addresses (/engagement-rings, /tennis-bracelets …; js/config.js shopPages), for search (2026-12-14)
+          node src/scripts/build-category-pages.mjs --src out --out out --site-url "https://$DOMAIN" --live
           node - <<'EOF'
           const fs = require("fs");
           const all = fs.readdirSync("out").filter((n) => n.endsWith(".html"));

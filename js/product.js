@@ -32,7 +32,7 @@ window.JW.pages.product = function () {
   const isWatch = p.type === "watch"; // 2026-12-03: a watch has a fixed price and no gold, diamond or size choices
   const WT = S.watches || {};
   const params = window.JW.route.params;
-  document.title = `${p.name} | ${S.brand}`;
+  if (!window.JW.route.share) document.title = `${p.name} | ${S.brand}`; // a share page (p/<id>) was written with its own title, which names the kind of piece too (2026-12-14)
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
