@@ -638,6 +638,7 @@
           <li><a href="visit">${esc(S.contact.addressLine1)}<br>${esc(S.contact.addressLine2)}</a></li>
           <li><a href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
           <li><a href="mailto:${esc(S.contact.email)}">${esc(S.contact.email)}</a></li>
+          ${/^https?:/.test(S.contact.instagram || "") ? `<li><a href="${esc(S.contact.instagram)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}
         </ul></div>
         <div class="footer-news">
           <h4>Email list</h4>

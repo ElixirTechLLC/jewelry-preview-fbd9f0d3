@@ -9,18 +9,20 @@ window.SITE = {
   logoSub: "Fine Jewelry",
   tagline: "Tappan, New York",
 
-  // Contact details. Phone, email, address and hours are the real shop details (hours confirmed by the owners 2026-12-11); social links are still placeholders.
+  // Contact details. Phone, email, address and hours are the real shop details (hours confirmed by the owners 2026-12-11; street number
+  // corrected to 103 on 2026-12-15 to match the Google listing and the shop's Instagram). Instagram is the shop's account (the footer
+  // links it); Facebook and TikTok are still placeholders, which the footer leaves out.
   contact: {
     phone: "(845) 667-1993",
     email: "Inquire@wolfsfinejewelry.com",
-    addressLine1: "111 NY-303",
+    addressLine1: "103 NY-303",
     addressLine2: "Tappan, NY 10983",
     hours: [
       ["Monday – Friday", "10:00 am – 6:00 pm"],
       ["Saturday", "10:00 am – 5:00 pm"],
       ["Sunday", "By appointment"],
     ],
-    instagram: "#",
+    instagram: "https://www.instagram.com/wolfsfinejewelry/", // the shop's own account (2026-12-15)
     facebook: "#",
     tiktok: "#",
   },
