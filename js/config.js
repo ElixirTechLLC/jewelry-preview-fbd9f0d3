@@ -19,8 +19,7 @@ window.SITE = {
     addressLine2: "Tappan, NY 10983",
     hours: [
       ["Monday – Friday", "11:00 am – 6:00 pm"],
-      ["Saturday", "10:00 am – 5:00 pm"],
-      ["Sunday", "By appointment"],
+      ["Saturday – Sunday", "By appointment"],
     ],
     instagram: "https://www.instagram.com/wolfsfinejewelry/", // the shop's own account (2026-12-15)
     facebook: "#",
