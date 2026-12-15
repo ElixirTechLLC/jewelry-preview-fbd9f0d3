@@ -106,3 +106,22 @@ jobs:
           GIT_SSH_COMMAND="ssh -i ~/.ssh/live_key -o IdentitiesOnly=yes" git push -q --force "git@github.com:${LIVE_REPO}.git" main
           echo "published staging $SRC to ${LIVE_REPO}"
           rm -f ~/.ssh/live_key
+      - name: Tell Bing which pages changed (IndexNow)
+        # IndexNow (2026-12-15): Bing, and the engines that share its index, are told the addresses that were just published
+        # instead of waiting to crawl them. The key is the text file at the site's root (01aa….txt, from Bing Webmaster Tools);
+        # the list is every address in the sitemap, since the nightly publish rewrites every piece page at the day's gold price.
+        # GitHub Pages takes a minute to serve the new files; a short wait first, and a failure here never fails the publish.
+        continue-on-error: true
+        run: |
+          sleep 90
+          node - <<'EOF'
+          const fs = require("fs");
+          const domain = process.env.DOMAIN;
+          const key = fs.readdirSync("out").find((n) => /^[0-9a-f]{32}\.txt$/.test(n));
+          if (!key) { console.log("no IndexNow key file at the site root; skipped"); process.exit(0); }
+          const urls = [...fs.readFileSync("out/sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+          const body = JSON.stringify({ host: domain, key: key.replace(/\.txt$/, ""), keyLocation: `https://${domain}/${key}`, urlList: urls });
+          fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body })
+            .then(async (r) => console.log(`IndexNow: ${r.status} for ${urls.length} addresses ${await r.text()}`))
+            .catch((e) => console.log("IndexNow failed:", e.message));
+          EOF
