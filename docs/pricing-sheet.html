@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pricing sheet · Wolf’s Fine Jewelry (internal)</title>
+  <!-- INTERNAL (2026-12-16): one row per piece with every option the product page offers (metals, sizes, shapes, carats, stone
+       tiers, clarity and colour grades) and every price the engine produces for it, so the owners can work on the pricing
+       formula from one page. Lives under docs/, which the publish workflow leaves out of the live site: it exists on staging
+       and locally only, and shows staging prices (natural stones included). Prices come from js/pricing.js at the committed
+       day's gold (data/gold.js); the gold box below tries another figure without changing anything. Nothing here is saved. -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <style>
+    :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #e2dccd; --ink: #1d1d1b; --muted: #66665e; --bar: 52px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 13px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; min-width: 1180px; }
+    a { color: var(--green); }
+    header { position: sticky; top: 0; z-index: 5; background: var(--green); color: var(--cream); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    h1 { font: 500 18px/1 Georgia, serif; margin: 0 8px 0 0; }
+    header label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+    input, select, button { font: inherit; border-radius: 3px; border: 1px solid var(--brass); padding: 4px 7px; background: #fff; color: var(--ink); }
+    #q { width: 180px; } #gold { width: 76px; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+    .count { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+    details { background: var(--cream); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { max-width: 900px; margin: 8px 0 12px; }
+    #inputs { display: flex; flex-wrap: wrap; gap: 16px 30px; padding-bottom: 10px; }
+    #inputs h2 { font-size: 12px; margin: 0 0 4px; color: var(--green); }
+    #inputs table { border-collapse: collapse; font-size: 12px; }
+    #inputs td, #inputs th { padding: 1px 12px 1px 0; text-align: left; font-variant-numeric: tabular-nums; }
+    .sheet { border-collapse: collapse; width: 100%; }
+    .sheet > thead th { position: sticky; top: var(--bar); z-index: 4; background: var(--cream); text-align: left; font-size: 12px; padding: 7px 6px; box-shadow: inset 0 -2px var(--brass); white-space: nowrap; }
+    .sheet > tbody > tr > td { border-bottom: 1px solid var(--line); padding: 6px; vertical-align: top; }
+    tr.piece:hover > td, tr.open > td { background: #faf7ef; }
+    small { display: block; color: var(--muted); font-size: 11px; }
+    .n { color: var(--muted); } .nw { white-space: nowrap; }
+    .name { min-width: 150px; } .name a { font-weight: 600; text-decoration: none; } .name a:hover { text-decoration: underline; }
+    .sheet .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .first { font-weight: 600; }
+    .rule { min-width: 115px; max-width: 180px; }
+    .tag { display: inline-block; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; font-size: 11px; margin: 0 2px 2px 0; background: #fff; white-space: nowrap; }
+    .grades { min-width: 210px; } .g b { font-weight: 600; font-size: 11px; } .g i { color: var(--muted); font-style: normal; }
+    .inq { color: #8a4317; }
+    .x { font-size: 12px; white-space: nowrap; padding: 2px 8px; }
+    .sheet > tbody > tr.detail > td { background: #faf7ef; padding: 4px 16px 14px 42px; }
+    .scroll { overflow-x: auto; }
+    .matrix { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; background: #fff; }
+    .matrix th, .matrix td { border: 1px solid var(--line); padding: 3px 7px; text-align: right; white-space: nowrap; }
+    .matrix th { background: var(--cream); } .matrix thead .s { text-align: center; } .matrix thead tr + tr .s { text-align: right; }
+    .matrix .l { text-align: left; } .matrix .s { border-left: 2px solid var(--brass); }
+    .matrix .cut td { border-top: 2px solid var(--brass); }
+    .matrix .on { background: #efe2bf; font-weight: 600; }
+    .matrix td[title] { cursor: help; }
+    .note { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .empty { padding: 40px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Pricing sheet</h1>
+  <label>Search <input type="search" id="q" placeholder="name, SKU or style"></label>
+  <label>Department <select id="cat"><option value="">All</option></select></label>
+  <label>Type <select id="type"><option value="">All</option></select></label>
+  <label>Shape <select id="shape"><option value="">All</option></select></label>
+  <label>Stones <select id="origin"><option value="">All</option><option value="Lab">Lab</option><option value="Natural">Natural</option><option value="none">Gold only</option></select></label>
+  <label>Sort <select id="sort"><option value="">Catalog order</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="gold">Heaviest gold first</option></select></label>
+  <label>Try gold at $ <input type="number" id="gold" step="10" min="1"></label>
+  <button type="button" id="goldReset">Reset gold</button>
+  <button type="button" id="expandAll">Show all prices</button>
+  <button type="button" id="csvPieces">Download pieces</button>
+  <button type="button" id="csvAll">Download every price</button>
+  <span class="count" id="count" aria-live="polite"></span>
+</header>
+<details>
+  <summary>How prices are made today</summary>
+  <p>Cost build-up: gold, plus labor, plus accent stones, plus the centre stone, each with its markup, rounded up. The centre stone is its carat price times clarity, color and shape. Lab engagement rings instead use a flat band price plus a rate per carat. Gold color, ring size and engraving never change a price. On the live site natural stones say “priced on inquiry”; this sheet shows the figure behind them.</p>
+  <div id="inputs"></div>
+</details>
+<table class="sheet">
+  <thead><tr><th>#</th><th>Piece</th><th>Department</th><th>Gold purity</th><th>14K weight</th><th>Sizes</th><th>Shape</th><th>Carats</th><th>Accents</th><th>Clarity / color</th><th>Rule today</th><th>Page opens at</th><th>Lab</th><th>Natural</th><th>Prices</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script src="docs/pricing-sheet-pre.js"></script>
+<script src="js/config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="data/gold.js"></script>
+<script src="js/pricing.js"></script>
+<script src="docs/pricing-sheet.js"></script>
+</body>
+</html>

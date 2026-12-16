@@ -129,3 +129,7 @@ Launch day, once the GoDaddy DNS records point at GitHub Pages: in the live repo
 ## Icon and logo (2026-12-15)
 
 `assets/brand/logo.png` is the owners' logo with its frame cut off (master), `assets/brand/logo-1024.jpg` the copy the store's structured data names as the business logo. `assets/icons/` holds the emblem alone (the wolf in its laurel ring) at the sizes Google and browsers read: `favicon.ico` (48/32/16, also copied to the site root), `icon-192.png`, `icon-180.png` (Apple), 512 and 96 spare. Every page's head links the .ico, the 192 and the Apple icon; Google shows the favicon in search results only for a crawlable file at least 48 px square, which the earlier inline SVG was not. Regenerate from the master with Pillow if the logo changes. The pages' header keeps its text logo by the owners' decision.
+
+## Pricing sheet (2026-12-16, internal)
+
+`docs/pricing-sheet.html` lists every piece on one row with what its page offers (purities, sizes, shape, carats, clarity and colour grades) and every price `js/pricing.js` gives for it, so the owners can work on the formula. It is read-only, reads the catalog and engine directly, and prices at the day's committed gold; the gold box tries another figure on that page only. It is on staging (`/docs/pricing-sheet`) and never on the live site, because the publish leaves `docs/` out. If a choice is added to `js/product.js`, add it to `stonesOf`/`sizesOf`/`caratsOf` in `docs/pricing-sheet.js` too.
