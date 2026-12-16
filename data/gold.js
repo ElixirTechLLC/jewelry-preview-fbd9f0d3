@@ -2,4 +2,4 @@
    Written by scripts/fetch-gold.mjs, which the gold-price workflow runs every
    morning (.github/workflows/gold-price.yml). The browser also asks the live
    feed on each page load and uses that when it answers. */
-window.GOLD_SPOT = {"usdPerOz":3703.9,"asOf":"2026-12-15T08:39:32Z","source":"gold-api.com"};
+window.GOLD_SPOT = {"usdPerOz":3690,"asOf":"2026-12-16T05:01:34Z","source":"gold-api.com"};
