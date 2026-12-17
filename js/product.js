@@ -102,9 +102,8 @@ window.JW.pages.product = function () {
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
-      // neither diamond carries a report line (natural 2026-12-12, lab grown 2026-12-17, the owners); the certification row in Details says what comes with a natural stone
-      const originNote = (o) => [isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : "", PR.onInquiry(p, o) ? "priced on inquiry" : ""].filter(Boolean).join(", ");
-      groups.push(pick("origin", isGem ? (stonesWord.length > 20 ? "Gemstones" : cap(stonesWord)) : "Diamonds", d.origin, origins.map((o) => [o, originLabel(o), originNote(o)])));
+      // the two names alone, no description (2026-12-17, the owners); the price says "Inquire for pricing" when natural stones are quoted, and the certification row in Details says what comes with a natural stone
+      groups.push(pick("origin", isGem ? (stonesWord.length > 20 ? "Gemstones" : cap(stonesWord)) : "Diamonds", d.origin, origins.map((o) => [o, originLabel(o)])));
       if (p.carats) {
         // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
         // a coloured stone has one grade of each, so no list; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
