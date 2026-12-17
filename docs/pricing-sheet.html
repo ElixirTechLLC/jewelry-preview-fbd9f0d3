@@ -11,7 +11,10 @@
        tiers, clarity and colour grades) and every price the engine produces for it, so the owners can work on the pricing
        formula from one page. Lives under docs/, which the publish workflow leaves out of the live site: it exists on staging
        and locally only, and shows staging prices (natural stones included). Prices come from js/pricing.js at the committed
-       day's gold (data/gold.js); the gold box below tries another figure without changing anything. Nothing here is saved. -->
+       day's gold (data/gold.js); the gold box below tries another figure without changing anything. Nothing here is saved.
+       MARKET CHECK (2026-12-17): docs/market-prices.js holds what stones and finished pieces sell for elsewhere, with a link for
+       each figure. The sheet shows it per stone and per piece, and the switch beside the gold box reprices every piece with the
+       suggested stone figures, on this page only. -->
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <style>
     :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #e2dccd; --ink: #1d1d1b; --muted: #66665e; --bar: 52px; }
@@ -59,6 +62,23 @@
     .matrix td[title] { cursor: help; }
     .note { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
     .empty { padding: 40px; color: var(--muted); text-align: center; }
+    .sw { border: 1px solid var(--brass); border-radius: 3px; padding: 3px 8px; cursor: pointer; } .sw input { accent-color: var(--brass); margin: 0; }
+    .sw:has(input:checked) { background: var(--brass); color: #1d1d1b; font-weight: 600; }
+    .chk { min-width: 236px; max-width: 280px; font-size: 12px; font-variant-numeric: tabular-nums; } .chk div { margin-bottom: 4px; } .chk small { display: block; }
+    .v { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .v.over { background: #f6cfc2; color: #7a2411; } .v.high { background: #fbeae3; color: #8a2d17; } .v.near { background: #e3efe4; color: #1f5a35; }
+    .v.low { background: #faf1da; color: #664900; } .v.under { background: #f2dfae; color: #5a4000; }
+    .v.ref { background: #ece7dc; color: #5c5647; } .was { font-weight: 400; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: flex-start; margin-top: 12px; } .checks h3, #stones h2 { font-size: 12px; margin: 0 0 4px; color: var(--green); }
+    .matrix td.same { color: var(--muted); } .matrix tr.gap td { border-top: 2px solid var(--brass); }
+    @media (max-width: 1600px) { .chk { min-width: 176px; max-width: 220px; } .grades { min-width: 140px; } .name { min-width: 120px; } .rule { min-width: 100px; } .sheet > thead th, .sheet > tbody > tr > td { padding-left: 4px; padding-right: 4px; } }
+    #tally { margin: 0 0 14px; } #tally table { font-size: 12px; }
+    #stones h2 { font: 500 16px/1.2 Georgia, serif; margin: 18px 0 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 660px), 1fr)); gap: 14px 22px; align-items: start; }
+    .card { background: #fff; border: 1px solid var(--line); padding: 10px 12px 12px; min-width: 0; overflow-x: auto; } .card.wide { grid-column: 1 / -1; }
+    .card h3 { font-size: 13px; margin: 0; color: var(--green); } .card p { margin: 2px 0 8px; font-size: 11px; color: var(--muted); }
+    .card .matrix { width: 100%; } .card .matrix td.p { text-align: left; white-space: normal; min-width: 150px; }
+    .card .matrix td.t { text-align: left; white-space: normal; min-width: 180px; color: var(--muted); font-size: 11px; }
   </style>
 </head>
 <body>
@@ -69,9 +89,11 @@
   <label>Type <select id="type"><option value="">All</option></select></label>
   <label>Shape <select id="shape"><option value="">All</option></select></label>
   <label>Stones <select id="origin"><option value="">All</option><option value="Lab">Lab</option><option value="Natural">Natural</option><option value="none">Gold only</option></select></label>
-  <label>Sort <select id="sort"><option value="">Catalog order</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="gold">Heaviest gold first</option></select></label>
+  <label>Sort <select id="sort"><option value="">Catalog order</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="gold">Heaviest gold first</option><option value="above">Furthest above the market</option><option value="below">Furthest below the market</option></select></label>
+  <label>Price check <select id="check"><option value="">All</option><option value="over">Above every shop</option><option value="high">High side</option><option value="near">In line</option><option value="low">Low side</option><option value="under">Below every shop</option><option value="none">Nothing to compare</option></select></label>
   <label>Try gold at $ <input type="number" id="gold" step="10" min="1"></label>
   <button type="button" id="goldReset">Reset gold</button>
+  <label class="sw"><input type="checkbox" id="market"> Try suggested stone prices</label>
   <button type="button" id="expandAll">Show all prices</button>
   <button type="button" id="csvPieces">Download pieces</button>
   <button type="button" id="csvAll">Download every price</button>
@@ -82,8 +104,14 @@
   <p>Cost build-up: gold, plus labor, plus accent stones, plus the centre stone, each with its markup, rounded up. The centre stone is its carat price times clarity, color and shape. Lab engagement rings instead use a flat band price plus a rate per carat. Gold color, ring size and engraving never change a price. On the live site natural stones say “priced on inquiry”; this sheet shows the figure behind them.</p>
   <div id="inputs"></div>
 </details>
+<details id="marketBox">
+  <summary>Stone prices against the market, read <span id="readOn"></span></summary>
+  <p>What loose stones sell for online, beside the figure our prices use. Both are for the stone alone, before our own markup. “Middle” is the middle price of the stones read and “range” is where most of them fall. A figure is suggested only where ours is more than about 15% off the middle; for colored stones, where one grade name covers very different stones, only where ours is outside what the shops ask or more than about 30% off. Each figure links to the page it was read on, or says it was worked out. Single stones sell, so some of those pages will close. Nothing here changes a price in the shop: tick “Try suggested stone prices” at the top to see every piece repriced on this page.</p>
+  <div id="tally"></div>
+  <div id="stones"></div>
+</details>
 <table class="sheet">
-  <thead><tr><th>#</th><th>Piece</th><th>Department</th><th>Gold purity</th><th>14K weight</th><th>Sizes</th><th>Shape</th><th>Carats</th><th>Accents</th><th>Clarity / color</th><th>Rule today</th><th>Page opens at</th><th>Lab</th><th>Natural</th><th>Prices</th></tr></thead>
+  <thead><tr><th>#</th><th>Piece</th><th>Department</th><th>Gold purity</th><th>14K weight</th><th>Sizes</th><th>Shape</th><th>Carats</th><th>Accents</th><th>Clarity / color</th><th>Rule today</th><th>Page opens at</th><th>Lab</th><th>Natural</th><th title="Ours in 14K beside the same or a similar piece elsewhere. The percentage is against the middle shop.">Price check</th><th>Prices</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 <script src="docs/pricing-sheet-pre.js"></script>
@@ -91,6 +119,7 @@
 <script src="js/catalog.js"></script>
 <script src="data/gold.js"></script>
 <script src="js/pricing.js"></script>
+<script src="docs/market-prices.js"></script>
 <script src="docs/pricing-sheet.js"></script>
 </body>
 </html>
