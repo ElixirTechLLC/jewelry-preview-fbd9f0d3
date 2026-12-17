@@ -500,18 +500,21 @@ function viewPrompt(p, view) {
    guide ring creeps onto the piece; bands are guided by bands. */
 const POSES = {
   lay: { n: LAID, guide: { plain: "elara-oval-solitaire", set: "lumiere-round-pave-solitaire", band: "crown-channel-princess-band" } },
-  up: { n: RAISED, guide: { plain: "evermore-round-solitaire", set: "penelope-princess-cathedral-ring", band: "infinity-full-eternity-band" } },
+  up: { n: RAISED, guide: { plain: "evermore-round-solitaire", set: "penelope-princess-cathedral-ring", band: "infinity-full-eternity-band", bare: "classic-knife-edge-band/5" } }, // bare: a band without any stone (a cuff once came out as an eternity band)
 };
 /* Rings with side stones or a halo whose band itself is plain gold in their photo (checked by eye, 2026-12-17) */
 const PLAIN_BAND = new Set("RG-001 ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
 const plainBand = (p) => !p.accentCtw || PLAIN_BAND.has(p.sku) || /^RG-0[789]\d$/.test(p.sku); // RG-071…: the birthstone rings
 const OUTLINE = { Round: "a true circle", Cushion: "a soft square, as wide as it is tall", Princess: "an exact square", Asscher: "an exact square with cut corners", Heart: "a heart about as wide as it is tall" };
-/* What a ring must keep when it is laid down, where the first try lost it (2026-12-17) */
+/* What a ring must keep when it is laid down or raised, where the first try lost it (2026-12-17) */
 const POSE_NOTES = {
+  "open-horizon-ring": "This ring is a solid gold cuff without a single stone: one smooth polished band that does not close. At the middle of the front there is a small open gap, and on both sides of it the band swells into a thick, smooth, rounded tip. Raised, the gap and the two rounded tips are at the top, facing the lens.",
+  "juliet-round-twist-ring": "The shoulders of this ring are twisted and must stay so: on each side a smooth polished strand and a second strand set with a row of small round diamonds cross over each other like a loosely twisted ribbon before they reach the centre stone, and both strands show clearly. It is not a single straight row of diamonds.",
+  "dorothea-nested-kiss-band": "The front of this band is not straight: it dips in a clear, soft V at the middle, so that it can nest against another ring. The two pointed stones lie at the bottom of that V, tip to tip, each slanting down toward the middle, and the small round diamonds climb from them up both sides. Raised, the V still dips clearly toward the lens at the top of the ring.",
   "dahlia-bombe-pave-ring": "The front of this ring is a tall, round dome and must stay one: seen from the front it swells high in the middle, about twice as high there as at the left and right ends, where it narrows smoothly to a slim band. Its upper and lower outline are both curved; it is not a band of even width. The small round diamonds run in concentric rows round the crown of the dome.",
   "gwendolyn-pear-baguette-bezel-ring": "This ring is not symmetrical: one half of the band carries pear shaped stones and the other half baguettes, and the two meet at the middle of the front. Seen from the front, the left half shows pears only, in bezels, one behind the other along the band and all pointing the same way, to the right; the right half shows one flat line of rectangular baguettes in bezels, end to end. No pears on the right, no baguettes on the left, and no stone that is pointed at both ends.",
 };
-const guideFor = (p, pose) => POSES[pose].guide[!p.carats ? "band" : plainBand(p) ? "plain" : "set"];
+const guideFor = (p, pose) => { const g = POSES[pose].guide; return g[!p.carats ? (g.bare && !p.accentCtw && !p.gem ? "bare" : "band") : plainBand(p) ? "plain" : "set"]; }; // an id, or id/photo number
 function posePrompt(p, pose) {
   const headed = !!p.carats;
   const how = pose === "lay"
@@ -1005,8 +1008,8 @@ async function generate(args) {
     if (color) { prompt = colorPrompt(p, color); }
     else if (fix) { prompt = FIX[p.id].text; ref = yellowPhoto(p, n); }
     else if (pose) { // the ring's own velvet photo, then the guide
-      const own = leadFirst(existingImages(p.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), p)[0], g = pieceOf(guideFor(p, pose));
-      const guide = leadFirst(existingImages(g.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), g)[0];
+      const own = leadFirst(existingImages(p.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), p)[0], [gid, gn] = guideFor(p, pose).split("/"), g = pieceOf(gid);
+      const guide = gn || leadFirst(existingImages(g.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), g)[0];
       prompt = posePrompt(p, pose); ref = [yellowPhoto(p, parseInt(own, 10)), yellowPhoto(g, parseInt(guide, 10))];
     }
     else if (base && p.paveOf === base.id) { // the same ring with a pavé band: its own photo, then the guide
