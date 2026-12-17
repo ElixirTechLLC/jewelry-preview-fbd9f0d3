@@ -11,7 +11,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   // On the live hosts the address bar shows the piece's own address, p/<id> (2026-12-12), whatever link brought the
   // visitor here, so an address copied from the bar previews with the piece's photo when pasted. Options stay in the query.
   if (p && (!p.hidden || p.variantOf) && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) { // a hidden piece has no p/ page to reload
-    const q = new URLSearchParams(location.search); q.delete("id"); q.delete("shape");
+    const q = new URLSearchParams(location.search); q.delete("id"); q.delete("shape"); q.delete("band");
     history.replaceState(history.state, "", new URL(JW.productUrl(p.id, q.toString()), document.baseURI).href);
   }
   // A shape switch re-runs this page in place: drop the previous run's listeners first

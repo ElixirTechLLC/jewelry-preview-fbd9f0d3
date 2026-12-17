@@ -692,9 +692,10 @@ async function callApi(kind, fields, key, ref) {
     err.status = res.status;
     throw err;
   }
-  const item = (await res.json()).data[0];
-  if (item.b64_json) return Buffer.from(item.b64_json, "base64");
-  return Buffer.from(await (await fetch(item.url)).arrayBuffer());
+  const json = await res.json(), item = json.data[0];
+  const buf = item.b64_json ? Buffer.from(item.b64_json, "base64") : Buffer.from(await (await fetch(item.url)).arrayBuffer());
+  buf.usage = json.usage || null; // the tokens OpenAI bills for this photo, kept in meta.json (2026-12-17)
+  return buf;
 }
 
 /* Retry rate limits and server hiccups; give up at once on anything else. */
@@ -901,7 +902,7 @@ async function generate(args) {
       if (old) fs.unlinkSync(path.join(dir, old));
       fs.writeFileSync(path.join(dir, `${n}.${extensionOf(buf)}`), buf);
       recordMeta(p.id, `${color ? color + "/" : ""}${n}`, {
-        model: (working[kind] || {}).model || null, kind, prompt, size: SIZE, quality: QUALITY(),
+        model: (working[kind] || {}).model || null, kind, prompt, size: SIZE, quality: QUALITY(), usage: buf.usage || undefined,
         backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : pose ? `pose ${pose}, guide ${guideFor(p, pose)}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
         createdAt: new Date().toISOString(),
       });
