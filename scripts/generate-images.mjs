@@ -36,6 +36,8 @@
                  --secondary velvet   shoot some photo numbers on a second backdrop ...
                  --secondary-photos 2 ... these ones (default 2 when --secondary is given); the guide wants ivory
                                       primary shots with velvet secondary shots
+                 --pose lay           rings only: photo 4, the ring laid down on the velvet, for the rings that stand in their main photo
+                 --pose up            rings only: photo 5, the ring slightly raised, for all the others (--any with --only: either list)
                  --restage 3=velvet   photo 3 is photo 1 again (same angle, same piece) restaged on that backdrop,
                                       instead of the usual third view
                  --shapes all         the same piece with another centre stone (2026-12-17): for the rings and pendants whose shape row
@@ -79,6 +81,7 @@ const SMALL_DIR = path.join(ROOT, "assets", "products-sm"); // web-size copies (
 const IMAGE_EXT = /\.(webp|png|jpe?g|avif)$/i;
 const API = "https://api.openai.com/v1";
 const MAX_VIEWS = 5;
+const LAID = 4, RAISED = 5; // photo numbers of the two ring poses (see LEAD_PHOTO)
 
 const STYLES = {
   black: {
@@ -404,6 +407,40 @@ function viewPrompt(p, view) {
   );
 }
 
+/* Guide photos for the poses: rings of ours that already have them, one without and one with diamonds on the band, so that nothing of the
+   guide ring creeps onto the piece; bands are guided by bands. */
+const POSES = {
+  lay: { n: LAID, guide: { plain: "elara-oval-solitaire", set: "lumiere-round-pave-solitaire", band: "crown-channel-princess-band" } },
+  up: { n: RAISED, guide: { plain: "evermore-round-solitaire", set: "penelope-princess-cathedral-ring", band: "infinity-full-eternity-band" } },
+};
+/* Rings with side stones or a halo whose band itself is plain gold in their photo (checked by eye, 2026-12-17) */
+const PLAIN_BAND = new Set("ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
+const plainBand = (p) => !p.accentCtw || PLAIN_BAND.has(p.sku) || /^RG-0[789]\d$/.test(p.sku); // RG-071…: the birthstone rings
+const guideFor = (p, pose) => POSES[pose].guide[!p.carats ? "band" : plainBand(p) ? "plain" : "set"];
+function posePrompt(p, pose) {
+  const headed = !!p.carats;
+  const how = pose === "lay"
+    ? (headed
+      ? "laid down on the velvet: the ring lies flat on the cloth with the band running back behind the stone, the top of the ring toward the camera and the centre stone facing the lens. " +
+        "The inside of the back of the band shows above the shoulders as a low flat oval; no part of the band shows below the stone. "
+      : "laid down on the velvet: the ring lies flat on the cloth like a hoop on a table, the front of the band facing the lens and the inside of its back showing above the front as a low flat oval. ") +
+      "The camera looks at it straight on from slightly above; the ring is level, not leaning, not turned to one side and not standing. "
+    : (headed
+      ? "slightly raised: the ring leans back on the velvet on the lower part of its band with the centre stone at the top, facing the lens; both shoulders curve down from the stone and the inside of the lower band shows beneath it. "
+      : "slightly raised: the ring leans back on the velvet on its lower edge so that its whole round shape shows, the front of the band at the top facing the lens and the inside of the lower band showing beneath it. ") +
+      "The camera looks at it straight on; the ring is level from left to right. ";
+  return (
+    `Two photographs are attached. Photograph 1 is the product, one ring. Photograph 2 shows a different ring: it is only a guide to the pose, the camera angle and the framing, and nothing of its ring, stones or band may appear. ` +
+    "Create a new photograph of exactly the ring in photograph 1: the identical design, metal and metal colour, the identical prongs, gallery, band width, band profile and surface, and the identical stones in the same number, shapes, sizes and arrangement. " +
+    (headed && plainBand(p) ? (p.accentCtw ? "Apart from the small stones seen in photograph 1 its band is plain polished gold. " : "Its band is plain polished gold without any stones. ") : "") +
+    `Only its position changes: it is now ${how}` +
+    "The whole ring is in the picture, about two thirds of the picture's width, centred just above the middle. " +
+    "The setting is the one of photograph 1: the same rich forest green velvet with soft natural folds, the same warm directional light, deep shadows and sharp focus on the piece, portrait orientation. " +
+    "Do not redesign, simplify or embellish the ring. One ring only, no text, no lettering, no logos, no hands." +
+    (RUN_NOTE ? ` ${RUN_NOTE}` : "")
+  );
+}
+
 function existingImages(id, color) {
   const dir = color && color !== "yellow" ? path.join(PRODUCTS_DIR, id, color) : path.join(PRODUCTS_DIR, id);
   if (!fs.existsSync(dir)) return [];
@@ -417,14 +454,23 @@ const photoFile = (id, n, color) => existingImages(id, color).find((f) => f.star
 /* The photo shown first everywhere (cards, menu tiles, the product page): photo 3, the master restaged on velvet,
    chosen by the owners on 2026-11-28. The others follow in number order. A piece without that photo keeps number order. */
 const LEAD_PHOTO = 3;
+/* Rings and bands (2026-12-17, the owners): the main photo of every ring shows it laid down on the velvet, as the Lumiere Round Pave
+   Solitaire lies; a second one shows it slightly raised, as the Evermore Round Solitaire stood. Photo 4 is the laid-down one, made for the
+   rings whose velvet photo stood or leaned (STANDING, sorted by eye on 2026-12-17); photo 5 is the raised one, made for all the others.
+   So a standing ring shows 4, then its old velvet photo; a lying ring shows its velvet photo, then 5. */
+const STANDING = new Set(("ER-001 ER-004 ER-007 ER-008 ER-009 ER-014 ER-015 ER-019 ER-022 ER-027 ER-035 ER-038 ER-039 ER-042 ER-046 ER-048 ER-050 ER-051 ER-066 ER-068 " +
+  "RG-005 RG-007 RG-010 RG-011 RG-013 RG-014 RG-018 RG-022 RG-026 RG-029 RG-035 RG-036 RG-038 RG-039 RG-042 RG-047 RG-049 RG-055 RG-060 RG-068 RG-069 " +
+  "WB-001 WB-002 WB-003 WB-005 WB-006 WB-007 WB-009 WB-012 WB-015 WB-018 WB-019 WB-020 WB-024 WB-044 WB-067").split(" "));
+const isRing = (p) => !!p && (p.type === "ring" || p.type === "band");
 /* Photos kept off the site by piece type (files stay in assets/products and on Blob). Owners, 2026-11-28: bracelets
    drop photo 2, the straight flat lay on velvet. */
 const HIDDEN_PHOTOS = { bracelet: new Set([2]) };
 const visible = (p, files) => { const h = HIDDEN_PHOTOS[p.type]; return h ? files.filter((f) => !h.has(parseInt(f, 10))) : files; };
 const leadFirst = (files, p) => {
   if (p && p.type === "watch") return files; // watches (2026-12-04): photo 1 is the velvet shot, 2 the angled olive view, 3 the dial close-up
-  const i = files.findIndex((f) => f.startsWith(`${LEAD_PHOTO}.`));
-  return i > 0 ? [files[i], ...files.slice(0, i), ...files.slice(i + 1)] : files;
+  const velvet = files.find((f) => f.startsWith(`${LEAD_PHOTO}.`)) || files[0];
+  const first = isRing(p) ? [files.find((f) => f.startsWith(`${LAID}.`)), velvet, files.find((f) => f.startsWith(`${RAISED}.`))] : [velvet];
+  return [...new Set([...first, ...files].filter(Boolean))];
 };
 
 function sync() {
@@ -728,6 +774,8 @@ async function generate(args) {
   const cats = args.cat ? new Set(String(args.cat).split(",")) : null; // --cat watches: just that department (2026-12-04)
   const shapes = args.shapes ? (args.shapes === true || args.shapes === "all" ? Object.keys(SHAPE_LOOK) : String(args.shapes).split(",").map((x) => x.trim())) : null; // --shapes: the other stone shapes of these pieces
   if (shapes && shapes.some((x) => !SHAPE_LOOK[x])) { console.error(`--shapes wants all, or some of: ${Object.keys(SHAPE_LOOK).join(", ")}`); process.exit(1); }
+  const pose = args.pose ? String(args.pose) : null; // --pose lay: the laid-down photo of the rings that stand; --pose up: the raised one of the others (--any: of the pieces named, whatever the list says)
+  if (pose && !POSES[pose]) { console.error("--pose wants lay or up"); process.exit(1); }
   const everything = loadCatalog(!!shapes);
   const pieceOf = (id) => everything.find((p) => p.id === id);
   const catalog = shapes
@@ -736,14 +784,22 @@ async function generate(args) {
 
   // Photo 1 jobs first (from the source photos, or text), then the extra views (each made from that piece's
   // photo 1), then the white and rose versions of every yellow photo.
-  const first = [], extra = [], tints = [];
+  const first = [], extra = [], tints = [], waiting = new Set();
   let fromRefs = 0;
   for (const p of catalog) {
     if (args.like) { const base = pieceOf(args.like); if (!base || !only) { console.error("--like wants a piece id, together with --only"); process.exit(1); }
       const n = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10); extra.push({ p, n, base }); for (const color of colors) tints.push({ p, n, color }); continue; }
+    if (pose) {
+      if (!isRing(p) || p.hidden || (!(args.any && only) && STANDING.has(p.sku) !== (pose === "lay"))) continue;
+      const n = POSES[pose].n;
+      if (!photoFile(p.id, n) || args.force) extra.push({ p, n, pose });
+      for (const color of colors) if (!photoFile(p.id, n, color) || args.force) tints.push({ p, n, color });
+      continue;
+    }
     if (shapes) { // the piece's main photo (the one the page opens on) with the new stone, then that in white and rose
       const base = pieceOf(p.variantOf), main = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10);
       if (!main) { console.log(`  ${base.id}: no photo to work from, skipped`); continue; }
+      if (isRing(base) && STANDING.has(base.sku) && !photoFile(base.id, LAID) && !photos) { if (!waiting.has(base.id)) console.log(`  ${base.id}: waits for its laid-down photo (--pose lay), skipped`); waiting.add(base.id); continue; }
       for (const n of photos || [main]) {
         if (!photoFile(p.id, n) || args.force) extra.push({ p, n, base });
         for (const color of colors) if (!photoFile(p.id, n, color) || args.force) tints.push({ p, n, color });
@@ -784,10 +840,15 @@ async function generate(args) {
     const ext = f.split(".").pop().toLowerCase();
     return { buf: fs.readFileSync(path.join(PRODUCTS_DIR, p.id, f)), mime: MIME[ext] || "image/webp", name: f };
   };
-  async function run({ p, n, refs, color, base }) {
+  async function run({ p, n, refs, color, base, pose }) {
     const label = `${p.id} photo ${n}${color ? ` ${color} gold` : ""}`;
     let kind = "edit", prompt, ref;
     if (color) { prompt = colorPrompt(p, color); }
+    else if (pose) { // the ring's own velvet photo, then the guide
+      const own = leadFirst(existingImages(p.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), p)[0], g = pieceOf(guideFor(p, pose));
+      const guide = leadFirst(existingImages(g.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), g)[0];
+      prompt = posePrompt(p, pose); ref = [yellowPhoto(p, parseInt(own, 10)), yellowPhoto(g, parseInt(guide, 10))];
+    }
     else if (base) { prompt = shapePrompt(p, base); ref = yellowPhoto(base, n); } // another stone shape: the piece's own photo, the stone changed
     else if (n > 1 && RESTAGE[n]) { prompt = restagePrompt(p, n); }
     else if (n > 1) { prompt = viewPrompt(p, n - 1); }
@@ -803,7 +864,7 @@ async function generate(args) {
       fs.writeFileSync(path.join(dir, `${n}.${extensionOf(buf)}`), buf);
       recordMeta(p.id, `${color ? color + "/" : ""}${n}`, {
         model: (working[kind] || {}).model || null, kind, prompt, size: SIZE, quality: QUALITY(),
-        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
+        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : pose ? `pose ${pose}, guide ${guideFor(p, pose)}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
         createdAt: new Date().toISOString(),
       });
       made++;
