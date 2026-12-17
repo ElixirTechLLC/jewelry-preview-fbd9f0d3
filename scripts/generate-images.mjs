@@ -322,7 +322,7 @@ function colorPrompt(p, color) {
   return (
     "The attached image is a product photograph of one piece of jewelry in yellow gold. Create the identical photograph " +
     "— the same piece, same angle, same framing, same lighting, same background and reflections, same stones — " +
-    `with one change only: every part of the metal is now ${COLORS[color]}. ` +
+    `with one change only: every part of the metal, the prongs and the setting included, is now ${COLORS[color]}. ` +
     (color === "white" && /--/.test(p.id || "") && (!p.gem || p.gem === "white") // a shape or pavé version set with white diamonds only: the yellow metal's warm reflections must go with it
       ? "The diamonds keep every facet, their cut, size and place. They are colourless: beside white metal they no longer pick up warm yellow or pink reflections, so they look clean, bright, neutral white. Do not move, resize, redesign or re-light anything. "
       : "The diamonds and gemstones keep their exact colour, cut and sparkle. Do not move, resize, redesign or re-light anything. ") +
