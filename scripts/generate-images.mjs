@@ -341,20 +341,42 @@ const SHAPE_LOOK = {
   Asscher: ["an Asscher cut diamond, a square with wide cut corners and concentric step facets forming an X", "held by a slim prong at each cut corner"],
   Heart: ["a heart shaped brilliant cut diamond with two even lobes, a clear cleft and a point", "held by a V-shaped prong guarding the point and slim prongs on the lobes"],
 };
+const SHAPE_OUTLINE = { Round: "a circle", Oval: "an oval", Emerald: "an upright rectangle with cut corners", Cushion: "a soft square with rounded corners", Pear: "a teardrop",
+  Radiant: "an upright rectangle with cut corners", Marquise: "a boat shape with a point at both ends", Princess: "a sharp-cornered square", Asscher: "a square with wide cut corners", Heart: "a heart with two lobes, a cleft and a point" };
+/* How the stone is held, where it is not simply by prongs (2026-12-17, read off the photos): the test run put prongs on the Adeline's bezel. */
+const FULL_BEZEL = new Set(["RG-001", "RG-003", "ER-003", "ER-018", "ER-054", "ER-061", "ER-067", "ER-070", "CH-043", "CH-044", "CH-058"]);
+const RIM = { // a rim of gold round the stone, and prongs on it
+  "RG-002": "slim gold rim", "ER-006": "gold frame", "ER-050": "milgrain-beaded rim", "ER-051": "thin polished rim under the stone", "CH-034": "thin scalloped rail", "CH-045": "fine wire rim", "CH-046": "fine wire rim", "CH-059": "thin rim", "CH-060": "fine rim", "CH-061": "fine twisted-rope rim",
+};
+const HALO = new Set(["RG-005", "RG-010", "ER-004", "ER-009", "ER-014", "ER-020", "ER-024", "ER-028", "ER-032", "ER-036", "ER-045", "ER-060", "ER-063", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-057"]); // the test run left a round stone in a teardrop halo
+const SIDEWAYS = new Set(["RG-006", "CH-043", "CH-044", "CH-061"]); // stones set sideways though the name does not say so
+const HOLD_NOTE = {
+  "ER-030": "It is held exactly as the original is: two curved caps of polished gold, one over its top edge and one over its bottom edge, reshaped to hug the new outline, the left and right sides of the stone left open. There are no prongs. ",
+  "RG-006": "It is held exactly as the original is: sunk flush into the flat signet face inside the same slim stepped frame, and that frame now follows the new stone's outline. The signet face and its broad tapered shoulders keep their exact size and shape. There are no prongs. ",
+  "ER-048": "It sits in the same head as the original: the pointed petals of the opening tulip rise on both sides of the stone and end in the claws that hold it, reshaped just enough to fit the new outline. ",
+  "ER-022": "The petal-shaped prongs, the petals that curl round the stone and the small bud above it stay, fitted to the new outline. ",
+  "ER-057": "The petal-shaped prongs stay as they are, fitted to the new outline. ",
+};
+const MAIN_STONE = { "CH-049": "large stone at the bottom of the column (the two small round stones above it stay round, with their size and prongs)", "CH-064": "large lower stone (the small round stone above it and the link between them stay)" };
 function shapePrompt(p, base) {
-  const [look, hold] = SHAPE_LOOK[p.shape];
-  const pair = p.type === "earrings", item = pair ? "pair of earrings" : p.type, stone = pair ? "main stone of each earring" : "centre stone";
+  const [look, prongs] = SHAPE_LOOK[p.shape];
+  const pair = p.type === "earrings", item = pair ? "pair of earrings" : p.type, stone = pair ? "main stone of each earring" : MAIN_STONE[base.sku] || "centre stone";
   const long = ["Oval", "Emerald", "Pear", "Radiant", "Marquise"].includes(p.shape);
-  const sideways = /east-west|sideways/i.test(base.name);
+  const sideways = /east-west|sideways/i.test(base.name) || SIDEWAYS.has(base.sku);
+  const outline = sideways ? SHAPE_OUTLINE[p.shape].replace("an upright rectangle", "a lying rectangle") : SHAPE_OUTLINE[p.shape];
+  const hold = HOLD_NOTE[base.sku] ||
+    (FULL_BEZEL.has(base.sku) ? `It is held exactly as the original is, by a full bezel and nothing else: one continuous rim of gold with the same width, height, bevel and finish as the original rim, and that rim is now ${outline}, touching the edge of the stone all the way round. There are no prongs, claws or beads anywhere on the ${item}, and no gap between the stone and its rim. ` :
+      RIM[base.sku] ? `The ${RIM[base.sku]} round the original stone stays and is now ${outline} at the same width; the prongs on it have the same style and tips as the original's. ` : "");
   const lie = p.shape === "Heart" ? "The cleft is at the top and the point at the bottom. " : !long ? "" :
-    sideways ? "The stone lies sideways, its long side running along the band, as the original stone does. " :
+    sideways ? `The stone lies sideways as the original stone does, its long side ${p.type === "pendant" ? "level, pointing to the chain on both sides" : "running along the band"}${p.shape === "Pear" ? ", its point to the right" : ""}: in the photograph it is clearly wider than it is tall. ` :
     p.type === "pendant" || pair ? `The stone hangs upright${p.shape === "Pear" ? " with its point up" : ""}. ` :
     `The stone stands upright, its long side running across the band toward the fingertip${p.shape === "Pear" ? ", point up" : ""}: in the photograph it is clearly taller than it is wide, never wider than tall. `;
   return (
-    `The attached image is a product photograph of one ${item} with ${pair ? `${base.shape.toLowerCase()} main stones` : `a ${base.shape.toLowerCase()} centre stone`}. Create the identical photograph ` +
-    `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone, ${hold}. ${lie}` +
-    "If the original setting wraps the stone in a bezel, a halo or a collar, that bezel, halo or collar follows the new stone's outline at the same width, with the same style of small stones; " +
-    "if it has no bezel or halo, do not add one. " +
+    `The attached image is a product photograph of one ${item} with ${pair ? `${base.shape.toLowerCase()} main stones` : `${/^[AEO]/.test(base.shape) ? "an" : "a"} ${base.shape.toLowerCase()}-cut centre stone`}. Create the identical photograph ` +
+    `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone${HOLD_NOTE[base.sku] || FULL_BEZEL.has(base.sku) ? "" : `, ${prongs}, in the same style as the original's prongs`}. ${hold}${lie}` +
+    (FULL_BEZEL.has(base.sku) || HOLD_NOTE[base.sku] ? "Do not add a halo. " :
+      HALO.has(base.sku) ? `The halo changes together with the stone: the halo of small stones right round it is now ${outline}, following the edge of the new stone closely and evenly at the same width as before, with small stones of the same size and style. Nothing of the original ${base.shape.toLowerCase()} outline is left. ` :
+      "If a halo or a collar of small stones surrounds the original stone, it follows the new stone's outline at the same width, with the same style of small stones; if there is none, do not add one. ") +
     `Everything else is the same ${item} and the same photograph: the ${pair ? "tops, links, posts and any small stones" : p.type === "pendant" ? "chain, bail and every link" : "band with its exact width, thickness, profile, shoulders and any small stones"}, the height of the setting, the metal colour and polish, ` +
     "the camera angle, the size and position of the piece in the frame, the background, its folds, the lighting, the shadows and the reflections. " +
     `Do not move, resize, redesign or re-light the ${item}, and do not add stones, engraving, text or a second piece.` +
