@@ -353,6 +353,8 @@ const RIM = { // a rim of gold round the stone, and prongs on it
 const HALO = new Set(["RG-005", "RG-010", "ER-004", "ER-009", "ER-014", "ER-020", "ER-024", "ER-028", "ER-032", "ER-036", "ER-045", "ER-060", "ER-063", "CH-038", "CH-039", "CH-040", "CH-041", "CH-042", "CH-057"]); // the test run left a round stone in a teardrop halo
 const SIDEWAYS = new Set(["RG-006", "CH-043", "CH-044", "CH-061"]); // stones set sideways though the name does not say so
 const HOLD_NOTE = {
+  "CH-032": "It is held exactly as the original is, at its left and right ends only, by the same two small cone-shaped gold caps that join it to the chain. There are no prongs or claws anywhere: the long edges and the corners of the stone are bare. ",
+  "RG-008": "It is held by four pairs of slim claws and nothing else, exactly as the original is: one pair at the middle of the top, one at the middle of the bottom, one at the middle of the left side and one at the middle of the right side. There are no claws at the corners. ",
   "ER-030": "It is held exactly as the original is: two curved caps of polished gold, one over its top edge and one over its bottom edge, reshaped to hug the new outline, the left and right sides of the stone left open. There are no prongs. ",
   "RG-006": "It is held exactly as the original is: sunk flush into the flat signet face inside the same slim stepped frame, and that frame now follows the new stone's outline. The signet face and its broad tapered shoulders keep their exact size and shape. There are no prongs. ",
   "ER-048": "It sits in the same head as the original: the pointed petals of the opening tulip rise on both sides of the stone and end in the claws that hold it, reshaped just enough to fit the new outline. ",
@@ -366,10 +368,9 @@ const STYLE_NOTE = {
   "ER-032": "The halo is scalloped, as in the original: one row of fairly large round diamonds, each sitting in its own round scallop of gold with a fine beaded edge, so the outside edge of the halo is a row of soft round petals on every side and at every corner, never a straight or smooth line. ",
   "RG-005": "The halo is finely scalloped, as in the original: one row of small round diamonds, each in its own little cup with tiny gold beads between them, so its outside edge is a row of small curves, never a smooth line. ",
   "RG-007": "The prongs stay white metal with round tips, as in the original, while the band stays as it is. ",
-  "RG-008": "It is held by four pairs of slim claws, as in the original: one pair at the top, one at the bottom, one on the left and one on the right. ",
   "RG-009": "At each corner or end it is held by a pair of slim claws side by side, as in the original. ",
   "RG-010": "The halo keeps the original's fine beaded milgrain line along both its inner and its outer edge, with the small stones set a little apart in the gold between them. ",
-  "CH-032": "It is held at its left and right ends only, by the same two small cone-shaped gold caps that join it to the chain. ",
+  "CH-037": "The small gold ball at the foot of the bail joins straight to the top of the stone's setting, with no other stone between them. ",
   "CH-034": "At each corner or end it is gripped by a pair of claws side by side, as in the original. ",
   "CH-039": "It is a flower halo, as in the original: round diamonds in alternating large and small sizes, each held by its own prongs, with a large one at the top, the bottom, the left and the right, so its outside edge looks like petals. ",
   "CH-040": "It is an open flower halo, as in the original: round diamonds in alternating large and small sizes that stand a little away from the stone all round, so the dark velvet shows in the gap between the stone and the halo. ",
