@@ -26,7 +26,7 @@ ids = set(re.findall(r'"id":\s*"([^"]+)"', catalog_src))
 
 made = skipped = 0
 for pid in sorted(os.listdir(SRC)):
-    if pid not in ids:
+    if pid.split("--")[0] not in ids:  # <id>--<shape>: the same piece with another centre stone (2026-12-17)
         continue
     for dirpath, _, files in os.walk(os.path.join(SRC, pid)):
         for f in files:

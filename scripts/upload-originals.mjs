@@ -39,7 +39,7 @@ do {
 
 const files = [];
 for (const id of fs.readdirSync(SRC)) {
-  if (!ids.has(id)) continue;
+  if (!ids.has(id.split("--")[0])) continue; // <id>--<shape>: the same piece with another centre stone (2026-12-17)
   for (const f of fs.readdirSync(path.join(SRC, id), { recursive: true })) {
     if (!IMG.test(f)) continue;
     const abs = path.join(SRC, id, f);
