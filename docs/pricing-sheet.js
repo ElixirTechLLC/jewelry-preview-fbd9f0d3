@@ -153,10 +153,23 @@
   const state_word = (d) => (Math.abs(d) <= MK.NEAR ? "near" : d > 0 ? "over" : "under");
   const gapCell = (d) => `<td><span class="v ${state_word(d)}">${pct(d)}</span></td>`;
   const pages = (list) => list.map(([label, url]) => link(url, label)).join("<br>");
+  /* Pieces that meet the same comparison: the same page for a comparable piece, the same kind of piece for the others */
+  const shareKey = (p, K) => (K.what === "comparable piece" ? MK.MATCH[p.sku][0] : `${K.origin}|${K.what}`);
+  const sharers = new Map();
+  CATALOG.forEach((p) => MK.comparables(p).forEach((K) => { const k = shareKey(p, K), s = sharers.get(k) || { K, list: [] }; if (!s.list.includes(p.sku)) s.list.push(p.sku); sharers.set(k, s); }));
+  const sharedBy = (p, K) => { const s = sharers.get(shareKey(p, K)); return s && s.list.length > 1 ? `<small>shared by ${s.list.length} of our pieces</small>` : ""; };
+  const skuRuns = (list) => { // BR-016, BR-017, BR-018 reads "BR-016 to 018"
+    const a = list.slice().sort(), no = (s) => +s.split("-")[1], out = [];
+    for (let i = 0, j; i < a.length; i = j + 1) {
+      for (j = i; a[j + 1] && a[j + 1].slice(0, 2) === a[i].slice(0, 2) && no(a[j + 1]) === no(a[j]) + 1; j++);
+      out.push(j > i + 1 ? `${a[i]} to ${a[j].split("-")[1]}` : a.slice(i, j + 1).join(", "));
+    }
+    return out.join(", ");
+  };
   function checksHTML(p) {
     const P = pricesOf(p); let h = "";
     const rows = P.checks.flatMap((g) => g.rows.map((r) => [g, r]));
-    if (rows.length) h += `<section><h3>The same or a similar piece elsewhere, in 14K</h3><table class="matrix"><thead><tr><th class="l">Stones</th><th class="l">Compared with</th><th class="l">Shop</th><th>At</th><th>Theirs</th><th>Ours</th><th>Ours is</th><th class="l">Note</th></tr></thead><tbody>${rows.map(([g, r]) => `<tr><td class="l">${g.name === "Gold" ? "Gold only" : g.name}</td><td class="l">${esc(r.K.what)}</td><td class="l">${shopLink(r)}</td><td>${sizeOf(r, r.x)}</td><td>${money(r.theirs)}</td><td>${money(r.ours)}</td>${r.diff == null ? "<td>—</td>" : gapCell(r.diff)}<td class="l">${esc([r.o.note, r.how, r.K.loose ? "another color, for reference" : ""].filter(Boolean).join("; "))}</td></tr>`).join("")}</tbody></table></section>`;
+    if (rows.length) h += `<section><h3>The same or a similar piece elsewhere, in 14K</h3><table class="matrix"><thead><tr><th class="l">Stones</th><th class="l">Compared with</th><th class="l">Shop</th><th>At</th><th>Theirs</th><th>Ours</th><th>Ours is</th><th class="l">Note</th></tr></thead><tbody>${rows.map(([g, r]) => `<tr><td class="l">${g.name === "Gold" ? "Gold only" : g.name}</td><td class="l">${esc(r.K.what)}${sharedBy(p, r.K)}</td><td class="l">${shopLink(r)}</td><td>${sizeOf(r, r.x)}</td><td>${money(r.theirs)}</td><td>${money(r.ours)}</td>${r.diff == null ? "<td>—</td>" : gapCell(r.diff)}<td class="l">${esc([r.o.note, r.how, r.K.loose ? "another color, for reference" : ""].filter(Boolean).join("; "))}</td></tr>`).join("")}</tbody></table></section>`;
     const stones = MK.stonesIn(p).filter((s) => s.T), centre = stones.filter((s) => s.kind === "centre"), small = stones.filter((s) => s.kind === "small");
     if (centre.length) {
       const n = p.stones || 1, sizes = p.carats.map((c) => c / n);
@@ -284,6 +297,8 @@
   function market() {
     const day = new Date(`${MK.READ}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
     $("#readOn").textContent = day;
+    const shared = [...sharers.values()].filter((s) => s.list.length > 1).sort((a, b) => b.list.length - a.list.length);
+    $("#shared").innerHTML = `<details><summary>Which pieces share a comparison</summary><p>${Object.keys(MK.MATCH).length} of our pieces have a comparable piece of their own. The rest, and the tennis pieces, are compared with pieces of the same kind, so one comparison stands for several of ours. Open a piece to see its prices and links.</p><table class="matrix"><thead><tr><th class="l">Compared with</th><th class="l">Shops</th><th>Our pieces</th><th class="l">Item numbers</th></tr></thead><tbody>${shared.map(({ K, list }) => `<tr><td class="l">${K.what === "comparable piece" ? link(K.offers[0].at[0][2], "one comparable piece") : esc(K.what)}</td><td class="l">${esc([...new Set(K.offers.map((o) => o.shop))].join(", "))}</td><td>${list.length}</td><td class="l">${skuRuns(list)}</td></tr>`).join("")}</tbody></table></details>`;
     const head = (first) => `<thead><tr><th class="l">${first}</th><th>We use</th><th>Market, middle</th><th>Range</th><th>Ours is</th><th>Suggested</th><th class="l">See for yourself</th></tr></thead>`;
     const card = (T) => `<section class="card"><h3>${esc(T.title)}</h3><p>${esc(T.basis)}. How sure: ${esc(T.sure)}.<br>${esc(T.note)}</p><table class="matrix">${head("Carat")}<tbody>${T.rows.map(([c, low, mid, high, set, ...links]) => {
       const ours = T.ours(c);

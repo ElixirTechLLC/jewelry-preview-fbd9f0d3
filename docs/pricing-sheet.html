@@ -72,6 +72,7 @@
     .checks { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: flex-start; margin-top: 12px; } .checks h3, #stones h2 { font-size: 12px; margin: 0 0 4px; color: var(--green); }
     .matrix td.same { color: var(--muted); } .matrix tr.gap td { border-top: 2px solid var(--brass); }
     @media (max-width: 1600px) { .chk { min-width: 176px; max-width: 220px; } .grades { min-width: 140px; } .name { min-width: 120px; } .rule { min-width: 100px; } .sheet > thead th, .sheet > tbody > tr > td { padding-left: 4px; padding-right: 4px; } }
+    #shared { margin: 0 0 14px; } #shared details { padding: 0; border: 0; } #shared td { vertical-align: top; } #shared td:nth-child(2) { white-space: normal; max-width: 260px; } #shared td:last-child { white-space: normal; min-width: 320px; max-width: 760px; }
     #tally { margin: 0 0 14px; } #tally table { font-size: 12px; }
     #stones h2 { font: 500 16px/1.2 Georgia, serif; margin: 18px 0 8px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 660px), 1fr)); gap: 14px 22px; align-items: start; }
@@ -108,6 +109,7 @@
   <summary>Stone prices against the market, read <span id="readOn"></span></summary>
   <p>What loose stones sell for online, beside the figure our prices use. Both are for the stone alone, before our own markup. “Middle” is the middle price of the stones read and “range” is where most of them fall. A figure is suggested only where ours is more than about 15% off the middle; for colored stones, where one grade name covers very different stones, only where ours is outside what the shops ask or more than about 30% off. Each figure links to the page it was read on, or says it was worked out. Single stones sell, so some of those pages will close. Nothing here changes a price in the shop: tick “Try suggested stone prices” at the top to see every piece repriced on this page.</p>
   <div id="tally"></div>
+  <div id="shared"></div>
   <div id="stones"></div>
 </details>
 <table class="sheet">
