@@ -323,7 +323,9 @@ function colorPrompt(p, color) {
     "The attached image is a product photograph of one piece of jewelry in yellow gold. Create the identical photograph " +
     "— the same piece, same angle, same framing, same lighting, same background and reflections, same stones — " +
     `with one change only: every part of the metal is now ${COLORS[color]}. ` +
-    "The diamonds and gemstones keep their exact colour, cut and sparkle. Do not move, resize, redesign or re-light anything. " +
+    (color === "white" && /--/.test(p.id || "") && (!p.gem || p.gem === "white") // a shape or pavé version set with white diamonds only: the yellow metal's warm reflections must go with it
+      ? "The diamonds keep every facet, their cut, size and place. They are colourless: beside white metal they no longer pick up warm yellow or pink reflections, so they look clean, bright, neutral white. Do not move, resize, redesign or re-light anything. "
+      : "The diamonds and gemstones keep their exact colour, cut and sparkle. Do not move, resize, redesign or re-light anything. ") +
     "Preserve the exact jewelry design, gemstone shape, setting, prongs, proportions, and number of stones."
   );
 }
@@ -357,6 +359,24 @@ const HOLD_NOTE = {
   "ER-022": "The petal-shaped prongs, the petals that curl round the stone and the small bud above it stay, fitted to the new outline. ",
   "ER-057": "The petal-shaped prongs stay as they are, fitted to the new outline. ",
 };
+/* What a setting loses easily when its stone changes (seen in the first 32 rings): said once more, after how the stone is held. */
+const STYLE_NOTE = {
+  "ER-015": "The diamond-lined arm of the band that comes down on the left runs on under the stone and shows below its bottom edge as a short arc of five small diamonds set in gold; that arc stays and follows the bottom edge of the new stone. ",
+  "ER-020": "It is a double halo, as in the original: two complete rows of small stones, one inside the other, an inner row right against the centre stone and an outer row round that one, with a fine line between them. Both rows run all the way round; to make room the centre stone is as small beside its two rows as the original is. ",
+  "ER-032": "The halo is scalloped, as in the original: one row of fairly large round diamonds, each sitting in its own round scallop of gold with a fine beaded edge, so the outside edge of the halo is a row of soft round petals on every side and at every corner, never a straight or smooth line. ",
+  "RG-005": "The halo is finely scalloped, as in the original: one row of small round diamonds, each in its own little cup with tiny gold beads between them, so its outside edge is a row of small curves, never a smooth line. ",
+  "RG-007": "The prongs stay white metal with round tips, as in the original, while the band stays as it is. ",
+  "RG-008": "It is held by four pairs of slim claws, as in the original: one pair at the top, one at the bottom, one on the left and one on the right. ",
+  "RG-009": "At each corner or end it is held by a pair of slim claws side by side, as in the original. ",
+  "RG-010": "The halo keeps the original's fine beaded milgrain line along both its inner and its outer edge, with the small stones set a little apart in the gold between them. ",
+  "CH-032": "It is held at its left and right ends only, by the same two small cone-shaped gold caps that join it to the chain. ",
+  "CH-034": "At each corner or end it is gripped by a pair of claws side by side, as in the original. ",
+  "CH-039": "It is a flower halo, as in the original: round diamonds in alternating large and small sizes, each held by its own prongs, with a large one at the top, the bottom, the left and the right, so its outside edge looks like petals. ",
+  "CH-040": "It is an open flower halo, as in the original: round diamonds in alternating large and small sizes that stand a little away from the stone all round, so the dark velvet shows in the gap between the stone and the halo. ",
+  "CH-063": "The two diamond-set strands of the bail stay as they are and meet the top edge of the new stone. ",
+};
+const DOUBLE_HALO = new Set(["ER-020", "ER-036"]);
+const HIDDEN_HALO = new Set(["ER-005", "ER-013"]); // the halo lies under the stone and is not seen from the front
 const MAIN_STONE = { "CH-049": "large stone at the bottom of the column (the two small round stones above it stay round, with their size and prongs)", "CH-064": "large lower stone (the small round stone above it and the link between them stay)" };
 function shapePrompt(p, base) {
   const [look, prongs] = SHAPE_LOOK[p.shape];
@@ -366,16 +386,17 @@ function shapePrompt(p, base) {
   const outline = sideways ? SHAPE_OUTLINE[p.shape].replace("an upright rectangle", "a lying rectangle") : SHAPE_OUTLINE[p.shape];
   const hold = HOLD_NOTE[base.sku] ||
     (FULL_BEZEL.has(base.sku) ? `It is held exactly as the original is, by a full bezel and nothing else: one continuous rim of gold with the same width, height, bevel and finish as the original rim, and that rim is now ${outline}, touching the edge of the stone all the way round. There are no prongs, claws or beads anywhere on the ${item}, and no gap between the stone and its rim. ` :
-      RIM[base.sku] ? `The ${RIM[base.sku]} round the original stone stays and is now ${outline} at the same width; the prongs on it have the same style and tips as the original's. ` : "");
-  const lie = p.shape === "Heart" ? "The cleft is at the top and the point at the bottom. " : !long ? "" :
+      RIM[base.sku] ? `The ${RIM[base.sku]} round the original stone changes with it: it is now ${outline}, following the edge of the new stone at the same width, and nothing of the original ${base.shape.toLowerCase()} outline is left; the prongs on it have the same style and tips as the original's. ` : "");
+  const lie = p.shape === "Heart" ? "The cleft is at the top and the point at the bottom. " : !long ? "In the photograph the stone is as wide as it is tall. " :
     sideways ? `The stone lies sideways as the original stone does, its long side ${p.type === "pendant" ? "level, pointing to the chain on both sides" : "running along the band"}${p.shape === "Pear" ? ", its point to the right" : ""}: in the photograph it is clearly wider than it is tall. ` :
     p.type === "pendant" || pair ? `The stone hangs upright${p.shape === "Pear" ? " with its point up" : ""}. ` :
     `The stone stands upright, its long side running across the band toward the fingertip${p.shape === "Pear" ? ", point up" : ""}: in the photograph it is clearly taller than it is wide, never wider than tall. `;
   return (
     `The attached image is a product photograph of one ${item} with ${pair ? `${base.shape.toLowerCase()} main stones` : `${/^[AEO]/.test(base.shape) ? "an" : "a"} ${base.shape.toLowerCase()}-cut centre stone`}. Create the identical photograph ` +
-    `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone${HOLD_NOTE[base.sku] || FULL_BEZEL.has(base.sku) ? "" : `, ${prongs}, in the same style as the original's prongs`}. ${hold}${lie}` +
+    `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone${HOLD_NOTE[base.sku] || FULL_BEZEL.has(base.sku) ? "" : `, ${prongs}, in the same style as the original's prongs`}. ${hold}${STYLE_NOTE[base.sku] || ""}${lie}` +
     (FULL_BEZEL.has(base.sku) || HOLD_NOTE[base.sku] ? "Do not add a halo. " :
-      HALO.has(base.sku) ? `The halo changes together with the stone: the halo of small stones right round it is now ${outline}, following the edge of the new stone closely and evenly at the same width as before, with small stones of the same size and style. Nothing of the original ${base.shape.toLowerCase()} outline is left. ` :
+      HIDDEN_HALO.has(base.sku) ? "The tiny halo of this ring is hidden under the stone: from the front the stone's edge is bare, with no ring of small stones round it. " :
+      HALO.has(base.sku) ? `The halo changes together with the stone: ${DOUBLE_HALO.has(base.sku) ? "both rows of small stones round it are" : "the halo of small stones right round it is"} now ${outline}, following the edge of the new stone closely and evenly at the same width as before, with small stones of the same size and style. Nothing of the original ${base.shape.toLowerCase()} outline is left. ` :
       "If a halo or a collar of small stones surrounds the original stone, it follows the new stone's outline at the same width, with the same style of small stones; if there is none, do not add one. ") +
     `Everything else is the same ${item} and the same photograph: the ${pair ? "tops, links, posts and any small stones" : p.type === "pendant" ? "chain, bail and every link" : "band with its exact width, thickness, profile, shoulders and any small stones"}, the height of the setting, the metal colour and polish, ` +
     "the camera angle, the size and position of the piece in the frame, the background, its folds, the lighting, the shadows and the reflections. " +
@@ -529,8 +550,14 @@ function sync() {
   const pieces = catalog.filter((p) => !p.variantOf).length;
   const manifest = {};
   let withImages = 0, photos = 0;
+  // A shape or pavé version is listed only when its photos exist in all three golds: with white missing the page would show
+  // yellow gold as white (2026-12-17). --checked <file> lists only the shapes of the designs named in that file: the shape
+  // photos are made overnight and published design by design, after a look at each.
+  const checked = args.checked ? new Set(fs.readFileSync(args.checked, "utf8").split(/\s+/)) : null;
+  const ready = (p, n) => Object.keys(COLORS).every((c) => visible(p, existingImages(p.id, c)).length >= n) && (!checked || p.paveOf || checked.has(p.variantOf));
   for (const p of catalog) {
     const files = leadFirst(visible(p, existingImages(p.id)), p);
+    if (p.variantOf && !ready(p, files.length)) continue;
     if (files.length) {
       const set = { Yellow: files.map((f) => `assets/products/${p.id}/${f}`) };
       for (const c of Object.keys(COLORS)) {
