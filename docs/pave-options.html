@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pavé bands: where they could work · Wolf’s Fine Jewelry (internal)</title>
+  <!-- INTERNAL (2026-12-17): the rings with a plain band, sorted by eye from their photos, with what a pavé band would do to each
+       and to its price. An analysis only: the shop offers no pavé choice yet. docs/ exists on staging and locally, never on the
+       live site. The lists and notes are in docs/pave-options.js; prices come from js/pricing.js. -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <style>
+    :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #e2dccd; --ink: #1d1d1b; --muted: #5f5f57; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    a { color: var(--green); }
+    header { background: var(--green); color: var(--cream); padding: 22px 20px; }
+    h1 { font: 500 26px/1.2 Georgia, serif; margin: 0 0 6px; }
+    header p { margin: 0; max-width: 760px; }
+    main { max-width: 1240px; margin: 0 auto; padding: 0 20px 60px; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 22px 0 8px; }
+    .facts div { background: var(--cream); border-top: 2px solid var(--brass); padding: 12px 14px; }
+    .facts b { display: block; font: 500 20px/1.2 Georgia, serif; color: var(--green); margin-bottom: 4px; }
+    h2 { font: 500 21px/1.25 Georgia, serif; color: var(--green); margin: 38px 0 4px; }
+    h2 + p { margin: 0 0 14px; max-width: 780px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .ring { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    .ring img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 44%; display: block; background: #1a2118; }
+    .ring div { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ring a { font-weight: 600; text-decoration: none; line-height: 1.3; }
+    .ring a:hover { text-decoration: underline; }
+    .ring small { color: var(--muted); font-size: 12px; }
+    .ring p { margin: 0; font-size: 13px; line-height: 1.4; }
+    .ring dl { margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .ring dt { color: var(--muted); } .ring dd { margin: 0; text-align: right; }
+    .leave { border-collapse: collapse; width: 100%; max-width: 980px; }
+    .leave td { border-top: 1px solid var(--line); padding: 10px 14px 10px 0; vertical-align: top; }
+    .leave td:first-child { font-weight: 600; width: 270px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 12px; } .leave td { display: block; width: auto !important; border: 0; padding: 0; } .leave tr { display: block; border-top: 1px solid var(--line); padding: 10px 0; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Pavé bands: where they could work</h1>
+  <p>Every ring with a plain band, checked by photo. Bezel rings are left out, as you asked. This is an analysis: the shop offers no pavé choice yet.</p>
+</header>
+<main id="main"></main>
+<script src="docs/pricing-sheet-pre.js"></script>
+<script src="js/config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="data/gold.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/image-manifest.js"></script>
+<script src="docs/pave-options.js"></script>
+</body>
+</html>
