@@ -515,6 +515,8 @@ const POSE_NOTES = {
   "dahlia-bombe-pave-ring": "The front of this ring is a tall, round dome and must stay one: seen from the front it swells high in the middle, about twice as high there as at the left and right ends, where it narrows smoothly to a slim band. Its upper and lower outline are both curved; it is not a band of even width. The small round diamonds run in concentric rows round the crown of the dome.",
   "gwendolyn-pear-baguette-bezel-ring": "This ring is not symmetrical: one half of the band carries pear shaped stones and the other half baguettes, and the two meet at the middle of the front. Seen from the front, the left half shows pears only, in bezels, one behind the other along the band and all pointing the same way, to the right; the right half shows one flat line of rectangular baguettes in bezels, end to end. No pears on the right, no baguettes on the left, and no stone that is pointed at both ends.",
 };
+const THREE_QUARTER = "The stones run three quarters of the way round this band; photograph 1 shows them along the front and round one side to the back. Raised, the row of stones covers the whole top of the ring and goes on without a break down both sides, well past the widest point of the ring, as far as the lower quarter: at the far left and the far right the stones are seen from the side, one below the other. Only the lowest quarter of the band, at the bottom of the picture, is plain polished gold.";
+const poseNote = (p, pose) => POSE_NOTES[p.id] || (pose === "up" && /three-quarter/.test(p.id) ? THREE_QUARTER : "");
 const guideFor = (p, pose) => { const g = POSES[pose].guide; return g[!p.carats ? (g.bare && !p.accentCtw && !p.gem ? "bare" : "band") : plainBand(p) ? "plain" : "set"]; }; // an id, or id/photo number
 function posePrompt(p, pose) {
   const headed = !!p.carats;
@@ -537,7 +539,7 @@ function posePrompt(p, pose) {
     "The whole ring is in the picture, about two thirds of the picture's width, centred just above the middle. " +
     "The setting is the one of photograph 1: the same rich forest green velvet with soft natural folds, the same warm directional light, deep shadows and sharp focus on the piece, portrait orientation. " +
     "Do not redesign, simplify or embellish the ring. One ring only, no text, no lettering, no logos, no hands." +
-    (POSE_NOTES[p.id] ? ` ${POSE_NOTES[p.id]}` : "") +
+    (poseNote(p, pose) ? ` ${poseNote(p, pose)}` : "") +
     (RUN_NOTE ? ` ${RUN_NOTE}` : "")
   );
 }
