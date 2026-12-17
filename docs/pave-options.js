@@ -24,7 +24,7 @@
         "ER-063": "The halo is already pavé, so the band would match it.",
         "ER-066": "The hidden collar is already pavé, so the band would match it.",
         "ER-011": "Pavé starts after the side stones.",
-        "ER-012": "Pavé starts after the side stones. Its photo also shows a second, pavé wedding band, which confuses the choice.",
+        "ER-012": "Pavé starts after the side stones.",
         "ER-029": "Pavé starts after the baguettes.",
         "ER-044": "Pavé starts after the side stones.",
         "ER-095": "White pavé beside the yellow stone, starting after the side stones.",

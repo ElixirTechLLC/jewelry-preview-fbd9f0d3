@@ -128,6 +128,20 @@ for sku, p in products.items():
     item["prompt"] = p["Image / CAD Brief"]
     out.append(item)
 
+# Where the user's word differs from the workbook (2026-12-17)
+CORRECTED = {
+    # Luna: "this should have an emerald (green) gem always", with the small diamonds of the owners' pick (2026-11-23). It was still sold as a
+    # diamond ring; now it is a green emerald ring like the Verdant ones. The six small diamonds, about 0.10 carats, are a site estimate.
+    "RG-001": {
+        "tags": ["center", "diamond", "gemstone", "green-emerald", "emerald", "east-west"], "accentCtw": 0.1, "diamonds": ["Lab Select", "Natural Select"], "gem": "emerald",
+        "setting": "an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side",
+        "brief": "an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side",
+        "prompt": "Product studio render brief: Luna East-West Emerald Ring; an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the emerald-cut emerald in its true colour and accurate setting. Not an existing item photo.",
+    },
+}
+for item in out:
+    item.update(CORRECTED.get(item["sku"], {}))
+
 # 2026-12-01: 150 further designs (30 each of engagement rings, wedding bands, rings, tennis bracelets and necklaces) in the manner of
 # beyondcarat.com, at the owners' request; names, settings and every number are site estimates until the owners review them
 # (SKUs ER-021.., WB-021.., RG-021.., BR-026.., CH-014..). The records carry a "render" line that the photo script uses to describe the stones.
@@ -5323,6 +5337,57 @@ ADDED = [
     "desc": "The Wren Radiant Sideways Pendant brings a radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone to a distinctive fine-jewelry silhouette. The radiant-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
     "brief": "a radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone",
     "prompt": "Product studio render brief: Wren Radiant Sideways Pendant; a radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single radiant-cut 0.75 carat white diamond as the featured stone, and about 0.05 ct of small round accent diamonds, hanging from a fine cable chain"
+  },
+  # 2026-12-17: the same pendant with the stone upright, at the user's request ("two pieces, the sideway stone one and one with the stone sitting upright")
+  {
+    "id": "wren-radiant-pendant",
+    "sku": "CH-095",
+    "name": "Wren Radiant Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "radiant",
+      "pendant",
+      "solitaire"
+    ],
+    "shape": "Radiant",
+    "goldG": 3.2,
+    "widthMm": 1.0,
+    "accentCtw": 0.05,
+    "labor": 260.0,
+    "ringSize": False,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "an upright radiant in four prongs, suspended from a squared bail set with a single accent stone",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "Wren Radiant Pendant: an upright radiant in four prongs, suspended from a squared bail set with a single accent stone. Choose your gold purity and a 0.5–2 ct radiant-cut diamond.",
+    "desc": "The Wren Radiant Pendant brings an upright radiant in four prongs, suspended from a squared bail set with a single accent stone to a distinctive fine-jewelry silhouette. The radiant-cut center stone is offered in 0.5, 0.75, 1, 1.5 and 2 carat choices, with separate lab-grown and natural diamond quality tiers. Made to order in 10K, 14K or 18K solid gold. In-between diamond sizes, exact grading, chain length and metal color are confirmed through a personal quote. Available lengths: 16, 18 or 20 inches.",
+    "brief": "an upright radiant in four prongs, suspended from a squared bail set with a single accent stone",
+    "prompt": "Product studio render brief: Wren Radiant Pendant; an upright radiant in four prongs, suspended from a squared bail set with a single accent stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
     "render": "a pendant with a single radiant-cut 0.75 carat white diamond as the featured stone, and about 0.05 ct of small round accent diamonds, hanging from a fine cable chain"
   },
   {
@@ -28692,7 +28757,8 @@ window.CATALOG = """
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from copy_text import plain_copy  # 2026-12-10: the blurb and desc are written from the facts, not taken from the workbook
 for item in out:
-    plain_copy(item)
+    if not item.get("hidden"):  # the $1 checkout test keeps its own words
+        plain_copy(item)
 body = json.dumps(out, indent=2, ensure_ascii=False)
 open("js/catalog.js", "w", encoding="utf-8").write(header + body + ";\n")
 print(f"wrote js/catalog.js with {len(out)} designs")

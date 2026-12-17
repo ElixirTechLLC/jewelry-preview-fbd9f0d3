@@ -968,21 +968,21 @@ window.CATALOG = [
     "tags": [
       "center",
       "diamond",
+      "gemstone",
+      "green-emerald",
       "emerald",
       "east-west"
     ],
     "shape": "Emerald",
     "goldG": 5.8,
     "widthMm": 5.0,
-    "accentCtw": 0.0,
+    "accentCtw": 0.1,
     "labor": 325.0,
     "ringSize": true,
     "sizes": null,
     "diamonds": [
       "Lab Select",
-      "Natural Value",
-      "Natural Select",
-      "Natural Premium"
+      "Natural Select"
     ],
     "carats": [
       1,
@@ -991,13 +991,14 @@ window.CATALOG = [
       4,
       5
     ],
-    "setting": "horizontal emerald-cut centerpiece inside a low-profile full bezel",
+    "setting": "an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Horizontal emerald-cut centerpiece inside a low-profile full bezel. Centre stone from one to five carats, lab-grown or natural.",
-    "desc": "Horizontal emerald-cut centerpiece inside a low-profile full bezel. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
-    "brief": "horizontal emerald-cut centerpiece inside a low-profile full bezel",
-    "prompt": "Product studio render brief: Luna East-West Emerald Ring; horizontal emerald-cut centerpiece inside a low-profile full bezel; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo."
+    "blurb": "An emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side. Emerald centre from one to five carats, natural or lab-created.",
+    "desc": "An emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side. The emerald comes in 1, 2, 3, 4 or 5 carats, natural or lab-created; the accent diamonds add approximately 0.1 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side",
+    "prompt": "Product studio render brief: Luna East-West Emerald Ring; an emerald-cut emerald lying sideways in a low-profile full bezel, with three small round white diamonds on each side; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show the emerald-cut emerald in its true colour and accurate setting. Not an existing item photo.",
+    "gem": "emerald"
   },
   {
     "id": "marquise-compass-ring",
@@ -8256,6 +8257,56 @@ window.CATALOG = [
     "desc": "A radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone. The centre stone comes in 0.5, 0.75, 1, 1.5 or 2 carats, lab-grown or natural; the accent diamonds add approximately 0.05 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. On a chain of 16, 18 or 20 inches, with a lobster clasp. The stones, the finished weight and the fit are confirmed with you before work begins.",
     "brief": "a radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone",
     "prompt": "Product studio render brief: Wren Radiant Sideways Pendant; a radiant turned on its side in four prongs, suspended from a squared bail set with a single accent stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
+    "render": "a pendant with a single radiant-cut 0.75 carat white diamond as the featured stone, and about 0.05 ct of small round accent diamonds, hanging from a fine cable chain"
+  },
+  {
+    "id": "wren-radiant-pendant",
+    "sku": "CH-095",
+    "name": "Wren Radiant Pendant",
+    "cat": "chains",
+    "type": "pendant",
+    "cls": "center",
+    "tags": [
+      "center",
+      "diamond",
+      "radiant",
+      "pendant",
+      "solitaire"
+    ],
+    "shape": "Radiant",
+    "goldG": 3.2,
+    "widthMm": 1.0,
+    "accentCtw": 0.05,
+    "labor": 260.0,
+    "ringSize": false,
+    "sizes": {
+      "label": "Length",
+      "options": {
+        "16 in": 0.94,
+        "18 in": 1.0,
+        "20 in": 1.06
+      }
+    },
+    "diamonds": [
+      "Lab Select",
+      "Natural Value",
+      "Natural Select",
+      "Natural Premium"
+    ],
+    "carats": [
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "setting": "an upright radiant in four prongs, suspended from a squared bail set with a single accent stone",
+    "clasp": "Lobster clasp / engineered secure closure",
+    "finish": "Polished unless specified; white gold may require rhodium finish",
+    "blurb": "An upright radiant in four prongs, suspended from a squared bail set with a single accent stone. Centre stone from half a carat to two carats, lab-grown or natural.",
+    "desc": "An upright radiant in four prongs, suspended from a squared bail set with a single accent stone. The centre stone comes in 0.5, 0.75, 1, 1.5 or 2 carats, lab-grown or natural; the accent diamonds add approximately 0.05 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. On a chain of 16, 18 or 20 inches, with a lobster clasp. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "an upright radiant in four prongs, suspended from a squared bail set with a single accent stone",
+    "prompt": "Product studio render brief: Wren Radiant Pendant; an upright radiant in four prongs, suspended from a squared bail set with a single accent stone; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
     "render": "a pendant with a single radiant-cut 0.75 carat white diamond as the featured stone, and about 0.05 ct of small round accent diamonds, hanging from a fine cable chain"
   },
   {

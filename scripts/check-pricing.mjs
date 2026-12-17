@@ -35,12 +35,15 @@ const bySku = Object.fromEntries(CATALOG.map((p) => [p.sku, p]));
 // designs the owners removed after the workbook was issued (kept in sync with scripts/import-catalog.py)
 const REMOVED = new Set((readFileSync("scripts/import-catalog.py", "utf8").match(/REMOVED = \{([^}]*)\}/) || ["", ""])[1].split(",").map((s) => s.trim().replace(/"/g, "")).filter(Boolean));
 const REMOVED_DIAMONDS = new Set((readFileSync("scripts/import-catalog.py", "utf8").match(/REMOVED_DIAMONDS = \{([^}]*)\}/) || ["", ""])[1].split(",").map((s) => s.trim().replace(/"/g, "")).filter(Boolean));
-let removed = 0, removedDia = 0, labRule = 0; // labRule: lab-grown engagement rows, priced by the owners' 2026-12-03 rule instead of the workbook
+// pieces that differ from the workbook on purpose (the Luna is a green emerald ring, 2026-12-17)
+const CORRECTED = new Set(((readFileSync("scripts/import-catalog.py", "utf8").match(/\nCORRECTED = \{([\s\S]*?)\n\}/) || ["", ""])[1].match(/"[A-Z]{2}-\d+"(?=: \{)/g) || []).map((s) => s.slice(1, -1)));
+let removed = 0, removedDia = 0, labRule = 0, corrected = 0; // labRule: lab-grown engagement rows, priced by the owners' 2026-12-03 rule instead of the workbook
 let ok = 0, bad = 0, missing = 0;
 const examples = [];
 for (const r of rows) {
   const p = bySku[r["Parent SKU"]];
   if (!p) { if (REMOVED.has(r["Parent SKU"])) removed++; else missing++; continue; }
+  if (CORRECTED.has(p.sku)) { corrected++; continue; }
   if ([r["Option2 Value"], r["Option3 Value"]].some((v) => REMOVED_DIAMONDS.has(v))) { removedDia++; continue; }
   if (p.cat === "engagement" && [r["Option2 Value"], r["Option3 Value"]].some((v) => /^Lab /.test(v || ""))) { labRule++; continue; }
   const choice = { karat: r["Option1 Value"] };
@@ -55,7 +58,7 @@ for (const r of rows) {
   if (q.price === want && q.sku === r["Variant SKU"] && Math.abs(q.goldG - wantG) < 0.011 /* Excel's ROUND and JS differ on a few x.xx5 weights by 0.01 g; prices never do */) ok++;
   else { bad++; if (examples.length < 12) examples.push({ sku: r["Variant SKU"], ours: q.sku, want, got: q.price, wantG, gotG: q.goldG }); }
 }
-console.log(`${ok} of ${rows.length - removed - removedDia - labRule} variants match (price, gold weight and SKU); ${bad} differ; ${missing} rows had no catalog piece; ${removed} rows belong to designs the owners removed; ${removedDia} rows are diamond selections no longer offered; ${labRule} lab-grown engagement rows follow the owners' 2026-12-03 rule (band tier + $350/ct) rather than the workbook`);
+console.log(`${ok} of ${rows.length - removed - removedDia - labRule - corrected} variants match (price, gold weight and SKU); ${bad} differ; ${missing} rows had no catalog piece; ${removed} rows belong to designs the owners removed; ${corrected} rows belong to pieces corrected since; ${removedDia} rows are diamond selections no longer offered; ${labRule} lab-grown engagement rows follow the owners' 2026-12-03 rule (band tier + $350/ct) rather than the workbook`);
 if (examples.length) console.table(examples);
 // a sample of what the engine says at the live/default gold price for the README
 process.exit(bad || missing ? 1 : 0);

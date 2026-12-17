@@ -52,6 +52,9 @@
                  --like <id>          with --only <id>: photograph that piece again from this other piece of its family (same
                                       setting, another stone shape), when its own photo shows a different setting
                  --only <id>[,<id>]   just these pieces
+                 --only list-<name>   exactly the photos named in reference/photo-lists/<name>.txt, one a line: "<id> <photo number> <gold>".
+                                      A line "since <date and time>" on top makes again every listed photo that is older than that;
+                                      without it only the missing ones are made. Stopped half way, it goes on with the rest.
                  --cat watches        just this catalog department (comma-separated for several)
                  --except <id>[,<id>] every piece but these
                  --photo 5            only this photo number (e.g. with --force to redo one)
@@ -317,13 +320,17 @@ function refPrompt(p, count) {
   );
 }
 
+/* Pieces whose stones are white diamonds and nothing else. Beside white gold they lose the yellow metal's warm reflections; without that
+   sentence they came out slightly champagne (seen 2026-12-17). */
+const whiteStones = (p) => (!p.gem || p.gem === "white") && (!!p.carats || p.accentCtw > 0);
+
 /* Prompt for a white or rose gold version of an existing yellow gold photo. */
 function colorPrompt(p, color) {
   return (
     "The attached image is a product photograph of one piece of jewelry in yellow gold. Create the identical photograph " +
     "— the same piece, same angle, same framing, same lighting, same background and reflections, same stones — " +
     `with one change only: every part of the metal, the prongs and the setting included, is now ${COLORS[color]}. ` +
-    (color === "white" && /--/.test(p.id || "") && (!p.gem || p.gem === "white") // a shape or pavé version set with white diamonds only: the yellow metal's warm reflections must go with it
+    (color === "white" && whiteStones(p)
       ? "The diamonds keep every facet, their cut, size and place. They are colourless: beside white metal they no longer pick up warm yellow or pink reflections, so they look clean, bright, neutral white. Do not move, resize, redesign or re-light anything. "
       : "The diamonds and gemstones keep their exact colour, cut and sparkle. Do not move, resize, redesign or re-light anything. ") +
     "Preserve the exact jewelry design, gemstone shape, setting, prongs, proportions, and number of stones."
@@ -423,6 +430,23 @@ function pavePrompt(p, base) {
   );
 }
 
+/* Photos that show the wrong thing (2026-12-17): the piece's own photo made again with that one thing put right. Used by a photo list
+   for these photo numbers; the other views are then made from the corrected photo 1. */
+const FIX = {
+  "wren-radiant-sideways-pendant": { photos: [1], text:
+    "The attached image is a product photograph of one pendant necklace. Create the identical photograph with one change only: the radiant cut diamond is turned on its side by a quarter turn, " +
+    "so that its long sides lie level. In the photograph the stone is now clearly wider than it is tall, about 1.35 times; it keeps its size, its cut corners and its bright crushed-ice facets. " +
+    "It is held by the same four gold claws, one at each cut corner. The squared gold bail with its single small round diamond stays upright with its exact size and shape, and now meets the middle of the stone's long upper edge. " +
+    "Everything else is the same pendant and the same photograph: the bail, the chain with every link, the metal colour and polish, the camera angle, the size and position of the bail and the chain in the frame, " +
+    "the green velvet and its folds, the lighting, the shadows and the reflections. Do not move, resize, redesign or re-light anything else, and do not add stones, engraving, text or a second piece." },
+  "monaco-emerald-three-stone-ring": { photos: [1, 3], text:
+    "The attached image is a product photograph that shows two rings: a three-stone ring, an emerald cut centre diamond with a smaller emerald cut diamond on each side on a plain polished gold band, and in front of it, " +
+    "touching it, a second ring, a curved gold band set with a row of small round diamonds. Create the identical photograph with one change only: the second ring is gone. The whole curved band, its gold and every one of its small round diamonds " +
+    "is taken away, and where it lay only the empty background shows, with the soft natural shadow of the remaining ring. The three-stone ring stays exactly as it is: its three diamonds with their exact shapes, sizes and facets, every prong, " +
+    "and its slim band, which is plain polished gold without any stones and runs back behind the stones; no part of a band shows below the stones. " +
+    "The camera angle, the size and position of the ring in the frame, the surface, its folds, the lighting and the reflections stay the same. One ring only. Do not add stones, engraving, text or a second piece." },
+};
+
 /* The owners' chosen source photos for a piece, as upload-ready files: owners' pick first, then its listing's gallery, then any second listing. */
 let sourcesIndex = null;
 function referenceImages(p, max) {
@@ -479,7 +503,7 @@ const POSES = {
   up: { n: RAISED, guide: { plain: "evermore-round-solitaire", set: "penelope-princess-cathedral-ring", band: "infinity-full-eternity-band" } },
 };
 /* Rings with side stones or a halo whose band itself is plain gold in their photo (checked by eye, 2026-12-17) */
-const PLAIN_BAND = new Set("ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
+const PLAIN_BAND = new Set("RG-001 ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
 const plainBand = (p) => !p.accentCtw || PLAIN_BAND.has(p.sku) || /^RG-0[789]\d$/.test(p.sku); // RG-071…: the birthstone rings
 const OUTLINE = { Round: "a true circle", Cushion: "a soft square, as wide as it is tall", Princess: "an exact square", Asscher: "an exact square with cut corners", Heart: "a heart about as wide as it is tall" };
 /* What a ring must keep when it is laid down, where the first try lost it (2026-12-17) */
@@ -524,6 +548,21 @@ function existingImages(id, color) {
 }
 const photoFile = (id, n, color) => existingImages(id, color).find((f) => f.startsWith(`${n}.`));
 
+/* --only list-<name>: the photos of a list that are missing or older than its "since" line (2026-12-17). */
+const LISTS_DIR = path.join(ROOT, "reference", "photo-lists");
+function photoList(name) {
+  let since = 0;
+  const due = [];
+  for (const line of fs.readFileSync(path.join(LISTS_DIR, `${name}.txt`), "utf8").split("\n").map((l) => l.trim()).filter(Boolean)) {
+    if (/^since /.test(line)) { since = Date.parse(line.slice(6)); if (!since) throw new Error(`${name}.txt: "${line}" is not a date and time`); continue; }
+    const [id, n, gold = "yellow"] = line.split(/\s+/), color = gold === "yellow" ? undefined : gold;
+    if (!(Number(n) >= 1 && Number(n) <= MAX_VIEWS) || (color && !COLORS[color])) throw new Error(`${name}.txt: "${line}" is not "<id> <photo number> <gold>"`);
+    const f = photoFile(id, n, color);
+    if (!f || fs.statSync(path.join(PRODUCTS_DIR, id, color || "", f)).mtimeMs < since) due.push({ id, n: Number(n), color });
+  }
+  return due;
+}
+
 /* The photo shown first everywhere (cards, menu tiles, the product page): photo 3, the master restaged on velvet,
    chosen by the owners on 2026-11-28. The others follow in number order. A piece without that photo keeps number order. */
 const LEAD_PHOTO = 3;
@@ -556,13 +595,16 @@ function sync() {
   // photos are made overnight and published design by design, after a look at each.
   const checked = args.checked ? new Set(fs.readFileSync(args.checked, "utf8").split(/\s+/)) : null;
   const ready = (p, n) => Object.keys(COLORS).every((c) => visible(p, existingImages(p.id, c)).length >= n) && (!checked || p.paveOf || checked.has(p.variantOf));
+  // The raised photo of a ring too: only when it exists in all three golds and, with --checked, when the file names it as "<id>/5".
+  const raised = (p) => Object.keys(COLORS).every((c) => photoFile(p.id, RAISED, c)) && (!checked || checked.has(`${p.id}/${RAISED}`));
+  const shown = (p, color) => { const all = leadFirst(visible(p, existingImages(p.id, color)), p); return !isRing(p) || raised(p) ? all : all.filter((f) => parseInt(f, 10) !== RAISED); };
   for (const p of catalog) {
-    const files = leadFirst(visible(p, existingImages(p.id)), p);
+    const files = shown(p);
     if (p.variantOf && !ready(p, files.length)) continue;
     if (files.length) {
       const set = { Yellow: files.map((f) => `assets/products/${p.id}/${f}`) };
       for (const c of Object.keys(COLORS)) {
-        const cf = leadFirst(visible(p, existingImages(p.id, c)), p);
+        const cf = shown(p, c);
         if (cf.length) set[c[0].toUpperCase() + c.slice(1)] = cf.map((f) => `assets/products/${p.id}/${c}/${f}`);
         photos += cf.length;
       }
@@ -881,9 +923,11 @@ async function generate(args) {
   if (shapes && shapes.some((x) => !SHAPE_LOOK[x])) { console.error(`--shapes wants all, or some of: ${Object.keys(SHAPE_LOOK).join(", ")}`); process.exit(1); }
   const pose = args.pose ? String(args.pose) : null; // --pose lay: the laid-down photo of the rings that stand; --pose up: the raised one of the others (--any: of the pieces named, whatever the list says)
   if (pose && !POSES[pose]) { console.error("--pose wants lay or up"); process.exit(1); }
-  const everything = loadCatalog(!!shapes);
+  const listed = only && only.size === 1 && /^list-/.test([...only][0]) ? photoList([...only][0].slice(5)) : null;
+  const everything = loadCatalog(!!shapes || !!listed);
   const pieceOf = (id) => everything.find((p) => p.id === id);
-  const catalog = shapes
+  if (listed && !args.backdrop) BACKDROP = "velvet";
+  const catalog = listed ? [] : shapes
     ? everything.filter((p) => p.variantOf && shapes.includes(p.shape) && (!cats || cats.has(p.cat)) && !except.has(p.variantOf) &&
       ((only && only.has(p.id)) || (!p.paveOf && (!only || only.has(p.variantOf))))) // a pavé version is made only when it is named by its own id
     : everything.filter((p) => (!only || only.has(p.id)) && (!cats || cats.has(p.cat)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
@@ -922,15 +966,24 @@ async function generate(args) {
       for (const color of colors) if (!photoFile(p.id, n, color) || redo) tints.push({ p, n, color });
     }
   }
+  for (const { id, n, color } of listed || []) {
+    const p = pieceOf(id);
+    if (!p) { console.log(`  ${id}: no such piece, skipped`); continue; }
+    if (color) tints.push({ p, n, color });
+    else if (p.variantOf) extra.push({ p, n, base: pieceOf(p.paveOf && p.paveOf !== p.variantOf ? `${p.variantOf}--pave` : p.variantOf) });
+    else if (n === LAID || n === RAISED) extra.push({ p, n, pose: n === LAID ? "lay" : "up" });
+    else if (FIX[id]) extra.push({ p, n, fix: FIX[id].photos.includes(n) });
+    else console.log(`  ${id} photo ${n}: a list makes yellow photos of shapes, poses and FIX pieces only, skipped`);
+  }
   const total = first.length + extra.length + tints.length;
   if (!total) {
-    console.log(`Every piece already has ${views} photo(s) in every colour. Use --force to regenerate.`);
+    console.log(listed ? "Every photo of this list is made." : `Every piece already has ${views} photo(s) in every colour. Use --force to regenerate.`);
     sync();
     return;
   }
   if (dry) {
     for (const j of first) console.log(`  ${j.p.id} (${j.p.sku}) photo 1 from ${j.refs.length ? `${j.refs.length} source photo(s)` : "text only"}`);
-    if (shapes) console.log(`  ${new Set(catalog.map((p) => p.variantOf)).size} design(s), ${catalog.length} shape version(s)`);
+    if (shapes && !listed) console.log(`  ${new Set(catalog.map((p) => p.variantOf)).size} design(s), ${catalog.length} shape version(s)`);
     const noRefs = first.filter((j) => !j.refs.length).map((j) => j.p.sku);
     console.log(`\nDry run: ${total} image(s) would be generated — ${first.length} main, ${extra.length} extra view(s), ${tints.length} white/rose version(s).` +
       (noRefs.length ? ` No source photos for: ${noRefs.join(", ")}.` : ""));
@@ -946,10 +999,11 @@ async function generate(args) {
     const ext = f.split(".").pop().toLowerCase();
     return { buf: fs.readFileSync(path.join(PRODUCTS_DIR, p.id, f)), mime: MIME[ext] || "image/webp", name: f };
   };
-  async function run({ p, n, refs, color, base, pose }) {
+  async function run({ p, n, refs, color, base, pose, fix }) {
     const label = `${p.id} photo ${n}${color ? ` ${color} gold` : ""}`;
     let kind = "edit", prompt, ref;
     if (color) { prompt = colorPrompt(p, color); }
+    else if (fix) { prompt = FIX[p.id].text; ref = yellowPhoto(p, n); }
     else if (pose) { // the ring's own velvet photo, then the guide
       const own = leadFirst(existingImages(p.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), p)[0], g = pieceOf(guideFor(p, pose));
       const guide = leadFirst(existingImages(g.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), g)[0];
@@ -974,7 +1028,7 @@ async function generate(args) {
       fs.writeFileSync(path.join(dir, `${n}.${extensionOf(buf)}`), buf);
       recordMeta(p.id, `${color ? color + "/" : ""}${n}`, {
         model: (working[kind] || {}).model || null, kind, prompt, size: SIZE, quality: QUALITY(), usage: buf.usage || undefined,
-        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : pose ? `pose ${pose}, guide ${guideFor(p, pose)}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
+        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : fix ? `${n}, put right` : pose ? `pose ${pose}, guide ${guideFor(p, pose)}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
         createdAt: new Date().toISOString(),
       });
       made++;
