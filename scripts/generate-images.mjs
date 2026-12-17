@@ -438,6 +438,11 @@ const POSES = {
 const PLAIN_BAND = new Set("ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
 const plainBand = (p) => !p.accentCtw || PLAIN_BAND.has(p.sku) || /^RG-0[789]\d$/.test(p.sku); // RG-071…: the birthstone rings
 const OUTLINE = { Round: "a true circle", Cushion: "a soft square, as wide as it is tall", Princess: "an exact square", Asscher: "an exact square with cut corners", Heart: "a heart about as wide as it is tall" };
+/* What a ring must keep when it is laid down, where the first try lost it (2026-12-17) */
+const POSE_NOTES = {
+  "dahlia-bombe-pave-ring": "The front of this ring is a tall, round dome and must stay one: seen from the front it swells high in the middle, about twice as high there as at the left and right ends, where it narrows smoothly to a slim band. Its upper and lower outline are both curved; it is not a band of even width. The small round diamonds run in concentric rows round the crown of the dome.",
+  "gwendolyn-pear-baguette-bezel-ring": "This ring is not symmetrical: one half of the band carries pear shaped stones and the other half baguettes, and the two meet at the middle of the front. Seen from the front, the left half shows pears only, in bezels, one behind the other along the band and all pointing the same way, to the right; the right half shows one flat line of rectangular baguettes in bezels, end to end. No pears on the right, no baguettes on the left, and no stone that is pointed at both ends.",
+};
 const guideFor = (p, pose) => POSES[pose].guide[!p.carats ? "band" : plainBand(p) ? "plain" : "set"];
 function posePrompt(p, pose) {
   const headed = !!p.carats;
@@ -460,6 +465,7 @@ function posePrompt(p, pose) {
     "The whole ring is in the picture, about two thirds of the picture's width, centred just above the middle. " +
     "The setting is the one of photograph 1: the same rich forest green velvet with soft natural folds, the same warm directional light, deep shadows and sharp focus on the piece, portrait orientation. " +
     "Do not redesign, simplify or embellish the ring. One ring only, no text, no lettering, no logos, no hands." +
+    (POSE_NOTES[p.id] ? ` ${POSE_NOTES[p.id]}` : "") +
     (RUN_NOTE ? ` ${RUN_NOTE}` : "")
   );
 }
