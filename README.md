@@ -94,6 +94,17 @@ OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --shapes all --only everm
 
 `--shapes Pear,Oval` makes just those, `--cat engagement` a whole department, `--dry-run` only counts (all 106 designs: 2,727 photos). `--only <id> --like <id>` photographs a family member again from another one. Afterwards run `python3 scripts/make-web-copies.py`, `node scripts/upload-originals.mjs` and `node scripts/generate-images.mjs --sync`.
 
+### Ring poses: laid down first, raised second (2026-12-17)
+
+Every ring and band opens on a photo where it lies on the velvet (the Lumiere look); the second photo shows it slightly raised (the old Evermore look). `STANDING` in `scripts/generate-images.mjs` lists the 56 rings whose velvet photo stood or leaned.
+
+```bash
+OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --pose lay   # photo 4 for the rings in STANDING: 168 photos
+OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --pose up    # photo 5 for the other 237: 711 photos
+```
+
+`--only <ids>` limits a run, `--force` makes a photo again, `--colors none` skips white and rose. Run `--pose lay` before `--shapes`: a shape photo is made from the laid-down one, and a standing ring is skipped until it has it.
+
 ## Review copy on GitHub Pages
 
 The repo is https://github.com/ElixirTechLLC/jewelry-preview-fbd9f0d3 and the site is served from the `main` branch at
