@@ -94,6 +94,12 @@ OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --shapes all --only everm
 
 `--shapes Pear,Oval` makes just those, `--cat engagement` a whole department, `--dry-run` only counts (all 106 designs: 2,727 photos). `--only <id> --like <id>` photographs a family member again from another one. Afterwards run `python3 scripts/make-web-copies.py`, `node scripts/upload-originals.mjs` and `node scripts/generate-images.mjs --sync`.
 
+### Pavé band: a choice on 26 rings (2026-12-17)
+
+The rings in `PAVE_RINGS` (js/pricing.js) have a plain, slim, rounded band with room on both shoulders, so their page offers **Band: Plain or Pavé**. Like a shape, the pavé ring is a hidden version made at load time: `evermore-round-solitaire--pave` (SKU `ER-001-PV`), and in another shape `evermore-round-solitaire--pear--pave` (`ER-001-PS-PV`); the address is the ring's own with `?band=pave`. Price: the plain ring as configured plus a flat amount, `INPUTS.paveBandUsd` ($300 with lab-grown, $700 with natural diamonds). The cart and the checkout server find and price it by id, so they need nothing extra. Bezel rings are left out (the owners), as are bands that are split, crossing, very thin or sharp-edged; `docs/pave-options` (staging) shows them all.
+
+Photos: `node scripts/generate-images.mjs --pave` makes the ring's main photo again with a pavé band (78 photos in three golds), into `assets/products/<id>--pave/`. Another shape with a pavé band is made from that photo, by name: `--shapes all --only <id>--pear--pave`. Until a version is photographed the page shows the closest photo and says what differs.
+
 ### Ring poses: laid down first, raised second (2026-12-17)
 
 Every ring and band opens on a photo where it lies on the velvet (the Lumiere look); the second photo shows it slightly raised (the old Evermore look). `STANDING` in `scripts/generate-images.mjs` lists the 56 rings whose velvet photo stood or leaned.

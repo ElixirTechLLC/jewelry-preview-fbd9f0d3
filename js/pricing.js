@@ -32,6 +32,10 @@
     labBandUsd: { plain: 1000, small: 1300, bigger: 1500, biggest: 1600 }, // plain band / small diamonds / bigger stones / the largest side stones
     labBandSmallMaxCtw: 0.34,   // accent total up to this counts as "small diamonds" (the owners said 1,300)
     labBandBiggerMaxCtw: 0.49,  // up to this, "bigger stones" at 1,500; above it (three-stone and the like) 1,600 — the owners said 1,500–1,600
+    // A pavé band on a ring drawn with a plain one (2026-12-17): one flat amount, whatever the ring, its gold or its shape. With lab-grown
+    // diamonds it is the owners' own step from a plain band to small diamonds; with natural ones the formula's figure for 0.22 ct and the setting.
+    paveBandUsd: { Lab: 300, Natural: 700 },
+    paveBandCtw: 0.22, // as on the Lumiere Round Pave Solitaire
     plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band (kept for reference; the band tiers above are what price)
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
@@ -194,8 +198,15 @@
       clarity: d0 ? (G.C[d0.clarity] ? d0.clarity : firstGrade(G.C)) : null, color: d0 ? (G.K[d0.color] ? d0.color : firstGrade(G.K)) : null };
   }
 
+  const plainBand = new Map(); // id of a ring with a pavé band → the same ring with its plain one (filled below)
+
   /* Price one configuration. Returns the breakdown as well as the price. */
   function quote(p, choice) {
+    const plain = plainBand.get(p.id);
+    if (plain) { // the plain ring as configured, plus the flat amount for the pavé band
+      const q = quote(plain, choice), add = INPUTS.paveBandUsd[(DIAMONDS[q.diamond] || {}).origin] || 0;
+      return Object.assign(q, { price: q.price == null ? null : q.price + add, accentUsd: q.accentUsd + add, sku: p.sku + q.sku.slice(plain.sku.length) });
+    }
     // Watches (2026-12-03) have no gold, diamond or size arithmetic: one configuration, the parent SKU. Since 2026-12-06 they show no
     // figure at all (catalog inquire: true): the shop quotes the exact piece in stock on inquiry, so the price here is null.
     if (p.inquire) return { price: null, inquire: true, fixed: true, goldG: 0, goldUsd: 0, laborUsd: 0, accentUsd: 0, centerUsd: 0, karat: null, size: null, diamond: null, clarity: null, color: null, carat: null, sku: p.sku, gold };
@@ -355,6 +366,24 @@
       setting: `as the ${p.name}, fitted to ${SHAPE_WORDS[shape]} stone`,
     });
   }
+  /* ---------- The same ring with a pavé band (2026-12-17, the owners) ----------
+     These 26 rings show a plain, slim, rounded band with room on both shoulders (docs/pave-options, sorted from their photos), so they
+     also come with a pavé one, as the Lumiere has. Bezel rings are left out (the owners), and so are bands that are split, crossing,
+     very thin or sharp-edged. Like a shape, the pavé ring is a hidden piece made here: evermore-round-solitaire--pave, ER-001-PV, and
+     in another shape evermore-round-solitaire--pear--pave, ER-001-PS-PV. The cart and the checkout server find it by id. */
+  const PAVE_RINGS = new Set(("ER-001 ER-002 ER-007 ER-008 ER-011 ER-012 ER-019 ER-026 ER-029 ER-044 ER-051 ER-058 ER-059 ER-063 ER-066 " +
+    "ER-095 ER-096 ER-097 ER-098 ER-100 ER-101 ER-102 ER-103 ER-104 RG-004 RG-008").split(" "));
+  function paved(p) {
+    const same = `The same ring as the ${p.name}, with a pavé band: a row of small round ${p.gem ? "white " : ""}diamonds along each shoulder, about ${INPUTS.paveBandCtw} carats in all.`;
+    const rest = (s, from) => (s.indexOf(from) > -1 ? " " + s.slice(s.indexOf(from)) : "");
+    return Object.assign({}, p, {
+      id: `${p.id}--pave`, sku: `${p.sku}-PV`, name: `${p.name}, Pavé Band`, accentCtw: round2(p.accentCtw + INPUTS.paveBandCtw), hidden: true, featured: false,
+      paveOf: p.id, variantOf: p.variantOf || p.id, imageOf: p.variantOf || p.id, // until it is photographed (js/site.js pictured)
+      blurb: same + rest(p.blurb, "Centre stone from"), desc: same + rest(p.desc, "The centre stone comes in"),
+      setting: `as the ${p.name}, with a row of small round diamonds along each shoulder`,
+    });
+  }
+  const bandSets = new Map(); // id → [the ring with its plain band, the same with pavé]
   const shapeSets = new Map(); // id → the pieces of its row
   (function () {
     const all = window.CATALOG || [], designs = new Map();
@@ -366,12 +395,21 @@
     designs.forEach((set) => {
       if (set.length === 1 && reshapes(set[0])) SHAPE_ORDER.filter((sh) => sh !== set[0].shape && suits(set[0], sh)).forEach((sh) => { const v = reshaped(set[0], sh); set.push(v); all.push(v); });
       set.sort((a, b) => SHAPE_ORDER.indexOf(a.shape) - SHAPE_ORDER.indexOf(b.shape)).forEach((p) => shapeSets.set(p.id, set));
+      // the pavé twins of the row, shape by shape
+      const twins = set.map((p) => {
+        if (!PAVE_RINGS.has(p.variantOf ? set.find((x) => x.id === p.variantOf).sku : p.sku)) return p;
+        const v = paved(p); all.push(v); plainBand.set(v.id, p);
+        bandSets.set(p.id, [p, v]); bandSets.set(v.id, [p, v]);
+        return v;
+      });
+      twins.filter((v) => v.paveOf).forEach((v) => shapeSets.set(v.id, twins));
     });
   })();
   const shapesOf = (p) => shapeSets.get(p.id) || [p];
+  const bandsOf = (p) => bandSets.get(p.id) || [p];
 
   window.JW_PRICE = {
-    shapesOf,
+    shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
     quote, range, defaults, configurations, variantSku, rules, onInquiry,
     gold: () => gold, setGold, refresh,

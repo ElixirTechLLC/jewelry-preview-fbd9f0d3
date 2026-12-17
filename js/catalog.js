@@ -4439,13 +4439,13 @@ window.CATALOG = [
       4,
       5
     ],
-    "setting": "three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a plain polished band",
+    "setting": "three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a slim band with pavé shoulders",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Three asscher-cut stones in a row, a larger centre with a smaller square step-cut on each side, all in corner claws on a plain polished band. Centre stone from one to five carats, lab-grown or natural.",
-    "desc": "Three asscher-cut stones in a row, a larger centre with a smaller square step-cut on each side, all in corner claws on a plain polished band. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
-    "brief": "three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a plain polished band",
-    "prompt": "Product studio render brief: Yvette Asscher Three-Stone Ring; three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a plain polished band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show asscher diamond and accurate setting. Not an existing item photo.",
+    "blurb": "Three asscher-cut stones in a row, a larger centre with a smaller square step-cut on each side, all in corner claws on a slim band with pavé shoulders. Centre stone from one to five carats, lab-grown or natural.",
+    "desc": "Three asscher-cut stones in a row, a larger centre with a smaller square step-cut on each side, all in corner claws on a slim band with pavé shoulders. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a slim band with pavé shoulders",
+    "prompt": "Product studio render brief: Yvette Asscher Three-Stone Ring; three asscher-cut stones in a row, a larger center with a smaller square step-cut on each side, all in corner claws on a slim band with pavé shoulders; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show asscher diamond and accurate setting. Not an existing item photo.",
     "render": "with a single asscher-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.50 ct of small round accent diamonds"
   },
   {
@@ -9614,13 +9614,13 @@ window.CATALOG = [
       4,
       5
     ],
-    "setting": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band",
+    "setting": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a slim band with pavé shoulders",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Emerald-cut centre flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band. Centre stone from one to five carats, lab-grown or natural.",
-    "desc": "Emerald-cut centre flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
-    "brief": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band",
-    "prompt": "Product studio render brief: Capucine Emerald Three-Stone Ring; emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a plain band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
+    "blurb": "Emerald-cut centre flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a slim band with pavé shoulders. Centre stone from one to five carats, lab-grown or natural.",
+    "desc": "Emerald-cut centre flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a slim band with pavé shoulders. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a slim band with pavé shoulders",
+    "prompt": "Product studio render brief: Capucine Emerald Three-Stone Ring; emerald-cut center flanked by a tapered step-cut trapezoid on each side, the three stones sharing a low basket on a slim band with pavé shoulders; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show emerald diamond and accurate setting. Not an existing item photo.",
     "render": "with a single emerald-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.50 ct of small round accent diamonds"
   },
   {
@@ -9874,13 +9874,13 @@ window.CATALOG = [
       4,
       5
     ],
-    "setting": "radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band",
+    "setting": "radiant center with a tapered baguette set on each side in one shared basket, on a slim band with pavé shoulders",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Radiant centre with a tapered baguette set on each side in one shared basket, on a plain rounded band. Centre stone from one to five carats, lab-grown or natural.",
-    "desc": "Radiant centre with a tapered baguette set on each side in one shared basket, on a plain rounded band. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.4 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
-    "brief": "radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band",
-    "prompt": "Product studio render brief: Iolanthe Radiant Three-Stone Ring; radiant center with a tapered baguette set on each side in one shared basket, on a plain rounded band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
+    "blurb": "Radiant centre with a tapered baguette set on each side in one shared basket, on a slim band with pavé shoulders. Centre stone from one to five carats, lab-grown or natural.",
+    "desc": "Radiant centre with a tapered baguette set on each side in one shared basket, on a slim band with pavé shoulders. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.4 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "radiant center with a tapered baguette set on each side in one shared basket, on a slim band with pavé shoulders",
+    "prompt": "Product studio render brief: Iolanthe Radiant Three-Stone Ring; radiant center with a tapered baguette set on each side in one shared basket, on a slim band with pavé shoulders; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show radiant diamond and accurate setting. Not an existing item photo.",
     "render": "with a single radiant-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.40 ct of small round accent diamonds"
   },
   {
@@ -9960,13 +9960,13 @@ window.CATALOG = [
       4,
       5
     ],
-    "setting": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band",
+    "setting": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a slim band with pavé shoulders",
     "clasp": null,
     "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Marquise centre set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band. Centre stone from one to five carats, lab-grown or natural.",
-    "desc": "Marquise centre set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
-    "brief": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band",
-    "prompt": "Product studio render brief: Karenza Marquise Three-Stone Ring; marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a plain band; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
+    "blurb": "Marquise centre set north-south with a small pear on each side, points facing outward, all in slim claws on a slim band with pavé shoulders. Centre stone from one to five carats, lab-grown or natural.",
+    "desc": "Marquise centre set north-south with a small pear on each side, points facing outward, all in slim claws on a slim band with pavé shoulders. The centre stone comes in 1, 2, 3, 4 or 5 carats, lab-grown or natural; the accent diamonds add approximately 0.5 carats. Intermediate sizes are quoted on request. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. The price shown is for a size 7; the ring is made in your size when you order. The stones, the finished weight and the fit are confirmed with you before work begins.",
+    "brief": "marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a slim band with pavé shoulders",
+    "prompt": "Product studio render brief: Karenza Marquise Three-Stone Ring; marquise center set north-south with a small pear on each side, points facing outward, all in slim claws on a slim band with pavé shoulders; 14K yellow gold hero view on neutral off-white; three-quarter front, profile, back/clasp, on-body scale, clean realistic reflections; create matching white- and rose-gold views; show marquise diamond and accurate setting. Not an existing item photo.",
     "render": "with a single marquise-cut 1 carat white diamond center stone flanked by one smaller white diamond on each side (three stones in a row), and about 0.50 ct of small round accent diamonds"
   },
   {

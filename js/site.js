@@ -42,18 +42,19 @@
   const LIVE_HOST = (S.liveHosts || []).includes(location.hostname);
   // A hidden piece (the shop's $1 Checkout Test) has no share page, so it keeps the query address everywhere (2026-12-12)
   const hiddenPiece = (id) => { const p = (window.CATALOG || []).find((x) => x.id === id); return !!(p && p.hidden); };
-  // The same piece in another stone shape (2026-12-17, js/pricing.js shapesOf) lives at the piece's own address with ?shape=Pear.
+  // The same piece in another stone shape or with a pavé band (2026-12-17, js/pricing.js shapesOf and bandsOf) lives at the piece's own
+  // address with ?shape=Pear, ?band=pave or both.
   const productUrl = (id, q = "") => {
     const v = getProduct(id);
-    if (v && v.variantOf) { id = v.variantOf; q = `shape=${v.shape}${q ? "&" + q : ""}`; }
+    if (v && v.variantOf) { id = v.variantOf; q = [getProduct(id).shape !== v.shape && `shape=${v.shape}`, v.paveOf && "band=pave", q].filter(Boolean).join("&"); }
     return LIVE_HOST && !hiddenPiece(id) ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`;
   };
   const routeId = () => {
     const params = new URLSearchParams(location.search);
     const parts = location.pathname.split("/"); const slug = (parts.pop() || "").replace(/\.html$/, "");
     const id = params.get("id") || (parts.pop() === "p" ? decodeURIComponent(slug) : null);
-    const v = id && params.get("shape") && getProduct(`${id}--${params.get("shape").toLowerCase()}`);
-    return v ? v.id : id;
+    const shape = params.get("shape") ? `--${params.get("shape").toLowerCase()}` : "", pave = params.get("band") === "pave" ? "--pave" : "";
+    return id && [id + shape + pave, id + shape, id + pave].find((x) => getProduct(x)) || id;
   };
   /* Full-size original of a photo. Before launch the originals live on the Vercel Blob store (js/config.js →
      imageBase) and only the web-size copies are in the repo; with no imageBase the local file is used. */
@@ -72,9 +73,11 @@
   };
 
   /* Photos for a piece in a gold colour ("Yellow" | "White" | "Rose"); falls back to yellow, then to whatever exists. */
+  // Whose photos a piece shows: its own, or the closest thing photographed: for a pavé ring the same stone on the plain band, then the
+  // design's own shape with the pavé band; for any version (or a piece with imageOf) the design itself
+  const pictured = (p) => [p, ...(p ? [p.paveOf, p.paveOf && `${p.variantOf}--pave`, p.imageOf] : []).map((id) => id && getProduct(id))].find((x) => x && IMAGES[x.id]) || p || {};
   const imagesFor = (id, color) => {
-    const own = getProduct(id);
-    const set = IMAGES[id] || (own && own.imageOf ? IMAGES[own.imageOf] : undefined); // a piece may borrow another's photos (imageOf)
+    const set = IMAGES[id] || IMAGES[pictured(getProduct(id)).id];
     if (!set) return [];
     if (Array.isArray(set)) return set;
     return set[color] || set.Yellow || Object.values(set)[0] || [];
@@ -356,9 +359,9 @@
       <div class="card-media">${badge}${mediaHTML(p, Object.assign({ color }, opts))}</div>
       <div class="card-body">
         <div class="card-name">${esc(p.name)}</div>
-        <div class="card-price">${price}</div>
         ${swatchesHTML(p, opts)}
-        <div class="card-fin">${finLine(r.from)}</div>
+        <div class="card-price">${price}</div>
+        ${FIN_ON ? `<div class="card-fin">${finLine(r.from)}</div>` : ""}
       </div>
     </a>`;
   }
@@ -421,7 +424,7 @@
     }
     body.innerHTML = lines
       .map((l, i) => `<div class="bag-line">
-          <a class="thumb" href="${productUrl(l.p.id)}">${mediaHTML(l.p)}${l.p.variantOf && !IMAGES[l.p.id] ? `<img class="thumb-stone" src="${(window.STOCK || {})[`shape-${l.p.shape.toLowerCase()}`] || ""}" alt="${esc(l.p.shape)} cut diamond">` : ""}</a>
+          <a class="thumb" href="${productUrl(l.p.id)}">${mediaHTML(l.p)}${l.p.variantOf && pictured(l.p).shape !== l.p.shape ? `<img class="thumb-stone" src="${(window.STOCK || {})[`shape-${l.p.shape.toLowerCase()}`] || ""}" alt="${esc(l.p.shape)} cut diamond">` : ""}</a>
           <div>
             <h4><a href="${productUrl(l.p.id)}">${esc(l.p.name)}</a></h4>
             <div class="meta">${esc(l.opts)}</div>
@@ -859,7 +862,7 @@
   const JW = (window.JW = {
     $, $$, esc, money, ctw, grams, monthly, finLine, getProduct, imagesFor, small, full, mediaHTML, placeholder, SHAPES, SHAPE_ICON,
     specLine, productCard, priceFrom, priceRange, resetPrices, CATS, inCat, catOf, shopUrl, Bag, toast, search,
-    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API, financingOn: FIN_ON, productUrl, routeId, liveHost: LIVE_HOST,
+    route: initialRoute, pages: {}, fillTokens, markCurrent, Bag, paymentsApi: PAY_API, financingOn: FIN_ON, productUrl, routeId, pictured, liveHost: LIVE_HOST,
   });
 
   renderChrome();

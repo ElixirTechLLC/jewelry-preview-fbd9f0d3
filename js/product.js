@@ -74,6 +74,9 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   /* The shapes this piece comes in (js/pricing.js shapesOf, 2026-12-17): the same design with another stone, so the band never
      changes. The row used to open the nearest design in that shape, which swapped the ring and could not find its way back. */
   const sisters = PR.shapesOf(p);
+  const bands = PR.bandsOf(p); // the ring with its plain band and, for some, the same ring with a pavé one (2026-12-17)
+  const versions = [...new Set(sisters.flatMap((x) => [x, ...PR.bandsOf(x)]))];
+  const asChosen = () => `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`;
   let engraving = kept.engraving || "";
 
   /* The choices are dropdowns, two across (2026-12-17, to save space; they were rows of tiles). The closed control shows
@@ -93,8 +96,12 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     if (p.carats) {
       groups.push(sisters.length === 1 ? pick("shape", "Shape", p.shape, [[p.shape, p.shape]]) : `<div class="opt opt--wide" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${sisters.map((x) => {
         const on = x === p;
-        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(x.id, `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`)}" title="${esc(x.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[x.shape]}</svg><span>${x.shape}</span></a>`;
+        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(x.id, asChosen())}" title="${esc(x.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[x.shape]}</svg><span>${x.shape}</span></a>`;
       }).join("")}</div><p class="opt-note">The setting stays the same; only the stone changes.</p></div>`);
+    }
+    if (bands.length > 1) {
+      const origin = DIA[choice.diamond].origin, more = PR.onInquiry(p, origin) ? "" : `, $${PR.INPUTS.paveBandUsd[origin]} more`;
+      groups.push(pick("band", "Band", p.paveOf ? "pave" : "plain", [["plain", "Plain", "Polished gold"], ["pave", "Pavé", `Small diamonds along the band${p.paveOf ? "" : more}`]]));
     }
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
@@ -119,14 +126,16 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
 
   // The photo keeps one size whichever shape is shown: a design with several photos keeps its strip of small ones even for a
   // shape that has a single photo. A shape not photographed yet borrows the design's photos and shows its loose stone over them.
-  const strip = sisters.some((x) => imagesFor(x.id, "Yellow").length > 1) || imgs.length > 1;
+  const strip = versions.some((x) => imagesFor(x.id, "Yellow").length > 1) || imgs.length > 1;
   const base = p.variantOf ? getProduct(p.variantOf) : p;
-  const borrowed = !!p.variantOf && !(window.IMAGES || {})[p.id] && imgs.length > 0;
+  const seen = JW.pictured(p), otherStone = imgs.length > 0 && seen.shape !== p.shape, otherBand = imgs.length > 0 && !!p.paveOf && !seen.paveOf; // what the photo does not show yet
+  const a = (word) => `${/^[aeiou]/.test(word) ? "an" : "a"} ${word}`;
+  const photoNote = !otherStone && !otherBand ? "" : `<div class="stage-stone">${otherStone ? `<img src="${(window.STOCK || {})[`shape-${p.shape.toLowerCase()}`] || ""}" alt="${esc(p.shape)} cut diamond">` : ""}<p><b>${otherStone ? `Your stone: ${esc(p.shape.toLowerCase())}` : "Your band: pavé"}</b><span>The ${p.type} is pictured with ${[otherStone && `${a(seen.shape.toLowerCase())} stone`, otherBand && "a plain band"].filter(Boolean).join(" and ")}.</span></p></div>`;
 
   root.innerHTML = `
     <div class="gallery">
       <div class="thumbs" id="thumbs">${strip ? imgs.map((src, i) => `<button class="${i ? "" : "is-active"}" data-i="${i}" aria-label="View image ${i + 1}"><img src="${small(src)}" alt=""></button>`).join("") : ""}</div>
-      <div class="stage" id="stage">${imgs.length ? `<img src="${small(imgs[0])}" alt="${esc(p.name)}">` : placeholder(p.type) + `<div class="stage-note">Photography in production</div>`}${borrowed ? `<div class="stage-stone"><img src="${(window.STOCK || {})[`shape-${p.shape.toLowerCase()}`] || ""}" alt="${esc(p.shape)} cut diamond"><p><b>Your stone: ${esc(p.shape.toLowerCase())}</b><span>The ${p.type} is pictured with ${/^[AEIOU]/.test(base.shape) ? "an" : "a"} ${esc(base.shape.toLowerCase())} stone.</span></p></div>` : ""}</div>
+      <div class="stage" id="stage">${imgs.length ? `<img src="${small(imgs[0])}" alt="${esc(p.name)}">` : placeholder(p.type) + `<div class="stage-note">Photography in production</div>`}${photoNote}</div>
     </div>
 
     <div class="pdp-info">
@@ -288,6 +297,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   }
   root.addEventListener("change", (e) => {
     const s = e.target.closest("[data-pick]");
+    if (s && s.dataset.pick === "band") return goTo(JW.productUrl(bands[s.value === "pave" ? 1 : 0].id, asChosen()), "#opt-band");
     if (s) { choose(s.dataset.pick, s.value); repaint(s.dataset.pick); }
   });
   /* ----- Share (2026-12-12): the piece's own address, p/<id>, which previews with the piece's photo in iMessage and the
@@ -302,19 +312,21 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     } catch (err) { if (err && err.name !== "AbortError") { try { await navigator.clipboard.writeText(url); toast("Link copied"); } catch (e2) { prompt("Copy this address", url); } } }
   });
 
+  // Another version of this piece (a shape, a band), shown here without leaving the page or losing your place or your choices
+  function goTo(href, focus) {
+    const y = window.scrollY;
+    const carry = { photo: photo(), src: stage.dataset.src, shown, engraving, ring: $("#optSize") && $("#optSize").value, open: $$("details", root).map((el) => el.open) };
+    history.pushState({ pdp: true }, "", href);
+    window.JW.route.params = new URLSearchParams(location.search);
+    window.JW.pages.product(carry);
+    window.scrollTo(0, y);
+    const at = $(`#pdp ${focus}`); if (at) at.focus({ preventScroll: true });
+  }
   root.addEventListener("click", (e) => {
     const sh = e.target.closest(".shape-tile");
     if (sh) {
-      // another shape of this piece, shown here without leaving the page or losing your place or your choices
       e.preventDefault();
-      if (sh.getAttribute("aria-current") === "true") return;
-      const y = window.scrollY;
-      const carry = { photo: photo(), src: stage.dataset.src, shown, engraving, ring: $("#optSize") && $("#optSize").value, open: $$("details", root).map((el) => el.open) };
-      history.pushState({ pdp: true }, "", sh.getAttribute("href"));
-      window.JW.route.params = new URLSearchParams(location.search);
-      window.JW.pages.product(carry);
-      window.scrollTo(0, y);
-      $("#pdp .shape-tile.on").focus({ preventScroll: true });
+      if (sh.getAttribute("aria-current") !== "true") goTo(sh.getAttribute("href"), ".shape-tile.on");
       return;
     }
     const b = e.target.closest("[data-opt]"); // the gold colour swatches
@@ -366,11 +378,11 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   if (!strip) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
 
   /* ----- The name (here and in the trail above) and the introduction keep the room their longest version needs, so the page holds still ----- */
-  if (sisters.length > 1) {
+  if (versions.length > 1) {
     const trail = $("#crumbs");
     const steady = () => [[$("h1", root), $("h1", root), "name"], [$(".pdp-blurb", root), $(".pdp-blurb", root), "blurb"], [trail, trail.lastChild, "name"]].forEach(([el, text, key]) => {
       el.style.minHeight = "";
-      const most = Math.max(...sisters.map((x) => { text.textContent = x[key]; return el.offsetHeight; }));
+      const most = Math.max(...versions.map((x) => { text.textContent = x[key]; return el.offsetHeight; }));
       text.textContent = p[key];
       el.style.minHeight = `${most}px`;
     });

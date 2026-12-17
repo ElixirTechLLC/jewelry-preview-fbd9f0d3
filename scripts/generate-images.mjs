@@ -45,6 +45,10 @@
                                       the stone in each other shape, the band, angle and light untouched, then in white and rose.
                                       "Pear,Oval" makes just those shapes. Files go to assets/products/<id>--<shape>/ and replace
                                       the loose-stone note on the product page. Use with --only, --cat and --dry-run.
+                 --pave               the same ring with a pavé band (2026-12-17): for the rings that offer one (js/pricing.js bandsOf), the
+                                      ring's main photo is made again with a row of small diamonds along the shoulders, then in white
+                                      and rose. Files go to assets/products/<id>--pave/. --shapes all --only <id>--<shape>--pave makes
+                                      another shape from that pavé photo, so its band stays the same too.
                  --like <id>          with --only <id>: photograph that piece again from this other piece of its family (same
                                       setting, another stone shape), when its own photo shows a different setting
                  --only <id>[,<id>]   just these pieces
@@ -354,6 +358,23 @@ function shapePrompt(p, base) {
     `Everything else is the same ${item} and the same photograph: the ${pair ? "tops, links, posts and any small stones" : p.type === "pendant" ? "chain, bail and every link" : "band with its exact width, thickness, profile, shoulders and any small stones"}, the height of the setting, the metal colour and polish, ` +
     "the camera angle, the size and position of the piece in the frame, the background, its folds, the lighting, the shadows and the reflections. " +
     `Do not move, resize, redesign or re-light the ${item}, and do not add stones, engraving, text or a second piece.` +
+    (RUN_NOTE ? ` ${RUN_NOTE}` : "")
+  );
+}
+
+/* Prompt for the same ring with a pavé band (--pave): the ring's own photo with only its band changed; a second photo shows our pavé. */
+const PAVE_GUIDE = "lumiere-round-pave-solitaire";
+function pavePrompt(p, base) {
+  const set = base.accentCtw > 0; // side stones or a halo of its own
+  return (
+    "Two photographs are attached. Photograph 1 is the product, one ring. Photograph 2 shows a different ring: it is only a guide to what a pavé band looks like, " +
+    "the size of its small diamonds, the tiny gold beads that hold them and the fine gold edge on either side of them; nothing else of that ring may appear. " +
+    "Create photograph 1 again with one change only: its plain polished band is now a pavé band. A single row of small round brilliant cut white diamonds, all the same size, " +
+    `is bead-set along the outside of the band on both shoulders, starting right beside ${set ? "the setting and its side stones" : "the setting of the centre stone"} and following the band on both sides to where it turns away from the camera. ` +
+    "Left and right match. The band keeps its exact width, thickness, curve and outline, and the inside of the band, seen behind the stone, stays plain polished gold. " +
+    `Everything else is the same ring and the same photograph: the centre stone with its exact shape, size, colour and facets, every prong, the gallery${set ? ", every side stone and any halo" : ""}, the metal colour, ` +
+    "the camera angle, the size and position of the ring in the frame, the green velvet and its folds, the lighting, the shadows and the reflections. " +
+    "Do not move, resize, redesign or re-light the ring. One ring only, no stones anywhere else, no engraving, no text, no logos, no hands." +
     (RUN_NOTE ? ` ${RUN_NOTE}` : "")
   );
 }
@@ -767,7 +788,11 @@ async function generate(args) {
   const maxRefs = args.refs == null ? 6 : Math.max(0, Math.min(Number(args.refs) || 0, 16));
   const colors = args.colors === "none" ? [] : String(args.colors || Object.keys(COLORS).join(",")).split(",").map((c) => c.trim().toLowerCase()).filter((c) => COLORS[c]);
   console.log(`Image size: ${SIZE} · backdrop: ${BACKDROP}${SECONDARY.backdrop ? ` (photo ${[...SECONDARY.photos].join(", ")} on ${SECONDARY.backdrop})` : ""}${Object.keys(RESTAGE).map((n) => ` (photo ${n} = master restaged on ${RESTAGE[n]})`).join("")} · references for photo 1: up to ${maxRefs} · colours: yellow${colors.length ? ", " + colors.join(", ") : ""}`);
-  const only = args.only ? new Set(args.only.split(",")) : null;
+  let only = args.only ? new Set(args.only.split(",")) : null;
+  if (args.pave) { // the pavé-band version of each of these rings, in its own shape
+    only = new Set(loadCatalog(true).filter((p) => p.paveOf && p.paveOf === p.variantOf && (!only || only.has(p.paveOf))).map((p) => p.id));
+    args.shapes = "all";
+  }
   const except = new Set(args.except ? args.except.split(",") : []);
   const photos = args.photo ? new Set(String(args.photo).split(",").map(Number)) : null; // --photo 5: only that photo number
   const views = Math.max(1, Math.min(Number(args.views || (photos ? Math.max(...photos) : 1)), MAX_VIEWS));
@@ -781,7 +806,8 @@ async function generate(args) {
   const everything = loadCatalog(!!shapes);
   const pieceOf = (id) => everything.find((p) => p.id === id);
   const catalog = shapes
-    ? everything.filter((p) => p.variantOf && shapes.includes(p.shape) && (!only || only.has(p.variantOf)) && (!cats || cats.has(p.cat)) && !except.has(p.variantOf))
+    ? everything.filter((p) => p.variantOf && shapes.includes(p.shape) && (!cats || cats.has(p.cat)) && !except.has(p.variantOf) &&
+      ((only && only.has(p.id)) || (!p.paveOf && (!only || only.has(p.variantOf))))) // a pavé version is made only when it is named by its own id
     : everything.filter((p) => (!only || only.has(p.id)) && (!cats || cats.has(p.cat)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
 
   // Photo 1 jobs first (from the source photos, or text), then the extra views (each made from that piece's
@@ -799,7 +825,7 @@ async function generate(args) {
       continue;
     }
     if (shapes) { // the piece's main photo (the one the page opens on) with the new stone, then that in white and rose
-      const base = pieceOf(p.variantOf), main = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10);
+      const base = pieceOf(p.paveOf && p.paveOf !== p.variantOf ? `${p.variantOf}--pave` : p.variantOf), main = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10);
       if (!main) { console.log(`  ${base.id}: no photo to work from, skipped`); continue; }
       if (isRing(base) && STANDING.has(base.sku) && !photoFile(base.id, LAID) && !photos) { if (!waiting.has(base.id)) console.log(`  ${base.id}: waits for its laid-down photo (--pose lay), skipped`); waiting.add(base.id); continue; }
       for (const n of photos || [main]) {
@@ -850,6 +876,10 @@ async function generate(args) {
       const own = leadFirst(existingImages(p.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), p)[0], g = pieceOf(guideFor(p, pose));
       const guide = leadFirst(existingImages(g.id).filter((f) => ![LAID, RAISED].includes(parseInt(f, 10))), g)[0];
       prompt = posePrompt(p, pose); ref = [yellowPhoto(p, parseInt(own, 10)), yellowPhoto(g, parseInt(guide, 10))];
+    }
+    else if (base && p.paveOf === base.id) { // the same ring with a pavé band: its own photo, then the guide
+      const g = pieceOf(PAVE_GUIDE);
+      prompt = pavePrompt(p, base); ref = [yellowPhoto(base, n), yellowPhoto(g, parseInt(leadFirst(existingImages(g.id), g)[0], 10))];
     }
     else if (base) { prompt = shapePrompt(p, base); ref = yellowPhoto(base, n); } // another stone shape: the piece's own photo, the stone changed
     else if (n > 1 && RESTAGE[n]) { prompt = restagePrompt(p, n); }

@@ -523,7 +523,13 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
 /* ---- Phones only (2026-11-30): first screen, category scroller, rounded pictures. Desktop untouched. ---- */
 .hz-phone, .hz-tiles a.hz-phone, .fsel { display: none; }
 /* The gold colours on a product card: click one and the card's photo changes (phones since 2026-12-06, every size since 2026-12-17) */
-.card-swatches { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.card-swatches { display: flex; justify-content: center; gap: 12px; }
+/* Name, gold colours, price (2026-12-17, the owners). The colours and the price stand at the foot of the card, so they line up
+   along a row whether a name takes one line or two; a watch has no colours, so its price does */
+.card { display: flex; flex-direction: column; }
+.card-body { flex: 1; display: flex; flex-direction: column; }
+html[data-theme="heritage"] .card-name + * { margin-top: auto; padding-top: 12px; }
+html[data-theme="heritage"] .card-swatches + .card-price { margin-top: 10px; }
 .cswatch { position: relative; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.14); box-shadow: 0 0 0 2px var(--bg); cursor: pointer; transition: box-shadow 0.15s; }
 .cswatch::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* a finger-size target round the small dot */
 .cswatch:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(32, 41, 29, 0.45); }
@@ -583,13 +589,13 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .call-fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
   body.no-scroll .call-fab, body.fpanel-open .call-fab { display: none; }
 
-  /* card text in the manner of the reference: price, then the name, then gold colour dots; no karat line */
-  html[data-theme="heritage"] .card-body { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-top: 10px; }
-  html[data-theme="heritage"] .card-price { order: 1; margin-top: 0; justify-content: flex-start; font-size: 20px; font-weight: 500; }
+  /* card text: the name, then the gold colours, then the price (2026-12-17; the price stood first before); no karat line */
+  html[data-theme="heritage"] .card-body { align-items: flex-start; text-align: left; padding-top: 10px; }
+  html[data-theme="heritage"] .card-price { justify-content: flex-start; font-size: 20px; font-weight: 500; }
   .card-price .from { margin-right: 5px; }
-  html[data-theme="heritage"] .card-name { order: 2; margin-top: 3px; font-size: 16px; line-height: 1.3; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .card-fin { order: 4; margin-top: 6px; }
-  .card-swatches { order: 3; justify-content: flex-start; gap: 10px; margin-top: 10px; }
+  html[data-theme="heritage"] .card-name { font-size: 16px; line-height: 1.3; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-fin { margin-top: 6px; }
+  .card-swatches { justify-content: flex-start; gap: 10px; padding-left: 4px; }
   .cswatch { width: 24px; height: 24px; }
 
   /* "every shape has a character" strip on the home page */
