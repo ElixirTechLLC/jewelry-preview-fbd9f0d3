@@ -324,11 +324,11 @@ function colorPrompt(p, color) {
 /* Prompt for the same piece with another centre stone (--shapes): the piece's own photo with only the stone changed. */
 const SHAPE_LOOK = {
   Round: ["a round brilliant cut diamond, a true circle with the classic starburst facets", "held by slim prongs spaced evenly round it"],
-  Oval: ["an oval brilliant cut diamond, about 1.4 times as long as it is wide", "held by four slim claw prongs near its curved ends"],
+  Oval: ["a classic full oval brilliant cut diamond, generously rounded at both ends and about 1.4 times as long as it is wide, neither narrow nor pointed", "held by four slim claw prongs near its curved ends"],
   Emerald: ["an emerald cut diamond, a rectangle about 1.4 times as long as it is wide with cut corners and long parallel step facets like a hall of mirrors", "held by a slim prong at each cut corner"],
   Cushion: ["a cushion cut diamond, a soft square with gently bowed sides and rounded corners", "held by a slim prong at each rounded corner"],
   Pear: ["a pear shaped brilliant cut diamond, about 1.5 times as long as it is wide, one rounded end and one point", "held by a V-shaped prong guarding the point and slim prongs round the curved end"],
-  Radiant: ["a radiant cut diamond, a rectangle about 1.3 times as long as it is wide with cut corners and bright crushed-ice brilliant facets", "held by a slim prong at each cut corner"],
+  Radiant: ["an elongated radiant cut diamond, a tall rectangle about 1.35 times as long as it is wide with cut corners and bright crushed-ice brilliant facets", "held by a slim prong at each cut corner"],
   Marquise: ["a marquise cut diamond, a long boat shape about twice as long as it is wide with a point at both ends", "held by a V-shaped prong guarding each point and slim prongs along the sides"],
   Princess: ["a princess cut diamond, a sharp-cornered square with brilliant chevron facets", "held by a V-shaped prong at each of its four sharp corners"],
   Asscher: ["an Asscher cut diamond, a square with wide cut corners and concentric step facets forming an X", "held by a slim prong at each cut corner"],
@@ -342,7 +342,7 @@ function shapePrompt(p, base) {
   const lie = p.shape === "Heart" ? "The cleft is at the top and the point at the bottom. " : !long ? "" :
     sideways ? "The stone lies sideways, its long side running along the band, as the original stone does. " :
     p.type === "pendant" || pair ? `The stone hangs upright${p.shape === "Pear" ? " with its point up" : ""}. ` :
-    `The stone stands upright, its long side running across the band toward the fingertip${p.shape === "Pear" ? ", point up" : ""}. `;
+    `The stone stands upright, its long side running across the band toward the fingertip${p.shape === "Pear" ? ", point up" : ""}: in the photograph it is clearly taller than it is wide, never wider than tall. `;
   return (
     `The attached image is a product photograph of one ${item} with ${pair ? `${base.shape.toLowerCase()} main stones` : `a ${base.shape.toLowerCase()} centre stone`}. Create the identical photograph ` +
     `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone, ${hold}. ${lie}` +
