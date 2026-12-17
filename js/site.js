@@ -42,12 +42,18 @@
   const LIVE_HOST = (S.liveHosts || []).includes(location.hostname);
   // A hidden piece (the shop's $1 Checkout Test) has no share page, so it keeps the query address everywhere (2026-12-12)
   const hiddenPiece = (id) => { const p = (window.CATALOG || []).find((x) => x.id === id); return !!(p && p.hidden); };
-  const productUrl = (id, q = "") => (LIVE_HOST && !hiddenPiece(id) ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`);
+  // The same piece in another stone shape (2026-12-17, js/pricing.js shapesOf) lives at the piece's own address with ?shape=Pear.
+  const productUrl = (id, q = "") => {
+    const v = getProduct(id);
+    if (v && v.variantOf) { id = v.variantOf; q = `shape=${v.shape}${q ? "&" + q : ""}`; }
+    return LIVE_HOST && !hiddenPiece(id) ? `p/${encodeURIComponent(id)}${q ? "?" + q : ""}` : `product?id=${encodeURIComponent(id)}${q ? "&" + q : ""}`;
+  };
   const routeId = () => {
     const params = new URLSearchParams(location.search);
-    if (params.get("id")) return params.get("id");
     const parts = location.pathname.split("/"); const slug = (parts.pop() || "").replace(/\.html$/, "");
-    return parts.pop() === "p" ? decodeURIComponent(slug) : null;
+    const id = params.get("id") || (parts.pop() === "p" ? decodeURIComponent(slug) : null);
+    const v = id && params.get("shape") && getProduct(`${id}--${params.get("shape").toLowerCase()}`);
+    return v ? v.id : id;
   };
   /* Full-size original of a photo. Before launch the originals live on the Vercel Blob store (js/config.js →
      imageBase) and only the web-size copies are in the repo; with no imageBase the local file is used. */
@@ -412,7 +418,7 @@
     }
     body.innerHTML = lines
       .map((l, i) => `<div class="bag-line">
-          <a class="thumb" href="${productUrl(l.p.id)}">${mediaHTML(l.p)}</a>
+          <a class="thumb" href="${productUrl(l.p.id)}">${mediaHTML(l.p)}${l.p.variantOf && !IMAGES[l.p.id] ? `<img class="thumb-stone" src="${(window.STOCK || {})[`shape-${l.p.shape.toLowerCase()}`] || ""}" alt="${esc(l.p.shape)} cut diamond">` : ""}</a>
           <div>
             <h4><a href="${productUrl(l.p.id)}">${esc(l.p.name)}</a></h4>
             <div class="meta">${esc(l.opts)}</div>

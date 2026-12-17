@@ -325,7 +325,53 @@
     return gold;
   }
 
+  /* ---------- The same piece in another stone shape (2026-12-17, the owners) ----------
+     On a product page the band stays and only the stone changes. shapesOf(p) lists the shapes a piece comes in, each with
+     its own catalog entry:
+     - a family: a design photographed in several shapes, each a catalog piece whose name differs by the shape word alone
+       (Aurora Round / Oval / Pear Solitaire Studs);
+     - any other white diamond ring or pendant: the other shapes are made here from the piece itself, with the same band,
+       gold, small stones and labor; the name, the SKU (ER-001-PS for pear) and the shape's price factor change. They are
+       hidden, so the shop, search, share pages, the feed and the pricing sheet do not list them, and they sit in
+       window.CATALOG so the cart and the checkout server, which runs this file, find them by id (evermore-…--pear).
+       They borrow the piece's photos (imageOf) until that shape has its own in assets/products/<id>--<shape>/.
+     Toi et moi designs are drawn around their pair of stones, the two yellow three-stone rings have different side stones, and
+     the birthstone and single coloured designs are drawn around theirs, so those keep their one shape. */
+  const OWN_SETTING = /toi et moi|yellow diamond three-stone/i; // pieces that may share a name but not a setting
+  const SHAPE_CODES = { Round: "RD", Oval: "OV", Emerald: "EM", Cushion: "CU", Pear: "PS", Radiant: "RA", Marquise: "MQ", Princess: "PR", Asscher: "AS", Heart: "HS" };
+  const SHAPE_WORDS = { Round: "a round", Oval: "an oval", Emerald: "an emerald-cut", Cushion: "a cushion-cut", Pear: "a pear-shaped", Radiant: "a radiant-cut", Marquise: "a marquise", Princess: "a princess-cut", Asscher: "an Asscher-cut", Heart: "a heart-shaped" };
+  const SHAPE_ORDER = Object.keys(SHAPE_CODES);
+  const shapeWord = (p) => new RegExp(`\\b${p.shape}(?:-Cut)?\\b`); // "Verdant Emerald-Cut Emerald Halo Ring" loses its cut, not its stone
+  const LONG_SHAPES = ["Oval", "Emerald", "Pear", "Radiant", "Marquise"]; // a stone worn east-west or sideways has to be longer than it is wide
+  const suits = (p, sh) => !/east-west|sideways/i.test(p.name) || LONG_SHAPES.includes(sh);
+  const reshapes = (p) => !p.gem && !p.birthstone && (p.type === "ring" || p.type === "pendant") && !OWN_SETTING.test(p.name) && shapeWord(p).test(p.name);
+  function reshaped(p, shape) {
+    const same = `The same ${p.type} as the ${p.name}, made with ${SHAPE_WORDS[shape]} ${p.type === "pendant" ? "stone" : "centre stone"}. The ${p.type === "pendant" ? "chain and bail do" : "band does"} not change; the setting is fitted to the new shape.`;
+    const rest = (s, from) => (s.indexOf(from) > -1 ? " " + s.slice(s.indexOf(from)) : "");
+    return Object.assign({}, p, {
+      id: `${p.id}--${shape.toLowerCase()}`, sku: `${p.sku}-${SHAPE_CODES[shape]}`, shape, hidden: true, featured: false, variantOf: p.id, imageOf: p.id,
+      name: p.name.replace(shapeWord(p), shape).replace(/\b(\w+) \1\b/, "$1"),
+      blurb: same + rest(p.blurb, "Centre stone from"), desc: same + rest(p.desc, "The centre stone comes in"),
+      setting: `as the ${p.name}, fitted to ${SHAPE_WORDS[shape]} stone`,
+    });
+  }
+  const shapeSets = new Map(); // id → the pieces of its row
+  (function () {
+    const all = window.CATALOG || [], designs = new Map();
+    all.filter((p) => !p.hidden && p.carats && SHAPE_CODES[p.shape]).forEach((p) => {
+      const key = OWN_SETTING.test(p.name) ? p.id : [p.cat, p.gem || "", p.name.replace(shapeWord(p), "").replace(/\s+/g, " ").trim()].join("|");
+      if (!designs.has(key)) designs.set(key, []);
+      designs.get(key).push(p);
+    });
+    designs.forEach((set) => {
+      if (set.length === 1 && reshapes(set[0])) SHAPE_ORDER.filter((sh) => sh !== set[0].shape && suits(set[0], sh)).forEach((sh) => { const v = reshaped(set[0], sh); set.push(v); all.push(v); });
+      set.sort((a, b) => SHAPE_ORDER.indexOf(a.shape) - SHAPE_ORDER.indexOf(b.shape)).forEach((p) => shapeSets.set(p.id, set));
+    });
+  })();
+  const shapesOf = (p) => shapeSets.get(p.id) || [p];
+
   window.JW_PRICE = {
+    shapesOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
     quote, range, defaults, configurations, variantSku, rules, onInquiry,
     gold: () => gold, setGold, refresh,

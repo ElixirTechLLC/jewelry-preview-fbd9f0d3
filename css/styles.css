@@ -724,6 +724,14 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .shape-tile svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; }
 .shape-tile:hover { color: var(--text); border-color: var(--line-strong); }
 .shape-tile.on { color: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+/* A shape this piece has not been photographed in yet (2026-12-17): its loose stone across the top of the photo, in view when the shapes are clicked */
+.stage-stone { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: 10px 14px 10px 10px; background: rgba(32, 41, 29, 0.92); color: #f0e4d0; font-family: var(--sans); }
+.stage .stage-stone img { flex: none; width: 92px; height: 92px; }
+.stage-stone p { margin: 0; font-size: 12.5px; line-height: 1.45; }
+.stage-stone b { display: block; margin-bottom: 2px; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; }
+@media (max-width: 760px) { .stage .stage-stone img { width: 64px; height: 64px; } .stage-stone { padding: 8px 12px 8px 8px; gap: 12px; } .stage-stone b { font-size: 19px; } }
+.bag-line .thumb { position: relative; }
+.bag-line .thumb .thumb-stone { position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border: 1px solid var(--line-gold); }
 .opt-note { margin: 8px 0 0; font-size: 12.5px; color: var(--dim); font-family: var(--sans); }
 .engrave-toggle { background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .engrave-toggle span { font-size: 20px; line-height: 1; color: var(--gold); }

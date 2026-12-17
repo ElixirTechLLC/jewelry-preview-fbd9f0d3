@@ -38,6 +38,13 @@
                                       primary shots with velvet secondary shots
                  --restage 3=velvet   photo 3 is photo 1 again (same angle, same piece) restaged on that backdrop,
                                       instead of the usual third view
+                 --shapes all         the same piece with another centre stone (2026-12-17): for the rings and pendants whose shape row
+                                      changes only the stone (js/pricing.js shapesOf), the piece's main photo is made again with
+                                      the stone in each other shape, the band, angle and light untouched, then in white and rose.
+                                      "Pear,Oval" makes just those shapes. Files go to assets/products/<id>--<shape>/ and replace
+                                      the loose-stone note on the product page. Use with --only, --cat and --dry-run.
+                 --like <id>          with --only <id>: photograph that piece again from this other piece of its family (same
+                                      setting, another stone shape), when its own photo shows a different setting
                  --only <id>[,<id>]   just these pieces
                  --cat watches        just this catalog department (comma-separated for several)
                  --except <id>[,<id>] every piece but these
@@ -201,10 +208,10 @@ VIEWS.band = VIEWS.ring;
 VIEWS.pendant = VIEWS.necklace;
 VIEWS.chain = VIEWS.necklace;
 
-function loadCatalog() {
-  const src = fs.readFileSync(path.join(ROOT, "js", "catalog.js"), "utf8");
+/* The catalog; withShapes adds the same pieces in their other stone shapes (js/pricing.js makes them, marked variantOf). */
+function loadCatalog(withShapes = false) {
   const window = {};
-  new Function("window", src)(window);
+  for (const f of withShapes ? ["catalog.js", "pricing.js"] : ["catalog.js"]) new Function("window", fs.readFileSync(path.join(ROOT, "js", f), "utf8"))(window);
   return window.CATALOG;
 }
 
@@ -314,6 +321,40 @@ function colorPrompt(p, color) {
   );
 }
 
+/* Prompt for the same piece with another centre stone (--shapes): the piece's own photo with only the stone changed. */
+const SHAPE_LOOK = {
+  Round: ["a round brilliant cut diamond, a true circle with the classic starburst facets", "held by slim prongs spaced evenly round it"],
+  Oval: ["an oval brilliant cut diamond, about 1.4 times as long as it is wide", "held by four slim claw prongs near its curved ends"],
+  Emerald: ["an emerald cut diamond, a rectangle about 1.4 times as long as it is wide with cut corners and long parallel step facets like a hall of mirrors", "held by a slim prong at each cut corner"],
+  Cushion: ["a cushion cut diamond, a soft square with gently bowed sides and rounded corners", "held by a slim prong at each rounded corner"],
+  Pear: ["a pear shaped brilliant cut diamond, about 1.5 times as long as it is wide, one rounded end and one point", "held by a V-shaped prong guarding the point and slim prongs round the curved end"],
+  Radiant: ["a radiant cut diamond, a rectangle about 1.3 times as long as it is wide with cut corners and bright crushed-ice brilliant facets", "held by a slim prong at each cut corner"],
+  Marquise: ["a marquise cut diamond, a long boat shape about twice as long as it is wide with a point at both ends", "held by a V-shaped prong guarding each point and slim prongs along the sides"],
+  Princess: ["a princess cut diamond, a sharp-cornered square with brilliant chevron facets", "held by a V-shaped prong at each of its four sharp corners"],
+  Asscher: ["an Asscher cut diamond, a square with wide cut corners and concentric step facets forming an X", "held by a slim prong at each cut corner"],
+  Heart: ["a heart shaped brilliant cut diamond with two even lobes, a clear cleft and a point", "held by a V-shaped prong guarding the point and slim prongs on the lobes"],
+};
+function shapePrompt(p, base) {
+  const [look, hold] = SHAPE_LOOK[p.shape];
+  const pair = p.type === "earrings", item = pair ? "pair of earrings" : p.type, stone = pair ? "main stone of each earring" : "centre stone";
+  const long = ["Oval", "Emerald", "Pear", "Radiant", "Marquise"].includes(p.shape);
+  const sideways = /east-west|sideways/i.test(base.name);
+  const lie = p.shape === "Heart" ? "The cleft is at the top and the point at the bottom. " : !long ? "" :
+    sideways ? "The stone lies sideways, its long side running along the band, as the original stone does. " :
+    p.type === "pendant" || pair ? `The stone hangs upright${p.shape === "Pear" ? " with its point up" : ""}. ` :
+    `The stone stands upright, its long side running across the band toward the fingertip${p.shape === "Pear" ? ", point up" : ""}. `;
+  return (
+    `The attached image is a product photograph of one ${item} with ${pair ? `${base.shape.toLowerCase()} main stones` : `a ${base.shape.toLowerCase()} centre stone`}. Create the identical photograph ` +
+    `with one change only: the ${stone} is now ${look}, colourless white, with about the same carat weight and face-up size as the original stone, ${hold}. ${lie}` +
+    "If the original setting wraps the stone in a bezel, a halo or a collar, that bezel, halo or collar follows the new stone's outline at the same width, with the same style of small stones; " +
+    "if it has no bezel or halo, do not add one. " +
+    `Everything else is the same ${item} and the same photograph: the ${pair ? "tops, links, posts and any small stones" : p.type === "pendant" ? "chain, bail and every link" : "band with its exact width, thickness, profile, shoulders and any small stones"}, the height of the setting, the metal colour and polish, ` +
+    "the camera angle, the size and position of the piece in the frame, the background, its folds, the lighting, the shadows and the reflections. " +
+    `Do not move, resize, redesign or re-light the ${item}, and do not add stones, engraving, text or a second piece.` +
+    (RUN_NOTE ? ` ${RUN_NOTE}` : "")
+  );
+}
+
 /* The owners' chosen source photos for a piece, as upload-ready files: owners' pick first, then its listing's gallery, then any second listing. */
 let sourcesIndex = null;
 function referenceImages(p, max) {
@@ -387,7 +428,8 @@ const leadFirst = (files, p) => {
 };
 
 function sync() {
-  const catalog = loadCatalog();
+  const catalog = loadCatalog(true); // the shape versions too (assets/products/<id>--<shape>/), listed once they have photos
+  const pieces = catalog.filter((p) => !p.variantOf).length;
   const manifest = {};
   let withImages = 0, photos = 0;
   for (const p of catalog) {
@@ -400,7 +442,7 @@ function sync() {
         photos += cf.length;
       }
       manifest[p.id] = set;
-      withImages++;
+      if (!p.variantOf) withImages++;
       photos += files.length;
     }
   }
@@ -430,8 +472,10 @@ function sync() {
     `/* A version per piece, appended to the originals' Blob URLs so a replaced photo is fetched afresh; it changes when any photo of the piece changes. */\n` +
     `window.IMAGES_V = ${JSON.stringify(versions)};\n`;
   fs.writeFileSync(MANIFEST, body);
-  console.log(`Manifest updated: ${withImages} of ${catalog.length} pieces have images (${photos} photos in all${small.length ? `, ${small.length} with web-size copies` : ""}).`);
-  const missing = catalog.filter((p) => !manifest[p.id]).map((p) => p.id);
+  console.log(`Manifest updated: ${withImages} of ${pieces} pieces have images (${photos} photos in all${small.length ? `, ${small.length} with web-size copies` : ""}).`);
+  const shaped = catalog.filter((p) => p.variantOf && manifest[p.id]).length;
+  if (shaped) console.log(`Shape versions with their own photos: ${shaped} of ${catalog.length - pieces}.`);
+  const missing = catalog.filter((p) => !p.variantOf && !manifest[p.id]).map((p) => p.id);
   if (missing.length) console.log(`Still missing (${missing.length}): ${missing.join(", ")}`);
 }
 
@@ -682,13 +726,30 @@ async function generate(args) {
   // Pieces marked ownPhotos in the catalog have real supplied photos. They are skipped unless named
   // with --only together with --photo, and even then only photos that do not exist yet are made.
   const cats = args.cat ? new Set(String(args.cat).split(",")) : null; // --cat watches: just that department (2026-12-04)
-  const catalog = loadCatalog().filter((p) => (!only || only.has(p.id)) && (!cats || cats.has(p.cat)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
+  const shapes = args.shapes ? (args.shapes === true || args.shapes === "all" ? Object.keys(SHAPE_LOOK) : String(args.shapes).split(",").map((x) => x.trim())) : null; // --shapes: the other stone shapes of these pieces
+  if (shapes && shapes.some((x) => !SHAPE_LOOK[x])) { console.error(`--shapes wants all, or some of: ${Object.keys(SHAPE_LOOK).join(", ")}`); process.exit(1); }
+  const everything = loadCatalog(!!shapes);
+  const pieceOf = (id) => everything.find((p) => p.id === id);
+  const catalog = shapes
+    ? everything.filter((p) => p.variantOf && shapes.includes(p.shape) && (!only || only.has(p.variantOf)) && (!cats || cats.has(p.cat)) && !except.has(p.variantOf))
+    : everything.filter((p) => (!only || only.has(p.id)) && (!cats || cats.has(p.cat)) && !except.has(p.id) && (!p.ownPhotos || (only && photos)));
 
   // Photo 1 jobs first (from the source photos, or text), then the extra views (each made from that piece's
   // photo 1), then the white and rose versions of every yellow photo.
   const first = [], extra = [], tints = [];
   let fromRefs = 0;
   for (const p of catalog) {
+    if (args.like) { const base = pieceOf(args.like); if (!base || !only) { console.error("--like wants a piece id, together with --only"); process.exit(1); }
+      const n = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10); extra.push({ p, n, base }); for (const color of colors) tints.push({ p, n, color }); continue; }
+    if (shapes) { // the piece's main photo (the one the page opens on) with the new stone, then that in white and rose
+      const base = pieceOf(p.variantOf), main = parseInt(leadFirst(visible(base, existingImages(base.id)), base)[0], 10);
+      if (!main) { console.log(`  ${base.id}: no photo to work from, skipped`); continue; }
+      for (const n of photos || [main]) {
+        if (!photoFile(p.id, n) || args.force) extra.push({ p, n, base });
+        for (const color of colors) if (!photoFile(p.id, n, color) || args.force) tints.push({ p, n, color });
+      }
+      continue;
+    }
     for (let n = 1; n <= views; n++) {
       if (photos && !photos.has(n)) continue;
       const redo = args.force && !p.ownPhotos;
@@ -707,6 +768,7 @@ async function generate(args) {
   }
   if (dry) {
     for (const j of first) console.log(`  ${j.p.id} (${j.p.sku}) photo 1 from ${j.refs.length ? `${j.refs.length} source photo(s)` : "text only"}`);
+    if (shapes) console.log(`  ${new Set(catalog.map((p) => p.variantOf)).size} design(s), ${catalog.length} shape version(s)`);
     const noRefs = first.filter((j) => !j.refs.length).map((j) => j.p.sku);
     console.log(`\nDry run: ${total} image(s) would be generated — ${first.length} main, ${extra.length} extra view(s), ${tints.length} white/rose version(s).` +
       (noRefs.length ? ` No source photos for: ${noRefs.join(", ")}.` : ""));
@@ -722,10 +784,11 @@ async function generate(args) {
     const ext = f.split(".").pop().toLowerCase();
     return { buf: fs.readFileSync(path.join(PRODUCTS_DIR, p.id, f)), mime: MIME[ext] || "image/webp", name: f };
   };
-  async function run({ p, n, refs, color }) {
+  async function run({ p, n, refs, color, base }) {
     const label = `${p.id} photo ${n}${color ? ` ${color} gold` : ""}`;
     let kind = "edit", prompt, ref;
     if (color) { prompt = colorPrompt(p, color); }
+    else if (base) { prompt = shapePrompt(p, base); ref = yellowPhoto(base, n); } // another stone shape: the piece's own photo, the stone changed
     else if (n > 1 && RESTAGE[n]) { prompt = restagePrompt(p, n); }
     else if (n > 1) { prompt = viewPrompt(p, n - 1); }
     else if (refs && refs.length) { prompt = refPrompt(p, refs.length); ref = refs; }
@@ -740,7 +803,7 @@ async function generate(args) {
       fs.writeFileSync(path.join(dir, `${n}.${extensionOf(buf)}`), buf);
       recordMeta(p.id, `${color ? color + "/" : ""}${n}`, {
         model: (working[kind] || {}).model || null, kind, prompt, size: SIZE, quality: QUALITY(),
-        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
+        backdrop: color ? undefined : RESTAGE[n] || backdropFor(n), madeFrom: color ? `${n}` : base ? `${base.id}/${n}` : n > 1 ? "1" : (ref || []).map((r) => r.source),
         createdAt: new Date().toISOString(),
       });
       made++;

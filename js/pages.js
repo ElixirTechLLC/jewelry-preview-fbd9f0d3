@@ -78,7 +78,7 @@
       const amt = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? money(n) : "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); // cents only when tax makes them (money() rounds to whole dollars)
       // Each line's photo: the order SKU is the catalog SKU plus the chosen options (TEST-001-14K-NO-STD → TEST-001).
       const thumb = (sku) => {
-        const p = sku && (window.CATALOG || []).find((c) => c.sku && (sku === c.sku || sku.startsWith(c.sku + "-")));
+        const p = sku && (window.CATALOG || []).filter((c) => c.sku && (sku === c.sku || sku.startsWith(c.sku + "-"))).sort((a, b) => b.sku.length - a.sku.length)[0]; // the longest match: ER-001-PS is the pear version of ER-001
         const img = p && JW.imagesFor(p.id)[0];
         return img ? `<img class="order-thumb" src="${JW.small(img)}" alt="">` : `<span class="order-thumb order-thumb--none"></span>`;
       };

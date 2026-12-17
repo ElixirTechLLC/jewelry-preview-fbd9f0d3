@@ -1,7 +1,7 @@
 /* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price. */
-window.JW.pages.product = function () {
+window.JW.pages.product = function (kept = {}) { // kept: what a shape switch carries over (the picture on screen, the ring size, the engraving)
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
   const F = S.financing;
@@ -10,8 +10,8 @@ window.JW.pages.product = function () {
   const p = getProduct(JW.routeId());
   // On the live hosts the address bar shows the piece's own address, p/<id> (2026-12-12), whatever link brought the
   // visitor here, so an address copied from the bar previews with the piece's photo when pasted. Options stay in the query.
-  if (p && !p.hidden && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) { // a hidden piece has no p/ page to reload
-    const q = new URLSearchParams(location.search); q.delete("id");
+  if (p && (!p.hidden || p.variantOf) && JW.liveHost && !/\/p\/[^/]+$/.test(location.pathname)) { // a hidden piece has no p/ page to reload
+    const q = new URLSearchParams(location.search); q.delete("id"); q.delete("shape");
     history.replaceState(history.state, "", new URL(JW.productUrl(p.id, q.toString()), document.baseURI).href);
   }
   // A shape switch re-runs this page in place: drop the previous run's listeners first
@@ -32,7 +32,9 @@ window.JW.pages.product = function () {
   const isWatch = p.type === "watch"; // 2026-12-03: a watch has a fixed price and no gold, diamond or size choices
   const WT = S.watches || {};
   const params = window.JW.route.params;
-  if (!window.JW.route.share) document.title = `${p.name} | ${S.brand}`; // a share page (p/<id>) was written with its own title, which names the kind of piece too (2026-12-14)
+  if (!window.JW.route.share || window.__pdpRan || p.variantOf) document.title = `${p.name} | ${S.brand}`; // a share page (p/<id>) was written with its own title, which names the kind of piece too (2026-12-14)
+  window.__pdpRan = true; // from here on the page re-runs in place (another shape, Back, Forward)
+  $("#crumbs").style.minHeight = "";
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
@@ -68,15 +70,11 @@ window.JW.pages.product = function () {
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const ofOrigin = (o) => p.diamonds.filter((n) => DIA[n].origin === o);
   const defaultFor = (o) => ofOrigin(o).find((n) => /Select$/.test(n)) || ofOrigin(o)[0];
-  const { SHAPES, SHAPE_ICON } = window.JW;
-  /* A sibling design in the same department with another center-stone shape, nearest in style */
-  const STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "cathedral", "split", "twist", "bypass", "vintage", "east-west", "signet", "pave"];
-  const myStyles = p.tags.filter((t) => STYLE_WORDS.includes(t));
-  const sibling = (shape) => {
-    const same = window.CATALOG.filter((x) => !x.hidden && catOf(x) === catOf(p) && x.carats && x.shape === shape && x.id !== p.id && (x.gem || null) === (p.gem || null)); // a sapphire ring swaps to sapphire rings
-    return same.sort((x, y) => y.tags.filter((t) => myStyles.includes(t)).length - x.tags.filter((t) => myStyles.includes(t)).length)[0] || null;
-  };
-  let engraving = "";
+  const { SHAPE_ICON } = window.JW;
+  /* The shapes this piece comes in (js/pricing.js shapesOf, 2026-12-17): the same design with another stone, so the band never
+     changes. The row used to open the nearest design in that shape, which swapped the ring and could not find its way back. */
+  const sisters = PR.shapesOf(p);
+  let engraving = kept.engraving || "";
 
   /* The choices are dropdowns, two across (2026-12-17, to save space; they were rows of tiles). The closed control shows
      the bare choice; the open list adds what each one means. One choice alone is printed, not offered as a list.
@@ -93,11 +91,10 @@ window.JW.pages.product = function () {
     groups.push(`<div class="opt" data-group="color"><h3>Gold color <span>${esc(color)}</span></h3><div class="swatches">${["Yellow", "White", "Rose"].map((c) => `<button type="button" id="opt-color-${c.toLowerCase()}" class="swatch-btn swatch-btn--${c.toLowerCase()}${c === color ? " on" : ""}" data-opt="color" data-value="${c}" aria-label="${c} gold" aria-pressed="${c === color}"></button>`).join("")}</div></div>`);
     groups.push(pick("karat", "Gold purity", choice.karat, PR.KARATS.map((k) => [k, k, k === "10K" ? "Most durable" : k === "14K" ? "Most popular" : "Richest color"])));
     if (p.carats) {
-      groups.push(`<div class="opt opt--wide" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
-        const on = sh === p.shape; const sib = on ? null : sibling(sh);
-        if (!on && !sib) return "";
-        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(sib.id, `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`)}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
-      }).join("")}</div><p class="opt-note">Other shapes open the closest design in that shape, with your choices kept.</p></div>`);
+      groups.push(sisters.length === 1 ? pick("shape", "Shape", p.shape, [[p.shape, p.shape]]) : `<div class="opt opt--wide" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${sisters.map((x) => {
+        const on = x === p;
+        return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(x.id, `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`)}" title="${esc(x.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[x.shape]}</svg><span>${x.shape}</span></a>`;
+      }).join("")}</div><p class="opt-note">The setting stays the same; only the stone changes.</p></div>`);
     }
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
@@ -120,10 +117,16 @@ window.JW.pages.product = function () {
   }
 
 
+  // The photo keeps one size whichever shape is shown: a design with several photos keeps its strip of small ones even for a
+  // shape that has a single photo. A shape not photographed yet borrows the design's photos and shows its loose stone over them.
+  const strip = sisters.some((x) => imagesFor(x.id, "Yellow").length > 1) || imgs.length > 1;
+  const base = p.variantOf ? getProduct(p.variantOf) : p;
+  const borrowed = !!p.variantOf && !(window.IMAGES || {})[p.id] && imgs.length > 0;
+
   root.innerHTML = `
     <div class="gallery">
-      <div class="thumbs" id="thumbs">${imgs.length > 1 ? imgs.map((src, i) => `<button class="${i ? "" : "is-active"}" data-i="${i}" aria-label="View image ${i + 1}"><img src="${small(src)}" alt=""></button>`).join("") : ""}</div>
-      <div class="stage" id="stage">${imgs.length ? `<img src="${full(imgs[0])}" alt="${esc(p.name)}">` : placeholder(p.type) + `<div class="stage-note">Photography in production</div>`}</div>
+      <div class="thumbs" id="thumbs">${strip ? imgs.map((src, i) => `<button class="${i ? "" : "is-active"}" data-i="${i}" aria-label="View image ${i + 1}"><img src="${small(src)}" alt=""></button>`).join("") : ""}</div>
+      <div class="stage" id="stage">${imgs.length ? `<img src="${small(imgs[0])}" alt="${esc(p.name)}">` : placeholder(p.type) + `<div class="stage-note">Photography in production</div>`}${borrowed ? `<div class="stage-stone"><img src="${(window.STOCK || {})[`shape-${p.shape.toLowerCase()}`] || ""}" alt="${esc(p.shape)} cut diamond"><p><b>Your stone: ${esc(p.shape.toLowerCase())}</b><span>The ${p.type} is pictured with ${/^[AEIOU]/.test(base.shape) ? "an" : "a"} ${esc(base.shape.toLowerCase())} stone.</span></p></div>` : ""}</div>
     </div>
 
     <div class="pdp-info">
@@ -302,14 +305,16 @@ window.JW.pages.product = function () {
   root.addEventListener("click", (e) => {
     const sh = e.target.closest(".shape-tile");
     if (sh) {
-      // another shape = its sister design, shown here without leaving the page or losing your place
+      // another shape of this piece, shown here without leaving the page or losing your place or your choices
       e.preventDefault();
       if (sh.getAttribute("aria-current") === "true") return;
       const y = window.scrollY;
+      const carry = { photo: photo(), src: stage.dataset.src, shown, engraving, ring: $("#optSize") && $("#optSize").value, open: $$("details", root).map((el) => el.open) };
       history.pushState({ pdp: true }, "", sh.getAttribute("href"));
       window.JW.route.params = new URLSearchParams(location.search);
-      window.JW.pages.product();
+      window.JW.pages.product(carry);
       window.scrollTo(0, y);
+      $("#pdp .shape-tile.on").focus({ preventScroll: true });
       return;
     }
     const b = e.target.closest("[data-opt]"); // the gold colour swatches
@@ -323,24 +328,60 @@ window.JW.pages.product = function () {
   root.addEventListener("input", (e) => { if (e.target.id === "engraving") engraving = e.target.value.trim(); });
 
   /* ----- Gallery: the photos of the chosen gold colour, when that colour has been photographed ----- */
-  let shown = 0;
+  let shown = Math.min(kept.shown || 0, Math.max(0, imgs.length - 1));
+  const stage = $("#stage");
+  const photo = () => $("#stage > img");
+  // A new photo takes the place of the one on screen once it is ready, so the frame is never empty: the web copy first, then the original.
+  function show(src) {
+    if (!photo() || stage.dataset.src === src) return;
+    stage.dataset.src = src;
+    let best = -1;
+    [small(src), full(src)].forEach((u, rank) => {
+      const next = new Image();
+      next.alt = p.name; next.src = u;
+      next.decode().then(() => { if (stage.dataset.src === src && rank > best) { best = rank; photo().replaceWith(next); } }, () => {});
+    });
+  }
+  const mark = () => $$("#thumbs button").forEach((b, i) => b.classList.toggle("is-active", i === shown));
   function paintGallery() {
     const next = imagesFor(p.id, color);
     if (!next.length || next === imgs) return;
     imgs = next;
     if (shown >= imgs.length) shown = 0;
-    const stage = $("#stage img");
-    if (stage) stage.src = full(imgs[shown]);
+    show(imgs[shown]); mark();
     $$("#thumbs button").forEach((b, i) => { const im = b.querySelector("img"); if (im && imgs[i]) im.src = small(imgs[i]); b.hidden = !imgs[i]; });
   }
+  if (kept.photo && photo()) { // after a shape switch the picture that was on screen stays until the new one is ready
+    photo().replaceWith(kept.photo);
+    stage.dataset.src = kept.src;
+    kept.photo.alt = p.name;
+  }
+  if (imgs.length) { show(imgs[shown]); mark(); }
   $("#thumbs").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     shown = +b.dataset.i;
-    $$("#thumbs button").forEach((x) => x.classList.toggle("is-active", x === b));
-    $("#stage img").src = full(imgs[shown]);
+    show(imgs[shown]); mark();
   });
-  if (imgs.length < 2) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
+  if (!strip) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
+
+  /* ----- The name (here and in the trail above) and the introduction keep the room their longest version needs, so the page holds still ----- */
+  if (sisters.length > 1) {
+    const trail = $("#crumbs");
+    const steady = () => [[$("h1", root), $("h1", root), "name"], [$(".pdp-blurb", root), $(".pdp-blurb", root), "blurb"], [trail, trail.lastChild, "name"]].forEach(([el, text, key]) => {
+      el.style.minHeight = "";
+      const most = Math.max(...sisters.map((x) => { text.textContent = x[key]; return el.offsetHeight; }));
+      text.textContent = p[key];
+      el.style.minHeight = `${most}px`;
+    });
+    steady();
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (root.isConnected) steady(); });
+    window.addEventListener("resize", steady);
+    const unsub = window.__pdpUnsub;
+    window.__pdpUnsub = () => { unsub(); window.removeEventListener("resize", steady); };
+  }
+  if (kept.ring && $("#optSize")) $("#optSize").value = kept.ring;
+  (kept.open || []).forEach((on, i) => { const el = $$("details", root)[i]; if (el) el.open = on; });
 
   /* ----- The piece as configured, in words (bag line, inquiry email) ----- */
   const configured = () => {
@@ -395,7 +436,7 @@ window.JW.pages.product = function () {
     const body = [
       `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : q.inquire ? "I would like a quote for this piece:" : "I would like to know whether this piece is available:", "",
       `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch || q.inquire ? "Price on inquiry" : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
-      `${location.origin}${location.pathname}?id=${p.id}`, "", "Name:", "Phone:", "Best time to reach me:",
+      new URL(JW.productUrl(p.id), document.baseURI).href, "", "Name:", "Phone:", "Best time to reach me:",
     ].join("\n");
     location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : q.inquire ? "Quote request: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
   };
@@ -403,7 +444,7 @@ window.JW.pages.product = function () {
   if ($("#inquireBtn")) $("#inquireBtn").addEventListener("click", inquireMail); // watches (2026-12-06)
 
   /* ----- Related ----- */
-  const related = window.CATALOG.filter((x) => !x.hidden && catOf(x) === catOf(p) && x.id !== p.id)
+  const related = window.CATALOG.filter((x) => !x.hidden && catOf(x) === catOf(p) && x.id !== base.id)
     .sort((a, b) => (isWatch ? ((b.brand === p.brand) + (b.gender === p.gender)) - ((a.brand === p.brand) + (a.gender === p.gender)) : (b.cls === p.cls) - (a.cls === p.cls)) || imagesFor(b.id).length - imagesFor(a.id).length)
     .slice(0, 4);
   $("#related").innerHTML = related.map(productCard).join("");
@@ -415,8 +456,8 @@ if (!window.PREVIEW) {
   // Back and forward between shapes re-render in place too
   window.addEventListener("popstate", () => {
     window.JW.route.params = new URLSearchParams(location.search);
-    const y = window.scrollY;
-    window.JW.pages.product();
+    const y = window.scrollY, was = document.querySelector("#stage");
+    window.JW.pages.product(was ? { photo: was.querySelector(":scope > img"), src: was.dataset.src } : {});
     window.scrollTo(0, y);
   });
 }

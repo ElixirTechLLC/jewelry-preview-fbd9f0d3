@@ -82,6 +82,18 @@ OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --only evermore-round-sol
 
 Photos are used on the site exactly as generated — do not re-compress them. These images are mostly smooth near-black gradients, and re-saving them at ordinary WebP/JPEG settings leaves visible square blotches around the reflections.
 
+### Stone shapes: one design, one band (2026-12-17)
+
+On a product page the setting stays and only the stone changes (`shapesOf` in `js/pricing.js`). A design photographed in several shapes is a family of catalog pieces whose names differ by the shape word alone (Aurora Round / Oval / Pear Solitaire Studs), and its shape row moves between those. For every other white diamond ring and pendant the other shapes are made from the piece itself when the page loads: same band, gold, small stones and labor, with the shape in the name, the SKU (`ER-001-PS` is the pear Evermore) and the price factor. They are `hidden`, so the shop, search, share pages and the pricing sheet do not list them; the cart and the checkout server find them by id (`evermore-round-solitaire--pear`).
+
+A shape without its own photo shows the piece's photo with the loose stone above it. To photograph them, the piece's main photo is made again with only the stone changed, then in white and rose:
+
+```bash
+OPENAI_API_KEY=sk-... node scripts/generate-images.mjs --shapes all --only evermore-round-solitaire
+```
+
+`--shapes Pear,Oval` makes just those, `--cat engagement` a whole department, `--dry-run` only counts (all 106 designs: 2,727 photos). `--only <id> --like <id>` photographs a family member again from another one. Afterwards run `python3 scripts/make-web-copies.py`, `node scripts/upload-originals.mjs` and `node scripts/generate-images.mjs --sync`.
+
 ## Review copy on GitHub Pages
 
 The repo is https://github.com/ElixirTechLLC/jewelry-preview-fbd9f0d3 and the site is served from the `main` branch at
