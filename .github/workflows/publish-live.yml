@@ -81,7 +81,7 @@ jobs:
           const today = new Date().toISOString().slice(0, 10);
           const url = (u, pri) => `  <url><loc>https://${domain}/${u}</loc><lastmod>${today}</lastmod><priority>${pri}</priority></url>`;
           const top = pages
-            .filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered on the live site yet (config financing.liveOffered)
+            .filter((f) => f !== "order.html" && f !== "product.html" && f !== "financing.html") // financing: not offered yet (config financing.offered)
             .map((f) => url(clean(f), f === "index.html" ? "1.0" : "0.8"));
           const products = (w.CATALOG || []).filter((p) => !p.hidden).map((p) => url(`p/${encodeURIComponent(p.id)}`, "0.6")); // the share pages (scripts/build-share-pages.mjs), one address per piece
           fs.writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...top, ...products].join("\n")}\n</urlset>\n`);

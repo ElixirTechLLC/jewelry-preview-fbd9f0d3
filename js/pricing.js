@@ -60,7 +60,7 @@
      The product page shows these as two choices, origin (lab grown / natural) and clarity (2026-11-30);
      the names and codes stay the owners' workbook ones. */
   const DIAMONDS = {
-    "Lab Select": { origin: "Lab", mult: 1, clarity: "VS1–VS2", color: "F–H", target: "IGI target F–H color, VS1–VS2 clarity", code: "LS" },
+    "Lab Select": { origin: "Lab", mult: 1, clarity: "VS1–VS2", color: "F–H", target: "F–H color, VS1–VS2 clarity", code: "LS" },
     "Natural Value": { origin: "Natural", mult: 0.72, clarity: "SI1–SI2", color: "I–J", eyeClean: true, target: "GIA target I–J color, SI1–SI2 clarity, eye-clean", code: "NV" },
     // 2026-12-11: a commercial grade for a client's 8.5 ct tennis bracelet (I–J colour, SI3–I1 clarity). The multiplier is a site estimate
     // (between the I1–I2 and SI1–SI2 factors at I–J colour) for the owners to set; only pieces that list it offer it.
@@ -166,8 +166,8 @@
     } catch (e) { /* storage blocked */ }
     const live = (window.SITE.liveHosts || []).includes(location.hostname);
     // The live hosts are always live (2026-12-12): ?pricing=staging used to switch the rule off there too, so anyone could
-    // put the natural figures and the sample financing on the live site. The switch now works on staging only.
-    rules.live = live || mode === "live"; // live behaviour: the live hosts, or ?pricing=live on staging (also drives the financing switch in site.js)
+    // put the natural figures on the live site. The switch now works on staging only.
+    rules.live = live || mode === "live"; // live behaviour: the live hosts, or ?pricing=live on staging
     rules.naturalOnInquiry = rules.live;
   })();
   const onInquiry = (p, origin) => !!(rules.naturalOnInquiry && origin === "Natural" && !p.price);

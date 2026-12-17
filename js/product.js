@@ -5,7 +5,7 @@ window.JW.pages.product = function () {
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
   const F = S.financing;
-  const FIN_ON = JW.financingOn; // no financing on the live site until Affirm approves (js/config.js financing.liveOffered)
+  const FIN_ON = JW.financingOn; // no financing until Affirm approves (js/config.js financing.offered)
   const PR = window.JW_PRICE;
   const p = getProduct(JW.routeId());
   // On the live hosts the address bar shows the piece's own address, p/<id> (2026-12-12), whatever link brought the
@@ -56,8 +56,8 @@ window.JW.pages.product = function () {
   /* Diamonds are chosen in two steps: origin (lab grown or natural), then clarity; each pair maps to one of the owners' selections */
   const ORIGIN_LABEL = { Lab: "Lab grown", Natural: "Natural" };
   /* Coloured stones and fancy yellow diamonds (2026-12-07): the piece's gem names its featured stone; a coloured stone is
-     "lab created" rather than "lab grown", has one clarity and colour grade (so those tiles are not shown), and gets a gem
-     laboratory report rather than a GIA or IGI diamond report. */
+     "lab created" rather than "lab grown", has one clarity and colour grade (so those lists are not shown), and gets a gem
+     laboratory report rather than a diamond report. */
   const G = PR.gemOf(p);
   const isGem = !!G && !G.diamond;
   const originLabel = (o) => (isGem && o === "Lab" ? "Lab created" : ORIGIN_LABEL[o]);
@@ -78,14 +78,22 @@ window.JW.pages.product = function () {
   };
   let engraving = "";
 
-  const tile = (group, value, label, sub, on, extra = "") => `<button type="button" class="tile${on ? " on" : ""}" data-opt="${group}" data-value="${esc(String(value))}" aria-pressed="${on}"${extra}><b>${label}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+  /* The choices are dropdowns, two across (2026-12-17, to save space; they were rows of tiles). The closed control shows
+     the bare choice; the open list adds what each one means. One choice alone is printed, not offered as a list.
+     options: [value, label, note] */
+  const pick = (group, label, value, options) => {
+    const face = (options.find(([v]) => String(v) === String(value)) || options[0])[1];
+    return `<div class="opt" data-group="${group}">${options.length > 1
+      ? `<label class="opt-label" for="opt-${group}">${esc(label)}</label><div class="pick"><span class="select" aria-hidden="true">${esc(face)}</span><select id="opt-${group}" data-pick="${group}">${options.map(([v, t, note]) => `<option value="${esc(String(v))}"${String(v) === String(value) ? " selected" : ""}>${esc(note ? `${t}: ${note.charAt(0).toLowerCase() + note.slice(1)}` : t)}</option>`).join("")}</select></div>`
+      : `<div class="opt-label">${esc(label)}</div><div class="pick pick--one"><span class="select">${esc(face)}</span></div>`}</div>`;
+  };
   function pickersHTML() {
     const groups = [];
     if (isWatch) return "";
-    groups.push(`<div class="opt" data-group="color"><h3>Gold color <span>${esc(color)} gold</span></h3><div class="swatches">${["Yellow", "White", "Rose"].map((c) => `<button type="button" class="swatch-btn swatch-btn--${c.toLowerCase()}${c === color ? " on" : ""}" data-opt="color" data-value="${c}" aria-label="${c} gold" aria-pressed="${c === color}"></button>`).join("")}</div></div>`);
-    groups.push(`<div class="opt" data-group="karat"><h3>Gold purity <span>${esc(choice.karat)}</span></h3><div class="tiles tiles--3">${PR.KARATS.map((k) => tile("karat", k, k, k === "10K" ? "Most durable" : k === "14K" ? "Most popular" : "Richest color", k === choice.karat)).join("")}</div></div>`);
+    groups.push(`<div class="opt" data-group="color"><h3>Gold color <span>${esc(color)}</span></h3><div class="swatches">${["Yellow", "White", "Rose"].map((c) => `<button type="button" id="opt-color-${c.toLowerCase()}" class="swatch-btn swatch-btn--${c.toLowerCase()}${c === color ? " on" : ""}" data-opt="color" data-value="${c}" aria-label="${c} gold" aria-pressed="${c === color}"></button>`).join("")}</div></div>`);
+    groups.push(pick("karat", "Gold purity", choice.karat, PR.KARATS.map((k) => [k, k, k === "10K" ? "Most durable" : k === "14K" ? "Most popular" : "Richest color"])));
     if (p.carats) {
-      groups.push(`<div class="opt" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
+      groups.push(`<div class="opt opt--wide" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${SHAPES.map((sh) => {
         const on = sh === p.shape; const sib = on ? null : sibling(sh);
         if (!on && !sib) return "";
         return `<a class="shape-tile${on ? " on" : ""}" href="${on ? "#" : JW.productUrl(sib.id, `karat=${choice.karat}&dia=${encodeURIComponent(choice.diamond)}&cl=${encodeURIComponent(choice.clarity)}&co=${encodeURIComponent(choice.color)}&ct=${choice.carat}&color=${color}`)}" title="${on ? esc(sh) : esc(sib.name)}" aria-current="${on}"><svg viewBox="0 0 32 32" aria-hidden="true">${SHAPE_ICON[sh]}</svg><span>${sh}</span></a>`;
@@ -94,21 +102,21 @@ window.JW.pages.product = function () {
     if (p.diamonds.length) {
       const d = DIA[choice.diamond];
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
-      // the Natural diamond tile carries no report line (2026-12-12, the owner); the certification row in Details still says what comes with the stone
-      const originSub = (o) => [isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : o === "Lab" ? "IGI report" : "", PR.onInquiry(p, o) ? "priced on inquiry" : ""].filter(Boolean).join(", ");
-      groups.push(`<div class="opt" data-group="origin"><h3>${isGem ? cap(stonesWord) : "Diamonds"} <span>${originLabel(d.origin)}</span></h3><div class="tiles tiles--dia">${origins.map((o) => tile("origin", o, originLabel(o), originSub(o), o === d.origin)).join("")}</div></div>`);
+      // neither diamond carries a report line (natural 2026-12-12, lab grown 2026-12-17, the owners); the certification row in Details says what comes with a natural stone
+      const originNote = (o) => [isGem ? (o === "Lab" ? "Grown in a laboratory" : "Mined, gem lab report on request") : "", PR.onInquiry(p, o) ? "priced on inquiry" : ""].filter(Boolean).join(", ");
+      groups.push(pick("origin", isGem ? (stonesWord.length > 20 ? "Gemstones" : cap(stonesWord)) : "Diamonds", d.origin, origins.map((o) => [o, originLabel(o), originNote(o)])));
       if (p.carats) {
         // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
-        // a coloured stone has one grade of each, so no tiles; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
+        // a coloured stone has one grade of each, so no list; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
         const { C, K } = PR.grades(p, d.origin);
-        if (Object.keys(C).length > 1) groups.push(`<div class="opt" data-group="clarity"><h3>Clarity <span>${esc(choice.clarity)}</span></h3><div class="tiles tiles--dia">${Object.keys(C).filter((g) => !C[g].hidden || g === choice.clarity).map((g) => tile("clarity", g, esc(g), C[g].note, g === choice.clarity)).join("")}</div></div>`);
-        if (Object.keys(K).length > 1) groups.push(`<div class="opt" data-group="dcolor"><h3>${G && G.color ? "Yellow intensity" : "Diamond color"} <span>${esc(choice.color)}</span></h3><div class="tiles tiles--dia">${Object.keys(K).map((g) => tile("dcolor", g, esc(g), K[g].note, g === choice.color)).join("")}</div></div>`);
+        if (Object.keys(C).length > 1) groups.push(pick("clarity", "Clarity", choice.clarity, Object.keys(C).filter((g) => !C[g].hidden || g === choice.clarity).map((g) => [g, g, C[g].note])));
+        if (Object.keys(K).length > 1) groups.push(pick("dcolor", G && G.color ? "Yellow intensity" : "Diamond color", choice.color, Object.keys(K).map((g) => [g, g, K[g].note])));
       }
     }
-    if (p.carats) groups.push(`<div class="opt" data-group="carat"><h3>${p.type === "pendant" ? "Diamond carat" : p.type === "earrings" ? "Total carat, the pair" : "Center carat"} <span>${choice.carat} ct</span></h3><div class="tiles tiles--5">${p.carats.map((c) => tile("carat", c, `${c}`, "", c === choice.carat)).join("")}</div></div>`);
-    if (p.sizes) groups.push(`<div class="opt" data-group="size"><h3>${esc(p.sizes.label)} <span>${esc(choice.size)}</span></h3><div class="tiles tiles--3">${Object.keys(p.sizes.options).map((sz) => tile("size", sz, esc(sz), "", sz === choice.size)).join("")}</div></div>`);
-    if (p.ringSize) groups.push(`<div class="opt opt--row"><label for="optSize"><h3>Ring size</h3></label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></div>`);
-    groups.push(`<div class="opt opt--engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
+    if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
+    if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, Object.keys(p.sizes.options).map((sz) => [sz, sz])));
+    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
+    groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
 
@@ -145,7 +153,7 @@ window.JW.pages.product = function () {
         ${isWatch
           ? (WT.assure || []).map((t) => `<li>${esc(t)}</li>`).join("")
           : `<li>Made to order in our workshop. Final weight, dimensions and fit are confirmed before we start.</li>
-        <li>${p.diamonds.length ? (isGem ? "Coloured stones are matched by eye to the colour described; natural stones come with a gem laboratory report on request." : "Diamond grades are targets; you receive the report for the stone actually set.") : "Solid gold throughout; white gold is rhodium finished."}</li>`}
+        <li>${p.diamonds.length ? (isGem ? "Coloured stones are matched by eye to the colour described; natural stones come with a gem laboratory report on request." : `<span id="gradeNote"></span>`) : "Solid gold throughout; white gold is rhodium finished."}</li>`}
         <li>Questions? Call <a class="text-link" href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
       </ul>
 
@@ -216,19 +224,21 @@ window.JW.pages.product = function () {
 
 
     const dia = q.diamond ? DIA[q.diamond] : null;
+    const graded = dia && dia.origin === "Natural" ? " (GIA graded)" : ""; // nothing about a report on a lab-grown diamond (2026-12-17, the owners)
+    if ($("#gradeNote")) $("#gradeNote").textContent = dia.origin === "Natural" ? "Diamond grades are targets; you receive the report for the stone actually set." : "Diamond grades are targets for the stones we set.";
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
       // a pair of earrings (2026-12-06): the carat choice is the pair's total, two matched stones of half that weight
       if (p.type === "earrings") rows.push([`${cap(stonesWord)}, the pair`, `${q.carat} ct ${p.shape} in all, two matched stones of ${q.carat / 2} ct`, true]);
       else rows.push([p.type === "pendant" ? cap(stoneWord) : `Center ${stoneWord}`, `${q.carat} ct ${p.shape}`, true]);
       if (isGem) rows.push([cap(stoneWord), `${originLabel(dia.origin)}, ${q.color.toLowerCase()} colour, ${q.clarity.toLowerCase()}`]);
-      else if (G) rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} yellow, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
-      else rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity (${dia.origin === "Lab" ? "IGI" : "GIA"} graded)`]);
+      else if (G) rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} yellow, ${q.clarity} clarity${graded}`]);
+      else rows.push(["Diamond", `${ORIGIN_LABEL[dia.origin]}, ${q.color} color, ${q.clarity} clarity${graded}`]);
       if (p.accentCtw) rows.push(["Accent diamonds", `about ${p.accentCtw.toFixed(2)} ctw, ${G ? "white, " : ""}round, matched to ${p.type === "earrings" ? "the pair" : "the center"}`]);
       if (p.birthstone) rows.push(["Birthstone", `${p.birthstone}'s stone, the ${stoneWord}`]); // 2026-12-07
       const certFor = p.type === "earrings" ? "each of the two stones" : "the center stone";
       if (isGem) rows.push(["Certification", dia.origin === "Lab" ? `Identified as lab created on the invoice, for ${certFor}` : `Gem laboratory report on request for ${certFor}`]);
-      else rows.push(["Certification", dia.origin === "Lab" ? `IGI report (or current equivalent) for ${certFor}` : `GIA report for ${certFor}`]);
+      else if (dia.origin === "Natural") rows.push(["Certification", `GIA report for ${certFor}`]);
     } else if (p.accentCtw) {
       if (G) rows.push([cap(accentsWord), `about ${p.accentCtw.toFixed(2)} ctw in all${gemShare < 1 ? `, ${Math.round(gemShare * 100)}% ${stonesWord} and the rest white diamonds` : ""}, ${dia ? originLabel(dia.origin).toLowerCase() : ""}${isGem ? ", matched for colour" : dia ? `, ${dia.target}` : ""}`, true]);
       else rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
@@ -246,15 +256,38 @@ window.JW.pages.product = function () {
   update();
   window.__pdpUnsub = PR.onGold(update);
 
-  /* Picking an option re-draws the pickers (so the headings show the choice) and re-prices */
-  function repaint() {
-    const size = $("#optSize") ? $("#optSize").value : "";
-    const focusId = document.activeElement && document.activeElement.id;
-    $("#pickers").innerHTML = pickersHTML();
-    if ($("#optSize")) $("#optSize").value = size;
-    if (focusId && $("#" + focusId)) $("#" + focusId).focus();
+  /* Picking an option re-prices and re-draws the groups it changes. The list in use stays where it is (only its face is
+     rewritten), as do the ring size and the engraving, so nothing typed or focused is lost. */
+  function repaint(used) {
+    const box = $("#pickers"), next = document.createElement("div"), focusId = document.activeElement && document.activeElement.id;
+    next.innerHTML = pickersHTML();
+    const old = new Map([...box.children].map((el) => [el.dataset.group, el]));
+    [...next.children].forEach((el, i) => {
+      const was = old.get(el.dataset.group);
+      old.delete(el.dataset.group);
+      const stays = was && ["ringsize", "engrave", used].includes(el.dataset.group);
+      if (stays && el.dataset.group === used) $(".select", was).textContent = $(".select", el).textContent;
+      if (was && !stays) was.replaceWith(el);
+      const node = stays ? was : el;
+      if (box.children[i] !== node) box.insertBefore(node, box.children[i] || null);
+    });
+    old.forEach((el) => el.remove());
+    if (focusId && document.activeElement.id !== focusId && $("#" + focusId)) $("#" + focusId).focus();
     update();
   }
+  function choose(g, v) {
+    if (g === "color") { color = v; paintGallery(); }
+    else if (g === "karat") choice.karat = v;
+    else if (g === "origin") { choice.diamond = defaultFor(v); const T = PR.grades(p, v); choice.clarity = T.C[DIA[choice.diamond].clarity] ? DIA[choice.diamond].clarity : PR.firstGrade(T.C); choice.color = T.K[DIA[choice.diamond].color] ? DIA[choice.diamond].color : PR.firstGrade(T.K); }
+    else if (g === "clarity") choice.clarity = v;
+    else if (g === "dcolor") choice.color = v;
+    else if (g === "carat") choice.carat = +v;
+    else if (g === "size") choice.size = v;
+  }
+  root.addEventListener("change", (e) => {
+    const s = e.target.closest("[data-pick]");
+    if (s) { choose(s.dataset.pick, s.value); repaint(s.dataset.pick); }
+  });
   /* ----- Share (2026-12-12): the piece's own address, p/<id>, which previews with the piece's photo in iMessage and the
      like (scripts/build-share-pages.mjs writes those pages for the live site; elsewhere the product?id= address is shared).
      A phone gets its share sheet; a computer gets the address on the clipboard. ----- */
@@ -280,19 +313,8 @@ window.JW.pages.product = function () {
       window.scrollTo(0, y);
       return;
     }
-    const b = e.target.closest("[data-opt]");
-    if (b) {
-      const g = b.dataset.opt, v = b.dataset.value;
-      if (g === "color") { color = v; paintGallery(); }
-      else if (g === "karat") choice.karat = v;
-      else if (g === "origin") { choice.diamond = defaultFor(v); const T = PR.grades(p, v); choice.clarity = T.C[DIA[choice.diamond].clarity] ? DIA[choice.diamond].clarity : PR.firstGrade(T.C); choice.color = T.K[DIA[choice.diamond].color] ? DIA[choice.diamond].color : PR.firstGrade(T.K); }
-      else if (g === "clarity") choice.clarity = v;
-      else if (g === "dcolor") choice.color = v;
-      else if (g === "carat") choice.carat = +v;
-      else if (g === "size") choice.size = v;
-      repaint();
-      return;
-    }
+    const b = e.target.closest("[data-opt]"); // the gold colour swatches
+    if (b) { choose(b.dataset.opt, b.dataset.value); repaint(); return; }
     if (e.target.closest("#engraveToggle")) {
       const f = $(".engrave-field"); f.hidden = !f.hidden;
       $("#engraveToggle").setAttribute("aria-expanded", String(!f.hidden));

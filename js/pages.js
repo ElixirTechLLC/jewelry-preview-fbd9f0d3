@@ -5,7 +5,7 @@
   const S = window.SITE;
 
   JW.pages.financing = function () {
-    if (!JW.financingOn) { location.replace("./"); return; } // no financing on the live site yet
+    if (!JW.financingOn) { location.replace("./"); return; } // no financing yet (config financing.offered)
     const F = S.financing;
     const sample = 5000;
     $("#planPrice").textContent = money(sample);

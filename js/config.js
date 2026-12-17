@@ -34,7 +34,7 @@ window.SITE = {
   ----------------------------------------------------------------- */
   financing: {
     isPlaceholder: true,
-    liveOffered: false, // 2026-12-12: Affirm has not approved the shop yet, so the LIVE site shows no financing anywhere (staging keeps the sample program). Set true once approved.
+    offered: false, // Affirm has not approved the shop yet, so no page shows financing: off on the live site since 2026-12-12, on staging too since 2026-12-17 (the owners). Set true once approved.
     provider: "Affirm", // application submitted 2026-12-03; terms below stay sample terms until Affirm confirms them
     applyUrl: "#", // link to the provider's application
     exampleTermMonths: 36, // used for the "from $X/mo" estimates

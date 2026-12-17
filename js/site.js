@@ -111,8 +111,8 @@
     const r = apr / 100 / 12;
     return (price * r) / (1 - Math.pow(1 + r, -months));
   }
-  // Financing is shown on staging, and on the live site only once the owners set financing.liveOffered (Affirm approval pending, 2026-12-12)
-  const FIN_ON = !(window.JW_PRICE && window.JW_PRICE.rules && window.JW_PRICE.rules.live) || !!S.financing.liveOffered;
+  // Financing is shown nowhere until the owners set financing.offered (Affirm approval pending; staging followed the live site on 2026-12-17)
+  const FIN_ON = !!S.financing.offered;
   document.documentElement.classList.toggle("no-fin", !FIN_ON);
   const finLine = (price) => (price == null || !FIN_ON ? "" : `From ${money(Math.ceil(monthly(price)))}/mo*`);
 
