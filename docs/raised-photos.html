@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data: https://di5t1gkk0gbtq3uh.public.blob.vercel-storage.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Raised photos · Wolf’s Fine Jewelry (internal)</title>
+  <!-- INTERNAL (2026-12-17): every ring's second photo, the slightly raised one, on one page, so that the user can tick the ones
+       that look wrong. Lives under docs/, which the publish workflow leaves out of the live site. Opened on this computer through
+       scripts/serve.mjs, each tick is kept in reference/check-raised.json (git-ignored); on staging the ticks stay in the browser
+       and "Copy my list" hands them over. Nothing on the site changes from here. -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <style>
+    :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #ddd5c2; --ink: #1d1d1b; --muted: #66665e; --out: #9a2f1b; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    header { position: sticky; top: 0; z-index: 5; background: var(--green); color: var(--cream); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    h1 { font: 500 19px/1 Georgia, serif; margin: 0 4px 0 0; }
+    input, select, button { font: inherit; color: var(--ink); }
+    header input[type=search], header select, .btn { border: 1px solid var(--brass); border-radius: 3px; background: #fff; padding: 5px 9px; min-height: 32px; }
+    #q { width: 170px; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+    .golds { display: inline-flex; border: 1px solid var(--brass); border-radius: 3px; overflow: hidden; }
+    .golds button { border: 0; background: transparent; color: inherit; padding: 5px 12px; min-height: 30px; }
+    .golds button + button { border-left: 1px solid var(--brass); }
+    .golds button[aria-pressed=true] { background: var(--brass); color: var(--ink); font-weight: 600; }
+    .only { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; min-height: 32px; }
+    .only input { accent-color: var(--brass); margin: 0; width: 16px; height: 16px; }
+    .state { margin-left: auto; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .state b { font-weight: 600; }
+    .how { margin: 0; padding: 12px 16px 0; max-width: 78ch; }
+    h2 { font: 500 18px/1.2 Georgia, serif; color: var(--green); margin: 22px 16px 10px; }
+    h2 small { font: 13px/1 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--muted); margin-left: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px 12px; padding: 0 16px; }
+    .card { min-width: 0; }
+    .pic { display: block; width: 100%; padding: 0; border: 0; border-radius: 3px; background: #131a14; overflow: hidden; position: relative; aspect-ratio: 1; cursor: zoom-in; }
+    .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; display: block; transform: scale(1.12); }
+    .name { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rm { display: flex; width: fit-content; align-items: center; gap: 7px; padding: 4px 10px 4px 0; min-height: 32px; cursor: pointer; }
+    .rm input { accent-color: var(--out); width: 18px; height: 18px; margin: 0; }
+    .card.out .pic { outline: 3px solid var(--out); }
+    .card.out .pic img { opacity: .42; filter: grayscale(.5); }
+    .out .rm, .rm.on { color: var(--out); font-weight: 600; }
+    .said { font-size: 12px; color: var(--muted); margin: 0 0 4px; overflow-wrap: anywhere; }
+    .empty { padding: 40px 16px; color: var(--muted); }
+    footer { padding: 30px 16px 40px; color: var(--muted); }
+    dialog { border: 0; padding: 0; width: min(1240px, 96vw); max-height: 96vh; background: var(--cream); color: var(--ink); border-radius: 4px; }
+    dialog::backdrop { background: rgba(15, 22, 17, .78); }
+    .top, .bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; }
+    .top h3 { font: 500 20px/1.2 Georgia, serif; margin: 0; } .top span { color: var(--muted); font-size: 13px; }
+    .top .golds { margin-left: auto; color: var(--ink); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; }
+    figure { margin: 0; } figcaption { padding: 5px 0 0; font-size: 13px; color: var(--muted); }
+    figure img { width: 100%; height: min(66vh, 62vw); object-fit: cover; object-position: 50% 48%; display: block; background: #131a14; border-radius: 3px; }
+    .bottom #note { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 3px; padding: 6px 9px; min-height: 34px; background: #fff; }
+    @media (max-width: 640px) {
+      header { position: static; } .state { margin-left: 0; text-align: left; width: 100%; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
+      .two { grid-template-columns: 1fr; } figure img { height: 38vh; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Raised photos</h1>
+  <span class="golds" role="group" aria-label="Gold color" data-golds></span>
+  <select id="dept" aria-label="Department"><option value="">All rings</option></select>
+  <input id="q" type="search" placeholder="Name or SKU" aria-label="Search by name or SKU">
+  <label class="only"><input type="checkbox" id="only"> Only the ones to remove</label>
+  <button class="btn" id="copy" type="button" hidden>Copy my list</button>
+  <span class="state"><b id="count"></b><br><span id="saved" role="status"></span></span>
+</header>
+<p class="how" id="how"></p>
+<main id="list"></main>
+<p class="empty" id="none" hidden>No ring here matches.</p>
+<footer id="end"></footer>
+
+<dialog id="big" aria-labelledby="bigName">
+  <div class="top"><h3 id="bigName"></h3><span id="bigSku"></span><span class="golds" role="group" aria-label="Gold color" data-golds></span><button class="btn" id="close" type="button">Close</button></div>
+  <div class="two">
+    <figure><img id="bigA" alt=""><figcaption>First photo: laid down (stays)</figcaption></figure>
+    <figure><img id="bigB" alt=""><figcaption>Second photo: raised</figcaption></figure>
+  </div>
+  <div class="bottom">
+    <button class="btn" id="prev" type="button">← Previous</button><button class="btn" id="next" type="button">Next →</button>
+    <label class="rm" id="bigRm"><input type="checkbox" id="bigBox"> Remove the raised photo</label>
+    <input id="note" type="text" maxlength="200" placeholder="What looks wrong? (optional)" aria-label="What looks wrong? Optional">
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/image-manifest.js"></script>
+<script src="js/catalog.js"></script>
+<script src="docs/raised-photos.js"></script>
+</body>
+</html>
