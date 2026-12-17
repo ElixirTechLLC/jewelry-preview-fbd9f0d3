@@ -522,6 +522,16 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
 
 /* ---- Phones only (2026-11-30): first screen, category scroller, rounded pictures. Desktop untouched. ---- */
 .hz-phone, .hz-tiles a.hz-phone, .fsel { display: none; }
+/* The gold colours on a product card: click one and the card's photo changes (phones since 2026-12-06, every size since 2026-12-17) */
+.card-swatches { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.cswatch { position: relative; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.14); box-shadow: 0 0 0 2px var(--bg); cursor: pointer; transition: box-shadow 0.15s; }
+.cswatch::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* a finger-size target round the small dot */
+.cswatch:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(32, 41, 29, 0.45); }
+.cswatch:focus-visible { outline: 2px solid #20291d; outline-offset: 5px; }
+.cswatch--yellow { background: linear-gradient(135deg, #e6cf7e, #c9a24b); }
+.cswatch--white { background: linear-gradient(135deg, #f1f1ee, #cfd0cc); }
+.cswatch--rose { background: linear-gradient(135deg, #efc0a6, #d8977a); }
+.cswatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #20291d; }
 @media (max-width: 760px) {
   .hz-desk { display: none !important; }
   .hz-phone, .hz-tiles a.hz-phone { display: block; }
@@ -575,17 +585,12 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
 
   /* card text in the manner of the reference: price, then the name, then gold colour dots; no karat line */
   html[data-theme="heritage"] .card-body { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding-top: 10px; }
-  .card-spec { display: none; }
   html[data-theme="heritage"] .card-price { order: 1; margin-top: 0; justify-content: flex-start; font-size: 20px; font-weight: 500; }
   .card-price .from { margin-right: 5px; }
   html[data-theme="heritage"] .card-name { order: 2; margin-top: 3px; font-size: 16px; line-height: 1.3; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .card-fin { order: 4; margin-top: 6px; }
-  .card-swatches { order: 3; display: flex; gap: 10px; margin-top: 10px; }
-  .cswatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.14); box-shadow: 0 0 0 2px var(--bg); cursor: pointer; }
-  .cswatch--yellow { background: linear-gradient(135deg, #e6cf7e, #c9a24b); }
-  .cswatch--white { background: linear-gradient(135deg, #f1f1ee, #cfd0cc); }
-  .cswatch--rose { background: linear-gradient(135deg, #efc0a6, #d8977a); }
-  .cswatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #20291d; }
+  .card-swatches { order: 3; justify-content: flex-start; gap: 10px; margin-top: 10px; }
+  .cswatch { width: 24px; height: 24px; }
 
   /* "every shape has a character" strip on the home page */
   .hz-shapes-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 6px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; }

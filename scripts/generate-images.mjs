@@ -416,6 +416,7 @@ const POSES = {
 /* Rings with side stones or a halo whose band itself is plain gold in their photo (checked by eye, 2026-12-17) */
 const PLAIN_BAND = new Set("ER-011 ER-012 ER-029 ER-044 ER-063 ER-066 ER-095 ER-096 ER-100 ER-101 ER-102".split(" "));
 const plainBand = (p) => !p.accentCtw || PLAIN_BAND.has(p.sku) || /^RG-0[789]\d$/.test(p.sku); // RG-071…: the birthstone rings
+const OUTLINE = { Round: "a true circle", Cushion: "a soft square, as wide as it is tall", Princess: "an exact square", Asscher: "an exact square with cut corners", Heart: "a heart about as wide as it is tall" };
 const guideFor = (p, pose) => POSES[pose].guide[!p.carats ? "band" : plainBand(p) ? "plain" : "set"];
 function posePrompt(p, pose) {
   const headed = !!p.carats;
@@ -433,6 +434,7 @@ function posePrompt(p, pose) {
     `Two photographs are attached. Photograph 1 is the product, one ring. Photograph 2 shows a different ring: it is only a guide to the pose, the camera angle and the framing, and nothing of its ring, stones or band may appear. ` +
     "Create a new photograph of exactly the ring in photograph 1: the identical design, metal and metal colour, the identical prongs, gallery, band width, band profile and surface, and the identical stones in the same number, shapes, sizes and arrangement. " +
     (headed && plainBand(p) ? (p.accentCtw ? "Apart from the small stones seen in photograph 1 its band is plain polished gold. " : "Its band is plain polished gold without any stones. ") : "") +
+    (headed && pose === "lay" ? (OUTLINE[p.shape] ? `Seen from the front its centre stone is ${OUTLINE[p.shape]}; photograph 1 shows it at an angle. ` : "Its centre stone keeps the length and width it has in photograph 1. ") : "") +
     `Only its position changes: it is now ${how}` +
     "The whole ring is in the picture, about two thirds of the picture's width, centred just above the middle. " +
     "The setting is the one of photograph 1: the same rich forest green velvet with soft natural folds, the same warm directional light, deep shadows and sharp focus on the piece, portrait orientation. " +

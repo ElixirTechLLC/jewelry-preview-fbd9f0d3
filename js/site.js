@@ -304,7 +304,7 @@
   };
 
   function mediaHTML(p, opts = {}) {
-    let imgs = imagesFor(p.id);
+    let imgs = imagesFor(p.id, opts.color);
     if (!imgs.length) return placeholder(p.type);
     if (opts.ivory) imgs = ivoryFirst(imgs);
     const first = `<img src="${small(imgs[0])}" alt="${esc(p.name)}" ${opts.eager ? "" : 'loading="lazy"'}>`;
@@ -335,24 +335,27 @@
   }
 
   const COLORS = ["Yellow", "White", "Rose"];
-  function swatchesHTML(p, opts) {
+  const cardColor = new Map(); // piece id -> the gold colour picked on its card; kept while the list is drawn again (filters, sorting, a new gold price)
+  const colorOf = (p) => { const c = cardColor.get(p.id); return c && IMAGES[p.id] && IMAGES[p.id][c] ? c : "Yellow"; };
+  function swatchesHTML(p, opts) { // the gold colours a piece is photographed in, on every product card (phones since 2026-12-06, everywhere since 2026-12-17)
     const set = IMAGES[p.id];
     if (!set || Array.isArray(set)) return "";
+    const on = colorOf(p);
     const dots = COLORS.filter((c) => set[c] && set[c].length).map((c) => {
       const imgs = opts && opts.ivory ? ivoryFirst(set[c]) : set[c];
-      return `<i class="cswatch cswatch--${c.toLowerCase()}${c === "Yellow" ? " on" : ""}" role="button" tabindex="0" aria-label="${c} gold" data-color="${c}" data-src="${small(imgs[0])}"></i>`;
+      return `<i class="cswatch cswatch--${c.toLowerCase()}${c === on ? " on" : ""}" role="button" tabindex="0" aria-label="${c} gold" aria-pressed="${c === on}" title="${c} gold" data-id="${p.id}" data-color="${c}" data-src="${small(imgs[0])}"${imgs[1] ? ` data-alt="${small(imgs[1])}"` : ""}></i>`;
     });
-    return dots.length > 1 ? `<span class="card-swatches hz-phone">${dots.join("")}</span>` : "";
+    return dots.length > 1 ? `<span class="card-swatches">${dots.join("")}</span>` : "";
   }
   function productCard(p, limits, opts) {
     const r = priceRange(p, limits) || priceRange(p);
     const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : "";
     const price = r.inquire ? '<span class="inquire">Inquire for pricing</span>' : r.single ? `<span>${money(r.from)}</span>` : `<span><em class="from">From</em>${money(r.from)}</span>`; // watches (2026-12-06): no figure
-    return `<a class="card" href="${productUrl(p.id)}">
-      <div class="card-media">${badge}${mediaHTML(p, opts)}</div>
+    const color = colorOf(p); // the name and the price only, no carats or weights (2026-12-17, the owners)
+    return `<a class="card" href="${productUrl(p.id, color === "Yellow" ? "" : `color=${color}`)}">
+      <div class="card-media">${badge}${mediaHTML(p, Object.assign({ color }, opts))}</div>
       <div class="card-body">
         <div class="card-name">${esc(p.name)}</div>
-        <div class="card-spec">${esc(specLine(p))}</div>
         <div class="card-price">${price}</div>
         ${swatchesHTML(p, opts)}
         <div class="card-fin">${finLine(r.from)}</div>
@@ -861,17 +864,22 @@
 
   renderChrome();
   renderShapes();
-  // A gold-colour dot on a product card swaps that card's photo and sends the link to the same colour (phones)
-  document.addEventListener("click", (e) => {
-    const dot = e.target.closest(".cswatch"); if (!dot) return;
+  // A gold-colour dot on a product card swaps that card's photo and sends the link to the same colour
+  const pickColor = (e) => {
+    const dot = e.target.closest && e.target.closest(".cswatch");
+    if (!dot || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
     e.preventDefault(); e.stopPropagation();
     const card = dot.closest(".card"); if (!card) return;
-    const img = card.querySelector(".card-media img:not(.alt)");
+    const img = card.querySelector(".card-media img:not(.alt)"), alt = card.querySelector(".card-media img.alt");
     if (img && dot.dataset.src) img.src = dot.dataset.src;
-    $$(".cswatch", card).forEach((x) => x.classList.toggle("on", x === dot));
+    if (alt && dot.dataset.alt) alt.src = dot.dataset.alt;
+    cardColor.set(dot.dataset.id, dot.dataset.color);
+    $$(".cswatch", card).forEach((x) => { x.classList.toggle("on", x === dot); x.setAttribute("aria-pressed", x === dot); });
     const u = new URL(card.getAttribute("href"), location.href); u.searchParams.set("color", dot.dataset.color);
     card.setAttribute("href", u.pathname.replace(/^.*?\/(p\/)?([^/]*)$/, "$1$2") + u.search); // keeps the p/<id> form of a live address
-  });
+  };
+  document.addEventListener("click", pickColor);
+  document.addEventListener("keydown", pickColor);
   wireChrome();
   renderBag();
   fillTokens();
