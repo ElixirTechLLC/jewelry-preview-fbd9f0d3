@@ -188,10 +188,13 @@
   const roundUp = (x) => Math.ceil(x / INPUTS.roundingUsd - 1e-9) * INPUTS.roundingUsd;
   const round2 = (x) => Math.round(x * 100) / 100;
 
-  /* The default configuration of a piece: 14K, reference size, first diamond choice, 1 ct */
+  /* The default configuration of a piece: 14K, the shortest length (or smallest size), first diamond choice, 1 ct.
+     2026-12-21 (the owners, the TraxNYC way, as with ring sizes): necklaces and bracelets open at their shortest length, so the
+     price first shown is the lowest one and the length list says what a longer one adds. The sizes' factors still count from
+     the middle length (factor 1), so no length's price changed; only the one the page opens on. */
   function defaults(p) {
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [];
-    const ref = sizes.find((s) => p.sizes.options[s] === 1) || sizes[0] || null;
+    const ref = sizes.length ? sizes.reduce((a, b) => (p.sizes.options[b] < p.sizes.options[a] ? b : a)) : null;
     const d0 = p.diamonds.length ? DIAMONDS[p.diamonds[0]] : null;
     const G = d0 ? grades(p, d0.origin) : null; // a coloured stone or fancy yellow has its own grades (2026-12-07)
     return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null,

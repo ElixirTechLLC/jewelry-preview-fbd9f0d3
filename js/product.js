@@ -91,6 +91,18 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       ? `<label class="opt-label" for="opt-${group}">${esc(label)}</label><div class="pick"><span class="select" aria-hidden="true">${esc(face)}</span><select id="opt-${group}" data-pick="${group}">${options.map(([v, t, note]) => `<option value="${esc(String(v))}"${String(v) === String(value) ? " selected" : ""}>${esc(note ? `${t}: ${note.charAt(0).toLowerCase() + note.slice(1)}` : t)}</option>`).join("")}</select></div>`
       : `<div class="opt-label">${esc(label)}</div><div class="pick pick--one"><span class="select">${esc(face)}</span></div>`}</div>`;
   };
+  /* Lengths (2026-12-21, the owners, as with ring sizes): the list says what a longer length adds to the shortest one, for the
+     piece as chosen ("18 in: $25 more"), only where the price steps up; the box shows the bare length. */
+  function lengthChoices() {
+    const at = (sz) => PR.quote(p, Object.assign({}, choice, { size: sz })).price;
+    const sizes = Object.keys(p.sizes.options), first = at(sizes[0]);
+    let before = first;
+    return sizes.map((sz) => {
+      const price = at(sz), up = first != null && price != null && price > before;
+      if (price != null) before = price;
+      return [sz, sz, up ? `${money(price - first)} more` : ""];
+    });
+  }
   function pickersHTML() {
     const groups = [];
     if (isWatch) return "";
@@ -120,7 +132,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       }
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
-    if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, Object.keys(p.sizes.options).map((sz) => [sz, sz])));
+    if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, lengthChoices()));
     if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><div class="pick"><span class="select" id="optSizeFace" aria-hidden="true">Select</span><select id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option value="${r}">${ringText(r)}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select></div><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
     groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
