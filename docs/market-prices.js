@@ -4,6 +4,7 @@
      figure (0 keeps ours) and the pages it was read from. Where it can be, one page is a real stone for sale near the middle.
    - SMALL: accent stones, per carat. GRADES: the color, clarity and shape factors.
    - MATCH: a comparable finished piece for 151 of ours; KINDS: a piece of the same kind for the others.
+   - TRAX (2026-12-20, the owners): TraxNYC's 14K lab-grown pieces, read from its shop's product lists, added to the kinds.
    Read by hand from public pages on READ; prices move and single stones sell, so a page may change or close. Nothing here
    changes a price in the shop: JW_MARKET.quote() reprices a piece with the suggested figures for the sheet's switch only. */
 (function () {
@@ -602,6 +603,34 @@
     gemBandLab: { what: "lab sapphire and diamond eternity band", origin: "Lab", by: "small", rate: 470, offers: [one("Angara", 0.92, 1376, an("lab-grown-shared-prong-blue-sapphire-and-diamond-eternity-band-lwregd-sr0673sd?metalType=14k+yellow+gold"))] },
   };
 
+  /* TraxNYC (traxnyc.com, read on TRAX_READ from the shop's own product lists; the owners asked for it): 14K lab-grown pieces at the
+     price it lists, which is its smallest ring size, a 7 in bracelet or an 18 in chain. Where it sells one design at several sizes,
+     that line; its pieces are compared with ours of the same kind, those with a comparable piece of their own included. */
+  const TRAX_READ = "2026-12-20";
+  const tx = (h) => `https://traxnyc.com/products/${h}`;
+  const trax = (at, note) => offer("TraxNYC", at.map(([ct, price, h]) => [ct, price, tx(h)]), note);
+  const TRAX = {
+    tennis: [trax([[1.35, 1800, "lab-diamond-tennis-bracelet-2mm"], [1.85, 1900, "lab-grown-tennis-bracelet-1-90mm"], [2.49, 2100, "lab-diamond-tennis-bracelet"], [2.9, 2200, "tennis-bracelet-2-50mm"],
+      [3.35, 2300, "lab-grown-tennis-bracelet-2-85-mm"], [4.27, 2400, "7-pt-diamond-tennis-bracelet"], [5.55, 2500, "lab-grown-tennis-bracelet-3-20mm"], [6.4, 2700, "lab-grown-tennis-bracelet-3-40-mm"],
+      [7.05, 3000, "lab-diamond-tennis-bracelet-3-85mm"], [8.15, 3200, "tennis-bracelet-3-95mm"], [9.2, 3700, "tennis-bracelet-4-20mm"], [10.29, 3800, "tennis-bracelet-4-10mm"],
+      [12.5, 4400, "lab-grown-tennis-bracelet-3-95mm"], [13.65, 4700, "tennis-bracelet-4-60mm"], [20.46, 7300, "lab-grown-diamond-tennis-bracelet"], [29.2, 9700, "pure-fire-tennis-bracelet"],
+      [45.2, 14000, "classic-infinity-tennis-bracelet"]], "E–F color, VS1")],
+    necklace: [trax([[11.21, 5500, "mens-chains-14k-yellow-gold-diamond-tennis-chain-18-inches-2-9-mm-item69843"], [18.92, 5500, "3-50mm-diamond-tennis-chain"], [21.38, 5900, "3-60-mm-diamond-tennis-bracelet"],
+      [23.82, 7250, "3-90mm-diamond-tennis-chain"], [28.7, 8500, "30-pointer-diamond-tennis-chain-18-inches-lab-71013"], [51.2, 10250, "5-30mm-diamond-tennis-chain"]], "E–F color, VS")],
+    studs: [trax([[0.2, 350, "0-20-ctw-round-cut-diamond-studs-lab-68467"], [0.5, 500, "ladies-earrings-20-pointer-diamond-stud-earrings-lab-item68466"], [0.6, 650, "0-60-ctw-round-cut-diamond-studs-lab-68060"],
+      [0.8, 800, "0-40-ct-each-round-cut-diamond-stud-earrings-68058"], [1.02, 900, "1-ctw-round-cut-diamond-studs-lab-68062"], [1.2, 950, "mens-earrings-60-pt-lab-diamond-stud-earrings-item68061"],
+      [1.5, 1050, "0-75-ct-each-round-cut-lab-diamond-stud-earrings-68465"], [2, 1300, "2-ctw-round-cut-diamond-stud-earrings-lab-68464"], [3, 1400, "ladies-earrings-diamond-stud-earrings-lab-item68463"],
+      [4, 2050, "4-ctw-round-cut-diamond-stud-earrings-lab-68570"], [6, 2550, "6-ctw-round-cut-diamond-stud-earrings-lab-70768"]], "round")],
+    eternity: [one("TraxNYC", 1.99, 1950, tx("ladies-rings-classic-diamond-eternity-band-item70823"), "F color"), one("TraxNYC", 2.25, 1650, tx("ladies-rings-diamond-eternity-band-3mm-item70888"), "3 mm, E–F color")],
+    smallBand: [one("TraxNYC", 0.65, 900, tx("3-4-coverage-lab-diamond-band-14k-gold"), "¾ eternity, F color"), one("TraxNYC", 0.6, 600, tx("14k-gold-petite-oval-lab-grown-diamond-wedding-band"), "small ovals, F color")],
+    solitaire: [trax([[2, 1800, "14k-gold-2-ct-emerald-cut-solitaire-lab-grown-diamond-engagement-ring-70114"], [2.5, 2400, "14k-marquise-cut-lab-diamond-engagement-ring"]], "emerald cut, then marquise; F color")],
+    pave: [trax([[1.5, 1350, "ladies-rings-solitaire-oval-diamond-engagement-ring-item70111"], [3, 3000, "14k-gold-3-ct-oval-lab-grown-diamond-engagement-ring-with-hidden-halo-70113"]], "oval, hidden halo, F color")],
+    halo: [one("TraxNYC", 2, 1950, tx("oval-halo-diamond-engagement-ring-70951"), "oval, F color")],
+    eastwest: [one("TraxNYC", 2, 1650, tx("east-west-marquise-floating-ring"), "marquise, E color")],
+    goldBand: [Object.assign(one("TraxNYC", 4, 700, tx("14k-gold-4mm-comfort-fit-wedding-band-72036"), "4 mm comfort fit"), { perGram: 175 })],
+  };
+  Object.entries(TRAX).forEach(([k, offers]) => KINDS[k].offers.push(...offers));
+
   /* Simple colored-stone designs, stone by stone at Angara, in 14K yellow gold: [carats of the stone, price, page]. Their pages open on
      a larger stone, so the link carries the size the price was read at. */
   const DESIGN = { bezelPendant: ["bezel pendant", "6mm"], bezelStuds: ["bezel studs", "5mm"], ovalRing: ["oval ring with small diamonds", "7x5mm"], haloPendant: ["oval halo pendant", "7x5mm"], haloStuds: ["oval halo studs", "6x4mm"] };
@@ -652,9 +681,9 @@
   function comparables(p) { // its own match first, then pieces of its kind
     if (p.inquire) return [];
     const m = MATCH[p.sku], own = m && { what: "comparable piece", origin: p.diamonds.length ? "Lab" : null, by: !p.carats ? "small" : LISTS[m[3]] ? "centre" : "total", offers: [theirs(p.sku)] };
-    const kinds = !m || !p.diamonds.length || /Tennis/.test(p.name) ? kindsOf(p).map((k) => KINDS[k]) : [];
+    const all = !m || !p.diamonds.length || /Tennis/.test(p.name), kinds = kindsOf(p).map((k) => KINDS[k]).filter(Boolean); // with a match of its own, only TraxNYC's pieces of its kind
     const another = (K) => (K.origin === "Natural" && /^(pink|teal)/.test(p.gem || "") && /sapphire/.test(K.what)) || (p.gem === "fancy-yellow" && !/yellow/.test(K.what)); // no verdict from another color
-    return (own ? [own] : []).concat(kinds.map((K) => Object.assign({}, K, { loose: another(K), offers: own ? K.offers.filter((o) => o.shop !== "Beyond Carat") : K.offers })));
+    return (own ? [own] : []).concat(kinds.map((K) => Object.assign({}, K, { loose: another(K), offers: K.offers.filter((o) => (all ? !own || o.shop !== "Beyond Carat" : o.shop === "TraxNYC")) })).filter((K) => K.offers.length));
   }
 
   /* ---------- Ours against theirs, in 14K ----------
@@ -683,7 +712,7 @@
   }
   function meet(K, o, pts, want) { // { x: the size ours is priced at, at: the size theirs is, ours, theirs, page, diff, how }
     const row = (x, at, ours, price, how) => ({ x, at: at[0], ours, theirs: price, page: at[2], diff: ours / price - 1, how: how || "" });
-    if (K.by === "gram") { const [g, ours] = pts[0], r = row(g, closest(o.at, g), ours, K.perGram * g, `at ${money(K.perGram)} a gram`); return g >= 2.4 ? r : Object.assign(r, { diff: null, how: "too light to compare by weight" }); }
+    if (K.by === "gram") { const [g, ours] = pts[0], pg = o.perGram || K.perGram, r = row(g, closest(o.at, g), ours, pg * g, `at ${money(pg)} a gram`); return g >= 2.4 ? r : Object.assign(r, { diff: null, how: "too light to compare by weight" }); }
     const xs = pts.map((a) => a[0]).filter((x) => along(o.at, x) != null).concat(o.at.map((a) => a[0]).filter((x) => along(pts, x) != null));
     if (xs.length) { const x = xs.reduce((a, b) => (Math.abs(b - want) < Math.abs(a - want) - 1e-9 ? b : a)); return row(x, closest(o.at, x), along(pts, x), along(o.at, x)); }
     const mine = pts.reduce((a, b) => (Math.abs(closest(o.at, b[0])[0] - b[0]) < Math.abs(closest(o.at, a[0])[0] - a[0]) ? b : a)), t = closest(o.at, mine[0]);
@@ -727,5 +756,5 @@
     return out;
   }
 
-  window.JW_MARKET = { READ, NEAR, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, stonesIn, rowAt };
+  window.JW_MARKET = { READ, TRAX_READ, NEAR, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, stonesIn, rowAt };
 })();
