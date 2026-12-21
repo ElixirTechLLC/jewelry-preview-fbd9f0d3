@@ -120,7 +120,7 @@
     }
     const r = (test, k) => { let from = Infinity, to = -Infinity; rows.forEach((x) => { if (test(x) && x[k].price != null) { from = Math.min(from, x[k].price); to = Math.max(to, x[k].price); } }); return to < 0 ? null : { from, to }; };
     const lab = (x) => x.stone && x.stone.origin === "Lab", natural = (x) => x.stone && x.stone.origin === "Natural", gold = (x) => !x.stone;
-    const d = p.inquire ? null : PR.defaults(p);
+    const d = p.inquire ? null : PR.opening(p); // what the piece's page opens on: the shortest length since 2026-12-21
     const out = { rows, first: d && price(p, d), today: d && PR.quote(p, d), sugg: d && suggest(p, d), checks: MK.check(p, price),
       lab: r(lab, "t"), natural: r(natural, "t"), gold: r(gold, "t"), sLab: r(lab, "s"), sNatural: r(natural, "s"), sGold: r(gold, "s") };
     cache.set(p.id, out);
@@ -463,7 +463,7 @@
     .concat(shown.map((p) => {
       const P = pricesOf(p), g = (o, k) => (p.carats && originsOf(p).includes(o) ? gradesOf(p, o)[k].join(" | ") : ""), r = (x) => (x ? [x.from, x.to] : ["", ""]);
       return [p.sku, p.name, CAT_TITLE[catOf(p)] || p.cat, p.type, p.goldG || "", p.widthMm, p.sizes ? Object.keys(p.sizes.options).join(" | ") : "", p.shape, otherShapes(p).join(" | "), bandChoice(p), gemName(p), (p.carats || []).join(" | "), p.accentCtw, p.labor, g("Lab", "C"), g("Lab", "K"), g("Natural", "C"), g("Natural", "K"), ruleOf(p), P.first ? P.first.price : "", ...r(P.lab), ...r(P.natural), ...r(P.gold),
-        P.today ? P.today.price : "", p.inquire ? "" : MK.quote(p, PR.defaults(p)).price, p.inquire ? "" : P.sugg.price, p.inquire ? "" : Math.round(changeOf(p) * 100), p.inquire ? "" : whyOf(p).map((w) => w.text).join(" | "), ...r(P.sLab), ...r(P.sNatural), ...r(P.sGold), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.today.price, r) : "")), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.sugg.price, r) : "")), ...checkCells(P.checks.find((x) => x.name !== "Natural")), ...checkCells(P.checks.find((x) => x.name === "Natural")), stoneLinks(p).map((s) => `${s.text}: ${s.url}`).join(" | ")];
+        P.today ? P.today.price : "", p.inquire ? "" : MK.quote(p, PR.opening(p)).price, p.inquire ? "" : P.sugg.price, p.inquire ? "" : Math.round(changeOf(p) * 100), p.inquire ? "" : whyOf(p).map((w) => w.text).join(" | "), ...r(P.sLab), ...r(P.sNatural), ...r(P.sGold), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.today.price, r) : "")), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.sugg.price, r) : "")), ...checkCells(P.checks.find((x) => x.name !== "Natural")), ...checkCells(P.checks.find((x) => x.name === "Natural")), stoneLinks(p).map((s) => `${s.text}: ${s.url}`).join(" | ")];
     }))));
   const both = (p, x) => [x.t.price, MK.quote(p, choice(x.karat, x.size, x.stone, x.carat)).price, x.s.price, ...[x.t.price, x.s.price].flatMap((v) => [7, 10].map((r) => (p.ringSize ? atSize(p, v, r) : "")))]; // today, the stones alone, suggested, then today and suggested at ring sizes
   $("#csvAll").addEventListener("click", () => save("wolfs-pricing-every-price", [["SKU", "Name", "Department", "Type", "Shape", "Gem", "Purity", "Size", "Stones", "Clarity", "Color", "Carat", "Gold grams", "Gold part", "Labor or band part", "Accent part", "Centre part", "Price", "Price today", "Price with suggested stones", "Suggested price", "Today at ring size 7", "Today at ring size 10", "Suggested at ring size 7", "Suggested at ring size 10"]]

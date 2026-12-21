@@ -36,7 +36,7 @@ for (const p of catalog) {
   if (p.type === "watch") { skipped.watch++; continue; }
   const imgs = imagesFor(p).map(small).filter((s) => /^assets\/products/.test(s));
   if (!imgs.length) { skipped.photo++; continue; }
-  const choice = PR.defaults(p);
+  const choice = PR.opening(p); // the price the page opens on, as Google checks the feed against it
   const q = PR.quote(p, choice);
   if (q.inquire) { skipped.inquire++; continue; }
   if (!(q.price > 0)) { skipped.unpriced++; continue; }

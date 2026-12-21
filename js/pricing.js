@@ -188,17 +188,24 @@
   const roundUp = (x) => Math.ceil(x / INPUTS.roundingUsd - 1e-9) * INPUTS.roundingUsd;
   const round2 = (x) => Math.round(x * 100) / 100;
 
-  /* The default configuration of a piece: 14K, the shortest length (or smallest size), first diamond choice, 1 ct.
-     2026-12-21 (the owners, the TraxNYC way, as with ring sizes): necklaces and bracelets open at their shortest length, so the
-     price first shown is the lowest one and the length list says what a longer one adds. The sizes' factors still count from
-     the middle length (factor 1), so no length's price changed; only the one the page opens on. */
+  /* The default configuration of a piece: 14K, reference size, first diamond choice, 1 ct */
   function defaults(p) {
     const sizes = p.sizes ? Object.keys(p.sizes.options) : [];
-    const ref = sizes.length ? sizes.reduce((a, b) => (p.sizes.options[b] < p.sizes.options[a] ? b : a)) : null;
+    const ref = sizes.find((s) => p.sizes.options[s] === 1) || sizes[0] || null;
     const d0 = p.diamonds.length ? DIAMONDS[p.diamonds[0]] : null;
     const G = d0 ? grades(p, d0.origin) : null; // a coloured stone or fancy yellow has its own grades (2026-12-07)
     return { karat: "14K", size: ref, diamond: p.diamonds.length ? p.diamonds[0] : null, carat: p.carats ? p.carats[0] : null,
       clarity: d0 ? (G.C[d0.clarity] ? d0.clarity : firstGrade(G.C)) : null, color: d0 ? (G.K[d0.color] ? d0.color : firstGrade(G.K)) : null };
+  }
+
+  /* What a piece's page opens on (2026-12-21, the owners, the TraxNYC way, as with ring sizes): the defaults, but necklaces and
+     bracelets at their shortest length (S on the cuff), so the price first shown is the lowest one and the length list says what
+     a longer one adds. The reference size stays the default everywhere else: the gold weights are for it, and the pricing sheet's
+     market checks and suggested prices are made at it, so none of them moved. */
+  function opening(p) {
+    const c = defaults(p);
+    if (p.sizes) c.size = Object.keys(p.sizes.options).reduce((a, b) => (p.sizes.options[b] < p.sizes.options[a] ? b : a));
+    return c;
   }
 
   const plainBand = new Map(); // id of a ring with a pavé band → the same ring with its plain one (filled below)
@@ -435,7 +442,7 @@
   window.JW_PRICE = {
     shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, range, defaults, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
+    quote, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {

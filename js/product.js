@@ -39,7 +39,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
-  const choice = PR.defaults(p);
+  const choice = PR.opening(p); // necklaces and bracelets open at their shortest length (2026-12-21)
   if (PR.KARATS.includes(params.get("karat"))) choice.karat = params.get("karat");
   if (p.diamonds.includes(params.get("dia"))) choice.diamond = params.get("dia");
   if (choice.diamond) {
