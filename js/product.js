@@ -120,7 +120,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
     if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, Object.keys(p.sizes.options).map((sz) => [sz, sz])));
-    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p><p class="opt-note" id="ringNote"></p></div>`);
+    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option value="${r}">${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
     groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
@@ -212,10 +212,14 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   let q;
   function update() {
     q = PR.quote(p, choice);
-    const ringNote = $("#ringNote");
-    if (ringNote) { // what a larger size adds, for the piece as chosen
-      const base = q.price == null ? null : q.price - (q.ringUsd || 0), from = PR.ringSizeFrom(p), first = PR.ringSizeUsd(p, base, from + 1), each = PR.ringSizeUsd(p, base, from + 2) - first;
-      ringNote.textContent = base == null || q.fixed || !first ? "" : `${money(base)} up to size ${from}½; +${money(first)} at size ${from + 1}, then +${money(each)} each full size.`; // full sizes only (2026-12-21)
+    const sizeList = $("#optSize");
+    if (sizeList) { // what each ring size adds to the piece as chosen, beside the size in the list (2026-12-21, the owners: no note under it)
+      const base = q.price == null || q.fixed ? null : q.price - (q.ringUsd || 0);
+      [...sizeList.options].forEach((o) => {
+        if (!/^\d/.test(o.value)) return;
+        const add = base == null ? 0 : PR.ringSizeUsd(p, base, Number(o.value));
+        o.textContent = add ? `${o.value}\u2002+${money(add)}` : o.value;
+      });
     }
     // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
