@@ -272,16 +272,19 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   window.__pdpUnsub = PR.onGold(update);
 
   /* The ring size list (2026-12-21, the owners), drawn like the other choices: the box shows the bare size, and the list that
-     opens over it says beside each larger size what it adds to the piece as chosen ("7: $110 more", as the band list says
-     "$300 more"); sizes at the listed price show the size alone. */
+     opens over it says what a size adds to the piece as chosen ("7: $110 more", as the band list says "$300 more") only where
+     the price steps up, which is at the full sizes: 7½ costs what 7 does, so it shows the size alone, as do the sizes at the
+     listed price (2026-12-21, the owners). */
   function paintSizes() {
     const list = $("#optSize"), face = $("#optSizeFace");
     if (!list) return;
     const base = !q || q.price == null || q.fixed ? null : q.price - (q.ringUsd || 0);
+    let before = 0; // what the size just below adds
     [...list.options].forEach((o) => {
       if (!/^\d/.test(o.value)) return;
       const add = base == null ? 0 : PR.ringSizeUsd(p, base, Number(o.value));
-      o.textContent = ringText(Number(o.value)) + (add ? `: ${money(add)} more` : "");
+      o.textContent = ringText(Number(o.value)) + (add > before ? `: ${money(add)} more` : "");
+      before = add;
     });
     if (face) face.textContent = /^\d/.test(list.value) ? ringText(Number(list.value)) : list.value ? "Not sure yet" : "Select";
   }
