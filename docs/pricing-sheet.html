@@ -23,7 +23,8 @@
        sizes its way: the listed price up to size 5 (8 on men's bands), then a set sum per half size (pricing-sheet.js atSize()).
        RING SIZES IN THE SHOP (2026-12-20, staging): the product page prices the chosen ring size with the same steps
        (js/pricing.js ringSizeUsd), so the sheet now takes the rule from the engine and shows today's price by size as well.
-       FULL SIZES ONLY (2026-12-21, the owners): the price changes only at full sizes; a half size costs what the one below it does. -->
+       FULL SIZES ONLY (2026-12-21, the owners): the price changes only at full sizes, TraxNYC's sums once per full size (it takes
+       them every half size), to stay cheaper than TraxNYC; a half size costs what the one below it does. -->
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <style>
     :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #e2dccd; --ink: #1d1d1b; --muted: #66665e; --bar: 52px; }
@@ -115,13 +116,13 @@
 </header>
 <details>
   <summary>How prices are made today</summary>
-  <p>Cost build-up: gold, plus labor, plus accent stones, plus the centre stone, each with its markup, rounded up. The centre stone is its carat price times clarity, color and shape. Lab engagement rings instead use a flat band price plus a rate per carat. Gold color and engraving never change a price. A ring’s price is for sizes up to 5½ (8½ on men’s bands); each full size above adds TraxNYC’s figure for that size, below (in the shop since December 20, on staging, at full sizes only since December 21; live keeps one price at every size until it is released). On the live site natural stones say “priced on inquiry”; this sheet shows the figure behind them.</p>
+  <p>Cost build-up: gold, plus labor, plus accent stones, plus the centre stone, each with its markup, rounded up. The centre stone is its carat price times clarity, color and shape. Lab engagement rings instead use a flat band price plus a rate per carat. Gold color and engraving never change a price. A ring’s price is for sizes up to 5½ (8½ on men’s bands); each full size above adds a step, TraxNYC’s sums once per full size, below (in the shop since December 20, on staging, at full sizes only since December 21; live keeps one price at every size until it is released). On the live site natural stones say “priced on inquiry”; this sheet shows the figure behind them.</p>
   <div id="inputs"></div>
 </details>
 <details id="suggestBox">
   <summary>How the suggested prices are made</summary>
   <p>The “Suggested” column starts from today’s formula, with the same gold, labor and markups, and changes two things. First, every stone is priced at what it sells for online: the suggested figures under “Stone prices against the market”, each with its links. Second, where a piece still costs more than 15% above every shop it is compared with, it comes down to the dearest shop’s price, and where it costs more than 15% below every shop, it goes up to the cheapest shop’s price. Pieces on the high or low side keep their price, because at least one shop asks within 15% of it. A shop that sells another grade is no measure: a lower color is not a price to come down to, and a better grade is not one to go up to, so such a piece keeps its price and its row says why.The other choices of a piece (gold, carat, grade, size) move by the same share as the one compared, rounded up to $25 like the shop’s prices; the lab and natural versions move on their own. Pieces with nothing to compare keep the formula, with their stones at market prices. Lab engagement rings keep your rule of a band price plus a rate per carat, unless the second step moves them. Tick “Show suggested prices” at the top to see every table, range and price check with them.</p>
-  <p>Ring sizes are priced the TraxNYC way, in the shop too since December 20 (staging). A ring’s price, today’s and the suggested one, is its price up to size 5 (size 8 for men’s bands), the size TraxNYC lists its rings at. The first half size above adds a set sum, and each half size after that a smaller one: $50 then $20 for a ring listed under $1,000, $80 then $30 from $1,000, $150 then $40 from $2,500, and $170 then $50 from $5,000. 185 TraxNYC rings follow these steps exactly; its newest pieces keep one price at every size. Since December 21 the price changes only at full sizes, as the owners asked: a full size costs what TraxNYC charges at it, and a half size what the full size below it costs (5½ the same as 5, 6½ as 6). Open a ring to see its price at every size. The suggested prices themselves change nothing in the shop.</p>
+  <p>Ring sizes are priced the TraxNYC way, in the shop too since December 20 (staging). A ring’s price, today’s and the suggested one, is its price up to size 5 (size 8 for men’s bands), the size TraxNYC lists its rings at. The first half size above adds a set sum, and each half size after that a smaller one: $50 then $20 for a ring listed under $1,000, $80 then $30 from $1,000, $150 then $40 from $2,500, and $170 then $50 from $5,000. 185 TraxNYC rings follow these steps exactly; its newest pieces keep one price at every size. Since December 21 the price changes only at full sizes, as the owners asked, with TraxNYC’s sums taken once per full size instead of every half size, so a larger size always adds less than it would at TraxNYC: size 6 adds the first sum, each full size after it the smaller one, and a half size costs what the full size below it does (5½ the same as 5, 6½ as 6). Open a ring to see its price at every size. The suggested prices themselves change nothing in the shop.</p>
   <div id="suggestTally"></div>
 </details>
 <details id="marketBox">
@@ -139,8 +140,8 @@
 <script src="js/config.js"></script>
 <script src="js/catalog.js?v=2026-12-21"></script>
 <script src="data/gold.js"></script>
-<script src="js/pricing.js?v=2026-12-21"></script>
+<script src="js/pricing.js?v=2026-12-21b"></script>
 <script src="docs/market-prices.js?v=2026-12-20"></script>
-<script src="docs/pricing-sheet.js?v=2026-12-21"></script>
+<script src="docs/pricing-sheet.js?v=2026-12-21b"></script>
 </body>
 </html>

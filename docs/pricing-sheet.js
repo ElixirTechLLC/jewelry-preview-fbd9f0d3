@@ -9,7 +9,8 @@
    ranges, sorts by the change, and the switch now shows every table with the suggested prices. How they are made: see suggest().
    The same day TraxNYC joined the price check, and the suggestion prices ring sizes its way (step 3, atSize()); that evening the
    shop itself began pricing ring sizes that way (staging; js/pricing.js ringSizeUsd), so today's ring prices step up by size too.
-   2026-12-21 (the owners): the price changes only at full sizes; a half size costs what the full size below it does. */
+   2026-12-21 (the owners): the price changes only at full sizes, TraxNYC's sums taken once per full size (it takes them every half
+   size), to stay cheaper than TraxNYC; a half size costs what the full size below it does. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET;
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -98,7 +99,8 @@
      one, both by the listed price. 185 of its rings follow these four steps exactly (read on MK.TRAX_READ); its newest pieces
      keep one price at every size. The shop uses the same steps since 2026-12-20 (staging), so the rule is the engine's own:
      today's price and the suggested one are both listed prices, and the page's ring sizes (4 to 13) add to them. Since 2026-12-21
-     only full sizes add (the owners): a full size costs TraxNYC's figure at it, a half size what the full size below it costs. */
+     only full sizes add (the owners): TraxNYC's first sum at the first full size above, its smaller one at each full size after,
+     so a size never adds more than at TraxNYC; a half size costs what the full size below it does. */
   const SIZE_STEPS = PR.RING_SIZE_STEPS; // listed price under: first half size, each after
   const RING_SIZES = []; for (let r = 4; r <= 13; r += 0.5) RING_SIZES.push(r);
   const sizeFrom = PR.ringSizeFrom;
@@ -290,7 +292,7 @@
   function ringSizesHTML(p) {
     if (!p.ringSize || p.inquire) return "";
     const P = pricesOf(p), from = sizeFrom(p), sizes = RING_SIZES.filter((r) => r >= from && r % 1 === 0); // full sizes: a half size costs what the one below it does (2026-12-21)
-    const steps = (base) => { const at = PR.ringSizeUsd(p, base, from + 1), each = PR.ringSizeUsd(p, base, from + 2) - at; return `size ${from + 1} adds ${money(at)} and each full size after it ${money(each)}, TraxNYC’s figures at those sizes for a ring listed ${bandText(base)}`; };
+    const steps = (base) => { const at = PR.ringSizeUsd(p, base, from + 1), each = PR.ringSizeUsd(p, base, from + 2) - at; return `size ${from + 1} adds ${money(at)} and each full size after it ${money(each)}: TraxNYC’s sums for a ring listed ${bandText(base)}, taken once per full size where TraxNYC takes them every half size`; };
     const line = (label, base) => `<tr><td class="l">${label}</td>${sizes.map((r) => `<td>${money(atSize(p, base, r))}</td>`).join("")}</tr>`;
     const same = P.sugg.price === P.today.price, sameBand = stepsFor(P.sugg.price) === stepsFor(P.today.price);
     return `<section><h3>Ring sizes, the TraxNYC way, by full size</h3><div class="scroll"><table class="matrix"><thead><tr><th class="l">Size</th>${sizes.map((r) => `<th>${r === from ? `4 – ${half(from + 0.5)}` : r < 13 ? `${r} – ${half(r + 0.5)}` : r}</th>`).join("")}</tr></thead><tbody>${line("Today, the opening choice", P.today.price)}${same ? "" : line("Suggested", P.sugg.price)}</tbody></table></div><p class="note">Up to size ${half(from + 0.5)} the price listed${from === 8 ? " (TraxNYC lists its men’s bands at size 8)" : ""}; ${steps(P.today.price)}${same ? "" : sameBand ? " (the suggested price takes the same steps)" : `; at the suggested price, ${steps(P.sugg.price)}`}. A half size costs what the full size below it does. Every other choice steps up the same way, by its own price. The shop charges these since December 20 (staging), at full sizes only since December 21.</p></section>`;

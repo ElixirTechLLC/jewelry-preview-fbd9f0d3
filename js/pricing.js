@@ -203,8 +203,9 @@
   /* Ring sizes (2026-12-20, the owners, the way TraxNYC prices them; on staging first): a ring's price is for sizes up to 5,
      up to 8 on men's bands. The first half size above adds a set sum and each half size after it a smaller one, both by that
      price: under $1,000 $50 then $20, from $1,000 $80 then $30, from $2,500 $150 then $40, from $5,000 $170 then $50.
-     2026-12-21 (the owners): the price changes only at full sizes. A full size costs what those steps come to at it (size 6:
-     the first sum plus one smaller one; size 7: plus three), and a half size what the full size below it costs (5½ as 5, 6½ as 6).
+     2026-12-21 (the owners): the price changes only at full sizes, by the same sums taken once per full size where TraxNYC takes
+     them every half size, so a size always adds less than it would there ("keep our jewelry cheaper than trax's"): size 6 adds
+     the first sum, each full size after it the smaller one, and a half size costs what the full size below it does (5½ as 5).
      A set price stays as it is. The size comes as choice.ring (4 to 13); without one the price is the one for the smallest sizes. */
   const RING_SIZE_STEPS = [[1000, 50, 20], [2500, 80, 30], [5000, 150, 40], [Infinity, 170, 50]]; // price under: first half size, each after
   const ringSizeFrom = (p) => ((p.tags || []).includes("mens") ? 8 : 5);
@@ -213,7 +214,7 @@
     const r = Number(ring), from = ringSizeFrom(p), whole = Math.floor(r + 1e-9); // a half size is priced as the full size below it
     if (!p.ringSize || price == null || !Number.isFinite(r) || whole <= from || r > 13) return 0;
     const [first, each] = ringSteps(price);
-    return first + ((whole - from) * 2 - 1) * each;
+    return first + (whole - from - 1) * each;
   }
 
   /* Price one configuration. Returns the breakdown as well as the price. */
