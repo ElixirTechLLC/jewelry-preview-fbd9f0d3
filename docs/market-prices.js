@@ -629,8 +629,9 @@
     eastwest: [one("TraxNYC", 2, 1650, tx("east-west-marquise-floating-ring"), "marquise, E color")],
     goldBand: [Object.assign(one("TraxNYC", 4, 700, tx("14k-gold-4mm-comfort-fit-wedding-band-72036"), "4 mm comfort fit"), { perGram: 175 })],
   };
-  /* Where TraxNYC sells the same design as ours (2026-12-21, the owners): a piece that costs as much as or more than it there is
-     marked for the owners' review on the pricing sheet (docs/pricing-sheet.js traxReview); nothing moves it. Its diamond wedding bands are a plain ¾ eternity and a petite oval band,
+  /* Where TraxNYC sells the same design as ours (2026-12-21, the owners): a piece that costs as much as or more than it there takes
+     the suggested pricing on the pricing sheet, its stones at market prices and its price under TraxNYC's (docs/pricing-sheet.js
+     plan). Its diamond wedding bands are a plain ¾ eternity and a petite oval band,
      compared with ours by diamond weight alone, so they are no match for our designs; nor is its hidden-halo ring for our cathedral,
      cluster or pavé-shoulder rings, its round solitaire studs for our hidden-halo studs, or its comfort-fit band for our patterned
      ones. */
