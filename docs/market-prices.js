@@ -629,7 +629,20 @@
     eastwest: [one("TraxNYC", 2, 1650, tx("east-west-marquise-floating-ring"), "marquise, E color")],
     goldBand: [Object.assign(one("TraxNYC", 4, 700, tx("14k-gold-4mm-comfort-fit-wedding-band-72036"), "4 mm comfort fit"), { perGram: 175 })],
   };
-  Object.entries(TRAX).forEach(([k, offers]) => KINDS[k].offers.push(...offers));
+  /* Where TraxNYC sells the same design as ours, the suggested prices come down to just under its price (2026-12-21, the owners:
+     "Aim under TraxNYC"; docs/pricing-sheet.js movesOf). Its diamond wedding bands are a plain ¾ eternity and a petite oval band,
+     compared with ours by diamond weight alone, so they are no match for our designs; nor is its hidden-halo ring for our cathedral,
+     cluster or pavé-shoulder rings, its round solitaire studs for our hidden-halo studs, or its comfort-fit band for our patterned
+     ones. */
+  const TRAX_CLOSE = {
+    tennis: (p) => /Tennis/.test(p.name), // not our cluster or channel bracelets
+    necklace: () => true, eternity: () => true, solitaire: () => true, halo: () => true, eastwest: () => true,
+    studs: (p) => !/Hidden Halo/.test(p.name),
+    pave: (p) => /Hidden Halo/.test(p.name),
+    goldBand: (p) => p.type === "band" && /Comfort|Knife Edge|Flat|Beveled|Plain/.test(p.name),
+  };
+  Object.entries(TRAX).forEach(([k, offers]) => { KINDS[k].offers.push(...offers); if (TRAX_CLOSE[k]) KINDS[k].traxClose = TRAX_CLOSE[k]; });
+  const traxClose = (p, K) => !!(K && K.traxClose && K.traxClose(p)); // TraxNYC sells this design (K: a kind from comparables)
 
   /* Simple colored-stone designs, stone by stone at Angara, in 14K yellow gold: [carats of the stone, price, page]. Their pages open on
      a larger stone, so the link carries the size the price was read at. */
@@ -756,5 +769,5 @@
     return out;
   }
 
-  window.JW_MARKET = { READ, TRAX_READ, NEAR, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, stonesIn, rowAt };
+  window.JW_MARKET = { READ, TRAX_READ, NEAR, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, stonesIn, rowAt, traxClose };
 })();
