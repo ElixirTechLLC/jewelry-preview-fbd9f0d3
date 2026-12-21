@@ -4,7 +4,9 @@
    visible clarity and colour grade (or yellow intensity) and every carat; every length or size. Pieces with accent stones only
    have one grade per origin, the one the page picks. Gold colour, ring size and engraving never change a price.
    The price check (2026-12-17) reads docs/market-prices.js: each piece beside the same or a similar one elsewhere, each stone
-   beside what it sells for, and a switch that prices every piece with the suggested stone figures. */
+   beside what it sells for, and a switch that prices every piece with the suggested stone figures.
+   Suggested prices (2026-12-20, the owners asked for them): a column with each piece's suggested opening price, its suggested
+   ranges, sorts by the change, and the switch now shows every table with the suggested prices. How they are made: see suggest(). */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET;
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -36,23 +38,73 @@
   }
   const sizesOf = (p) => (p.sizes ? Object.keys(p.sizes.options) : [null]);
   const caratsOf = (p) => p.carats || [null];
-  const ask = (p, karat, size, stone, carat) => {
+  const choice = (karat, size, stone, carat) => {
     const c = { karat };
     if (size != null) c.size = size;
     if (carat != null) c.carat = carat;
     if (stone) { c.diamond = stone.diamond; if (stone.clarity) { c.clarity = stone.clarity; c.color = stone.color; } }
-    return price(p, c);
+    return c;
   };
-  const price = (p, c) => (state.market ? MK.quote : PR.quote)(p, c); // with the suggested stone figures when the switch is on
+  const price = (p, c) => (state.market ? suggest : PR.quote)(p, c); // the suggested prices when the switch is on
 
-  /* Every price of a piece, computed once per gold figure and position of the switch */
+  /* ----- Suggested prices: today's formula (gold, labor, markups, rounding) with two changes, on this page only -----
+     1. The stones at what they sell for: the suggested stone figures of docs/market-prices.js (JW_MARKET.quote). The owners'
+        lab engagement rule (band + a rate per carat) and set prices stay as they are in this step.
+     2. The market: where a piece still costs more than 15% above every shop it is compared with (the price check's "Above every
+        shop"), it comes down to the dearest one's price; more than 15% below every shop, up to the cheapest one's. The lab, natural
+        and plain gold versions move on their own, and every choice in them (gold, carat, grade, size) moves by the same share as
+        the one compared, rounded up like the shop's prices. The high and low side stay: a shop asks within 15% of them.
+        A shop selling another grade is no measure: a lower color is not a price to come down to, and a better color (or ours
+        being a lower grade than the shops') not one to go up to. Such a version is left as it is and says why. */
+  let moves = new Map();
+  const groupOf = (q) => { const d = q.diamond && PR.DIAMONDS[q.diamond]; return d ? d.origin : "Gold"; };
+  const scaleBy = (q, m) => (q.price == null || !m || !m.f ? q : Object.assign({}, q, { price: Math.ceil((q.price * m.f) / I.roundingUsd - 1e-9) * I.roundingUsd, move: m }));
+  const COLORS = "DEFGHIJKLM";
+  const theirColor = (r) => { const m = /\b([D-M])(?:–[D-M])? color\b/.exec(r.o.note || ""); return m ? COLORS.indexOf(m[1]) : -1; }; // "G–H color" reads G
+  const ourColor = (p, o) => { const d = (o === "Lab" || o === "Natural") && PR.DIAMONDS[defaultFor(p, o)], m = d && /^([D-M])/.exec(d.color || ""); return m ? COLORS.indexOf(m[1]) : -1; };
+  const otherGrade = (p, g, r) => { // true when this shop's price is no measure for moving this version
+    const t = theirColor(r), o = ourColor(p, g.name), known = t >= 0 && o >= 0;
+    return g.verdict === "over" ? known && t > o : (known && t < o) || /a lower grade/.test(r.how);
+  };
+  function movesOf(p) { // { Lab | Natural | Gold: { f, r, verdict, lone } to move, or { held, verdict } left as it is }
+    if (moves.has(p.id)) return moves.get(p.id);
+    const out = {};
+    // A shop's piece of another size counts only while the size cannot explain the gap, so once ours moves it can drop out of
+    // the check and leave the piece still above (or below) the shops that remain: look again, at most three times.
+    for (let pass = 0; pass < 3 && !p.inquire; pass++) {
+      let again = false;
+      MK.check(p, (x, c) => { const q = MK.quote(x, c); return scaleBy(q, out[groupOf(q)]); }).forEach((g) => {
+        if (g.verdict !== "over" && g.verdict !== "under") return;
+        const on = g.rows.filter((r) => r.diff != null && !r.extra && !r.K.loose), fit = on.filter((r) => !otherGrade(p, g, r));
+        if (!fit.length) { if (!out[g.name]) out[g.name] = { held: on, verdict: g.verdict }; return; }
+        const r = fit.reduce((a, b) => ((g.verdict === "over" ? b.diff < a.diff : b.diff > a.diff) ? b : a)); // the dearest or the cheapest, against ours
+        out[g.name] = { f: ((out[g.name] && out[g.name].f) || 1) / (1 + r.diff), r, verdict: g.verdict, lone: fit.every((x) => x.o.shop === fit[0].o.shop) };
+        again = true;
+      });
+      if (!again) break;
+    }
+    moves.set(p.id, out);
+    return out;
+  }
+  function suggest(p, c) {
+    const q = MK.quote(p, c);
+    return scaleBy(q, q.price != null && movesOf(p)[groupOf(q)]);
+  }
+
+  /* Every price of a piece, today's (t) and suggested (s), computed once per gold figure and position of the switch */
   let cache = new Map();
   function pricesOf(p) {
     if (cache.has(p.id)) return cache.get(p.id);
     const rows = [];
-    if (!p.inquire) for (const size of sizesOf(p)) for (const stone of stonesOf(p)) for (const carat of caratsOf(p)) for (const karat of PR.KARATS) rows.push({ size, stone, carat, karat, q: ask(p, karat, size, stone, carat) });
-    const r = (test) => { let from = Infinity, to = -Infinity; rows.forEach((x) => { if (test(x) && x.q.price != null) { from = Math.min(from, x.q.price); to = Math.max(to, x.q.price); } }); return to < 0 ? null : { from, to }; };
-    const out = { rows, first: p.inquire ? null : price(p, PR.defaults(p)), today: p.inquire ? null : PR.quote(p, PR.defaults(p)), checks: MK.check(p, price), lab: r((x) => x.stone && x.stone.origin === "Lab"), natural: r((x) => x.stone && x.stone.origin === "Natural"), gold: r((x) => !x.stone) };
+    if (!p.inquire) for (const size of sizesOf(p)) for (const stone of stonesOf(p)) for (const carat of caratsOf(p)) for (const karat of PR.KARATS) {
+      const c = choice(karat, size, stone, carat), t = PR.quote(p, c), s = suggest(p, c);
+      rows.push({ size, stone, carat, karat, t, s, q: state.market ? s : t });
+    }
+    const r = (test, k) => { let from = Infinity, to = -Infinity; rows.forEach((x) => { if (test(x) && x[k].price != null) { from = Math.min(from, x[k].price); to = Math.max(to, x[k].price); } }); return to < 0 ? null : { from, to }; };
+    const lab = (x) => x.stone && x.stone.origin === "Lab", natural = (x) => x.stone && x.stone.origin === "Natural", gold = (x) => !x.stone;
+    const d = p.inquire ? null : PR.defaults(p);
+    const out = { rows, first: d && price(p, d), today: d && PR.quote(p, d), sugg: d && suggest(p, d), checks: MK.check(p, price),
+      lab: r(lab, "t"), natural: r(natural, "t"), gold: r(gold, "t"), sLab: r(lab, "s"), sNatural: r(natural, "s"), sGold: r(gold, "s") };
     cache.set(p.id, out);
     return out;
   }
@@ -85,10 +137,11 @@
     const head = `<td class="n">${i + 1}</td>
       <td class="name"><a href="product?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${esc(p.sku)}</small></td>
       <td>${esc(CAT_TITLE[catOf(p)] || p.cat)}<small>${esc(p.type)}</small></td>`;
-    if (p.inquire) return `<tr class="piece" data-id="${esc(p.id)}">${head}<td colspan="8"><small>${esc([p.brand, p.model, p.ref && `ref. ${p.ref}`, p.material, p.caseMm && `${p.caseMm} mm`, p.dial && `${p.dial} dial`].filter(Boolean).join(" · "))}</small></td><td colspan="3" class="inq">Inquire for pricing</td><td></td><td></td></tr>`;
+    if (p.inquire) return `<tr class="piece" data-id="${esc(p.id)}">${head}<td colspan="8"><small>${esc([p.brand, p.model, p.ref && `ref. ${p.ref}`, p.material, p.caseMm && `${p.caseMm} mm`, p.dial && `${p.dial} dial`].filter(Boolean).join(" · "))}</small></td><td colspan="4" class="inq">Inquire for pricing</td><td></td><td></td></tr>`;
+    const also = (a, b) => (!b || (a && a.from === b.from && a.to === b.to) ? "" : `<small class="sg">suggested ${span(b)}</small>`);
     const ranges = p.diamonds.length
-      ? `<td class="num">${span(P.lab)}</td><td class="num">${span(P.natural)}</td>`
-      : `<td class="num" colspan="2">${span(P.gold)}<small>gold only</small></td>`;
+      ? `<td class="num">${span(P.lab)}${also(P.lab, P.sLab)}</td><td class="num">${span(P.natural)}${also(P.natural, P.sNatural)}</td>`
+      : `<td class="num" colspan="2">${span(P.gold)}<small>gold only</small>${also(P.gold, P.sGold)}</td>`;
     const open = isOpen(p);
     return `<tr class="piece${open ? " open" : ""}" data-id="${esc(p.id)}">${head}
       <td>${tags(PR.KARATS)}</td>
@@ -99,9 +152,37 @@
       <td class="num">${p.accentCtw ? `${num(p.accentCtw)} ct` : "—"}</td>
       <td class="grades">${gradesCell(p) || "—"}</td>
       <td class="rule">${esc(ruleOf(p))}<small>labor ${money(p.labor)}</small>${bandChoice(p) ? `<small>${esc(bandChoice(p))}</small>` : ""}</td>
-      <td class="num first">${money(P.first.price)}${P.today.price !== P.first.price ? `<small class="was">today ${money(P.today.price)}</small>` : ""}</td>${ranges}
+      <td class="num first">${money(P.today.price)}</td>${suggestCell(p)}${ranges}
       <td class="chk">${checkCell(p)}</td>
       <td><button class="x" type="button" data-toggle="${esc(p.id)}" aria-expanded="${open}">${open ? "Hide" : `All ${P.rows.length}`}</button></td></tr>${open ? detailHTML(p) : ""}`;
+  }
+  /* The suggested opening price, its change from today, and why: the stones, or the shop it was brought to */
+  const changeOf = (p) => { const P = pricesOf(p); return P.sugg.price / P.today.price - 1; };
+  // Their price at the size it is for: ours where the sizes meet (or theirs was worked out to ours), else theirs; and their note
+  const theirsAt = (r) => `${money(r.theirs)} ${/theirs has/.test(r.how) ? `for ${sizeOf(r, r.at)}` : `at ${sizeOf(r, r.x)}`}${r.o.note ? ` (${r.o.note})` : ""}`;
+  function whyOf(p) { // [{ text, html }]: one line per version that changes, or that is left outside the shops on purpose
+    const P = pricesOf(p), M = movesOf(p), groups = [...new Set(P.rows.map((x) => groupOf(x.t)))], many = groups.length > 1, out = [];
+    const line = (text, html) => out.push({ text, html: html || esc(text) });
+    groups.forEach((k) => {
+      const who = many ? `${k}: ` : "", m = M[k];
+      if (m && m.f) {
+        const r = m.r, which = m.lone ? "" : m.verdict === "over" ? "the dearest shop, " : "the cheapest shop, ", dir = m.verdict === "over" ? "down" : "up";
+        line(`${who}${dir} to ${which}${r.o.shop} ${theirsAt(r)}`, `${esc(who)}${dir} to ${which}${shopLink(r)} ${esc(theirsAt(r))}`);
+        return;
+      }
+      if (P.rows.some((x) => groupOf(x.t) === k && x.s.price !== x.t.price)) line(`${who}stones at market prices`);
+      if (m && m.held) {
+        const shops = [...new Set(m.held.map((r) => r.o.shop))], notes = [...new Set(m.held.map((r) => r.o.note).filter(Boolean))];
+        const ours = m.verdict === "under" && m.held.some((r) => /a lower grade/.test(r.how));
+        line(`${who}${m.verdict === "over" ? "above" : "below"} every shop, left as is: ${ours ? `ours is a lower grade than ${shops.join(", ")}` : `${shops.join(", ")} ${shops.length > 1 ? "sell" : "sells"} a ${m.verdict === "over" ? "lower" : "better"} grade${notes.length ? ` (${notes.join(", ")})` : ""}`}`);
+      }
+    });
+    return out;
+  }
+  function suggestCell(p) {
+    const P = pricesOf(p), d = changeOf(p), why = whyOf(p);
+    const chip = Math.abs(d) < 0.005 ? "" : ` <span class="v ${d < 0 ? "down" : "up"}">${pct(d)}</span>`;
+    return `<td class="num sug"><b>${money(P.sugg.price)}</b>${chip}${why.length ? why.map((w) => `<small>${w.html}</small>`).join("") : "<small>no change</small>"}</td>`;
   }
 
   /* ----- The price check: ours beside the same or a similar piece elsewhere, and where each stone's price comes from ----- */
@@ -205,11 +286,12 @@
       for (const a of across) PR.KARATS.forEach((k, j) => {
         const x = at.get(`${byCarat ? size : a}|${byCarat ? a : null}|${k}|${stonesKey(s)}`);
         const isFirst = ["karat", "size", "carat", "diamond", "clarity", "color"].every((f) => x.q[f] === P.first[f]);
-        h += `<td class="${j ? "" : "s"}${isFirst ? " on" : ""}" title="${esc(partsOf(p, x.q, s))}">${money(x.q.price)}</td>`;
+        const title = partsOf(p, x.q, s) + (state.market ? `${x.s.move ? `, then ${pct(x.s.move.f - 1)} to meet the market` : ""}. Today ${money(x.t.price)}` : "");
+        h += `<td class="${j ? "" : "s"}${isFirst ? " on" : ""}" title="${esc(title)}">${money(x.q.price)}${state.market && x.s.price !== x.t.price ? `<small class="old">${money(x.t.price)}</small>` : ""}</td>`;
       });
       h += "</tr>";
     });
-    return `<tr class="detail" data-for="${esc(p.id)}"><td colspan="16">${h}</tbody></table></div><p class="note">Point at a price to see what it is made of. The highlighted price is the one the page opens on.${otherShapes(p).length ? ` These are for the ${esc(p.shape)} stone; another shape ${usesBand(p) ? "costs the same with lab-grown diamonds and " : ""}changes the stone’s part by its factor under “How prices are made today”.` : ""}</p>${checksHTML(p)}</td></tr>`;
+    return `<tr class="detail" data-for="${esc(p.id)}"><td colspan="17">${h}</tbody></table></div><p class="note">${state.market ? "Suggested prices, with today’s struck through under it where it differs. " : ""}Point at a price to see what it is made of. The highlighted price is the one the page opens on.${otherShapes(p).length ? ` These are for the ${esc(p.shape)} stone; another shape ${usesBand(p) ? "costs the same with lab-grown diamonds and " : ""}changes the stone’s part by its factor under “How prices are made today”.` : ""}</p>${checksHTML(p)}</td></tr>`;
   }
   const stonesKey = (s) => (s ? `${s.origin}|${s.clarity || ""}|${s.color || ""}` : "");
 
@@ -235,16 +317,16 @@
       return words.every((w) => hay.includes(w));
     });
     const by = { low: (p) => pricesOf(p).first.price, high: (p) => -pricesOf(p).first.price, gold: (p) => -p.goldG,
-      above: (p) => -Math.max(-9, ...gapsOf(p)), below: (p) => Math.min(9, ...gapsOf(p)) }[state.sort];
+      above: (p) => -Math.max(-9, ...gapsOf(p)), below: (p) => Math.min(9, ...gapsOf(p)), cut: changeOf, rise: (p) => -changeOf(p) }[state.sort];
     if (by) list.sort((a, b) => (a.inquire ? 1 : 0) - (b.inquire ? 1 : 0) || (a.inquire ? 0 : by(a) - by(b)));
     return list;
   }
   let shown = [];
   function render() {
     shown = filtered();
-    $("#rows").innerHTML = shown.map(rowHTML).join("") || `<tr><td colspan="16" class="empty">No pieces match.</td></tr>`;
+    $("#rows").innerHTML = shown.map(rowHTML).join("") || `<tr><td colspan="17" class="empty">No pieces match.</td></tr>`;
     const n = shown.reduce((a, p) => a + pricesOf(p).rows.length, 0);
-    $("#count").textContent = `${shown.length} of ${CATALOG.length} pieces · ${n.toLocaleString("en-US")} prices · gold $${Math.round(PR.gold().usdPerOz).toLocaleString("en-US")}/oz${state.market ? " · suggested stone prices" : ""}`;
+    $("#count").textContent = `${shown.length} of ${CATALOG.length} pieces · ${n.toLocaleString("en-US")} prices · gold $${Math.round(PR.gold().usdPerOz).toLocaleString("en-US")}/oz${state.market ? " · suggested prices" : ""}`;
     $("#expandAll").textContent = state.all ? "Hide all prices" : "Show all prices";
     $("#expandAll").disabled = !state.all && shown.length > 150;
     $("#expandAll").title = $("#expandAll").disabled ? "Filter to 150 pieces or fewer first" : "";
@@ -266,10 +348,10 @@
 
   /* ----- Try another gold price (this page only) ----- */
   const start = Object.assign({}, PR.gold());
-  const setGold = (g) => { PR.setGold(g); cache = new Map(); $("#gold").value = Math.round(PR.gold().usdPerOz); inputs(); tally(); render(); };
+  const setGold = (g) => { PR.setGold(g); cache = new Map(); moves = new Map(); $("#gold").value = Math.round(PR.gold().usdPerOz); inputs(); tally(); suggested(); render(); };
   $("#gold").addEventListener("change", (e) => { const v = Number(e.target.value); if (v > 0) setGold({ usdPerOz: v }); else e.target.value = Math.round(PR.gold().usdPerOz); });
   $("#goldReset").addEventListener("click", () => setGold(start));
-  /* ----- Try the suggested stone figures (this page only) ----- */
+  /* ----- Show the suggested prices everywhere on the page (this page only) ----- */
   $("#market").addEventListener("change", (e) => { state.market = e.target.checked; cache = new Map(); tally(); render(); });
 
   /* ----- How prices are made today: every input of the engine, read from js/pricing.js ----- */
@@ -292,7 +374,21 @@
   function tally() { // how our pieces stand against other shops, at the gold price and stone figures on screen
     const n = {}; CATALOG.forEach((p) => pricesOf(p).checks.forEach((g) => { const t = (n[g.name] = n[g.name] || { over: 0, high: 0, near: 0, low: 0, under: 0, none: 0 }); t[g.verdict || "none"] += 1; }));
     const bare = CATALOG.filter((p) => !p.inquire && !pricesOf(p).checks.length).length;
-    $("#tally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Our 14K prices against other shops${state.market ? ", with the suggested stones" : ", today"}</th>${Object.values(WORD).map((w) => `<th>${w}</th>`).join("")}<th>No matching size</th></tr></thead><tbody>${[["Lab", "Lab-grown pieces"], ["Natural", "Natural stones"], ["Gold", "Gold only"]].filter(([k]) => n[k]).map(([k, t]) => `<tr><td class="l">${t}</td>${[...Object.keys(WORD), "none"].map((v) => `<td>${n[k][v]}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">“In line” is within ${MK.NEAR * 100}% of the middle shop. “Above every shop” is more than ${MK.NEAR * 100}% over the dearest one, “below every shop” more than ${MK.NEAR * 100}% under the cheapest; “high side” and “low side” are in between. ${bare} pieces had nothing close enough to compare; their stones are still checked below.</p>`;
+    $("#tally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Our 14K prices against other shops${state.market ? ", with the suggested prices" : ", today"}</th>${Object.values(WORD).map((w) => `<th>${w}</th>`).join("")}<th>No matching size</th></tr></thead><tbody>${[["Lab", "Lab-grown pieces"], ["Natural", "Natural stones"], ["Gold", "Gold only"]].filter(([k]) => n[k]).map(([k, t]) => `<tr><td class="l">${t}</td>${[...Object.keys(WORD), "none"].map((v) => `<td>${n[k][v]}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">“In line” is within ${MK.NEAR * 100}% of the middle shop. “Above every shop” is more than ${MK.NEAR * 100}% over the dearest one, “below every shop” more than ${MK.NEAR * 100}% under the cheapest; “high side” and “low side” are in between. ${bare} pieces had nothing close enough to compare; their stones are still checked below.</p>`;
+  }
+  function suggested() { // how the suggested prices fall against today's, at the gold price on screen
+    const n = { open: { down: 0, up: 0, same: 0 }, all: { down: 0, up: 0, same: 0 } }, moved = { over: 0, under: 0, held: 0 };
+    const add = (t, a, b) => { t[b < a ? "down" : b > a ? "up" : "same"] += 1; };
+    CATALOG.filter((p) => !p.inquire).forEach((p) => {
+      const P = pricesOf(p), M = Object.values(movesOf(p));
+      add(n.open, P.today.price, P.sugg.price);
+      P.rows.forEach((x) => add(n.all, x.t.price, x.s.price));
+      if (M.some((m) => m.f && m.verdict === "over")) moved.over += 1;
+      if (M.some((m) => m.f && m.verdict === "under")) moved.under += 1;
+      if (M.some((m) => m.held)) moved.held += 1;
+    });
+    const row = (label, t) => `<tr><td class="l">${label}</td>${["down", "up", "same"].map((k) => `<td>${t[k].toLocaleString("en-US")}</td>`).join("")}</tr>`;
+    $("#suggestTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Suggested against today</th><th>Lower</th><th>Higher</th><th>The same</th></tr></thead><tbody>${row("Opening prices", n.open)}${row("Every price", n.all)}</tbody></table><p class="note">${moved.over} pieces come down to a shop’s price and ${moved.under} go up to one.${moved.held ? ` ${moved.held} stay above or below every shop on purpose: the only shops to compare sell another grade, and the row says so.` : ""} The others change only by their stones, or not at all. Sort by “Biggest suggested cut” or “Biggest suggested rise” to go through them.</p>`;
   }
   function market() {
     const day = new Date(`${MK.READ}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -328,23 +424,19 @@
     return [WORD[g.verdict] || "No matching size", [...new Set(all.map((r) => sizeOf(r, r.x) + (/theirs has/.test(r.how) ? ` (theirs ${sizeOf(r, r.at)})` : "")))].join(" | "), Math.round(Math.min(...all.map((r) => r.theirs))), Math.round(Math.max(...all.map((r) => r.theirs))), [...new Set(all.map((r) => Math.round(r.ours)))].join(" | "), g.diff == null ? "" : Math.round(g.diff * 100), all.map((r) => `${r.o.shop}: ${r.page}`).join(" | ")];
   };
   $("#csvPieces").addEventListener("click", () => save("wolfs-pricing-pieces", [["SKU", "Name", "Department", "Type", "Gold grams (14K)", "Width mm", "Sizes", "Shape", "Other shapes", "Choice of band", "Gem", "Carats", "Accent carats", "Labor", "Lab clarity", "Lab color", "Natural clarity", "Natural color", "Rule today", "Opening price", "Lab from", "Lab to", "Natural from", "Natural to", "Gold only from", "Gold only to",
-    "Opening price today", "Opening price with suggested stones", ...["Lab or gold", "Natural"].flatMap((g) => ["price check", "compared at", "shops from", "shops to", "ours there", "against the middle %", "links"].map((c) => `${g}: ${c}`)), "Stone price links"]]
+    "Opening price today", "Opening price with suggested stones", "Suggested opening price", "Suggested change %", "Why", "Suggested lab from", "Suggested lab to", "Suggested natural from", "Suggested natural to", "Suggested gold only from", "Suggested gold only to", ...["Lab or gold", "Natural"].flatMap((g) => ["price check", "compared at", "shops from", "shops to", "ours there", "against the middle %", "links"].map((c) => `${g}: ${c}`)), "Stone price links"]]
     .concat(shown.map((p) => {
       const P = pricesOf(p), g = (o, k) => (p.carats && originsOf(p).includes(o) ? gradesOf(p, o)[k].join(" | ") : ""), r = (x) => (x ? [x.from, x.to] : ["", ""]);
       return [p.sku, p.name, CAT_TITLE[catOf(p)] || p.cat, p.type, p.goldG || "", p.widthMm, p.sizes ? Object.keys(p.sizes.options).join(" | ") : "", p.shape, otherShapes(p).join(" | "), bandChoice(p), gemName(p), (p.carats || []).join(" | "), p.accentCtw, p.labor, g("Lab", "C"), g("Lab", "K"), g("Natural", "C"), g("Natural", "K"), ruleOf(p), P.first ? P.first.price : "", ...r(P.lab), ...r(P.natural), ...r(P.gold),
-        P.today ? P.today.price : "", p.inquire ? "" : MK.quote(p, PR.defaults(p)).price, ...checkCells(P.checks.find((x) => x.name !== "Natural")), ...checkCells(P.checks.find((x) => x.name === "Natural")), stoneLinks(p).map((s) => `${s.text}: ${s.url}`).join(" | ")];
+        P.today ? P.today.price : "", p.inquire ? "" : MK.quote(p, PR.defaults(p)).price, p.inquire ? "" : P.sugg.price, p.inquire ? "" : Math.round(changeOf(p) * 100), p.inquire ? "" : whyOf(p).map((w) => w.text).join(" | "), ...r(P.sLab), ...r(P.sNatural), ...r(P.sGold), ...checkCells(P.checks.find((x) => x.name !== "Natural")), ...checkCells(P.checks.find((x) => x.name === "Natural")), stoneLinks(p).map((s) => `${s.text}: ${s.url}`).join(" | ")];
     }))));
-  const both = (p, x) => { // the same configuration at today's stone figures and at the suggested ones
-    const c = { karat: x.karat }; if (x.size != null) c.size = x.size; if (x.carat != null) c.carat = x.carat;
-    if (x.stone) { c.diamond = x.stone.diamond; if (x.stone.clarity) { c.clarity = x.stone.clarity; c.color = x.stone.color; } }
-    return [PR.quote(p, c).price, MK.quote(p, c).price];
-  };
-  $("#csvAll").addEventListener("click", () => save("wolfs-pricing-every-price", [["SKU", "Name", "Department", "Type", "Shape", "Gem", "Purity", "Size", "Stones", "Clarity", "Color", "Carat", "Gold grams", "Gold part", "Labor or band part", "Accent part", "Centre part", "Price", "Price today", "Price with suggested stones"]]
+  const both = (p, x) => [x.t.price, MK.quote(p, choice(x.karat, x.size, x.stone, x.carat)).price, x.s.price]; // today, the stones alone, suggested
+  $("#csvAll").addEventListener("click", () => save("wolfs-pricing-every-price", [["SKU", "Name", "Department", "Type", "Shape", "Gem", "Purity", "Size", "Stones", "Clarity", "Color", "Carat", "Gold grams", "Gold part", "Labor or band part", "Accent part", "Centre part", "Price", "Price today", "Price with suggested stones", "Suggested price"]]
     .concat(shown.flatMap((p) => pricesOf(p).rows.map((x) => [p.sku, p.name, CAT_TITLE[catOf(p)] || p.cat, p.type, p.shape, gemName(p), x.karat, x.size, x.stone ? x.stone.origin : "", x.q.clarity, x.q.color, x.carat, x.q.goldG, Math.round(x.q.goldUsd), Math.round(x.q.laborUsd), Math.round(x.q.accentUsd), Math.round(x.q.centerUsd), x.q.price, ...both(p, x)])))));
 
   $("#gold").value = Math.round(PR.gold().usdPerOz);
   const bar = document.querySelector("header");
   const fit = () => document.documentElement.style.setProperty("--bar", `${bar.offsetHeight}px`);
   new ResizeObserver(fit).observe(bar);
-  inputs(); market(); tally(); render(); fit();
+  inputs(); market(); tally(); suggested(); render(); fit();
 })();

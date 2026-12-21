@@ -14,7 +14,11 @@
        day's gold (data/gold.js); the gold box below tries another figure without changing anything. Nothing here is saved.
        MARKET CHECK (2026-12-17): docs/market-prices.js holds what stones and finished pieces sell for elsewhere, with a link for
        each figure. The sheet shows it per stone and per piece, and the switch beside the gold box reprices every piece with the
-       suggested stone figures, on this page only. -->
+       suggested stone figures, on this page only.
+       SUGGESTED PRICES (2026-12-20): a "Suggested" column beside the opening price, suggested ranges under the lab and natural
+       ones, two sorts by the change, and the switch now shows every table with the suggested prices. Today's formula with the
+       stones at market prices, then any piece still more than 15% above (or below) every shop brought to the dearest (or the
+       cheapest) one's price; docs/pricing-sheet.js suggest() has the detail. Nothing in the shop changes. -->
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <style>
     :root { --green: #1f3426; --brass: #c8a45a; --cream: #f7f3ea; --line: #e2dccd; --ink: #1d1d1b; --muted: #66665e; --bar: 52px; }
@@ -46,6 +50,10 @@
     .name { min-width: 150px; } .name a { font-weight: 600; text-decoration: none; } .name a:hover { text-decoration: underline; }
     .sheet .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .first { font-weight: 600; }
+    .sheet .sug { white-space: normal; min-width: 128px; max-width: 170px; } .sug b { font-weight: 600; white-space: nowrap; }
+    .v.down { background: #e4ebf2; color: #213e5c; } .v.up { background: #faf1da; color: #664900; }
+    small.sg { color: #213e5c; } .matrix small.old { color: var(--muted); text-decoration: line-through; font-size: 10px; }
+    #suggestBox p { max-width: 980px; } #suggestTally { margin: 0 0 12px; }
     .rule { min-width: 115px; max-width: 180px; }
     .tag { display: inline-block; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; font-size: 11px; margin: 0 2px 2px 0; background: #fff; white-space: nowrap; }
     .grades { min-width: 210px; } .g b { font-weight: 600; font-size: 11px; } .g i { color: var(--muted); font-style: normal; }
@@ -90,11 +98,11 @@
   <label>Type <select id="type"><option value="">All</option></select></label>
   <label>Shape <select id="shape"><option value="">All</option></select></label>
   <label>Stones <select id="origin"><option value="">All</option><option value="Lab">Lab</option><option value="Natural">Natural</option><option value="none">Gold only</option></select></label>
-  <label>Sort <select id="sort"><option value="">Catalog order</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="gold">Heaviest gold first</option><option value="above">Furthest above the market</option><option value="below">Furthest below the market</option></select></label>
+  <label>Sort <select id="sort"><option value="">Catalog order</option><option value="low">Price, low first</option><option value="high">Price, high first</option><option value="gold">Heaviest gold first</option><option value="above">Furthest above the market</option><option value="below">Furthest below the market</option><option value="cut">Biggest suggested cut</option><option value="rise">Biggest suggested rise</option></select></label>
   <label>Price check <select id="check"><option value="">All</option><option value="over">Above every shop</option><option value="high">High side</option><option value="near">In line</option><option value="low">Low side</option><option value="under">Below every shop</option><option value="none">Nothing to compare</option></select></label>
   <label>Try gold at $ <input type="number" id="gold" step="10" min="1"></label>
   <button type="button" id="goldReset">Reset gold</button>
-  <label class="sw"><input type="checkbox" id="market"> Try suggested stone prices</label>
+  <label class="sw" title="Every price table, range and price check on this page with the suggested prices. Nothing in the shop changes."><input type="checkbox" id="market"> Show suggested prices</label>
   <button type="button" id="expandAll">Show all prices</button>
   <button type="button" id="csvPieces">Download pieces</button>
   <button type="button" id="csvAll">Download every price</button>
@@ -105,15 +113,20 @@
   <p>Cost build-up: gold, plus labor, plus accent stones, plus the centre stone, each with its markup, rounded up. The centre stone is its carat price times clarity, color and shape. Lab engagement rings instead use a flat band price plus a rate per carat. Gold color, ring size and engraving never change a price. On the live site natural stones say “priced on inquiry”; this sheet shows the figure behind them.</p>
   <div id="inputs"></div>
 </details>
+<details id="suggestBox">
+  <summary>How the suggested prices are made</summary>
+  <p>The “Suggested” column starts from today’s formula, with the same gold, labor and markups, and changes two things. First, every stone is priced at what it sells for online: the suggested figures under “Stone prices against the market”, each with its links. Second, where a piece still costs more than 15% above every shop it is compared with, it comes down to the dearest shop’s price, and where it costs more than 15% below every shop, it goes up to the cheapest shop’s price. Pieces on the high or low side keep their price, because at least one shop asks within 15% of it. A shop that sells another grade is no measure: a lower color is not a price to come down to, and a better grade is not one to go up to, so such a piece keeps its price and its row says why.The other choices of a piece (gold, carat, grade, size) move by the same share as the one compared, rounded up to $25 like the shop’s prices; the lab and natural versions move on their own. Pieces with nothing to compare keep the formula, with their stones at market prices. Lab engagement rings keep your rule of a band price plus a rate per carat, unless the second step moves them. Tick “Show suggested prices” at the top to see every table, range and price check with them. Nothing here changes a price in the shop.</p>
+  <div id="suggestTally"></div>
+</details>
 <details id="marketBox">
   <summary>Stone prices against the market, read <span id="readOn"></span></summary>
-  <p>What loose stones sell for online, beside the figure our prices use. Both are for the stone alone, before our own markup. “Middle” is the middle price of the stones read and “range” is where most of them fall. A figure is suggested only where ours is more than about 15% off the middle; for colored stones, where one grade name covers very different stones, only where ours is outside what the shops ask or more than about 30% off. Each figure links to the page it was read on, or says it was worked out. Single stones sell, so some of those pages will close. Nothing here changes a price in the shop: tick “Try suggested stone prices” at the top to see every piece repriced on this page.</p>
+  <p>What loose stones sell for online, beside the figure our prices use. Both are for the stone alone, before our own markup. “Middle” is the middle price of the stones read and “range” is where most of them fall. A figure is suggested only where ours is more than about 15% off the middle; for colored stones, where one grade name covers very different stones, only where ours is outside what the shops ask or more than about 30% off. Each figure links to the page it was read on, or says it was worked out. Single stones sell, so some of those pages will close. Nothing here changes a price in the shop: the “Suggested” column uses these figures, and “Show suggested prices” at the top shows every piece with them on this page.</p>
   <div id="tally"></div>
   <div id="shared"></div>
   <div id="stones"></div>
 </details>
 <table class="sheet">
-  <thead><tr><th>#</th><th>Piece</th><th>Department</th><th>Gold purity</th><th>14K weight</th><th>Sizes</th><th>Shape</th><th>Carats</th><th>Accents</th><th>Clarity / color</th><th>Rule today</th><th>Page opens at</th><th>Lab</th><th>Natural</th><th title="Ours in 14K beside the same or a similar piece elsewhere. The percentage is against the middle shop.">Price check</th><th>Prices</th></tr></thead>
+  <thead><tr><th>#</th><th>Piece</th><th>Department</th><th>Gold purity</th><th>14K weight</th><th>Sizes</th><th>Shape</th><th>Carats</th><th>Accents</th><th>Clarity / color</th><th>Rule today</th><th>Page opens at</th><th title="Today’s formula with the stones at market prices, and any piece more than 15% above or below every shop brought to the dearest or the cheapest one. See “How the suggested prices are made”.">Suggested</th><th>Lab</th><th>Natural</th><th title="Ours in 14K beside the same or a similar piece elsewhere. The percentage is against the middle shop.">Price check</th><th>Prices</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 <script src="docs/pricing-sheet-pre.js"></script>
@@ -122,6 +135,6 @@
 <script src="data/gold.js"></script>
 <script src="js/pricing.js"></script>
 <script src="docs/market-prices.js"></script>
-<script src="docs/pricing-sheet.js"></script>
+<script src="docs/pricing-sheet.js?v=2026-12-20"></script>
 </body>
 </html>
