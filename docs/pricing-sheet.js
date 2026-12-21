@@ -8,7 +8,8 @@
    Suggested prices (2026-12-20, the owners asked for them): a column with each piece's suggested opening price, its suggested
    ranges, sorts by the change, and the switch now shows every table with the suggested prices. How they are made: see suggest().
    The same day TraxNYC joined the price check, and the suggestion prices ring sizes its way (step 3, atSize()); that evening the
-   shop itself began pricing ring sizes that way (staging; js/pricing.js ringSizeUsd), so today's ring prices step up by size too. */
+   shop itself began pricing ring sizes that way (staging; js/pricing.js ringSizeUsd), so today's ring prices step up by size too.
+   2026-12-21 (the owners): the price changes only at full sizes; a half size costs what the full size below it does. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET;
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -96,7 +97,8 @@
      5 on women's rings and 8 on men's bands; the first half size above it adds a set sum and each half size after that a smaller
      one, both by the listed price. 185 of its rings follow these four steps exactly (read on MK.TRAX_READ); its newest pieces
      keep one price at every size. The shop uses the same steps since 2026-12-20 (staging), so the rule is the engine's own:
-     today's price and the suggested one are both listed prices, and the page's ring sizes (4 to 13) add to them. */
+     today's price and the suggested one are both listed prices, and the page's ring sizes (4 to 13) add to them. Since 2026-12-21
+     only full sizes add (the owners): a full size costs TraxNYC's figure at it, a half size what the full size below it costs. */
   const SIZE_STEPS = PR.RING_SIZE_STEPS; // listed price under: first half size, each after
   const RING_SIZES = []; for (let r = 4; r <= 13; r += 0.5) RING_SIZES.push(r);
   const sizeFrom = PR.ringSizeFrom;
@@ -160,7 +162,7 @@
     return `<tr class="piece${open ? " open" : ""}" data-id="${esc(p.id)}">${head}
       <td>${tags(PR.KARATS)}</td>
       <td class="num">${num(p.goldG)} g${p.widthMm ? `<small>${esc(p.widthMm)} mm wide</small>` : ""}</td>
-      <td>${p.sizes ? `<small>${esc(p.sizes.label)}</small>${tags(Object.keys(p.sizes.options))}` : p.ringSize ? `<small class="nw" title="Ring sizes are priced the TraxNYC way, in the shop since December 20 (staging)">Ring 4 – 13</small><small title="The price shown is for sizes up to ${sizeFrom(p)}; each half size above it adds a little">dearer above ${sizeFrom(p)}</small>` : "<small>one size</small>"}</td>
+      <td>${p.sizes ? `<small>${esc(p.sizes.label)}</small>${tags(Object.keys(p.sizes.options))}` : p.ringSize ? `<small class="nw" title="Ring sizes are priced the TraxNYC way, in the shop since December 20 (staging)">Ring 4 – 13</small><small title="The price shown is for sizes up to ${sizeFrom(p)}½; each full size above it adds a little">dearer from ${sizeFrom(p) + 1}</small>` : "<small>one size</small>"}</td>
       <td>${esc(p.shape && p.shape !== "None" ? p.shape : "—")}${gemName(p) ? `<small>${esc(gemName(p))}</small>` : ""}${otherShapes(p).length ? `<small title="${esc(otherShapes(p).join(", "))}">${otherShapes(p).length === SHAPES_ALL - 1 ? `or any of the other ${SHAPES_ALL - 1} shapes` : `or ${esc(otherShapes(p).join(", "))}`}</small>` : ""}</td>
       <td>${p.carats ? `${tags(p.carats)}${p.stones > 1 ? "<small>total for the pair</small>" : ""}` : "—"}</td>
       <td class="num">${p.accentCtw ? `${num(p.accentCtw)} ct` : "—"}</td>
@@ -287,11 +289,11 @@
     return !lo ? `under ${money(hi)}` : hi === Infinity ? `at ${money(lo)} or more` : `at ${money(lo)} to ${money(hi - 1)}`; };
   function ringSizesHTML(p) {
     if (!p.ringSize || p.inquire) return "";
-    const P = pricesOf(p), from = sizeFrom(p), sizes = RING_SIZES.filter((r) => r >= from);
-    const steps = (base) => { const [, first, each] = stepsFor(base); return `size ${half(from + 0.5)} adds ${money(first)} and each half size after it ${money(each)}, TraxNYC’s steps for a ring listed ${bandText(base)}`; };
+    const P = pricesOf(p), from = sizeFrom(p), sizes = RING_SIZES.filter((r) => r >= from && r % 1 === 0); // full sizes: a half size costs what the one below it does (2026-12-21)
+    const steps = (base) => { const at = PR.ringSizeUsd(p, base, from + 1), each = PR.ringSizeUsd(p, base, from + 2) - at; return `size ${from + 1} adds ${money(at)} and each full size after it ${money(each)}, TraxNYC’s figures at those sizes for a ring listed ${bandText(base)}`; };
     const line = (label, base) => `<tr><td class="l">${label}</td>${sizes.map((r) => `<td>${money(atSize(p, base, r))}</td>`).join("")}</tr>`;
     const same = P.sugg.price === P.today.price, sameBand = stepsFor(P.sugg.price) === stepsFor(P.today.price);
-    return `<section><h3>Ring sizes, the TraxNYC way</h3><div class="scroll"><table class="matrix"><thead><tr><th class="l">Size</th>${sizes.map((r) => `<th>${r === from ? `4 – ${half(from)}` : half(r)}</th>`).join("")}</tr></thead><tbody>${line("Today, the opening choice", P.today.price)}${same ? "" : line("Suggested", P.sugg.price)}</tbody></table></div><p class="note">Up to size ${half(from)}${from === 8 ? ", as on TraxNYC’s men’s bands," : ""} the price listed; ${steps(P.today.price)}${same ? "" : sameBand ? " (the suggested price takes the same steps)" : `; at the suggested price, ${steps(P.sugg.price)}`}. Every other choice steps up the same way, by its own price. The shop charges these since December 20 (staging).</p></section>`;
+    return `<section><h3>Ring sizes, the TraxNYC way, by full size</h3><div class="scroll"><table class="matrix"><thead><tr><th class="l">Size</th>${sizes.map((r) => `<th>${r === from ? `4 – ${half(from + 0.5)}` : r < 13 ? `${r} – ${half(r + 0.5)}` : r}</th>`).join("")}</tr></thead><tbody>${line("Today, the opening choice", P.today.price)}${same ? "" : line("Suggested", P.sugg.price)}</tbody></table></div><p class="note">Up to size ${half(from + 0.5)} the price listed${from === 8 ? " (TraxNYC lists its men’s bands at size 8)" : ""}; ${steps(P.today.price)}${same ? "" : sameBand ? " (the suggested price takes the same steps)" : `; at the suggested price, ${steps(P.sugg.price)}`}. A half size costs what the full size below it does. Every other choice steps up the same way, by its own price. The shop charges these since December 20 (staging), at full sizes only since December 21.</p></section>`;
   }
 
   /* ----- All the prices of one piece: grades down, carats (or sizes) across, the three golds under each ----- */
@@ -417,7 +419,7 @@
     });
     const mid = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
     const share = (d) => `${Math.round(d * 100)}%`;
-    const sizesNote = `Ring sizes, the TraxNYC way (the shop charges them since December 20, on staging): the ${rings.women.length} women’s rings and bands cost the listed price up to size 5, the ${rings.men.length} men’s bands up to size 8, and larger sizes cost more. At the suggested prices a women’s size 7 costs ${share(mid(rings.women))} more than the listed price in the middle of them (from ${share(Math.min(...rings.women))} to ${share(Math.max(...rings.women))}); a men’s size 10, ${share(mid(rings.men))}. Open a ring to see every size.`;
+    const sizesNote = `Ring sizes, the TraxNYC way (the shop charges them since December 20, on staging; at full sizes only since December 21): the ${rings.women.length} women’s rings and bands cost the listed price up to size 5½, the ${rings.men.length} men’s bands up to size 8½, and each full size above costs more. At the suggested prices a women’s size 7 costs ${share(mid(rings.women))} more than the listed price in the middle of them (from ${share(Math.min(...rings.women))} to ${share(Math.max(...rings.women))}); a men’s size 10, ${share(mid(rings.men))}. Open a ring to see every size.`;
     const row = (label, t) => `<tr><td class="l">${label}</td>${["down", "up", "same"].map((k) => `<td>${t[k].toLocaleString("en-US")}</td>`).join("")}</tr>`;
     $("#suggestTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Suggested against today</th><th>Lower</th><th>Higher</th><th>The same</th></tr></thead><tbody>${row("Opening prices", n.open)}${row("Every price", n.all)}</tbody></table><p class="note">${moved.over} pieces come down to a shop’s price and ${moved.under} go up to one.${moved.held ? ` ${moved.held} stay above or below every shop on purpose: the only shops to compare sell another grade, and the row says so.` : ""} The others change only by their stones, or not at all. Sort by “Biggest suggested cut” or “Biggest suggested rise” to go through them.</p><p class="note">${sizesNote}</p>`;
   }

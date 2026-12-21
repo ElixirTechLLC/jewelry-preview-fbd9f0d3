@@ -1,7 +1,7 @@
 /* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price; since 2026-12-20 the
-   ring size too (larger than 5, or 8 on men's bands, adds a little; js/pricing.js ringSizeUsd). */
+   ring size too (each full size from 6, or 9 on men's bands, adds a little; js/pricing.js ringSizeUsd). */
 window.JW.pages.product = function (kept = {}) { // kept: what a shape switch carries over (the picture on screen, the ring size, the engraving)
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
@@ -200,7 +200,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
         </details>`
           : `<details class="acc">
           <summary>Sizing and changes</summary>
-          <div class="acc-body"><p>${p.ringSize ? `The price shown is for ring sizes up to ${PR.ringSizeFrom(p)}; a larger size takes more gold and adds a little, shown as soon as you choose it. ` : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom-design?piece=${p.id}">Ask about changes</a></p></div>
+          <div class="acc-body"><p>${p.ringSize ? `The price shown is for ring sizes up to ${PR.ringSizeFrom(p)}½; each full size above takes more gold and adds a little, shown as soon as you choose it. ` : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom-design?piece=${p.id}">Ask about changes</a></p></div>
         </details>
         <details class="acc">
           <summary>Care and service</summary>
@@ -214,8 +214,8 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     q = PR.quote(p, choice);
     const ringNote = $("#ringNote");
     if (ringNote) { // what a larger size adds, for the piece as chosen
-      const base = q.price == null ? null : q.price - (q.ringUsd || 0), from = PR.ringSizeFrom(p), first = PR.ringSizeUsd(p, base, from + 0.5), each = PR.ringSizeUsd(p, base, from + 1) - first;
-      ringNote.textContent = base == null || q.fixed || !first ? "" : `${money(base)} up to size ${from}; +${money(first)} at ${from}½, then +${money(each)} a half size.`;
+      const base = q.price == null ? null : q.price - (q.ringUsd || 0), from = PR.ringSizeFrom(p), first = PR.ringSizeUsd(p, base, from + 1), each = PR.ringSizeUsd(p, base, from + 2) - first;
+      ringNote.textContent = base == null || q.fixed || !first ? "" : `${money(base)} up to size ${from}½; +${money(first)} at size ${from + 1}, then +${money(each)} each full size.`; // full sizes only (2026-12-21)
     }
     // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
@@ -263,7 +263,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);
-    if (p.ringSize) rows.push(["Ring size", choice.ring ? `US ${String(choice.ring).replace(".5", "½")}` : `${$("#optSize") && $("#optSize").value ? "To be confirmed with you" : "Choose yours above"}; the price shown is for sizes up to ${PR.ringSizeFrom(p)}`]);
+    if (p.ringSize) rows.push(["Ring size", choice.ring ? `US ${String(choice.ring).replace(".5", "½")}` : `${$("#optSize") && $("#optSize").value ? "To be confirmed with you" : "Choose yours above"}; the price shown is for sizes up to ${PR.ringSizeFrom(p)}½`]);
     if (p.type === "earrings") rows.push(["Sold as", "A pair"]);
     if (p.clasp) rows.push([p.type === "earrings" ? "Backs" : "Clasp", p.clasp]);
     rows.push(["Finish", p.finish]);
