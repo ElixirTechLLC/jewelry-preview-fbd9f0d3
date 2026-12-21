@@ -1,6 +1,7 @@
 /* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
-   diamond selection and center carat, at the day's gold price. */
+   diamond selection and center carat, at the day's gold price; since 2026-12-20 the
+   ring size too (larger than 5, or 8 on men's bands, adds a little; js/pricing.js ringSizeUsd). */
 window.JW.pages.product = function (kept = {}) { // kept: what a shape switch carries over (the picture on screen, the ring size, the engraving)
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
@@ -49,6 +50,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   }
   if (p.carats && p.carats.includes(+params.get("ct"))) choice.carat = +params.get("ct");
   if (p.sizes && p.sizes.options[params.get("size")] != null) choice.size = params.get("size");
+  if (p.ringSize && /^\d/.test(kept.ring || "")) choice.ring = Number(kept.ring); // ring sizes are priced (2026-12-20): see js/pricing.js ringSizeUsd
   let color = ["Yellow", "White", "Rose"].includes(params.get("color")) ? params.get("color") : "Yellow";
   let imgs = imagesFor(p.id, color);
 
@@ -118,7 +120,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
     if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, Object.keys(p.sizes.options).map((sz) => [sz, sz])));
-    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
+    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option>${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p><p class="opt-note" id="ringNote"></p></div>`);
     groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
@@ -198,7 +200,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
         </details>`
           : `<details class="acc">
           <summary>Sizing and changes</summary>
-          <div class="acc-body"><p>${p.ringSize ? "Prices are for a US size 7; most sizes cost the same, and we quote large differences before starting. " : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom-design?piece=${p.id}">Ask about changes</a></p></div>
+          <div class="acc-body"><p>${p.ringSize ? `The price shown is for ring sizes up to ${PR.ringSizeFrom(p)}; a larger size takes more gold and adds a little, shown as soon as you choose it. ` : ""}Other lengths, widths, gold colors or stone qualities are made to order. ${p.carats ? "Center stones between the listed carat weights are quoted on request. " : ""}Changes can affect the gold weight, diamond weight and price; we confirm all three in writing first.</p><p><a class="text-link" href="custom-design?piece=${p.id}">Ask about changes</a></p></div>
         </details>
         <details class="acc">
           <summary>Care and service</summary>
@@ -210,6 +212,11 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   let q;
   function update() {
     q = PR.quote(p, choice);
+    const ringNote = $("#ringNote");
+    if (ringNote) { // what a larger size adds, for the piece as chosen
+      const base = q.price == null ? null : q.price - (q.ringUsd || 0), from = PR.ringSizeFrom(p), first = PR.ringSizeUsd(p, base, from + 0.5), each = PR.ringSizeUsd(p, base, from + 1) - first;
+      ringNote.textContent = base == null || q.fixed || !first ? "" : `${money(base)} up to size ${from}; +${money(first)} at ${from}½, then +${money(each)} a half size.`;
+    }
     // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
     $(".pdp-fin").hidden = !!q.inquire || !FIN_ON;
@@ -256,7 +263,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);
-    if (p.ringSize) rows.push(["Reference ring size", "US 7; your size is set at order"]);
+    if (p.ringSize) rows.push(["Ring size", choice.ring ? `US ${String(choice.ring).replace(".5", "½")}` : `${$("#optSize") && $("#optSize").value ? "To be confirmed with you" : "Choose yours above"}; the price shown is for sizes up to ${PR.ringSizeFrom(p)}`]);
     if (p.type === "earrings") rows.push(["Sold as", "A pair"]);
     if (p.clasp) rows.push([p.type === "earrings" ? "Backs" : "Clasp", p.clasp]);
     rows.push(["Finish", p.finish]);
@@ -296,6 +303,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     else if (g === "size") choice.size = v;
   }
   root.addEventListener("change", (e) => {
+    if (e.target.id === "optSize") { choice.ring = /^\d/.test(e.target.value) ? Number(e.target.value) : undefined; update(); return; }
     const s = e.target.closest("[data-pick]");
     if (s && s.dataset.pick === "band") return goTo(JW.productUrl(bands[s.value === "pave" ? 1 : 0].id, asChosen()), "#opt-band");
     if (s) { choose(s.dataset.pick, s.value); repaint(s.dataset.pick); }
@@ -412,7 +420,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     if (q.inquire) { inquireMail(new Event("click")); return false; } // natural stones on the live site: a quote request instead
     const size = $("#optSize");
     if (size && !size.value) { size.focus(); toast("Please select a ring size"); return false; }
-    Bag.add(p.id, configured().join(" · "), q.price, q.sku, { karat: q.karat, size: q.size, diamond: q.diamond, carat: q.carat, clarity: q.clarity, color: q.color });
+    Bag.add(p.id, configured().join(" · "), q.price, q.sku, { karat: q.karat, size: q.size, diamond: q.diamond, carat: q.carat, clarity: q.clarity, color: q.color, ring: choice.ring });
     window.JW.openBag();
     return true;
   }

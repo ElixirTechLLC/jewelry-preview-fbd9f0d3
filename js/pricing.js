@@ -200,11 +200,29 @@
 
   const plainBand = new Map(); // id of a ring with a pavé band → the same ring with its plain one (filled below)
 
+  /* Ring sizes (2026-12-20, the owners, the way TraxNYC prices them; on staging first): a ring's price is for sizes up to 5,
+     up to 8 on men's bands. The first half size above adds a set sum and each half size after it a smaller one, both by that
+     price: under $1,000 $50 then $20, from $1,000 $80 then $30, from $2,500 $150 then $40, from $5,000 $170 then $50.
+     A set price stays as it is. The size comes as choice.ring (4 to 13); without one the price is the one for the smallest sizes. */
+  const RING_SIZE_STEPS = [[1000, 50, 20], [2500, 80, 30], [5000, 150, 40], [Infinity, 170, 50]]; // price under: first half size, each after
+  const ringSizeFrom = (p) => ((p.tags || []).includes("mens") ? 8 : 5);
+  const ringSteps = (price) => RING_SIZE_STEPS.find(([under]) => price < under).slice(1);
+  function ringSizeUsd(p, price, ring) { // what a ring size adds to a ring's price
+    const r = Number(ring), from = ringSizeFrom(p);
+    if (!p.ringSize || price == null || !Number.isFinite(r) || r <= from || r > 13) return 0;
+    const [first, each] = ringSteps(price);
+    return first + (Math.round((r - from) * 2) - 1) * each;
+  }
+
   /* Price one configuration. Returns the breakdown as well as the price. */
   function quote(p, choice) {
+    const q = quoteBase(p, choice), add = q.fixed ? 0 : ringSizeUsd(p, q.price, choice && choice.ring);
+    return add ? Object.assign(q, { price: q.price + add, ringUsd: add, ring: Number(choice.ring) }) : q;
+  }
+  function quoteBase(p, choice) {
     const plain = plainBand.get(p.id);
     if (plain) { // the plain ring as configured, plus the flat amount for the pavé band
-      const q = quote(plain, choice), add = INPUTS.paveBandUsd[(DIAMONDS[q.diamond] || {}).origin] || 0;
+      const q = quoteBase(plain, choice), add = INPUTS.paveBandUsd[(DIAMONDS[q.diamond] || {}).origin] || 0;
       return Object.assign(q, { price: q.price == null ? null : q.price + add, accentUsd: q.accentUsd + add, sku: p.sku + q.sku.slice(plain.sku.length) });
     }
     // Watches (2026-12-03) have no gold, diamond or size arithmetic: one configuration, the parent SKU. Since 2026-12-06 they show no
@@ -411,7 +429,7 @@
   window.JW_PRICE = {
     shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, range, defaults, configurations, variantSku, rules, onInquiry,
+    quote, range, defaults, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {
