@@ -506,5 +506,8 @@
   const bar = document.querySelector("header");
   const fit = () => document.documentElement.style.setProperty("--bar", `${bar.offsetHeight}px`);
   new ResizeObserver(fit).observe(bar);
+  // A link can open the sheet on one price check, e.g. ?check=trax for the pieces to review against TraxNYC (2026-12-21)
+  const asked = new URLSearchParams(location.search).get("check");
+  if (asked && [...$("#check").options].some((o) => o.value === asked)) { state.check = asked; $("#check").value = asked; }
   inputs(); market(); tally(); suggested(); render(); fit();
 })();
