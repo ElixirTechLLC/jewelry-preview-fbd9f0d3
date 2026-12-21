@@ -56,6 +56,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
 
   const ringSizes = [];
   for (let r = 4; r <= 13; r += 0.5) ringSizes.push(r);
+  const ringText = (r) => (r % 1 ? `${Math.floor(r)}½` : String(r)); // 6.5 → 6½
   const DIA = PR.DIAMONDS;
   /* Diamonds are chosen in two steps: origin (lab grown or natural), then clarity; each pair maps to one of the owners' selections */
   const ORIGIN_LABEL = { Lab: "Lab grown", Natural: "Natural" };
@@ -120,7 +121,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
     if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, Object.keys(p.sizes.options).map((sz) => [sz, sz])));
-    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><select class="select" id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option value="${r}">${r}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
+    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><div class="pick"><span class="select" id="optSizeFace" aria-hidden="true">Select</span><select id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option value="${r}">${ringText(r)}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select></div><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
     groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
@@ -212,15 +213,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   let q;
   function update() {
     q = PR.quote(p, choice);
-    const sizeList = $("#optSize");
-    if (sizeList) { // what each ring size adds to the piece as chosen, beside the size in the list (2026-12-21, the owners: no note under it)
-      const base = q.price == null || q.fixed ? null : q.price - (q.ringUsd || 0);
-      [...sizeList.options].forEach((o) => {
-        if (!/^\d/.test(o.value)) return;
-        const add = base == null ? 0 : PR.ringSizeUsd(p, base, Number(o.value));
-        o.textContent = add ? `${o.value}\u2002+${money(add)}` : o.value;
-      });
-    }
+    paintSizes();
     // a watch (2026-12-06): no figure anywhere; the shop quotes the exact piece in stock on inquiry
     $("#price").textContent = q.inquire ? "Inquire for pricing" : money(q.price);
     $(".pdp-fin").hidden = !!q.inquire || !FIN_ON;
@@ -277,6 +270,21 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   }
   update();
   window.__pdpUnsub = PR.onGold(update);
+
+  /* The ring size list (2026-12-21, the owners), drawn like the other choices: the box shows the bare size, and the list that
+     opens over it says beside each larger size what it adds to the piece as chosen ("7: $110 more", as the band list says
+     "$300 more"); sizes at the listed price show the size alone. */
+  function paintSizes() {
+    const list = $("#optSize"), face = $("#optSizeFace");
+    if (!list) return;
+    const base = !q || q.price == null || q.fixed ? null : q.price - (q.ringUsd || 0);
+    [...list.options].forEach((o) => {
+      if (!/^\d/.test(o.value)) return;
+      const add = base == null ? 0 : PR.ringSizeUsd(p, base, Number(o.value));
+      o.textContent = ringText(Number(o.value)) + (add ? `: ${money(add)} more` : "");
+    });
+    if (face) face.textContent = /^\d/.test(list.value) ? ringText(Number(list.value)) : list.value ? "Not sure yet" : "Select";
+  }
 
   /* Picking an option re-prices and re-draws the groups it changes. The list in use stays where it is (only its face is
      rewritten), as do the ring size and the engraving, so nothing typed or focused is lost. */
@@ -404,7 +412,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     const unsub = window.__pdpUnsub;
     window.__pdpUnsub = () => { unsub(); window.removeEventListener("resize", steady); };
   }
-  if (kept.ring && $("#optSize")) $("#optSize").value = kept.ring;
+  if (kept.ring && $("#optSize")) { $("#optSize").value = kept.ring; paintSizes(); }
   (kept.open || []).forEach((on, i) => { const el = $$("details", root)[i]; if (el) el.open = on; });
 
   /* ----- The piece as configured, in words (bag line, inquiry email) ----- */
