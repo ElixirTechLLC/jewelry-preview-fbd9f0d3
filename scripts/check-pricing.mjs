@@ -1,6 +1,8 @@
 // Proves js/pricing.js reproduces the owners' workbook: every row of the
 // exported variants CSV (jewelry_variants_prices_REVIEW.csv) is re-priced at
-// the workbook's gold price and compared, price and variant SKU.
+// the workbook's gold price and compared, price and variant SKU. It checks the
+// formula itself: the pieces held at a figure of their own since 2026-12-22
+// (HELD_AT) are priced here as if they were not.
 //
 //   node scripts/check-pricing.mjs ~/Downloads/jewelry_variants_prices_REVIEW.csv
 import { readFileSync } from "node:fs";
@@ -52,7 +54,7 @@ for (const r of rows) {
     if (n === "Center Carat") choice.carat = parseInt(v, 10);
     if (n === "Length / Size") choice.size = v;
   });
-  const q = JW_PRICE.quote(p, choice);
+  const q = JW_PRICE.formula(p, choice);
   const want = Number(r["Suggested Retail Price USD"]);
   const wantG = Number(r["Estimated Gold Weight g"]);
   if (q.price === want && q.sku === r["Variant SKU"] && Math.abs(q.goldG - wantG) < 0.011 /* Excel's ROUND and JS differ on a few x.xx5 weights by 0.01 g; prices never do */) ok++;

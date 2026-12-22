@@ -37,6 +37,9 @@
     paveBandUsd: { Lab: 300, Natural: 700 },
     paveBandCtw: 0.22, // as on the Lumiere Round Pave Solitaire
     plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band (kept for reference; the band tiers above are what price)
+    // The pieces of HELD_AT keep their figure while gold is at or under this, 5% above the $3,658 it stood at when they were set (2026-12-21);
+    // past it they rise with gold like every other piece
+    heldUpToGoldUsd: 3840,
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
   };
@@ -58,6 +61,50 @@
 
   /* Price factor vs a round center stone (SHAPE FACTORS) */
   const SHAPE_FACTORS = { Round: 1, Oval: 0.94, Emerald: 0.88, Cushion: 0.9, Pear: 0.94, Marquise: 1, Radiant: 0.92, Princess: 0.89, Asscher: 0.89, Heart: 0.9 };
+
+  /* What lab-grown diamonds sell for loose (2026-12-17, the pricing sheet's research), for the pieces of HELD_AT only: small stones per
+     carat, centre stones by carat. A size that is not listed keeps its benchmark. */
+  const LAB_MARKET = { small: 250, center: { 0.75: 420, 1: 500, 1.5: 675, 2: 875, 3: 1350, 4: 1600, 5: 1950 } };
+
+  /* Pieces held at a set figure (2026-12-22, the owners; on staging first): the lab-grown version of 122 pieces, and three plain gold
+     bands. Each asks a figure of its own in 14K at one size: [USD, that size (a number is the carats, text a length, null the
+     reference size), item numbers]. Its lab-grown stones are taken at LAB_MARKET, and every other choice (gold, carats, clarity,
+     length) moves by the same share as the size named, rounded up as always. The share is worked out again whenever the gold
+     price changes, so the figure holds while gold is at or under INPUTS.heldUpToGoldUsd. No piece is raised to its figure, a ring's
+     other shapes go with it, and natural stones keep the formula. ER-005, ER-013 and ER-066 were set between two sizes, so theirs
+     is not a round one. The internal pricing sheet works the figures out again (docs/pricing-sheet.js plan) and shows any that drifts. */
+  const HELD_AT = [
+    [1875, "7 in", "BR-016"],
+    [2100, "7 in", "BR-017 BR-027 BR-055"],
+    [2200, "7 in", "BR-021 BR-024 BR-025 BR-052 BR-054"],
+    [2300, "7 in", "BR-022 BR-053 BR-071 BR-074"],
+    [2350, "7 in", "BR-023 BR-030 BR-033 BR-039 BR-040 BR-045 BR-056 BR-062 BR-064 BR-067"],
+    [2450, "7 in", "BR-026 BR-028 BR-029 BR-031 BR-035 BR-036 BR-037 BR-042 BR-044 BR-049 BR-057 BR-066"],
+    [2975, "7 in", "BR-032 BR-069"],
+    [1825, "7 in", "BR-034 BR-061"],
+    [2400, "7 in", "BR-038 BR-041 BR-058 BR-059 BR-063 BR-068 BR-075"],
+    [3150, "7 in", "BR-043"],
+    [2600, "7 in", "BR-046 BR-047 BR-065"],
+    [3600, "7 in", "BR-060"],
+    [4975, "18 in", "CH-021 CH-024 CH-051 CH-052"],
+    [4650, "18 in", "CH-022 CH-023 CH-054 CH-055"],
+    [4800, "18 in", "CH-025"],
+    [4300, "18 in", "CH-026 CH-053"],
+    [3975, "18 in", "CH-056"],
+    [875, 1, "EA-001 EA-002 EA-003 EA-004 EA-005 EA-006 EA-007 EA-008 EA-009 EA-010 EA-011 EA-012 EA-013 EA-014 EA-015 EA-016 " +
+      "EA-017 EA-018 EA-019 EA-020 EA-021 EA-022 EA-023 EA-024 EA-025 EA-052 EA-053 EA-054 EA-055 EA-056 EA-313"],
+    [1186.74, 1, "ER-005 ER-013 ER-066"],
+    [1625, 2, "ER-026 ER-059 ER-061"],
+    [1925, 2, "ER-004 ER-009 ER-024 ER-028 ER-032 ER-044 ER-045 ER-060 ER-063 RG-005 RG-010"],
+    [1775, 2, "RG-002 RG-004 RG-008"],
+    [1925, null, "ER-071 WB-036 WB-042"],
+    [1025, null, "WB-012 WB-072"],
+    [1250, null, "WB-060 WB-087"],
+    [1475, null, "WB-071"],
+    [500, null, "WB-001"],
+    [725, null, "WB-004"],
+    [600, null, "WB-043"],
+  ];
 
   /* Diamond selections: origin, tier multiplier, grading target, SKU code.
      "Lab Premium" (LP) was dropped by the owners on 2026-11-28; one lab tier is offered.
@@ -184,7 +231,7 @@
 
   const karatFactor = (k) => (k === "10K" ? INPUTS.weightFactor10K : k === "18K" ? INPUTS.weightFactor18K : 1);
   const purity = (k) => parseInt(k, 10) / 24;
-  const goldUsdPerGram = () => (gold.usdPerOz / INPUTS.gramsPerTroyOz) * INPUTS.goldSourcingAllowance * INPUTS.goldRetailMultiple;
+  const goldUsdPerGram = (usdPerOz) => (usdPerOz / INPUTS.gramsPerTroyOz) * INPUTS.goldSourcingAllowance * INPUTS.goldRetailMultiple;
   const roundUp = (x) => Math.ceil(x / INPUTS.roundingUsd - 1e-9) * INPUTS.roundingUsd;
   const round2 = (x) => Math.round(x * 100) / 100;
 
@@ -198,7 +245,7 @@
       clarity: d0 ? (G.C[d0.clarity] ? d0.clarity : firstGrade(G.C)) : null, color: d0 ? (G.K[d0.color] ? d0.color : firstGrade(G.K)) : null };
   }
 
-  /* What a piece's page opens on (2026-12-21, the owners, the TraxNYC way, as with ring sizes): the defaults, but necklaces and
+  /* What a piece's page opens on (2026-12-21, the owners, as with ring sizes): the defaults, but necklaces and
      bracelets at their shortest length (S on the cuff), so the price first shown is the lowest one and the length list says what
      a longer one adds. The reference size stays the default everywhere else: the gold weights are for it, and the pricing sheet's
      market checks and suggested prices are made at it, so none of them moved. */
@@ -210,14 +257,12 @@
 
   const plainBand = new Map(); // id of a ring with a pavé band → the same ring with its plain one (filled below)
 
-  /* Ring sizes (2026-12-20, the owners, the way TraxNYC prices them; on staging first): a ring's price is for sizes up to 5,
-     up to 8 on men's bands. The first half size above adds a set sum and each half size after it a smaller one, both by that
-     price: under $1,000 $50 then $20, from $1,000 $80 then $30, from $2,500 $150 then $40, from $5,000 $170 then $50.
-     2026-12-21 (the owners): the price changes only at full sizes, by the same sums taken once per full size where TraxNYC takes
-     them every half size, so a size always adds less than it would there ("keep our jewelry cheaper than trax's"): size 6 adds
-     the first sum, each full size after it the smaller one, and a half size costs what the full size below it does (5½ as 5).
+  /* Ring sizes (2026-12-20, the owners; on staging first): a ring's price is for sizes up to 5, up to 8 on men's bands, and a larger
+     one adds to it, by that price: under $1,000 $50 for the first step and $20 for each after it, from $1,000 $80 then $30, from
+     $2,500 $150 then $40, from $5,000 $170 then $50. Since 2026-12-21 (the owners) a step is a full size: size 6 adds the first
+     sum, each full size after it the smaller one, and a half size costs what the full size below it does (5½ as 5).
      A set price stays as it is. The size comes as choice.ring (4 to 13); without one the price is the one for the smallest sizes. */
-  const RING_SIZE_STEPS = [[1000, 50, 20], [2500, 80, 30], [5000, 150, 40], [Infinity, 170, 50]]; // price under: first half size, each after
+  const RING_SIZE_STEPS = [[1000, 50, 20], [2500, 80, 30], [5000, 150, 40], [Infinity, 170, 50]]; // price under: the first step, each after
   const ringSizeFrom = (p) => ((p.tags || []).includes("mens") ? 8 : 5);
   const ringSteps = (price) => RING_SIZE_STEPS.find(([under]) => price < under).slice(1);
   function ringSizeUsd(p, price, ring) { // what a ring size adds to a ring's price
@@ -227,15 +272,28 @@
     return first + (whole - from - 1) * each;
   }
 
-  /* Price one configuration. Returns the breakdown as well as the price. */
-  function quote(p, choice) {
-    const q = quoteBase(p, choice), add = q.fixed ? 0 : ringSizeUsd(p, q.price, choice && choice.ring);
+  const held = new Map(); // id → { p, usd, at, the share worked out at the gold price below }
+  (function () {
+    const bySku = new Map((window.CATALOG || []).map((p) => [p.sku, p]));
+    HELD_AT.forEach(([usd, at, skus]) => skus.split(" ").forEach((sku) => { const p = bySku.get(sku); if (p) held.set(p.id, { p, usd, at }); }));
+  })();
+  const heldOf = (p) => held.get(p.variantOf || p.id) || null; // another shape of a held ring is held with it
+  const heldChoice = (h) => Object.assign({ karat: "14K", diamond: h.p.diamonds.find((d) => DIAMONDS[d].origin === "Lab") || null }, typeof h.at === "number" ? { carat: h.at } : h.at ? { size: h.at } : {});
+  function heldShare(h) { // the part of its whole price that a held piece asks
+    if (h.gold !== gold.usdPerOz) { h.share = Math.min(1, h.usd / quoteBase(h.p, heldChoice(h), "whole").price); h.gold = gold.usdPerOz; }
+    return h.share;
+  }
+
+  /* Price one configuration. Returns the breakdown as well as the price. how is for this file and the pricing sheet: "formula" prices
+     a held piece as if it were not one, "whole" gives a held piece's price before its share, at a gold price that holds the figure. */
+  function quote(p, choice, how) {
+    const q = quoteBase(p, choice, how), add = q.fixed ? 0 : ringSizeUsd(p, q.price, choice && choice.ring);
     return add ? Object.assign(q, { price: q.price + add, ringUsd: add, ring: Number(choice.ring) }) : q;
   }
-  function quoteBase(p, choice) {
+  function quoteBase(p, choice, how) {
     const plain = plainBand.get(p.id);
     if (plain) { // the plain ring as configured, plus the flat amount for the pavé band
-      const q = quoteBase(plain, choice), add = INPUTS.paveBandUsd[(DIAMONDS[q.diamond] || {}).origin] || 0;
+      const q = quoteBase(plain, choice, how), add = INPUTS.paveBandUsd[(DIAMONDS[q.diamond] || {}).origin] || 0;
       return Object.assign(q, { price: q.price == null ? null : q.price + add, accentUsd: q.accentUsd + add, sku: p.sku + q.sku.slice(plain.sku.length) });
     }
     // Watches (2026-12-03) have no gold, diamond or size arithmetic: one configuration, the parent SKU. Since 2026-12-06 they show no
@@ -260,6 +318,8 @@
       else { mult = C[clarity].f * K[color].f; code = dia0.origin[0] + C[clarity].code + K[color].code; }
     }
     const dia = dia0 ? Object.assign({}, dia0, { mult }) : null;
+    const hold = how === "formula" || (dia && dia.origin !== "Lab") ? null : heldOf(p); // a set figure is for the lab-grown version, or for plain gold
+    const perGram = goldUsdPerGram(how === "whole" ? Math.min(gold.usdPerOz, INPUTS.heldUpToGoldUsd) : gold.usdPerOz);
     const carat = p.carats && c.carat ? Number(c.carat) : 0;
     // A pair of earrings (2026-12-06, catalog stones: 2): the carat choice is the pair's total, split over two matched stones, each priced
     // from the benchmark at its own weight; the extra gold and labor per carat over 1 count per stone.
@@ -268,7 +328,7 @@
     const over = Math.max(0, each - 1) * stones;
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
     const laborUsd = p.labor + over * INPUTS.extraLaborUsdPerCtOver1;
-    const diamondMelee = dia ? (dia.origin === "Lab" ? INPUTS.labMeleeUsdPerCtw : INPUTS.naturalMeleeUsdPerCtw) : 0;
+    const diamondMelee = dia ? (dia.origin === "Lab" ? (hold ? LAB_MARKET.small : INPUTS.labMeleeUsdPerCtw) : INPUTS.naturalMeleeUsdPerCtw) : 0;
     const share = dia ? gemShare(p) : 0;
     const gemMelee = share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee;
     const meleeRate = share * gemMelee + (1 - share) * diamondMelee; // coloured accents at the gem's rate, white ones at the diamond rate
@@ -281,24 +341,26 @@
       // to the design's gold weight. Higher lab clarities multiply the per-carat part by their factor (the owners' VS1–VS2 is 1).
       const B = INPUTS.labBandUsd;
       const band = !p.accentCtw ? B.plain : p.accentCtw <= INPUTS.labBandSmallMaxCtw ? B.small : p.accentCtw <= INPUTS.labBandBiggerMaxCtw ? B.bigger : B.biggest;
-      const metalDelta = p.goldG * goldUsdPerGram() * (karatFactor(k) * purity(k) - purity("14K"));
+      const metalDelta = p.goldG * perGram * (karatFactor(k) * purity(k) - purity("14K"));
       centerUsd = carat * INPUTS.labEngagementUsdPerCt * dia.mult;
       goldUsd = metalDelta;
       laborRetail = band;
       price = roundUp(band + centerUsd + metalDelta);
     } else {
-      goldUsd = goldG * goldUsdPerGram() * purity(k);
+      goldUsd = goldG * perGram * purity(k);
       laborRetail = laborUsd * INPUTS.laborRetailMultiple;
       if (dia && carat) {
-        const bench = (BENCHMARKS[each] || {})[dia.origin] || 0;
+        const bench = (hold && LAB_MARKET.center[each]) || (BENCHMARKS[each] || {})[dia.origin] || 0;
         const gemFactor = g ? (g.center && g.center[dia.origin]) || 0 : 1; // a coloured centre against the white diamond benchmark (2026-12-07)
         centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance * gemFactor;
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
       if (p.price) price = p.price; // a set price (2026-12-11): the owners' figure for a specific piece; gold, purity and length choices do not change it
     }
+    const part = hold && how !== "whole" && !p.price ? heldShare(hold) : 1; // gold, labor and stones below stay whole; the price asks this part of them
+    if (part < 1) price = roundUp(price * part);
     const inquire = !!dia && onInquiry(p, dia.origin); // natural stones on the live site (2026-12-11): no figure, the configuration kept for the quote request
-    return { price: inquire ? null : price, inquire, fixed: !!p.price, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
+    return { price: inquire ? null : price, inquire, fixed: !!p.price, part, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
   }
 
   /* The owners' variant SKU, e.g. ER-001-14K-LS-2CT, BR-001-10K-NO-7P5IN, WB-011-18K-NS-STD */
@@ -442,7 +504,7 @@
   window.JW_PRICE = {
     shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
+    quote, formula: (p, choice) => quote(p, choice, "formula"), heldOf, heldChoice, LAB_MARKET, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {

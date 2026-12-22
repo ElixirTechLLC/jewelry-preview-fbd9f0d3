@@ -6,7 +6,9 @@
    - MATCH: a comparable finished piece for 151 of ours; KINDS: a piece of the same kind for the others.
    - TRAX (2026-12-20, the owners): TraxNYC's 14K lab-grown pieces, read from its shop's product lists, added to the kinds.
    Read by hand from public pages on READ; prices move and single stones sell, so a page may change or close. Nothing here
-   changes a price in the shop: JW_MARKET.quote() reprices a piece with the suggested figures for the sheet's switch only. */
+   changes a price in the shop: JW_MARKET.quote() reprices a piece with the suggested figures for the sheet only, from the
+   formula (PR.formula). The 125 pieces the shop holds under TraxNYC since 2026-12-22 have the lab figures and their own price in
+   js/pricing.js (LAB_MARKET, HELD_AT): a new figure here shows on the sheet as a suggestion until it is copied there. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, B = PR.BENCHMARKS, SH = PR.SHAPE_FACTORS, G = PR.GEMS;
   const READ = "2026-12-17";
@@ -341,7 +343,7 @@
     return (set || B[ct][o]) * cl * col * sh;
   }
   function quote(p, choice) {
-    const q = PR.quote(p, choice), d = q.diamond && PR.DIAMONDS[q.diamond];
+    const q = PR.formula(p, choice), d = q.diamond && PR.DIAMONDS[q.diamond];
     if (q.price == null || q.fixed || !d || ownRule(p, d.origin)) return q;
     const o = d.origin, share = PR.gemShare(p), n = p.stones || 1;
     const accentUsd = p.accentCtw * (share * smallRate(p.gem, o) + (1 - share) * smallRate("white", o)) * I.accentRetailFactor;

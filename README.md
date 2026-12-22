@@ -35,7 +35,7 @@ The home page is built around **stock photographs**: for now the slots use crops
 
 ## Catalog and pricing
 
-The catalog is the owners' **100-design workbook**, less the 15 designs they removed in their review of 2026-11-22 (listed as `REMOVED` in `scripts/import-catalog.py`, with the one rename), so 85 designs are live (`Jewelry_100_Designs_Pricing_Catalog.xlsx`, 2026-11-18): 20 each of engagement rings, wedding bands, rings, bracelets and chains. Nothing on the site is a stored price. For each design `js/catalog.js` carries the reference 14K gold weight, the workshop labor, accent diamond carats, the center-stone shape and the options the owners offer (10K / 14K / 18K; lengths or sizes; diamond selections; center carats 1–5). `js/pricing.js` turns a chosen configuration into a price with the workbook's own formulas:
+The catalog is the owners' **100-design workbook**, less the 15 designs they removed in their review of 2026-11-22 (listed as `REMOVED` in `scripts/import-catalog.py`, with the one rename), so 85 designs are live (`Jewelry_100_Designs_Pricing_Catalog.xlsx`, 2026-11-18): 20 each of engagement rings, wedding bands, rings, bracelets and chains. Nothing on the site is a stored price, apart from the figures of the held pieces below. For each design `js/catalog.js` carries the reference 14K gold weight, the workshop labor, accent diamond carats, the center-stone shape and the options the owners offer (10K / 14K / 18K; lengths or sizes; diamond selections; center carats 1–5). `js/pricing.js` turns a chosen configuration into a price with the workbook's own formulas:
 
 - gold: estimated weight × today's gold price per gram × purity × sourcing allowance 1.15 × retail multiple 1.55
 - labor: the design's workshop labor (+ $70 per carat over 1) × 1.65
@@ -44,9 +44,11 @@ The catalog is the owners' **100-design workbook**, less the 15 designs they rem
 - lab-grown engagement rings follow the owners' rule instead: $1,000 for the plain 14K solitaire setting + $400 per carat, plus the design's extra labor, gold and accents and the 10K/18K metal difference
 - everything rounds **up** to the next $25
 
+**Held pieces (2026-12-22; on staging first).** 125 pieces ask a figure of their own: the lab-grown version of 122, and three plain gold bands. `HELD_AT` in `js/pricing.js` lists them as a price in 14K at one size, then the item numbers. Their lab-grown stones are taken at `LAB_MARKET`, what such stones sell for loose, and every other choice (gold, carats, clarity, length, another stone shape) moves by the same share as the size named, rounded up to $25. The figure holds while gold is at or under `INPUTS.heldUpToGoldUsd` ($3,840); past that these pieces rise with gold like every other, and no piece is ever raised to its figure. Natural versions keep the formula. To change one, move its item number to another row or add a row; to let one go, take it out. `PR.formula(piece, choice)` is the price without all this; the pricing sheet works the figures out again from it and shows any that drifts. The checkout runs this same file from the live site, so it needs no change of its own.
+
 All of those numbers sit at the top of `js/pricing.js` under the same names as the workbook's PRICING INPUTS sheet; change one and every price on the site follows. The variant item numbers (for example `ER-001-18K-NS-2CT`) are the workbook's own, so a bag request can be matched to the owners' sheet line for line.
 
-**Proof.** `node scripts/check-pricing.mjs <jewelry_variants_prices_REVIEW.csv>` re-prices every row of the owners' exported variants at the workbook's gold price ($3,738.20) and compares price, gold weight and SKU: 2,829 of 2,829 match.
+**Proof.** `node scripts/check-pricing.mjs <jewelry_variants_prices_REVIEW.csv>` re-prices every row of the owners' exported variants at the workbook's gold price ($3,738.20) and compares price, gold weight and SKU, by the formula alone (held pieces included, as if they were not held): 1,830 of the 1,830 rows that still apply match (2026-12-22).
 
 **Re-importing.** When the owners send a new workbook: `python3 scripts/import-catalog.py <the .xlsx>` rewrites `js/catalog.js` (it needs `openpyxl`). Names, descriptions and the `featured` flags can also be edited by hand.
 
