@@ -10,7 +10,9 @@
    The same day TraxNYC joined the price check, and the suggestion prices ring sizes its way (step 3, atSize()); that evening the
    shop itself began pricing ring sizes that way (staging; js/pricing.js ringSizeUsd), so today's ring prices step up by size too.
    2026-12-21 (the owners): the price changes only at full sizes, TraxNYC's sums taken once per full size (it takes them every half
-   size), to stay cheaper than TraxNYC; a half size costs what the full size below it does. */
+   size), to stay cheaper than TraxNYC; a half size costs what the full size below it does.
+   2026-12-22 (the owners): no piece more than 10% above the middle shop. The shop charges the lower prices since that day (staging;
+   js/pricing.js LIMIT_AT), so those pieces show what they asked before; the ones that need our own cost first keep their price. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET, LIM = window.JW_LIMIT || { ready: {}, waits: {} };
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -77,7 +79,11 @@
         LIM.gold: { ready: the sizes that come down, to 5% above the middle shop, or to 10% where 5% is too low for the piece; waits:
         still over, left as they are until the owners' own costs are in }. A size no shop sells keeps its step to the sizes beside it,
         and the other choices of a size (gold, grade, length) move by its share. Like the pieces held under TraxNYC, a figure stands
-        while gold is at or under LIM.upTo. */
+        while gold is at or under LIM.upTo.
+        The shop charges these since 2026-12-22 (approved, on staging first): js/pricing.js LIMIT_AT and NATURAL_AT_MARKET, which also
+        hold the natural and plain gold versions that steps 1 to 3 alone bring within 10%. For all of them the suggestion is the shop's
+        own price and before() is what it asked until then. planned() works the rule out afresh: for every other version, and for
+        reference/price-limit/check.js, which says when the shop's figures and the rule part. */
   let moves = new Map();
   const groupOf = (q) => { const d = q.diamond && PR.DIAMONDS[q.diamond]; return d ? d.origin : "Gold"; };
   const scaleBy = (q, m) => (q.price == null || !m || !m.f ? q : Object.assign({}, q, { price: Math.ceil((q.price * m.f) / I.roundingUsd - 1e-9) * I.roundingUsd, move: m }));
@@ -95,7 +101,7 @@
     // the check and leave the piece still above (or below) the shops that remain: look again, at most four times.
     for (let pass = 0; pass < 4 && !p.inquire; pass++) {
       let again = false;
-      MK.check(p, (x, c) => { const q = MK.quote(x, c); return scaleBy(q, out[groupOf(q)]); }).forEach((g) => {
+      MK.compare(p, (x, c) => { const q = MK.quote(x, c); return scaleBy(q, out[groupOf(q)]); }).forEach((g) => {
         if (!take.includes(g.name)) return;
         const was = out[g.name], f0 = (was && was.f) || 1, on = g.rows.filter((r) => r.diff != null && !r.extra && !r.K.loose);
         let next = null;
@@ -124,7 +130,7 @@
   // The versions that cost as much as or more than TraxNYC's same design, by a pricer: [{ name, r: the row furthest above }]
   function atTrax(p, pricer) {
     const out = [];
-    MK.check(p, pricer).forEach((g) => {
+    MK.compare(p, pricer).forEach((g) => {
       const at = g.rows.filter((r) => r.diff != null && !r.extra && !r.K.loose && traxRow(p, g)(r) && r.ours >= r.theirs);
       if (at.length) out.push({ name: g.name, r: at.reduce((a, b) => (b.diff > a.diff ? b : a)) });
     });
@@ -171,12 +177,18 @@
     const f = L.own ? to / now : Math.min(1, to / now); shares.set(key, f);
     return f;
   }
-  function suggest(p, c) {
+  function planned(p, c) {
     const q = base(p, c), k = groupOf(q), L = q.price != null && limitOf(p, k);
     if (!L) return q;
     if (!L.ready) return PR.quote(p, c); // it waits for our costs: the price stays as it is today
     const row = L.at.find(([ct]) => ct === (p.carats ? q.carat : null)), f = row ? limitShare(p, k, L, row) : 1;
     return f < 1 || (row && L.own) ? Object.assign({}, q, { price: Math.ceil((q.price * f) / I.roundingUsd - 1e-9) * I.roundingUsd, limit: f }) : q;
+  }
+  const inShop = (p, k) => !!PR.limitOf(p, k); // a version the shop keeps within 10% of the middle shop
+  const before = MK.before; // what the shop asked before it did
+  function suggest(p, c) {
+    const q = PR.quote(p, c);
+    return inShop(p, groupOf(q)) ? q : planned(p, c);
   }
   /* 3. Ring sizes, the TraxNYC way (2026-12-20, the owners asked for it). TraxNYC lists a ring at the price of its smallest size,
      5 on women's rings and 8 on men's bands; the first half size above it adds a set sum and each half size after that a smaller
@@ -199,14 +211,14 @@
     if (cache.has(p.id)) return cache.get(p.id);
     const rows = [];
     if (!p.inquire) for (const size of sizesOf(p)) for (const stone of stonesOf(p)) for (const carat of caratsOf(p)) for (const karat of PR.KARATS) {
-      const c = choice(karat, size, stone, carat), t = PR.quote(p, c), s = suggest(p, c);
-      rows.push({ size, stone, carat, karat, t, s, q: state.market ? s : t });
+      const c = choice(karat, size, stone, carat), t = PR.quote(p, c), s = suggest(p, c), w = PR.heldOf(p) || inShop(p, groupOf(t)) ? PR.formula(p, c) : t; // w: before December 22
+      rows.push({ size, stone, carat, karat, t, s, w, q: state.market ? s : t });
     }
     const r = (test, k) => { let from = Infinity, to = -Infinity; rows.forEach((x) => { if (test(x) && x[k].price != null) { from = Math.min(from, x[k].price); to = Math.max(to, x[k].price); } }); return to < 0 ? null : { from, to }; };
     const lab = (x) => x.stone && x.stone.origin === "Lab", natural = (x) => x.stone && x.stone.origin === "Natural", gold = (x) => !x.stone;
     const d = p.inquire ? null : PR.opening(p); // what the piece's page opens on: the shortest length since 2026-12-21
     const out = { rows, first: d && price(p, d), today: d && PR.quote(p, d), before: d && PR.formula(p, d), sugg: d && suggest(p, d), checks: MK.check(p, price), trax: traxReview(p),
-      lab: r(lab, "t"), natural: r(natural, "t"), gold: r(gold, "t"), sLab: r(lab, "s"), sNatural: r(natural, "s"), sGold: r(gold, "s") };
+      lab: r(lab, "t"), natural: r(natural, "t"), gold: r(gold, "t"), sLab: r(lab, "s"), sNatural: r(natural, "s"), sGold: r(gold, "s"), wLab: r(lab, "w"), wNatural: r(natural, "w"), wGold: r(gold, "w") };
     cache.set(p.id, out);
     return out;
   }
@@ -219,10 +231,11 @@
   function ruleOf(p) {
     if (p.inquire) return "Inquire only";
     if (p.price) return `Set price ${money(p.price)}`;
-    const held = heldAt(p), natural = originsOf(p).includes("Natural") ? ". Natural: cost build-up" : "";
-    if (usesBand(p)) return `Lab: ${held || `${money(bandOf(p))} band + ${money(I.labEngagementUsdPerCt)}/ct`}${natural}`;
-    if (held) return p.diamonds.length ? `Lab: ${held}${natural}` : held[0].toUpperCase() + held.slice(1);
-    return "Cost build-up";
+    const held = heldAt(p), natural = originsOf(p).includes("Natural") ? ". Natural: cost build-up" : "", near = ["Lab", "Natural", "Gold"].filter((k) => inShop(p, k));
+    const kept = near.length ? `, ${near[0] !== "Gold" && originsOf(p).length > 1 ? `${near.map((k) => k.toLowerCase()).join(" and ")} ` : ""}kept within ${MK.HIGH * 100}% of the middle shop` : "";
+    if (usesBand(p)) return `Lab: ${held || `${money(bandOf(p))} band + ${money(I.labEngagementUsdPerCt)}/ct`}${natural}${kept}`;
+    if (held) return (p.diamonds.length ? `Lab: ${held}${natural}` : held[0].toUpperCase() + held.slice(1)) + kept;
+    return `Cost build-up${kept}`;
   }
   function gradesCell(p) {
     if (!p.diamonds.length) return "";
@@ -242,10 +255,11 @@
       <td class="name"><a href="product?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a><small>${esc(p.sku)}</small></td>
       <td>${esc(CAT_TITLE[catOf(p)] || p.cat)}<small>${esc(p.type)}</small></td>`;
     if (p.inquire) return `<tr class="piece" data-id="${esc(p.id)}">${head}<td colspan="8"><small>${esc([p.brand, p.model, p.ref && `ref. ${p.ref}`, p.material, p.caseMm && `${p.caseMm} mm`, p.dial && `${p.dial} dial`].filter(Boolean).join(" · "))}</small></td><td colspan="4" class="inq">Inquire for pricing</td><td></td><td></td></tr>`;
-    const also = (a, b) => (!b || (a && a.from === b.from && a.to === b.to) ? "" : `<small class="sg">suggested ${span(b)}</small>`);
+    const same = (a, b) => !b || (a && a.from === b.from && a.to === b.to);
+    const also = (a, was, b) => (same(a, was) ? "" : `<small title="Before December 22">was ${span(was)}</small>`) + (same(a, b) ? "" : `<small class="sg">suggested ${span(b)}</small>`);
     const ranges = p.diamonds.length
-      ? `<td class="num">${span(P.lab)}${also(P.lab, P.sLab)}</td><td class="num">${span(P.natural)}${also(P.natural, P.sNatural)}</td>`
-      : `<td class="num" colspan="2">${span(P.gold)}<small>gold only</small>${also(P.gold, P.sGold)}</td>`;
+      ? `<td class="num">${span(P.lab)}${also(P.lab, P.wLab, P.sLab)}</td><td class="num">${span(P.natural)}${also(P.natural, P.wNatural, P.sNatural)}</td>`
+      : `<td class="num" colspan="2">${span(P.gold)}<small>gold only</small>${also(P.gold, P.wGold, P.sGold)}</td>`;
     const open = isOpen(p);
     return `<tr class="piece${open ? " open" : ""}" data-id="${esc(p.id)}">${head}
       <td>${tags(PR.KARATS)}</td>
@@ -265,31 +279,35 @@
   // Their price at the size it is for: ours where the sizes meet (or theirs was worked out to ours), else theirs; and their note
   const theirsAt = (r) => `${money(r.theirs)} ${/theirs has/.test(r.how) ? `for ${sizeOf(r, r.at)}` : `at ${sizeOf(r, r.x)}`}${r.o.note ? ` (${r.o.note})` : ""}`;
   // The limit in words: how far above the middle shop at the size furthest off, then each size that comes down, or what it waits for
-  function sizeGaps(p, k, key) { // how today's (t) or the suggested (s) prices stand against the middle shop, size by size
-    const pts = MK.bySize(p, k), L = limitOf(p, k), size = L && L.size, stone = k === "Gold" ? {} : { diamond: defaultFor(p, k) };
-    const ours = caratsOf(p).map((carat) => (key === "t" ? PR.quote : suggest)(p, Object.assign({ karat: "14K" }, stone, carat != null && { carat }, size && { size })).price);
+  const BY = { w: before, t: PR.quote, s: suggest };
+  function sizeGaps(p, k, key) { // how the prices before the limit (w), today's (t) or the suggested ones (s) stand against the middle shop, size by size
+    const pts = MK.bySize(p, k), at = pts.find((t) => t.K.size && p.sizes && p.sizes.options[t.K.size] != null), size = at && at.K.size, stone = k === "Gold" ? {} : { diamond: defaultFor(p, k) };
+    const ours = caratsOf(p).map((carat) => BY[key](p, Object.assign({ karat: "14K" }, stone, carat != null && { carat }, size && { size })).price);
     return { pts, ours, gaps: MK.gapsBySize(p, pts, ours) };
   }
   function limitLines(p, k, L, who, line) {
-    if (L.rise) { line(`${who}stones at market prices, kept to ${L.aim}% above the middle shop`); return; }
-    const now = sizeGaps(p, k, "t"), then = sizeGaps(p, k, "s"), sizes = caratsOf(p);
-    const top = now.gaps.reduce((b, g, i) => (g != null && (b < 0 || g > now.gaps[b]) ? i : b), -1), far = `${Math.round(now.gaps[top] * 100)}% above the middle shop`, at = p.carats ? ` at ${ct(sizes[top])}` : "";
-    if (!L.ready) {
+    if (L && L.rise) { line(`${who}stones at market prices, kept to ${L.aim}% above the middle shop`); return; }
+    const was = sizeGaps(p, k, "w"), then = sizeGaps(p, k, "s"), sizes = caratsOf(p);
+    const top = was.gaps.reduce((b, g, i) => (g != null && (b < 0 || g > was.gaps[b]) ? i : b), -1);
+    if (top < 0) { MK.onlyLower(p, k).slice(0, 1).forEach((r) => line(`${who}was ${money(r.ours)}, ${Math.round(r.diff * 100)}% above ${r.o.shop}’s ${money(r.theirs)} for ${sizeOf(r, r.at)}, the only one to compare`)); return; }
+    const far = `${Math.round(was.gaps[top] * 100)}% above the middle shop`, at = p.carats ? ` at ${ct(sizes[top])}` : "";
+    if (L && !L.ready) {
       line(`${who}${far}${at}`, `${esc(who)}<b class="rv">${esc(far + at)}</b>`);
       const w = L.at.find(([c]) => c === sizes[top]);
       line(`left as it is: needs our own cost first${w ? ` (10% above would be ${money(w[2])}${at})` : ""}`);
       return;
     }
     line(`${who}was ${far}${at}, now ${pct(then.gaps[top])}`, `${esc(who)}<b class="rv">was ${esc(far)}</b>${esc(`${at}, now ${pct(then.gaps[top])}`)}`);
-    if (p.carats) L.at.forEach(([c]) => { const i = sizes.indexOf(c); if (then.ours[i] !== now.ours[i]) line(`${ct(c)}: ${money(now.ours[i])} → ${money(then.ours[i])}`); });
+    if (p.carats) sizes.forEach((c, i) => { if (then.ours[i] !== was.ours[i]) line(`${ct(c)}: ${money(was.ours[i])} → ${money(then.ours[i])}`); });
+    if (L && inShop(p, k)) line(`${who}in the shop ${SINCE}`);
   }
   function whyOf(p) { // [{ text, html }]: one line per version that changes, or that is left outside the shops on purpose
     const P = pricesOf(p), M = movesOf(p), groups = [...new Set(P.rows.map((x) => groupOf(x.t)))], many = groups.length > 1, out = [];
     const line = (text, html) => out.push({ text, html: html || esc(text) });
     groups.forEach((k) => {
-      const who = many ? `${k}: ` : "", m = M[k], t = P.trax.find((x) => x.name === k), shop = t && PR.heldOf(p) ? `, in the shop ${SINCE}` : "";
+      const who = many ? `${k}: ` : "", m = M[k], t = P.trax.find((x) => x.name === k), here = inShop(p, k), shop = here || (t && PR.heldOf(p)) ? `, in the shop ${SINCE}` : "";
       const L = limitOf(p, k);
-      if (L) { limitLines(p, k, L, who, line); if (!t) return; }
+      if (L || here) { limitLines(p, k, L, who, line); if (L && !t) return; } // without L: steps 1 to 3 alone bring it within 10%, and the lines below say which
       if (k === "Lab" && !t) { if (many) line(`${who}today’s formula`); return; }
       let first = "";
       if (t) { // it cost as much as or more than TraxNYC's same design (2026-12-21): what it was, against theirs at the same size
@@ -301,13 +319,14 @@
       if (m && m.f) {
         if (m.verdict === "trax") { line(`${who}${first}just under TraxNYC${shop}`); return; }
         const r = m.r, which = m.lone ? "" : m.verdict === "over" ? "the dearest shop, " : "the cheapest shop, ", dir = m.verdict === "over" ? "down" : "up";
-        line(`${who}${first}${dir} to ${which}${r.o.shop} ${theirsAt(r)}`, `${esc(who + first)}${dir} to ${which}${shopLink(r)} ${esc(theirsAt(r))}`);
+        line(`${who}${first}${dir} to ${which}${r.o.shop} ${theirsAt(r)}${shop}`, `${esc(who + first)}${dir} to ${which}${shopLink(r)} ${esc(theirsAt(r) + shop)}`);
         return;
       }
-      if (first || P.rows.some((x) => groupOf(x.t) === k && x.s.price !== x.t.price)) line(`${who}stones at market prices${shop}`);
+      if (first || P.rows.some((x) => groupOf(x.t) === k && x.s.price !== (here ? x.w : x.t).price)) line(`${who}stones at market prices${shop}`);
       if (m && m.held) {
         const shops = [...new Set(m.held.map((r) => r.o.shop))], notes = [...new Set(m.held.map((r) => r.o.note).filter(Boolean))];
         const ours = m.verdict === "under" && m.held.some((r) => /a lower grade/.test(r.how));
+        if (here) { line(`${who}${shops.join(", ")} ${shops.length > 1 ? "are" : "is"} no measure: a lower grade${notes.length ? ` (${notes.join(", ")})` : ""}`); return; }
         line(`${who}${m.verdict === "over" ? "above" : "below"} every shop, left as is: ${ours ? `ours is a lower grade than ${shops.join(", ")}` : `${shops.join(", ")} ${shops.length > 1 ? "sell" : "sells"} a ${m.verdict === "over" ? "lower" : "better"} grade${notes.length ? ` (${notes.join(", ")})` : ""}`}`);
       }
     });
@@ -337,10 +356,11 @@
     const P = pricesOf(p);
     const lines = P.checks.map((g) => {
       const who = g.name === "Gold" ? "" : `${g.name} `, fits = g.rows.filter((r) => r.diff != null && !r.extra), judged = fits.filter((r) => !r.K.loose), on = judged.length ? judged : fits;
-      if (!on.length) { const r = g.rows[0]; return `<div>${who}${money(r.ours)} at ${sizeOf(r, r.x)}; ${shopLink(r)} ${money(r.theirs)}${r.K.by === "gram" ? " by weight" : ` at ${sizeOf(r, r.at)}`}</div>`; }
+      const at = p.carats && g.i != null ? ` at ${ct(p.carats[g.i])}` : "", against = at ? "Against the middle shop, at the size where it is furthest above" : on.length > 1 ? "Against the middle one of these prices" : "Against that price";
+      if (!on.length) { const r = g.rows[0]; return `<div>${g.verdict ? `<span class="v ${g.verdict}" title="${against}">${WORD[g.verdict].replace(" every shop", "")} ${pct(g.diff)}${at}</span> ` : ""}${who}${money(r.ours)} at ${sizeOf(r, r.x)}; ${shopLink(r)} ${money(r.theirs)}${r.K.by === "gram" ? " by weight" : ` at ${sizeOf(r, r.at)}`}</div>`; }
       const low = Math.min(...on.map((r) => r.theirs)), high = Math.max(...on.map((r) => r.theirs));
-      const lone = on.every((r) => r.o.shop === on[0].o.shop), word = !judged.length ? "" : lone ? WORD[g.verdict].replace(" every shop", "") : WORD[g.verdict];
-      const chip = !judged.length ? `<span class="v ref" title="No match in this color, so no verdict">Beside ${esc(p.gem === "fancy-yellow" ? "white diamonds" : "blue sapphire")}</span>` : `<span class="v ${g.verdict}" title="${on.length > 1 ? "Against the middle one of these prices" : "Against that price"}">${word} ${pct(g.diff)}</span>`;
+      const lone = on.every((r) => r.o.shop === on[0].o.shop), word = !g.verdict ? "" : lone ? WORD[g.verdict].replace(" every shop", "") : WORD[g.verdict];
+      const chip = g.other ? `<span class="v ref" title="A lower grade than ours, so no verdict">Beside a lower grade</span>` : !judged.length ? `<span class="v ref" title="No match in this color, so no verdict">Beside ${esc(p.gem === "fancy-yellow" ? "white diamonds" : "blue sapphire")}</span>` : `<span class="v ${g.verdict}" title="${against}">${word} ${pct(g.diff)}${at}</span>`;
       const other = (r) => (/theirs has/.test(r.how) ? ` for ${sizeOf(r, r.at)}` : ""); // their size, where it is not ours
       if (on.every((r) => r.x === on[0].x)) {
         const far = on.filter(other).map((r) => r.at), size = !far.length ? "" : ` (${far.length < on.length ? "some " : ""}for ${Math.min(...far) === Math.max(...far) ? "" : `${num(Math.min(...far))} – `}${ct(Math.max(...far))})`;
@@ -367,7 +387,9 @@
     return out;
   }
   // What a piece's stones are priced at: the shop's figure, or the market one for a piece it holds under TraxNYC (lab-grown only)
-  const smallUsed = (p, s) => (s.origin === "Lab" && PR.heldOf(p) ? PR.LAB_MARKET.small : s.ours);
+  // and for the small natural stones of one it keeps within 10% of the middle shop
+  const nearSmall = (p, s) => { const n = PR.limitOf(p, s.origin); return n && n.small && n.small[s.key.split("|")[0]]; };
+  const smallUsed = (p, s) => (s.origin === "Lab" && PR.heldOf(p) ? PR.LAB_MARKET.small : nearSmall(p, s) || s.ours);
   const centreUsed = (p, s, c) => (s.origin === "Lab" && !s.rule && PR.heldOf(p) && PR.LAB_MARKET.center[c]) || s.T.ours(c, p.shape);
   const state_word = (d, high = MK.NEAR) => (d > high ? "over" : d < -MK.NEAR ? "under" : "near"); // a piece turns at 10% above (MK.HIGH), a stone at 15%
   const gapCell = (d, high) => `<td><span class="v ${state_word(d, high)}">${pct(d)}</span></td>`;
@@ -391,15 +413,16 @@
     const sizes = caratsOf(p), line = (label, cells, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td class="l">${label}</td>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
     const chip = (g) => (g == null ? "" : ` <span class="v ${g > MK.HIGH ? "over" : g < -MK.NEAR ? "low" : "near"}">${pct(g)}</span>`);
     const body = originsOf(p).map((k) => {
-      const now = sizeGaps(p, k, "t"), then = sizeGaps(p, k, "s"), L = limitOf(p, k); if (!now.gaps.some((g) => g != null)) return "";
+      const was = sizeGaps(p, k, "w"), now = sizeGaps(p, k, "t"), then = sizeGaps(p, k, "s"), L = limitOf(p, k), here = inShop(p, k); if (!now.gaps.some((g) => g != null)) return "";
       const at = (i) => now.pts.filter((t) => t.i === i), trax = sizes.map((_, i) => at(i).find((t) => t.o.shop === "TraxNYC" && MK.traxClose(p, t.K)));
       return line(`<b>${k}</b>, shops read`, sizes.map((_, i) => (at(i).length ? `<span title="${esc(at(i).map((t) => `${t.o.shop} ${money(t.theirs)}${Math.abs(t.at - t.x) > 0.02 ? ` (theirs is ${ct(t.at)})` : ""}`).join("; "))}">${at(i).length}</span>` : "—")), "gap")
         + line("The middle shop", now.gaps.map((g, i) => (g == null ? "—" : money(now.ours[i] / (1 + g)))))
         + (trax.some(Boolean) ? line("TraxNYC, the same design", trax.map((t) => (t ? link(t.page, money(t.theirs), t.o.note) : "—"))) : "")
-        + line("Ours today", now.ours.map((x, i) => money(x) + chip(now.gaps[i])))
-        + (L && !L.ready ? line("10% above the middle", sizes.map((c) => { const w = L.at.find(([z]) => z === c); return w ? money(w[2]) : "—"; })) : line("Suggested", then.ours.map((x, i) => `<b>${money(x)}</b>${chip(then.gaps[i])}`)));
+        + (here ? line("Ours before December 22", was.ours.map((x, i) => money(x) + chip(was.gaps[i]))) : "")
+        + line(here ? "<b>Ours today</b>" : "Ours today", now.ours.map((x, i) => (here ? `<b>${money(x)}</b>` : money(x)) + chip(now.gaps[i])))
+        + (here ? "" : L && !L.ready ? line("10% above the middle", sizes.map((c) => { const w = L.at.find(([z]) => z === c); return w ? money(w[2]) : "—"; })) : line("Suggested", then.ours.map((x, i) => `<b>${money(x)}</b>${chip(then.gaps[i])}`)));
     }).join("");
-    return !body ? "" : `<section><h3>Against the middle shop at every size, in 14K</h3><table class="matrix"><thead><tr><th class="l">Stones</th>${sizes.map((c) => `<th>${ct(c)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table><p class="note">Point at a number of shops to see them; where a shop’s size is not ours, its price is worked out for ours. A dash: no shop sells that size, so it follows the sizes beside it.${limited(p).some((L) => !L.ready) ? " Not lowered yet: it needs our own cost first." : ""}</p></section>`;
+    return !body ? "" : `<section><h3>Against the middle shop at every size, in 14K</h3><table class="matrix"><thead><tr><th class="l">Stones</th>${sizes.map((c) => `<th>${ct(c)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table><p class="note">Point at a number of shops to see them; where a shop’s size is not ours, its price is worked out for ours. A dash: no shop sells that size, so it follows the sizes beside it.${originsOf(p).some((k) => MK.bySize(p, k).some((t) => t.at > t.x * 1.15)) ? " Where a shop’s smallest is bigger than our biggest, its price stands as it is: ours should not cost more than a bigger one." : ""}${limited(p).some((L) => !L.ready) ? " Not lowered yet: it needs our own cost first." : ""}</p></section>`;
   }
   function checksHTML(p) {
     const P = pricesOf(p); let h = "";
@@ -437,7 +460,7 @@
   const partsOf = (p, q, stone) => (p.price ? "Set price: choices do not change it" : (usesBand(p) && stone && stone.origin === "Lab"
     ? `band ${money(q.laborUsd)} + centre ${money(q.centerUsd)} + gold difference from 14K ${money(q.goldUsd)}`
     : `gold ${money(q.goldUsd)} (${q.goldG} g) + labor ${money(q.laborUsd)} + accents ${money(q.accentUsd)} + centre ${money(q.centerUsd)}`)
-    + (q.part < 1 ? `, then ${pct(q.part - 1)} to stay under TraxNYC` : ""));
+    + (q.part < 1 ? `, then ${pct(q.part - 1)} to stay ${inShop(p, groupOf(q)) ? `within ${MK.HIGH * 100}% of the middle shop` : "under TraxNYC"}` : ""));
   function detailHTML(p) {
     const P = pricesOf(p);
     const byCarat = !!p.carats;
@@ -453,7 +476,7 @@
       for (const a of across) PR.KARATS.forEach((k, j) => {
         const x = at.get(`${byCarat ? size : a}|${byCarat ? a : null}|${k}|${stonesKey(s)}`);
         const isFirst = ["karat", "size", "carat", "diamond", "clarity", "color"].every((f) => x.q[f] === P.first[f]);
-        const title = partsOf(p, x.q, s) + (state.market ? `${x.s.move ? `, then ${pct(x.s.move.f - 1)} to meet the market` : ""}${x.s.limit ? `, then ${pct(x.s.limit - 1)} for the 10% limit` : ""}. Today ${money(x.t.price)}` : "");
+        const title = partsOf(p, x.q, s) + (state.market ? `${x.s.move ? `, then ${pct(x.s.move.f - 1)} to meet the market` : ""}${x.s.limit ? `, then ${pct(x.s.limit - 1)} for the 10% limit` : ""}. Today ${money(x.t.price)}` : "") + (x.w.price !== x.t.price ? `. Before December 22: ${money(x.w.price)}` : "");
         h += `<td class="${j ? "" : "s"}${isFirst ? " on" : ""}" title="${esc(title)}">${money(x.q.price)}${state.market && x.s.price !== x.t.price ? `<small class="old">${money(x.t.price)}</small>` : ""}</td>`;
       });
       h += "</tr>";
@@ -464,11 +487,11 @@
   const stonesKey = (s) => (s ? `${s.origin}|${s.clarity || ""}|${s.color || ""}` : "");
 
   /* ----- Filters ----- */
-  // The versions more than 10% above the middle shop today, at any size they come in (kept per piece at the gold price on screen)
+  // The versions more than 10% above the middle shop before the limit, at any size they come in (kept per piece at the gold price on screen)
   let overs = new Map();
-  function overNow(p) {
+  function overWas(p) {
     if (p.inquire) return [];
-    if (!overs.has(p.id)) overs.set(p.id, [...new Set(MK.comparables(p).map((K) => K.origin || "Gold"))].filter((k) => (k === "Gold" ? !p.diamonds.length : originsOf(p).includes(k)) && sizeGaps(p, k, "t").gaps.some((g) => g != null && g > MK.HIGH + 1e-9)));
+    if (!overs.has(p.id)) overs.set(p.id, [...new Set(MK.comparables(p).map((K) => K.origin || "Gold"))].filter((k) => (k === "Gold" ? !p.diamonds.length : originsOf(p).includes(k)) && (inShop(p, k) || sizeGaps(p, k, "w").gaps.some((g) => g != null && g > MK.HIGH + 1e-9))));
     return overs.get(p.id);
   }
   const state = { q: "", cat: "", type: "", shape: "", origin: "", sort: "", check: "", market: false, all: false, open: new Set() };
@@ -488,7 +511,7 @@
       if (state.origin === "none" && (p.diamonds.length || p.inquire)) return false;
       if ((state.origin === "Lab" || state.origin === "Natural") && !originsOf(p).includes(state.origin)) return false;
       if (state.check === "trax") { if (!pricesOf(p).trax.length) return false; }
-      else if (state.check === "limit" || state.check === "waits") { if (!overNow(p).some((k) => (state.check === "waits") === !!(limitOf(p, k) && !limitOf(p, k).ready))) return false; }
+      else if (state.check === "limit" || state.check === "waits") { if (!overWas(p).some((k) => (state.check === "waits") === !!(limitOf(p, k) && !limitOf(p, k).ready))) return false; }
       else if (state.check) { const v = verdictsOf(p); if (state.check === "none" ? v.length || p.inquire : !v.includes(state.check)) return false; }
       const hay = `${p.name} ${p.sku} ${p.id} ${p.tags.join(" ")} ${p.brand || ""} ${p.ref || ""} ${gemName(p)}`.toLowerCase();
       return words.every((w) => hay.includes(w));
@@ -541,6 +564,7 @@
       + kv("Labor and accents", [["Labor markup", `× ${I.laborRetailMultiple}`], ["Lab accent stones, per ct", money(I.labMeleeUsdPerCtw)], ["Natural accent stones, per ct", money(I.naturalMeleeUsdPerCtw)], ["Accent markup", `× ${I.accentRetailFactor}`], ["Each centre ct over 1, gold", `+ ${I.extraGoldGramsPerCtOver1} g`], ["Each centre ct over 1, labor", `+ ${money(I.extraLaborUsdPerCtOver1)}`], ["Prices round up to", money(I.roundingUsd)]])
       + kv("Lab engagement rings", [["Plain band", money(I.labBandUsd.plain)], [`Accents up to ${I.labBandSmallMaxCtw} ct`, money(I.labBandUsd.small)], [`Accents up to ${I.labBandBiggerMaxCtw} ct`, money(I.labBandUsd.bigger)], ["Larger accents", money(I.labBandUsd.biggest)], ["Centre, per ct", money(I.labEngagementUsdPerCt)]])
       + kv("Lab stones, pieces held under TraxNYC", [["Small stones, per ct", money(PR.LAB_MARKET.small)], ...Object.entries(PR.LAB_MARKET.center).sort((a, b) => a[0] - b[0]).map(([c, v]) => [`Centre, ${ct(+c)}`, money(v)]), ["Held while gold is at or under", money(I.heldUpToGoldUsd)]])
+      + kv("Natural stones, pieces kept within 10%", [...Object.entries(PR.NATURAL_MARKET.small).map(([k, v]) => [`Small ${k === "white" ? "white diamonds" : (PR.GEMS[k] || {}).plural || k}, per ct`, money(v)]), ["In natural bracelets and bands", String(CATALOG.filter((p) => (PR.limitOf(p, "Natural") || {}).small).length)], ["Held while gold is at or under", money(I.heldUpToGoldUsd)]])
       + `<section><h2>Centre stone, by carat</h2><table><tr><th></th><th>Lab</th><th>Natural</th></tr>${Object.keys(PR.BENCHMARKS).map(Number).sort((a, b) => a - b).map((c) => `<tr><td>${c} ct</td><td>${money(PR.BENCHMARKS[c].Lab)}</td><td>${money(PR.BENCHMARKS[c].Natural)}</td></tr>`).join("")}<tr><td>Markup</td><td colspan="2">× ${I.centerDiamondAllowance}</td></tr></table></section>`
       + kv("Natural grades", [...f(PR.CLARITY.Natural), ...f(PR.COLOR.Natural)])
       + kv("Lab grades", [...f(PR.CLARITY.Lab), ...f(PR.COLOR.Lab)])
@@ -552,7 +576,7 @@
   function tally() { // how our pieces stand against other shops, at the gold price and stone figures on screen
     const n = {}; CATALOG.forEach((p) => pricesOf(p).checks.forEach((g) => { const t = (n[g.name] = n[g.name] || { over: 0, high: 0, near: 0, low: 0, under: 0, none: 0 }); t[g.verdict || "none"] += 1; }));
     const bare = CATALOG.filter((p) => !p.inquire && !pricesOf(p).checks.length).length;
-    $("#tally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Our 14K prices against other shops${state.market ? ", with the suggested prices" : ", today"}</th>${Object.values(WORD).map((w) => `<th>${w}</th>`).join("")}<th>No matching size</th></tr></thead><tbody>${[["Lab", "Lab-grown pieces"], ["Natural", "Natural stones"], ["Gold", "Gold only"]].filter(([k]) => n[k]).map(([k, t]) => `<tr><td class="l">${t}</td>${[...Object.keys(WORD), "none"].map((v) => `<td>${n[k][v]}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">At one size a piece, the one its page opens at or near it. “In line” is from ${MK.NEAR * 100}% below the middle shop to ${MK.HIGH * 100}% above it. “Above every shop” is more than ${MK.HIGH * 100}% over the dearest one, “below every shop” more than ${MK.NEAR * 100}% under the cheapest; “high side” and “low side” are in between. ${bare} pieces had nothing close enough to compare; their stones are still checked below.</p>`;
+    $("#tally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Our 14K prices against other shops${state.market ? ", with the suggested prices" : ", today"}</th>${Object.values(WORD).map((w) => `<th>${w}</th>`).join("")}<th>No match</th></tr></thead><tbody>${[["Lab", "Lab-grown pieces"], ["Natural", "Natural stones"], ["Gold", "Gold only"]].filter(([k]) => n[k]).map(([k, t]) => `<tr><td class="l">${t}</td>${[...Object.keys(WORD), "none"].map((v) => `<td>${n[k][v]}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="note">“Above every shop” and “high side” are more than ${MK.HIGH * 100}% above the middle shop at any size the piece comes in, over all of the shops there or only some${state.market ? "" : ": since December 22, only the pieces that wait for our own cost"}. “In line” is from there down to ${MK.NEAR * 100}% below it. “Below every shop” is more than ${MK.NEAR * 100}% under the cheapest one at the size the page opens at, or near it, and “low side” that much under the middle one. ${bare} pieces had nothing close enough to compare; their stones are still checked below.</p>`;
   }
   const LIMIT_KINDS = ["Pendants", "Drop earrings", "Diamond wedding bands", "Diamond hoops", "Diamond huggies", "Engagement rings", "Bracelets and necklaces", "Cluster studs", "Cluster rings", "Fashion rings with a centre stone", "Plain gold", "Natural diamonds: bracelets and bands", "Solitaire studs", "Halo, three-stone and toi et moi studs", "Hidden-halo studs", "Natural gem rings and birthstones"];
   function limitKind(p, k) {
@@ -563,14 +587,14 @@
     if (p.cat === "earrings") return !p.carats ? (has(/Hugg/) ? "Diamond huggies" : has(/Hoops/) ? "Diamond hoops" : "Cluster studs") : has(/Hidden/) ? "Hidden-halo studs" : has(/Halo Studs|Toi et Moi|Three-Stone Studs/) ? "Halo, three-stone and toi et moi studs" : has(/Drop|Threader|Leverback|Charm/) ? "Drop earrings" : "Solitaire studs";
     return p.cat === "engagement" ? "Engagement rings" : p.type === "ring" ? (p.carats ? "Fashion rings with a centre stone" : "Cluster rings") : p.type === "band" ? "Diamond wedding bands" : "Bracelets and necklaces";
   }
-  function limitTally() { // the pieces more than 10% above the middle shop today, by kind, and what is suggested
+  function limitTally() { // the pieces that were more than 10% above the middle shop, by kind: those that came down and those that wait
     const T = {}, mid = (a) => (a.length ? MK.middle(a) : null); let down = 0, waits = 0;
-    CATALOG.forEach((p) => overNow(p).forEach((k) => {
-      const t = (T[limitKind(p, k)] = T[limitKind(p, k)] || { n: 0, down: 0, waits: 0, a: [], b: [] }), L = limitOf(p, k), now = sizeGaps(p, k, "t").gaps, i = now.reduce((b, g, j) => (g != null && (b < 0 || g > now[b]) ? j : b), -1);
-      t.n += 1; t.a.push(now[i]);
-      if (L && !L.ready) { t.waits += 1; waits += 1; } else { t.down += 1; down += 1; t.b.push(sizeGaps(p, k, "s").gaps[i]); }
+    CATALOG.forEach((p) => overWas(p).forEach((k) => {
+      const t = (T[limitKind(p, k)] = T[limitKind(p, k)] || { n: 0, down: 0, waits: 0, a: [], b: [] }), L = limitOf(p, k), was = sizeGaps(p, k, "w").gaps, i = was.reduce((b, g, j) => (g != null && (b < 0 || g > was[b]) ? j : b), -1);
+      t.n += 1; if (i >= 0) t.a.push(was[i]); // none where only a lower grade is sold elsewhere
+      if (L && !L.ready) { t.waits += 1; waits += 1; } else { t.down += 1; down += 1; if (i >= 0) t.b.push(sizeGaps(p, k, "s").gaps[i]); }
     }));
-    $("#limitTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">More than ${MK.HIGH * 100}% above the middle shop today, at any size</th><th>Pieces</th><th>Come down</th><th>Need our cost first</th><th>Above, now</th><th>Above, after</th></tr></thead><tbody>${LIMIT_KINDS.filter((k) => T[k]).map((k) => `<tr><td class="l">${k}</td><td>${T[k].n}</td><td>${T[k].down || "—"}</td><td>${T[k].waits || "—"}</td><td>${pct(mid(T[k].a))}</td><td>${T[k].b.length ? pct(mid(T[k].b)) : "—"}</td></tr>`).join("")}<tr class="gap"><td class="l"><b>All</b></td><td><b>${down + waits}</b></td><td><b>${down}</b></td><td><b>${waits}</b></td><td></td><td></td></tr></tbody></table><p class="note">“Above” is the middle piece of each kind, at the size where it is furthest above. A piece with both lab and natural stones counts once for each. Choose “Over 10%: comes down” or “Over 10%: needs our cost” under Price check to see them.</p>`;
+    $("#limitTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">More than ${MK.HIGH * 100}% above the middle shop before December 22, at any size</th><th>Pieces</th><th>Came down</th><th>Need our cost first</th><th>Above, before</th><th>Above, now</th></tr></thead><tbody>${LIMIT_KINDS.filter((k) => T[k]).map((k) => `<tr><td class="l">${k}</td><td>${T[k].n}</td><td>${T[k].down || "—"}</td><td>${T[k].waits || "—"}</td><td>${pct(mid(T[k].a))}</td><td>${T[k].b.length ? pct(mid(T[k].b)) : "—"}</td></tr>`).join("")}<tr class="gap"><td class="l"><b>All</b></td><td><b>${down + waits}</b></td><td><b>${down}</b></td><td><b>${waits}</b></td><td></td><td></td></tr></tbody></table><p class="note">“Above” is the middle piece of each kind, at the size where it is furthest above. A piece with both lab and natural stones counts once for each. Choose “Brought within 10%” or “Over 10%: needs our cost” under Price check to see them.</p>`;
   }
   function suggested() { // how the suggested prices fall against today's, at the gold price on screen
     const n = { open: { down: 0, up: 0, same: 0 }, all: { down: 0, up: 0, same: 0 } }, moved = { over: 0, under: 0, held: 0, trax: 0, traxLab: 0, just: 0, shop: 0 }, rings = { women: [], men: [] };
@@ -592,7 +616,7 @@
     const share = (d) => `${Math.round(d * 100)}%`;
     const sizesNote = `Ring sizes, the TraxNYC way (the shop charges them since December 20, on staging; at full sizes only since December 21): the ${rings.women.length} women’s rings and bands cost the listed price up to size 5½, the ${rings.men.length} men’s bands up to size 8½, and each full size above costs more. At the suggested prices a women’s size 7 costs ${share(mid(rings.women))} more than the listed price in the middle of them (from ${share(Math.min(...rings.women))} to ${share(Math.max(...rings.women))}); a men’s size 10, ${share(mid(rings.men))}. Open a ring to see every size.`;
     const row = (label, t) => `<tr><td class="l">${label}</td>${["down", "up", "same"].map((k) => `<td>${t[k].toLocaleString("en-US")}</td>`).join("")}</tr>`;
-    $("#suggestTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Suggested against today</th><th>Lower</th><th>Higher</th><th>The same</th></tr></thead><tbody>${row("Opening prices", n.open)}${row("Every price", n.all)}</tbody></table><p class="note">Lab-grown versions keep the formula, except those the 10% limit brings down (the box above) and the ${moved.traxLab} pieces where it costs as much as or more than TraxNYC’s same design: those take the suggested pricing, with their stones at market prices, and come in under TraxNYC${moved.trax > moved.traxLab ? `, as ${moved.trax - moved.traxLab === 1 ? "does 1 plain gold band" : `do ${moved.trax - moved.traxLab} plain gold bands`} against its plain band` : ""}. ${moved.just === moved.trax ? `All ${moved.trax}` : `${moved.just} of the ${moved.trax}`} sit just under TraxNYC’s price, the last $25 step below it${moved.just === moved.trax ? "" : "; the market prices bring the rest lower"}. The shop charges ${moved.shop === moved.trax ? "them" : `${moved.shop} of them`} ${SINCE}${PR.gold().usdPerOz <= I.heldUpToGoldUsd ? ", so those count as “the same” here" : `; with gold above ${money(I.heldUpToGoldUsd)} they rise with it, like every other piece`}, unless the 10% limit takes one lower. Choose “Brought under TraxNYC” under Price check to see them. Of the other natural and plain gold versions, ${moved.over} come down to a shop’s price and ${moved.under} go up to one, before the 10% limit.${moved.held ? ` ${moved.held} stay above or below every shop on purpose: the only shops to compare sell another grade, and the row says so.` : ""} The others change only by their stones, or not at all. Sort by “Biggest suggested cut” or “Biggest suggested rise” to go through them.</p><p class="note">${sizesNote}</p>`;
+    $("#suggestTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Suggested against today</th><th>Lower</th><th>Higher</th><th>The same</th></tr></thead><tbody>${row("Opening prices", n.open)}${row("Every price", n.all)}</tbody></table><p class="note">The shop already charges the prices kept within 10% of the middle shop (the first box) ${SINCE}, so they count as “the same” here. Other lab-grown versions keep the formula, except the ${moved.traxLab} pieces where it costs as much as or more than TraxNYC’s same design: those take the suggested pricing, with their stones at market prices, and come in under TraxNYC${moved.trax > moved.traxLab ? `, as ${moved.trax - moved.traxLab === 1 ? "does 1 plain gold band" : `do ${moved.trax - moved.traxLab} plain gold bands`} against its plain band` : ""}. ${moved.just === moved.trax ? `All ${moved.trax}` : `${moved.just} of the ${moved.trax}`} sit just under TraxNYC’s price, the last $25 step below it${moved.just === moved.trax ? "" : "; the market prices bring the rest lower"}. The shop charges ${moved.shop === moved.trax ? "them" : `${moved.shop} of them`} ${SINCE}${PR.gold().usdPerOz <= I.heldUpToGoldUsd ? ", so those count as “the same” too" : `; with gold above ${money(I.heldUpToGoldUsd)} they rise with it, like every other piece`}. Choose “Brought under TraxNYC” under Price check to see them. Of the other natural and plain gold versions, ${moved.over} come down to a shop’s price and ${moved.under} go up to one.${moved.held ? ` ${moved.held} stay above or below every shop on purpose: the only shops to compare sell another grade, and the row says so.` : ""} The others change only by their stones, or not at all. Sort by “Biggest suggested cut” or “Biggest suggested rise” to go through them.</p><p class="note">${sizesNote}</p>`;
   }
   function market() {
     const day = new Date(`${MK.READ}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -625,7 +649,7 @@
   const checkCells = (g) => {
     if (!g) return ["", "", "", "", "", "", ""];
     const on = g.rows.filter((r) => r.diff != null && !r.extra && !r.K.loose), all = on.length ? on : g.rows.slice(0, 1);
-    return [WORD[g.verdict] || "No matching size", [...new Set(all.map((r) => sizeOf(r, r.x) + (/theirs has/.test(r.how) ? ` (theirs ${sizeOf(r, r.at)})` : "")))].join(" | "), Math.round(Math.min(...all.map((r) => r.theirs))), Math.round(Math.max(...all.map((r) => r.theirs))), [...new Set(all.map((r) => Math.round(r.ours)))].join(" | "), g.diff == null ? "" : Math.round(g.diff * 100), all.map((r) => `${r.o.shop}: ${r.page}`).join(" | ")];
+    return [WORD[g.verdict] || (g.other ? "Only a lower grade to compare" : "No matching size"), [...new Set(all.map((r) => sizeOf(r, r.x) + (/theirs has/.test(r.how) ? ` (theirs ${sizeOf(r, r.at)})` : "")))].join(" | "), Math.round(Math.min(...all.map((r) => r.theirs))), Math.round(Math.max(...all.map((r) => r.theirs))), [...new Set(all.map((r) => Math.round(r.ours)))].join(" | "), g.diff == null ? "" : Math.round(g.diff * 100), all.map((r) => `${r.o.shop}: ${r.page}`).join(" | ")];
   };
   $("#csvPieces").addEventListener("click", () => save("wolfs-pricing-pieces", [["SKU", "Name", "Department", "Type", "Gold grams (14K)", "Width mm", "Sizes", "Shape", "Other shapes", "Choice of band", "Gem", "Carats", "Accent carats", "Labor", "Lab clarity", "Lab color", "Natural clarity", "Natural color", "Rule today", "Opening price", "Lab from", "Lab to", "Natural from", "Natural to", "Gold only from", "Gold only to",
     "Opening price today", "Opening price by the formula", "Opening price with suggested stones", "Suggested opening price", "Suggested change %", "Why", "Suggested lab from", "Suggested lab to", "Suggested natural from", "Suggested natural to", "Suggested gold only from", "Suggested gold only to", "Today at ring size 7", "Today at ring size 10", "Suggested at ring size 7", "Suggested at ring size 10", ...["Lab or gold", "Natural"].flatMap((g) => ["price check", "compared at", "shops from", "shops to", "ours there", "against the middle %", "links"].map((c) => `${g}: ${c}`)), "Stone price links"]]
@@ -642,7 +666,7 @@
   const bar = document.querySelector("header");
   const fit = () => document.documentElement.style.setProperty("--bar", `${bar.offsetHeight}px`);
   new ResizeObserver(fit).observe(bar);
-  // A link can open the sheet on one price check, e.g. ?check=trax for the pieces brought under TraxNYC (2026-12-21) or ?check=limit for those the 10% limit brings down (2026-12-22)
+  // A link can open the sheet on one price check, e.g. ?check=trax for the pieces brought under TraxNYC (2026-12-21) or ?check=limit for those brought within 10% of the middle shop (2026-12-22)
   const asked = new URLSearchParams(location.search).get("check");
   if (asked && [...$("#check").options].some((o) => o.value === asked)) { state.check = asked; $("#check").value = asked; }
   if (asked === "limit" || asked === "waits") $("#limitBox").open = true; // with its summary by kind of piece

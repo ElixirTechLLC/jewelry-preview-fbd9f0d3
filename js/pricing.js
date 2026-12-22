@@ -37,7 +37,7 @@
     paveBandUsd: { Lab: 300, Natural: 700 },
     paveBandCtw: 0.22, // as on the Lumiere Round Pave Solitaire
     plainSolitaireBase14KUsd: 1000,   // ER-001 in 14K, plain band (kept for reference; the band tiers above are what price)
-    // The pieces of HELD_AT keep their figure while gold is at or under this, 5% above the $3,658 it stood at when they were set (2026-12-21);
+    // The pieces of HELD_AT and LIMIT_AT keep their figure while gold is at or under this, 5% above the $3,658 it stood at when they were set (2026-12-21);
     // past it they rise with gold like every other piece
     heldUpToGoldUsd: 3840,
     // On hold for the live site (2026-12-22): there these pieces keep the formula, whatever else is released. True lets them go live.
@@ -64,9 +64,11 @@
   /* Price factor vs a round center stone (SHAPE FACTORS) */
   const SHAPE_FACTORS = { Round: 1, Oval: 0.94, Emerald: 0.88, Cushion: 0.9, Pear: 0.94, Marquise: 1, Radiant: 0.92, Princess: 0.89, Asscher: 0.89, Heart: 0.9 };
 
-  /* What lab-grown diamonds sell for loose (2026-12-17, the pricing sheet's research), for the pieces of HELD_AT only: small stones per
-     carat, centre stones by carat. A size that is not listed keeps its benchmark. */
+  /* What stones sell for loose (2026-12-17, the pricing sheet's research), for the held pieces only. LAB_MARKET, for HELD_AT: small
+     lab-grown diamonds per carat, centre stones by carat; a size that is not listed keeps its benchmark. NATURAL_MARKET, for the
+     natural versions of NATURAL_AT_MARKET: small stones per carat. */
   const LAB_MARKET = { small: 250, center: { 0.75: 420, 1: 500, 1.5: 675, 2: 875, 3: 1350, 4: 1600, 5: 1950 } };
+  const NATURAL_MARKET = { small: { white: 1000, sapphire: 750, ruby: 850 } };
 
   /* Pieces held at a set figure (2026-12-22, the owners; on staging first): the lab-grown version of 122 pieces, and three plain gold
      bands. Each asks a figure of its own in 14K at one size: [USD, that size (a number is the carats, text a length, null the
@@ -107,6 +109,136 @@
     [725, null, "WB-004"],
     [600, null, "WB-043"],
   ];
+
+  /* Pieces kept within 10% of the market (2026-12-22, the owners; on staging first): 234 versions of 230 pieces that asked more than
+     10% above the middle of the shops selling the same or a similar piece, at one stone size or more. LIMIT_AT: [version, the length
+     compared (null: the reference size), its price in 14K, item numbers], the price by carat where a piece has a choice of them; a
+     carat that is not listed keeps the formula. As with HELD_AT, the other choices of a size (gold, clarity, length) move by its
+     share, the figure holds while gold is at or under INPUTS.heldUpToGoldUsd, and no piece is raised to it. A piece's other shapes go
+     with it, never dearer than the shape listed: a lab-grown stone costs about the same in every shape. The natural versions of
+     NATURAL_AT_MARKET take their small stones at NATURAL_MARKET; most need no figure besides. The internal pricing sheet works all of
+     it out again (docs/price-limit.js) and shows any that drifts. */
+  const LIMIT_AT = [
+    ["Lab", null, { 1: 1775 }, "ER-011 ER-012 ER-056 ER-064"],
+    ["Lab", null, { 1: 1525 }, "ER-029 ER-049"],
+    ["Lab", null, { 1: 1475 }, "ER-053"],
+    ["Lab", null, { 1: 1675 }, "ER-057"],
+    ["Lab", null, { 1: 1575 }, "ER-062"],
+    ["Lab", null, { 1: 1700 }, "ER-065"],
+    ["Lab", null, { 1: 1475, 2: 2225, 3: 2825, 4: 3200, 5: 3650 }, "RG-003"],
+    ["Lab", null, { 1: 1775, 2: 2550, 3: 3075, 4: 3450, 5: 3875 }, "RG-007"],
+    ["Lab", null, { 1: 1700, 2: 2450, 3: 3050, 4: 3450, 5: 3875 }, "RG-009"],
+    ["Gold", null, 1250, "RG-019"],
+    ["Gold", null, 1000, "RG-020"],
+    ["Lab", null, 800, "RG-023"],
+    ["Lab", null, 1050, "RG-027"],
+    ["Lab", null, 1525, "RG-028"],
+    ["Lab", null, 1775, "RG-036"],
+    ["Lab", null, 750, "RG-040"],
+    ["Gold", null, 750, "RG-050"],
+    ["Lab", null, { 1: 1525, 1.5: 2125 }, "RG-077"],
+    ["Lab", null, { 1.5: 2050 }, "RG-078"],
+    ["Lab", null, 1075, "WB-011 WB-021"],
+    ["Lab", null, 1225, "WB-013 WB-017"],
+    ["Lab", null, 1050, "WB-014 WB-015 WB-020 WB-027 WB-039 WB-066"],
+    ["Lab", null, 1150, "WB-016 WB-019 WB-065"],
+    ["Lab", null, 1175, "WB-018"],
+    ["Lab", null, 1900, "WB-023 WB-032 WB-037 WB-054 WB-058"],
+    ["Lab", null, 1750, "WB-029"],
+    ["Lab", null, 1375, "WB-030"],
+    ["Lab", null, 775, "WB-031"],
+    ["Lab", null, 2050, "WB-038"],
+    ["Gold", null, 650, "WB-047"],
+    ["Lab", null, 1125, "WB-055"],
+    ["Lab", null, 1475, "WB-057"],
+    ["Lab", null, 1275, "WB-061"],
+    ["Lab", null, 1200, "WB-064"],
+    ["Gold", null, 875, "WB-069"],
+    ["Gold", null, 1000, "WB-070"],
+    ["Lab", null, 1450, "WB-078 WB-083"],
+    ["Natural", null, 1975, "WB-082 WB-089"],
+    ["Natural", null, 1875, "WB-083"],
+    ["Natural", null, 2550, "WB-088"],
+    ["Natural", "7 in", 8750, "BR-044"],
+    ["Natural", "7 in", 7200, "BR-045"],
+    ["Lab", "7 in", 4000, "BR-048"],
+    ["Lab", "7 in", 2650, "BR-050"],
+    ["Lab", "7 in", 3450, "BR-051"],
+    ["Lab", null, 3450, "BR-093 BR-095"],
+    ["Gold", null, 650, "CH-002"],
+    ["Lab", null, { 1: 1525, 1.5: 1725, 2: 1975 }, "CH-027"],
+    ["Lab", null, { 1: 1500, 1.5: 1725, 2: 2025 }, "CH-028"],
+    ["Lab", null, { 2: 2625 }, "CH-029 CH-043"],
+    ["Lab", null, { 2: 2550 }, "CH-030"],
+    ["Lab", null, { 1.5: 2275, 2: 2525 }, "CH-031"],
+    ["Lab", null, { 1.5: 2300, 2: 2550 }, "CH-032"],
+    ["Lab", null, { 2: 2700 }, "CH-033 CH-035"],
+    ["Lab", null, { 2: 2750 }, "CH-034"],
+    ["Lab", null, { 1: 1625, 1.5: 1825, 2: 2125 }, "CH-036"],
+    ["Lab", null, { 1: 1625, 1.5: 1850, 2: 2075 }, "CH-037"],
+    ["Lab", null, { 0.75: 1675, 1: 1750, 1.5: 1950, 2: 2275 }, "CH-038"],
+    ["Lab", null, { 0.5: 1500, 0.75: 1575, 1: 1650, 1.5: 1850, 2: 2125 }, "CH-039"],
+    ["Lab", null, { 0.5: 1575, 0.75: 1675, 1: 1750, 1.5: 1975, 2: 2275 }, "CH-040"],
+    ["Lab", null, { 0.75: 1650, 1: 1725, 1.5: 1950, 2: 2250 }, "CH-041"],
+    ["Lab", null, { 0.75: 1650, 1: 1725, 1.5: 1925, 2: 2175 }, "CH-042"],
+    ["Lab", null, { 1.5: 2375, 2: 2625 }, "CH-044 CH-058 CH-059"],
+    ["Lab", null, { 2: 2575 }, "CH-045 CH-060"],
+    ["Lab", null, { 1.5: 2500, 2: 2750 }, "CH-046 CH-061"],
+    ["Lab", null, { 1.5: 2200, 2: 2425 }, "CH-047"],
+    ["Lab", null, { 1: 1900, 1.5: 2125, 2: 2350 }, "CH-048"],
+    ["Lab", null, { 1: 1800, 1.5: 2000, 2: 2250 }, "CH-057"],
+    ["Lab", null, { 2: 2825 }, "CH-062"],
+    ["Lab", null, { 1.5: 1950, 2: 2275 }, "CH-063"],
+    ["Lab", null, { 0.75: 1500, 1: 1575, 1.5: 1800, 2: 2100 }, "CH-064"],
+    ["Natural", null, { 0.5: 700, 0.75: 750, 1: 825, 1.5: 1200 }, "CH-071"],
+    ["Natural", null, { 0.5: 750, 0.75: 800, 1: 850, 1.5: 1175 }, "CH-073"],
+    ["Lab", null, { 1.5: 2050 }, "CH-078"],
+    ["Natural", null, { 0.5: 675, 0.75: 725, 1: 775, 1.5: 1050 }, "CH-085"],
+    ["Lab", null, { 1.5: 2400, 2: 2625 }, "CH-095"],
+    ["Lab", null, { 0.5: 1150, 1: 1525, 1.5: 1700, 2: 1850, 3: 2350 }, "EA-057 EA-063"],
+    ["Lab", null, { 0.5: 1200, 1: 1550, 1.5: 1700, 2: 1850, 3: 2350 }, "EA-058 EA-061"],
+    ["Lab", null, { 0.5: 1250, 1: 1575, 1.5: 1725, 2: 1850, 3: 2350 }, "EA-059"],
+    ["Lab", null, { 0.5: 1225, 1: 1550, 1.5: 1725, 2: 1850, 3: 2375 }, "EA-060 EA-064 EA-065 EA-066"],
+    ["Lab", null, { 0.5: 1200, 1: 1550, 1.5: 1700, 2: 1850, 3: 2375 }, "EA-062"],
+    ["Lab", null, { 0.5: 1250, 1: 1625, 1.5: 1800, 2: 1950, 3: 2450 }, "EA-067"],
+    ["Lab", null, { 0.5: 1300, 1: 1625, 1.5: 1800, 2: 1950, 3: 2450 }, "EA-068 EA-070"],
+    ["Lab", null, { 0.5: 1325, 1: 1650, 1.5: 1800, 2: 1950, 3: 2450 }, "EA-069 EA-072"],
+    ["Lab", null, { 0.5: 1350, 1: 1650, 1.5: 1825, 2: 1950, 3: 2450 }, "EA-071"],
+    ["Lab", null, { 1.5: 1575, 2: 1725, 3: 2275 }, "EA-073 EA-074 EA-075 EA-077"],
+    ["Lab", null, { 2: 1725, 3: 2275 }, "EA-076"],
+    ["Lab", null, { 1.5: 1575, 2: 1725, 3: 2300 }, "EA-078"],
+    ["Lab", null, { 0.5: 1200, 1: 1575, 1.5: 1750, 2: 1900, 3: 2450 }, "EA-079 EA-085"],
+    ["Lab", null, { 0.5: 1250, 1: 1600, 1.5: 1750, 2: 1900, 3: 2450 }, "EA-080 EA-083"],
+    ["Lab", null, { 0.5: 1225, 1: 1550, 1.5: 1700, 2: 1850, 3: 2350 }, "EA-081"],
+    ["Lab", null, { 1: 1600, 1.5: 1775, 2: 1900, 3: 2425 }, "EA-082 EA-088"],
+    ["Lab", null, { 1: 1600, 1.5: 1750, 2: 1900, 3: 2425 }, "EA-084"],
+    ["Lab", null, { 1: 1600, 1.5: 1775, 2: 1900, 3: 2400 }, "EA-086 EA-087"],
+    ["Lab", null, { 1: 1450, 1.5: 1625, 2: 1800, 3: 2350 }, "EA-089 EA-095"],
+    ["Lab", null, { 1.5: 1650, 2: 1800, 3: 2350 }, "EA-090 EA-093"],
+    ["Lab", null, { 1.5: 1600, 2: 1750, 3: 2275 }, "EA-091"],
+    ["Lab", null, { 1.5: 1600, 2: 1750, 3: 2250 }, "EA-092 EA-096 EA-097 EA-098"],
+    ["Lab", null, { 1.5: 1650, 2: 1800, 3: 2325 }, "EA-094"],
+    ["Lab", null, 650, "EA-103 EA-104"],
+    ["Lab", null, 675, "EA-105 EA-137 EA-138 EA-139 EA-140 EA-141 EA-142 EA-143 EA-144"],
+    ["Lab", null, 775, "EA-106 EA-107"],
+    ["Lab", null, 1150, "EA-109 EA-110 EA-119 EA-126 EA-128 EA-131"],
+    ["Lab", null, 1625, "EA-111"],
+    ["Lab", null, 1675, "EA-112"],
+    ["Lab", null, 1125, "EA-116 EA-134"],
+    ["Lab", null, 1525, "EA-117 EA-132 EA-135"],
+    ["Lab", null, 1600, "EA-120"],
+    ["Lab", null, 1050, "EA-123 EA-125"],
+    ["Lab", null, 1175, "EA-127"],
+    ["Lab", null, 1475, "EA-130"],
+    ["Lab", null, 1000, "EA-133"],
+    ["Lab", null, 800, "EA-145 EA-147 EA-148 EA-150 EA-151 EA-152"],
+    ["Lab", null, 900, "EA-146"],
+    ["Gold", null, 450, "EA-230 EA-256"],
+    ["Natural", null, { 0.5: 400, 1: 450, 1.5: 500 }, "EA-329"],
+  ];
+  const NATURAL_AT_MARKET = "BR-016 BR-017 BR-021 BR-022 BR-023 BR-024 BR-025 BR-026 BR-027 BR-028 BR-029 BR-030 BR-031 BR-033 BR-034 BR-035 BR-036 " +
+    "BR-037 BR-038 BR-039 BR-040 BR-041 BR-042 BR-044 BR-045 BR-048 BR-049 BR-050 BR-051 BR-052 BR-053 BR-054 BR-055 BR-056 BR-057 BR-058 BR-059 " +
+    "BR-061 BR-062 BR-063 BR-064 BR-066 BR-067 BR-068 BR-071 BR-074 BR-075 BR-081 BR-086 BR-090 WB-082 WB-083 WB-088 WB-089";
 
   /* Diamond selections: origin, tier multiplier, grading target, SKU code.
      "Lab Premium" (LP) was dropped by the owners on 2026-11-28; one lab tier is offered.
@@ -275,21 +407,36 @@
   }
 
   const held = new Map(); // id → { p, usd, at, the share worked out at the gold price below }
+  const limits = new Map(); // "id|Lab, Natural or Gold" → { p, of, usd (one figure, or by carat), at, small (natural stones at the market), its shares }
   (function () {
-    const bySku = new Map((window.CATALOG || []).map((p) => [p.sku, p]));
-    HELD_AT.forEach(([usd, at, skus]) => skus.split(" ").forEach((sku) => { const p = bySku.get(sku); if (p) held.set(p.id, { p, usd, at }); }));
+    const bySku = new Map((window.CATALOG || []).map((p) => [p.sku, p])), each = (skus, fn) => skus.split(" ").forEach((sku) => { const p = bySku.get(sku); if (p) fn(p); });
+    HELD_AT.forEach(([usd, at, skus]) => each(skus, (p) => held.set(p.id, { p, usd, at })));
+    LIMIT_AT.forEach(([of, at, usd, skus]) => each(skus, (p) => limits.set(`${p.id}|${of}`, { p, of, usd, at })));
+    each(NATURAL_AT_MARKET, (p) => { const k = `${p.id}|Natural`; limits.set(k, Object.assign(limits.get(k) || { p, of: "Natural", usd: null, at: null }, { small: NATURAL_MARKET.small })); });
   })();
-  // Another shape of a held ring is held with it. While they are on hold for the live site, none is held there: rules.naturalOnInquiry
+  // Another shape of a held piece is held with it. While they are on hold for the live site, none is held there: rules.naturalOnInquiry
   // is on for the live pages, for the pages built for the live site and in the checkout, so all three ask the same price.
-  const heldOf = (p) => (rules.naturalOnInquiry && !INPUTS.heldOnLive ? null : held.get(p.variantOf || p.id) || null);
+  const onHold = () => rules.naturalOnInquiry && !INPUTS.heldOnLive;
+  const heldOf = (p) => (onHold() ? null : held.get(p.variantOf || p.id) || null);
+  const limitOf = (p, of) => (onHold() ? null : limits.get(`${p.variantOf || p.id}|${of}`) || null);
   const heldChoice = (h) => Object.assign({ karat: "14K", diamond: h.p.diamonds.find((d) => DIAMONDS[d].origin === "Lab") || null }, typeof h.at === "number" ? { carat: h.at } : h.at ? { size: h.at } : {});
   function heldShare(h) { // the part of its whole price that a held piece asks
     if (h.gold !== gold.usdPerOz) { h.share = Math.min(1, h.usd / quoteBase(h.p, heldChoice(h), "whole").price); h.gold = gold.usdPerOz; }
     return h.share;
   }
+  const limitUsd = (n, carat) => (n.usd && typeof n.usd === "object" ? n.usd[carat] : n.usd) || null; // its figure at this carat, if it has one
+  function limitShare(n, carat) { // the part of its whole price that a piece of LIMIT_AT asks at this carat
+    const usd = limitUsd(n, carat); if (!usd) return 1;
+    if (n.gold !== gold.usdPerOz) { n.gold = gold.usdPerOz; n.shares = {}; }
+    if (n.shares[carat] == null) {
+      const own = n.p.diamonds.filter((d) => DIAMONDS[d].origin === n.of);
+      n.shares[carat] = Math.min(1, usd / quoteBase(n.p, Object.assign({ karat: "14K", diamond: own.find((d) => /Select$/.test(d)) || own[0] || null }, carat && { carat }, n.at && { size: n.at }), "whole").price);
+    }
+    return n.shares[carat];
+  }
 
   /* Price one configuration. Returns the breakdown as well as the price. how is for this file and the pricing sheet: "formula" prices
-     a held piece as if it were not one, "whole" gives a held piece's price before its share, at a gold price that holds the figure. */
+     a held or limited piece as if it were not one, "whole" gives its price before its share, at a gold price that holds the figure. */
   function quote(p, choice, how) {
     const q = quoteBase(p, choice, how), add = q.fixed ? 0 : ringSizeUsd(p, q.price, choice && choice.ring);
     return add ? Object.assign(q, { price: q.price + add, ringUsd: add, ring: Number(choice.ring) }) : q;
@@ -323,6 +470,7 @@
     }
     const dia = dia0 ? Object.assign({}, dia0, { mult }) : null;
     const hold = how === "formula" || (dia && dia.origin !== "Lab") ? null : heldOf(p); // a set figure is for the lab-grown version, or for plain gold
+    const near = how === "formula" || hold ? null : limitOf(p, dia ? dia.origin : "Gold"); // or kept within 10% of the market
     const perGram = goldUsdPerGram(how === "whole" ? Math.min(gold.usdPerOz, INPUTS.heldUpToGoldUsd) : gold.usdPerOz);
     const carat = p.carats && c.carat ? Number(c.carat) : 0;
     // A pair of earrings (2026-12-06, catalog stones: 2): the carat choice is the pair's total, split over two matched stones, each priced
@@ -332,9 +480,9 @@
     const over = Math.max(0, each - 1) * stones;
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
     const laborUsd = p.labor + over * INPUTS.extraLaborUsdPerCtOver1;
-    const diamondMelee = dia ? (dia.origin === "Lab" ? (hold ? LAB_MARKET.small : INPUTS.labMeleeUsdPerCtw) : INPUTS.naturalMeleeUsdPerCtw) : 0;
+    const diamondMelee = dia ? (dia.origin === "Lab" ? (hold ? LAB_MARKET.small : INPUTS.labMeleeUsdPerCtw) : near && near.small ? near.small.white : INPUTS.naturalMeleeUsdPerCtw) : 0;
     const share = dia ? gemShare(p) : 0;
-    const gemMelee = share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee;
+    const gemMelee = share && near && near.small && near.small[p.gem] ? near.small[p.gem] : share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee;
     const meleeRate = share * gemMelee + (1 - share) * diamondMelee; // coloured accents at the gem's rate, white ones at the diamond rate
     const accentUsd = p.accentCtw * meleeRate * INPUTS.accentRetailFactor;
     let price, goldUsd, centerUsd = 0, laborRetail;
@@ -356,12 +504,13 @@
       if (dia && carat) {
         const bench = (hold && LAB_MARKET.center[each]) || (BENCHMARKS[each] || {})[dia.origin] || 0;
         const gemFactor = g ? (g.center && g.center[dia.origin]) || 0 : 1; // a coloured centre against the white diamond benchmark (2026-12-07)
-        centerUsd = stones * bench * dia.mult * (SHAPE_FACTORS[p.shape] || 1) * INPUTS.centerDiamondAllowance * gemFactor;
+        const shapeOf = (x) => SHAPE_FACTORS[x.shape] || 1, shape = near && limitUsd(near, carat) ? Math.min(shapeOf(p), shapeOf(near.p)) : shapeOf(p);
+        centerUsd = stones * bench * dia.mult * shape * INPUTS.centerDiamondAllowance * gemFactor;
       }
       price = roundUp(goldUsd + laborRetail + accentUsd + centerUsd);
       if (p.price) price = p.price; // a set price (2026-12-11): the owners' figure for a specific piece; gold, purity and length choices do not change it
     }
-    const part = hold && how !== "whole" && !p.price ? heldShare(hold) : 1; // gold, labor and stones below stay whole; the price asks this part of them
+    const part = how === "whole" || p.price ? 1 : hold ? heldShare(hold) : near ? limitShare(near, carat) : 1; // gold, labor and stones below stay whole; the price asks this part of them
     if (part < 1) price = roundUp(price * part);
     const inquire = !!dia && onInquiry(p, dia.origin); // natural stones on the live site (2026-12-11): no figure, the configuration kept for the quote request
     return { price: inquire ? null : price, inquire, fixed: !!p.price, part, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
@@ -508,7 +657,7 @@
   window.JW_PRICE = {
     shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, formula: (p, choice) => quote(p, choice, "formula"), heldOf, heldChoice, LAB_MARKET, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
+    quote, formula: (p, choice) => quote(p, choice, "formula"), heldOf, heldChoice, limitOf, limitUsd, LAB_MARKET, NATURAL_MARKET, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {

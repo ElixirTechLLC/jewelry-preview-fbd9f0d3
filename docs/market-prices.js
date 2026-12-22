@@ -10,7 +10,9 @@
    Read by hand from public pages on READ; prices move and single stones sell, so a page may change or close. Nothing here
    changes a price in the shop: JW_MARKET.quote() reprices a piece with the suggested figures for the sheet only, from the
    formula (PR.formula). The 125 pieces the shop holds under TraxNYC since 2026-12-22 have the lab figures and their own price in
-   js/pricing.js (LAB_MARKET, HELD_AT): a new figure here shows on the sheet as a suggestion until it is copied there. */
+   js/pricing.js (LAB_MARKET, HELD_AT): a new figure here shows on the sheet as a suggestion until it is copied there. The 230 pieces
+   it keeps within 10% of the middle shop since that day have theirs there too (LIMIT_AT, and NATURAL_MARKET for natural small stones):
+   run reference/price-limit/check.js after a change here; it says which of them no longer follow. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, B = PR.BENCHMARKS, SH = PR.SHAPE_FACTORS, G = PR.GEMS;
   const READ = "2026-12-17", MORE_READ = "2026-12-22";
@@ -762,8 +764,9 @@
   }
   const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const middle = (list) => { const a = list.slice().sort((x, y) => x - y), i = a.length >> 1; return a.length % 2 ? a[i] : (a[i - 1] + a[i]) / 2; };
-  /* Every check on a piece: one group for its lab version, one for its natural one, one for plain gold */
-  function check(p, price) {
+  /* A piece beside the shops at one size, the one its page opens at or near it: one group for its lab version, one for its natural one,
+     one for plain gold. check() below gives the same groups with the verdict of every size. */
+  function compare(p, price) {
     const ask = price || PR.quote, d = p.inquire ? {} : PR.defaults(p), groups = [];
     comparables(p).forEach((K) => {
       const pts = ourPoints(p, K, ask); if (!pts) return;
@@ -788,7 +791,12 @@
   /* ---------- Size by size (2026-12-22, the owners: "I dont want to be more than 5-10% above") ----------
      The shops beside one version of a piece (Lab, Natural or Gold) at every size it comes in, where the check above looks at one:
      [{ i: which of p.carats (0 where there is no choice), x: the size compared, at: the size theirs is, theirs, page, o, K }].
-     A shop between two of our sizes is read against our price between them. A shop with a lower color than ours is no measure. */
+     A shop between two of our sizes is read against our price between them. A shop with a lower color than ours is no measure.
+     A piece of one weight is read with the price it had before the shop kept it within 10% (js/pricing.js LIMIT_AT), so that it stays
+     beside the shops it was brought down against: at the new price a shop of another weight can drop out of the check.
+     Where no shop comes near our sizes, one whose smallest is bigger than our biggest and still costs less does count, at our biggest:
+     ours is above it whatever the size is worth. */
+  const before = (p, c) => { const q = PR.quote(p, c), d = q.diamond && PR.DIAMONDS[q.diamond]; return PR.limitOf(p, d ? d.origin : "Gold") ? PR.formula(p, c) : q; };
   const COLORS = "DEFGHIJKLM";
   const theirColor = (o) => { const m = /\b([D-M])(?:–[D-M])? color\b/.exec(o.note || ""); return m ? COLORS.indexOf(m[1]) : -1; }; // "G–H color" reads G
   const pickOf = (p, o) => { const a = p.diamonds.filter((n) => PR.DIAMONDS[n].origin === o); return a.find((n) => /Select$/.test(n)) || a[0]; };
@@ -796,11 +804,12 @@
   const lowerColor = (p, version, o) => { const t = theirColor(o), us = ourColor(p, version); return t >= 0 && us >= 0 && t > us; };
   const totals = (p, K) => p.carats.map((c) => r2(c + (K.by === "total" ? p.accentCtw : 0)));
   function bySize(p, version) {
-    const out = [], seen = new Set();
+    const out = [], seen = new Set(), bigger = [];
     if (p.inquire) return out;
     if (!p.carats) {
-      const g = check(p, PR.quote).find((z) => z.name === version);
-      if (g) g.rows.forEach((r) => { if (r.diff != null && !r.extra && !r.K.loose && !lowerColor(p, version, r.o)) out.push({ i: 0, x: r.x, at: r.at, theirs: r.theirs, page: r.page, o: r.o, K: r.K }); });
+      const g = compare(p, before).find((z) => z.name === version);
+      const rows = !g ? [] : g.rows.filter((r) => !r.extra && !r.K.loose && !lowerColor(p, version, r.o)), near = rows.filter((r) => r.diff != null);
+      (near.length ? near : rows.filter((r) => r.K.by !== "gram" && r.x < r.at && r.ours > r.theirs)).forEach((r) => out.push({ i: 0, x: r.x, at: r.at, theirs: r.theirs, page: r.page, o: r.o, K: r.K }));
       return out;
     }
     comparables(p).filter((K) => (K.origin || "Gold") === version && !K.loose && K.by !== "small" && K.by !== "gram").forEach((K) => {
@@ -813,14 +822,37 @@
           const a = o.at[0], i = xs.reduce((b, x, k) => (Math.abs(x - a[0]) < Math.abs(xs[b] - a[0]) ? k : b), 0);
           if (a[0] >= xs[0] && a[0] <= xs[xs.length - 1]) put(i, a[0], a[1], a); else if (near(xs[i], a)) put(i, xs[i], a[1], a);
         }
+        const a = o.at[0], i = xs.length - 1; if (a[0] > xs[i]) bigger.push([i, xs[i], a, o, K]);
       });
+    });
+    if (!out.length) bigger.forEach(([i, x, a, o, K]) => {
+      const mine = before(p, Object.assign({ karat: "14K", carat: p.carats[i] }, version !== "Gold" && { diamond: pickOf(p, version) }, K.size && p.sizes && p.sizes.options[K.size] != null && { size: K.size })).price;
+      if (mine > a[1]) out.push({ i, x, at: a[0], theirs: a[1], page: a[2], o, K });
     });
     return out;
   }
-  // How far prices (one per size, in 14K) stand from the middle shop at each size: [share or null]
-  function gapsBySize(p, pts, prices) {
-    const ours = (t) => (!p.carats ? prices[0] : along(totals(p, t.K).map((x, i) => [x, prices[i]]), t.x) ?? prices[t.i]);
-    return prices.map((_, i) => { const d = pts.filter((t) => t.i === i).map((t) => ours(t) / t.theirs - 1); return d.length ? middle(d) : null; });
+  // How far prices (one per size, in 14K) stand from each shop at one size, and from the middle shop at every size: [share or null]
+  const gapsAt = (p, pts, prices, i) => pts.filter((t) => t.i === i).map((t) => (!p.carats ? prices[0] : along(totals(p, t.K).map((x, k) => [x, prices[k]]), t.x) ?? prices[t.i]) / t.theirs - 1);
+  const gapsBySize = (p, pts, prices) => prices.map((_, i) => { const d = gapsAt(p, pts, prices, i); return d.length ? middle(d) : null; });
+
+  // The shops of a lower color that a version was more than 10% above, where they are the only ones to compare: no price to come down to,
+  // but its small stones take what they sell for (js/pricing.js NATURAL_AT_MARKET)
+  const onlyLower = (p, version) => { const g = !bySize(p, version).length && compare(p, before).find((z) => z.name === version); return !g ? [] : g.rows.filter((r) => r.diff > HIGH && !r.extra && !r.K.loose && lowerColor(p, version, r.o)); };
+  /* The verdict of a version, by every size it comes in (2026-12-22): "over" or "high" where it is more than 10% above the middle shop at
+     some size, over every shop there or not. g.diff is then how far, at the size furthest above, and g.i which of p.carats that is. A
+     version inside the limit is never on the high side, whatever one shop at one size says; the low side is read at the one size, as
+     before. A shop with a lower color than ours alone gives no verdict (g.other). */
+  function check(p, price) {
+    const ask = price || PR.quote, groups = compare(p, ask);
+    groups.forEach((g) => {
+      const pts = bySize(p, g.name);
+      if (!pts.length) { if (g.verdict && g.rows.every((r) => r.diff == null || r.extra || r.K.loose || lowerColor(p, g.name, r.o))) Object.assign(g, { verdict: "", diff: null, other: true }); return; }
+      const K = pts.find((t) => t.K.size && p.sizes && p.sizes.options[t.K.size] != null), P = (p.carats || [null]).map((carat) => ask(p, Object.assign({ karat: "14K" }, g.name !== "Gold" && { diamond: pickOf(p, g.name) }, carat != null && { carat }, K && { size: K.K.size })).price);
+      const gaps = gapsBySize(p, pts, P), i = gaps.reduce((b, x, k) => (x != null && (b < 0 || x > gaps[b]) ? k : b), -1), top = gaps[i];
+      if (top > HIGH + 1e-9) Object.assign(g, { verdict: gapsAt(p, pts, P, i).every((x) => x > HIGH) ? "over" : "high", diff: top, i });
+      else if (!g.verdict || g.verdict === "over" || g.verdict === "high") Object.assign(g, { verdict: top < -NEAR ? "low" : "near", diff: top, i });
+    });
+    return groups;
   }
 
   /* The stones in a piece: [{ kind: "centre" | "small", origin, key, label, T }] */
@@ -834,5 +866,5 @@
     return out;
   }
 
-  window.JW_MARKET = { READ, MORE_READ, TRAX_READ, NEAR, HIGH, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, bySize, gapsBySize, middle, theirColor, ourColor, pickOf, stonesIn, rowAt, traxClose };
+  window.JW_MARKET = { READ, MORE_READ, TRAX_READ, NEAR, HIGH, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, before, comparables, compare, check, bySize, gapsBySize, onlyLower, middle, theirColor, ourColor, pickOf, stonesIn, rowAt, traxClose };
 })();

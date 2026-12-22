@@ -6,7 +6,8 @@
      suggestion that went too low] } }
    - waits: { item number: { version: [length compared, [[carats, price today, the price 10% above the middle shop]...]] } }: left as they are
      until the owners' own costs are in.
-   carats is null where a piece has no choice of stone size. Nothing here changes a price in the shop. */
+   carats is null where a piece has no choice of stone size. Nothing here changes a price in the shop by itself: js/pricing.js carries the
+   ready figures since 2026-12-22 (LIMIT_AT, on staging). */
 window.JW_LIMIT = {
   set: "2026-12-22", gold: 3613.55, upTo: 3840,
   ready: {
@@ -38,6 +39,8 @@ window.JW_LIMIT = {
     "CH-044": {"Lab":[5,null,[[1.5,2550,2375],[2,3650,2625]]]},
     "CH-045": {"Lab":[5,null,[[2,3325,2575]]]},
     "CH-046": {"Lab":[5,null,[[1.5,2525,2500],[2,3600,2750]]]},
+    "CH-047": {"Lab":[5,null,[[1.5,2725,2200],[2,3700,2425]]]},
+    "CH-048": {"Lab":[5,null,[[1,1950,1900],[1.5,2825,2125],[2,3850,2350]]]},
     "CH-057": {"Lab":[5,null,[[1,1925,1800],[1.5,2775,2000],[2,3825,2250]]]},
     "CH-058": {"Lab":[5,null,[[1.5,2450,2375],[2,3475,2625]]]},
     "CH-059": {"Lab":[5,null,[[1.5,2425,2375],[2,3450,2625]]]},
@@ -278,6 +281,7 @@ window.JW_LIMIT = {
     "ER-099": {"Lab":[null,[[1,1650,1475],[2,2000,1850]]]},
     "ER-100": {"Natural":[null,[[1,4625,1600],[2,12400,5825],[4,40375,8500]]]},
     "ER-101": {"Natural":[null,[[1,5125,2425]]]},
+    "ER-102": {"Lab":[null,[[5,3725,3700]]]},
     "ER-103": {"Natural":[null,[[1,2900,1600],[2,10675,6225],[4,38625,8525]]]},
     "ER-104": {"Natural":[null,[[1,2975,2325]]]},
     "WB-073": {"Natural":[null,[[null,4925,2650]]]}
