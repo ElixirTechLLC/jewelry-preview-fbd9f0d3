@@ -40,6 +40,8 @@
     // The pieces of HELD_AT keep their figure while gold is at or under this, 5% above the $3,658 it stood at when they were set (2026-12-21);
     // past it they rise with gold like every other piece
     heldUpToGoldUsd: 3840,
+    // On hold for the live site (2026-12-22): there these pieces keep the formula, whatever else is released. True lets them go live.
+    heldOnLive: false,
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
   };
@@ -277,7 +279,9 @@
     const bySku = new Map((window.CATALOG || []).map((p) => [p.sku, p]));
     HELD_AT.forEach(([usd, at, skus]) => skus.split(" ").forEach((sku) => { const p = bySku.get(sku); if (p) held.set(p.id, { p, usd, at }); }));
   })();
-  const heldOf = (p) => held.get(p.variantOf || p.id) || null; // another shape of a held ring is held with it
+  // Another shape of a held ring is held with it. While they are on hold for the live site, none is held there: rules.naturalOnInquiry
+  // is on for the live pages, for the pages built for the live site and in the checkout, so all three ask the same price.
+  const heldOf = (p) => (rules.naturalOnInquiry && !INPUTS.heldOnLive ? null : held.get(p.variantOf || p.id) || null);
   const heldChoice = (h) => Object.assign({ karat: "14K", diamond: h.p.diamonds.find((d) => DIAMONDS[d].origin === "Lab") || null }, typeof h.at === "number" ? { carat: h.at } : h.at ? { size: h.at } : {});
   function heldShare(h) { // the part of its whole price that a held piece asks
     if (h.gold !== gold.usdPerOz) { h.share = Math.min(1, h.usd / quoteBase(h.p, heldChoice(h), "whole").price); h.gold = gold.usdPerOz; }
