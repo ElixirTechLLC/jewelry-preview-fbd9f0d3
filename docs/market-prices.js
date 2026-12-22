@@ -5,13 +5,15 @@
    - SMALL: accent stones, per carat. GRADES: the color, clarity and shape factors.
    - MATCH: a comparable finished piece for 151 of ours; KINDS: a piece of the same kind for the others.
    - TRAX (2026-12-20, the owners): TraxNYC's 14K lab-grown pieces, read from its shop's product lists, added to the kinds.
+   - The limit (2026-12-22, the owners: no more than 5-10% above the others): "high" starts at 10% above the middle shop, bySize()
+     sets a piece against the shops at every size it comes in, and earrings, big hoops and one bracelet got closer matches (MORE_READ).
    Read by hand from public pages on READ; prices move and single stones sell, so a page may change or close. Nothing here
    changes a price in the shop: JW_MARKET.quote() reprices a piece with the suggested figures for the sheet only, from the
    formula (PR.formula). The 125 pieces the shop holds under TraxNYC since 2026-12-22 have the lab figures and their own price in
    js/pricing.js (LAB_MARKET, HELD_AT): a new figure here shows on the sheet as a suggestion until it is copied there. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, B = PR.BENCHMARKS, SH = PR.SHAPE_FACTORS, G = PR.GEMS;
-  const READ = "2026-12-17";
+  const READ = "2026-12-17", MORE_READ = "2026-12-22";
   const cr = (size, o) => `https://caratradar.com/diamond-prices/${size}-carat-round-cut-${o === "Lab" ? "lab-grown" : "natural"}-diamond-prices/`;
   const mik = (h) => `https://mikadodiamonds.com/products/${h}`;
   const lei = (h) => `https://www.leibish.com/products/${h}`;
@@ -516,6 +518,7 @@
   };
   const offer = (shop, at, note) => ({ shop, at, note: note || "" });
   const one = (shop, ct, price, page, note) => offer(shop, [[ct, price, page]], note);
+  const sizeOnly = (o) => Object.assign(o, { sizeOnly: true }); // counts size by size (bySize), not in the one-size check
   const theirs = (sku) => { // a matched piece's price, at every size its list covers
     const [handle, price, from, list] = MATCH[sku], page = bc(handle), L = LISTS[list];
     return offer("Beyond Carat", L ? Object.keys(L).map(Number).sort((a, b) => a - b).filter((ct) => list !== "r" || ct >= from).map((ct) => [ct, price + L[ct] - L[from], page]) : [[from, price, page]]);
@@ -552,15 +555,17 @@
     studs: { what: "lab diamond studs", origin: "Lab", by: "centre", refs: [1, 2], offers: [
       offer("Quince", [[0.5, 298, qn("14k-gold-lab-grown-diamond-studs---0.50")], [1, 498, qn("14k-gold-lab-grown-diamond-studs---1ctw")], [1.5, 748, qn("14k-gold-lab-grown-diamond-four-prong-solitaire-studs---1.5ctw")], [2, 998, qn("14k-gold-lab-grown-diamond-studs---2ctw")], [3, 1500, qn("14k-gold-lab-grown-diamond-studs---3ctw")]]),
       offer("Jared*", [[1, 805, "https://www.jared.com/ovalcut-labgrown-diamond-solitaire-stud-earrings-1-ct-tw-14k-white-gold-fsi2/p/V-442548905"], [2, 1750, "https://www.jared.com/labgrown-diamond-solitaire-earrings-2-ct-tw-round-14k-white-gold-si2f/p/V-940631005"]], "on sale"),
-      one("Blue Nile*", 1, 1100, bn("jewelry/earrings/wire-basket-lab-grown-diamond-stud-earrings-in-14k-white-gold-1-ct-tw-f-g-vs2-si1-item-251680")),
-      offer("Zales*", [[1, 1124, "https://www.zales.com/1-ct-tw-certified-labgrown-diamond-solitaire-stud-earrings-14k-gold-fvs2/p/V-20581699"], [2, 2003, "https://www.zales.com/2-ct-tw-certified-labgrown-diamond-miracle-solitaire-stud-earrings-14k-white-gold-fvs2/p/V-20598040"]], "on sale"),
-      offer("Kay*", [[1, 1260, "https://www.kay.com/the-leo-legacy-labgrown-diamond-roundcut-solitaire-stud-earrings-1-ct-tw-14k-white-gold-fvs2/p/V-555570403"], [2, 2450, "https://www.kay.com/the-leo-legacy-labgrown-diamond-roundcut-solitaire-stud-earrings-2-ct-tw-14k-white-gold-fvs2/p/V-220622005"]], "on sale")] },
-    haloStuds: { what: "lab diamond halo studs", origin: "Lab", by: "total", refs: [1], offers: [
+      offer("Blue Nile*", [[0.5, 550, bn("jewelry/earrings/lab-grown-diamond-stud-earrings-14k-white-gold-1-2-ct_98927")], [1, 1100, bn("jewelry/earrings/wire-basket-lab-grown-diamond-stud-earrings-in-14k-white-gold-1-ct-tw-f-g-vs2-si1-item-251680")]]),
+      offer("Zales*", [[0.5, 549, "https://www.zales.com/12-ct-tw-labgrown-diamond-solitaire-stud-earrings-14k-white-gold-fvs2/p/V-20586415"], [1, 1124, "https://www.zales.com/1-ct-tw-certified-labgrown-diamond-solitaire-stud-earrings-14k-gold-fvs2/p/V-20581699"], [2, 2003, "https://www.zales.com/2-ct-tw-certified-labgrown-diamond-miracle-solitaire-stud-earrings-14k-white-gold-fvs2/p/V-20598040"], [3, 3335, "https://www.zales.com/3-ct-tw-certified-labgrown-diamond-solitaire-stud-earrings-14k-white-gold-fsi2/p/V-20349335"]], "on sale"),
+      sizeOnly(one("Zales", 0.5, 249, "https://www.zales.com/p/V-20603495", "special price to January 4, list $599")),
+      offer("Kay*", [[0.5, 800, "https://www.kay.com/the-leo-legacy-labgrown-diamond-roundcut-solitaire-stud-earrings-12-ct-tw-14k-white-gold-fvs2/p/V-381072800"], [1, 1260, "https://www.kay.com/the-leo-legacy-labgrown-diamond-roundcut-solitaire-stud-earrings-1-ct-tw-14k-white-gold-fvs2/p/V-555570403"], [2, 2450, "https://www.kay.com/the-leo-legacy-labgrown-diamond-roundcut-solitaire-stud-earrings-2-ct-tw-14k-white-gold-fvs2/p/V-220622005"], [3, 3350, "https://www.kay.com/kay-labgrown-diamonds-roundcut-solitaire-stud-earrings-3-ct-tw-14k-white-gold-fsi2/p/V-200789307"]], "on sale")] },
+    haloStuds: { what: "lab diamond halo studs", origin: "Lab", by: "total", refs: [1, 2], offers: [
+      offer("Rare Carat", [[1, 715, "https://www.rarecarat.com/fine-jewelry/58-Round-Lab-Diamond-Halo-Studs-(1-ct.-tw.)/33852"], [2, 1335, "https://www.rarecarat.com/fine-jewelry/58-Round-Lab-Diamond-Halo-Studs-(2-ct.-tw.)/33854"]], "on sale"),
       one("Quince", 1.16, 598, qn("14k-gold-lab-grown-diamond-halo-studs---1ctw")),
       one("James Allen*", 1, 756, "https://www.jamesallen.com/earrings/diamond-stud-earrings/14k-white-gold-halo-lab-created-diamond-earrings-100-ctw-f-g-vs1-vs2-item-68022"),
-      one("Jared*", 1, 780, "https://www.jared.com/jared-signature-labgrown-diamond-halo-stud-earrings-1-ct-tw-14k-white-gold/p/V-622741801", "on sale"),
+      offer("Jared*", [[1, 780, "https://www.jared.com/jared-signature-labgrown-diamond-halo-stud-earrings-1-ct-tw-14k-white-gold/p/V-622741801"], [2, 1314, "https://www.jared.com/jared-signature-labgrown-diamond-halo-stud-earrings-2-ct-tw-14k-white-gold/p/V-723803108"]], "on sale"),
       one("Blue Nile*", 1, 1370, bn("jewelry/earrings/halo-lab-grown-diamond-earrings-in-14k-white-gold-1-ct-tw-f-g-vs2-si1-item-251705"), "list price"),
-      one("Blue Nile*", 1, 1445, bn("jewelry/earrings/micro-halo-lab-grown-diamond-studs-in-14k-white-gold-1-ct-tw-item-322164"), "micro halo")] },
+      offer("Blue Nile*", [[1, 1445, bn("jewelry/earrings/micro-halo-lab-grown-diamond-studs-in-14k-white-gold-1-ct-tw-item-322164")], [2.25, 2200, bn("jewelry/earrings/micro-halo-lab-grown-diamond-studs-in-14k-white-gold-2-1-4-ct-tw-item-322166")]], "micro halo")] },
     clusters: { what: "lab diamond cluster studs", origin: "Lab", by: "small", offers: [
       one("Rare Carat*", 0.5, 555, "https://shop.rarecarat.com/products/lab-grown-diamond-cluster-earrings", "on sale, list $740"),
       one("Blue Nile*", 0.5, 745, bn("jewelry/earrings/cluster-diamond-stud-flower-earrings-with-05-ctw-round-cut-lab-grown-diamonds-in-14k-white-gold-item-302673")),
@@ -579,6 +584,16 @@
       one("James Allen*", 1, 1035, "https://jamesallen.com/earrings/diamond-earrings/14k-yellow-gold-inside-out-lab-grown-diamond-round-hoops-1-2-inch-diameter-100-ctw-item-282271", "½ in"),
       one("Kay*", 1, 1050, "https://www.kay.com/kay-labgrown-diamonds-insideout-hoop-earrings-1-ct-tw-14k-white-gold/p/V-802674806", "on sale, list $1,500"),
       one("Jared*", 1, 1120, "https://www.jared.com/labgrown-diamond-insideout-hoop-earrings-1-ct-tw-14k-yellow-gold/p/V-190330807", "on sale, list $1,400")] },
+    // 25 mm and wider at their own size (MORE_READ): the hoops above are ½ to ¾ in
+    hoops25: { what: "lab diamond hoops, 1 in", origin: "Lab", by: "small", offers: [
+      offer("Blue Nile", [[1, 1638, bn("jewelry/earrings/inside-out-lab-grown-diamond-round-hoops-1-inch-diameter-in-14k-yellow-gold-1-ct-tw-f-g-vs2-si1-item-251132")], [1.5, 2037, bn("jewelry/earrings/inside-out-lab-grown-diamond-round-hoops-1-inch-diameter-in-14k-yellow-gold-1-1-2-ct-tw-f-g-vs2-si1-item-251134")]], "1 in, on sale"),
+      one("James Allen*", 1.5, 1288, "https://jamesallen.com/earrings/diamond-earrings/14k-white-gold-inside-out-lab-grown-diamond-round-hoops-1-inch-diameter-150-ctw-item-282258", "1 in, on sale, list $1,840")] },
+    hoops38: { what: "lab diamond hoops, 1½ in", origin: "Lab", by: "small", offers: [
+      offer("Blue Nile", [[0.5, 1642, bn("jewelry/earrings/inside-out-lab-grown-diamond-round-hoops-15-inch-diameter-in-14k-yellow-gold-1-2-ct-tw-f-g-vs2-si1-item-251140")], [2, 3210, bn("jewelry/earrings/inside-out-lab-grown-diamond-round-hoops-15-inch-diameter-in-14k-yellow-gold-2-ct-tw-f-g-vs2-si1-item-251144")]], "1½ in, on sale")] },
+    hoopsOval: { what: "lab diamond oval hoops", origin: "Lab", by: "small", offers: [
+      one("Blue Nile", 2, 1400, bn("jewelry/earrings/ellipse-inside-out-lab-grown-diamond-hoop-earrings-in-14k-white-gold-2-ct-tw-f-g-vs2-si1-item-251160"), "1.2 in, on sale, list $2,000")] },
+    baguetteBracelet: { what: "lab baguette and round bracelet", origin: "Lab", by: "small", size: "7 in", offers: [
+      one("Blue Nile*", 4, 3798, bn("jewelry/bracelets/diamond-bracelet-with-4-ctw-baguette-and-round-cut-lab-grown-diamonds-in-14k-white-gold-item-306855"), "on sale, list $6,330")] },
     goldBand: { what: "plain band, by the gram", by: "gram", perGram: 176, offers: [offer("Quince", [[2.48, 428, qn("low-dome-band---3mm")], [3.3, 578, qn("low-dome-band---4mm")], [4.1, 728, qn("low-dome-band---5mm")], [4.9, 878, qn("low-dome-band---6mm")]])] },
     goldChain: { what: "curb chain, by the gram", by: "gram", perGram: 160, offers: [one("Quince", 2.5, 398, qn("14k-gold-petite-sera-curb-chain"))] },
     yellowHalo: { what: "lab yellow diamond halo ring", origin: "Lab", by: "centre", refs: [2, 3], offers: [offer("Quince", [[2, 1600, qn("yellow-lab-grown-diamond-cushion-halo-engagement-ring-9704")], [3, 2800, qn("yellow-lab-grown-diamond-cushion-halo-engagement-ring---3ct")]]), Object.assign(theirs("ER-032"), { note: "white diamond" })] },
@@ -645,6 +660,9 @@
     goldBand: (p) => p.type === "band" && /Comfort|Knife Edge|Flat|Beveled|Plain/.test(p.name),
   };
   Object.entries(TRAX).forEach(([k, offers]) => { KINDS[k].offers.push(...offers); if (TRAX_CLOSE[k]) KINDS[k].traxClose = TRAX_CLOSE[k]; });
+  // hidden-halo studs meet the plain ones, and one of their own kind at 2 ct
+  KINDS.hiddenStuds = Object.assign({}, KINDS.studs, { what: "lab diamond studs, one with a hidden halo", traxClose: null, offers: KINDS.studs.offers.concat(
+    sizeOnly(one("Blue Nile*", 2, 2470, bn("jewelry/earrings/lever-back-hidden-halo-lab-grown-diamond-stud-earrings-in-14k-white-gold-2-ct-tw-f-g-vs2-si1-item-251760"), "hidden halo, lever back"))) });
   const traxClose = (p, K) => !!(K && K.traxClose && K.traxClose(p)); // TraxNYC sells this design (K: a kind from comparables)
 
   /* Simple colored-stone designs, stone by stone at Angara, in 14K yellow gold: [carats of the stone, price, page]. Their pages open on
@@ -682,12 +700,15 @@
       return (p.type === "ring" && p.cat === "engagement" ? [`${s}Ring`, `${s}RingLab`] : p.type === "bracelet" ? [all ? `${s}Tennis` : `${s}TennisLab`] : p.type === "band" ? ["gemBandLab", s === "sapphire" ? "gemBand" : ""]
         : design ? ["Natural", "Lab"].map((o) => `${design[1]}|${o}|${s}`) : []).filter((k) => KINDS[k]); // a pink or teal sapphire meets a blue one
     }
+    if (p.type === "bracelet" && has(/Baguette Channel/)) return ["baguetteBracelet", "naturalTennis"];
     if (p.type === "bracelet") return has(/Tennis/) || (p.accentCtw >= 2.5 && !has(/Cuff/)) ? ["tennis", "naturalTennis"] : [];
     if (p.type === "chain") return has(/Tennis/) ? ["necklace"] : [];
     if (p.type === "band") return [p.accentCtw >= 0.95 ? "eternity" : p.widthMm >= 6 ? "wideBand" : "smallBand"];
     if (p.type === "pendant") return !p.carats ? [] : [has(/Halo/) ? "haloPendant" : "bezelPendant"];
     if (p.cat === "earrings") {
-      if (p.carats) return [has(/Drop|Threader|Leverback|Charm/) ? "drops" : has(/Halo|Toi et Moi|Three-Stone/) && !has(/Hidden/) ? "haloStuds" : "studs"];
+      if (p.carats) return [has(/Drop|Threader|Leverback|Charm/) ? "drops" : has(/Halo|Toi et Moi|Three-Stone/) && !has(/Hidden/) ? "haloStuds" : has(/Hidden/) ? "hiddenStuds" : "studs"];
+      const mm = has(/Hoops \d+mm/) && !has(/Hugg/) ? +/Hoops (\d+)mm/.exec(p.name)[1] : 0;
+      if (mm >= 25) return [has(/Ellipse/) ? "hoopsOval" : mm >= 35 ? "hoops38" : "hoops25"];
       return has(/Cluster Studs|Flower Studs|Petal Studs/) ? ["clusters"] : has(/Huggie/) ? ["huggies"] : has(/Hoops/) && !has(/Dangle/) ? ["hoops"] : [];
     }
     if (!p.carats) return has(/Eternity/) ? ["eternity"] : [];
@@ -697,17 +718,18 @@
   function comparables(p) { // its own match first, then pieces of its kind
     if (p.inquire) return [];
     const m = MATCH[p.sku], own = m && { what: "comparable piece", origin: p.diamonds.length ? "Lab" : null, by: !p.carats ? "small" : LISTS[m[3]] ? "centre" : "total", offers: [theirs(p.sku)] };
-    const all = !m || !p.diamonds.length || /Tennis/.test(p.name), kinds = kindsOf(p).map((k) => KINDS[k]).filter(Boolean); // with a match of its own, only TraxNYC's pieces of its kind
+    const all = !m || !p.diamonds.length || /Tennis/.test(p.name), kinds = kindsOf(p).map((k) => KINDS[k]).filter(Boolean); // with a match of its own, only TraxNYC's same design (2026-12-22; its other pieces of the kind before)
     const another = (K) => (K.origin === "Natural" && /^(pink|teal)/.test(p.gem || "") && /sapphire/.test(K.what)) || (p.gem === "fancy-yellow" && !/yellow/.test(K.what)); // no verdict from another color
-    return (own ? [own] : []).concat(kinds.map((K) => Object.assign({}, K, { loose: another(K), offers: K.offers.filter((o) => (all ? !own || o.shop !== "Beyond Carat" : o.shop === "TraxNYC")) })).filter((K) => K.offers.length));
+    return (own ? [own] : []).concat(kinds.map((K) => Object.assign({}, K, { loose: another(K), offers: K.offers.filter((o) => (all ? !own || o.shop !== "Beyond Carat" : o.shop === "TraxNYC" && traxClose(p, K))) })).filter((K) => K.offers.length));
   }
 
   /* ---------- Ours against theirs, in 14K ----------
      At a size both sell, or one read between two sizes of the other. A bracelet, necklace or band of one weight meets a shop that has
      another weight along the first shop's price list. Where the weights still do not meet, a difference is only given when a carat
-     more or less cannot explain it. One price against a range of shops: "over" is more than 15% above every one of them, "high" more than 15% above the middle
-     one, "near" within 15% of it, then "low" and "under" the same way down. */
-  const NEAR = 0.15;
+     more or less cannot explain it. One price against a range of shops: "over" is more than 10% above every one of them, "high" more than 10% above the middle
+     one (2026-12-22, the owners' limit; 15% before), "near" from there to 15% below it, then "low" and "under" the same way down.
+     g.move is the older reading, 15% both ways, which the suggested prices of natural and plain gold pieces start from. */
+  const NEAR = 0.15, HIGH = 0.1;
   const r2 = (n) => Math.round(n * 100) / 100;
   const along = (pts, x) => {
     const hit = pts.find((a) => Math.abs(a[0] - x) < 0.005); if (hit) return hit[1];
@@ -748,6 +770,7 @@
       const name = K.origin || "Gold"; let g = groups.find((x) => x.name === name); if (!g) groups.push((g = { name, rows: [] }));
       const open = d.carat ? d.carat + (K.by === "total" ? p.accentCtw : 0) : pts[0][0];
       K.offers.forEach((o) => {
+        if (o.sizeOnly) return;
         const seen = [];
         (K.refs || [open]).forEach((want, i) => { const r = meet(K, o, pts, want); if (seen.includes(r.x) || (i && Math.abs(r.x - want) > 0.005)) return; seen.push(r.x); if (pts.grade) r.how = [r.how, `ours is ${pts.grade}, a lower grade`].filter(Boolean).join("; "); g.rows.push(Object.assign(r, { K, o, extra: i > 0 })); });
       });
@@ -755,10 +778,49 @@
     groups.forEach((g) => {
       const on = g.rows.filter((r) => r.diff != null && !r.extra && !r.K.loose), all = on.map((r) => r.diff);
       g.diff = all.length ? middle(all) : null;
-      g.verdict = !all.length ? "" : Math.min(...all) > NEAR ? "over" : Math.max(...all) < -NEAR ? "under" : g.diff > NEAR ? "high" : g.diff < -NEAR ? "low" : "near";
+      const word = (up) => (!all.length ? "" : Math.min(...all) > up ? "over" : Math.max(...all) < -NEAR ? "under" : g.diff > up ? "high" : g.diff < -NEAR ? "low" : "near");
+      g.verdict = word(HIGH); g.move = word(NEAR);
       g.low = on.length ? Math.min(...on.map((r) => r.theirs)) : null; g.high = on.length ? Math.max(...on.map((r) => r.theirs)) : null;
     });
     return groups;
+  }
+
+  /* ---------- Size by size (2026-12-22, the owners: "I dont want to be more than 5-10% above") ----------
+     The shops beside one version of a piece (Lab, Natural or Gold) at every size it comes in, where the check above looks at one:
+     [{ i: which of p.carats (0 where there is no choice), x: the size compared, at: the size theirs is, theirs, page, o, K }].
+     A shop between two of our sizes is read against our price between them. A shop with a lower color than ours is no measure. */
+  const COLORS = "DEFGHIJKLM";
+  const theirColor = (o) => { const m = /\b([D-M])(?:–[D-M])? color\b/.exec(o.note || ""); return m ? COLORS.indexOf(m[1]) : -1; }; // "G–H color" reads G
+  const pickOf = (p, o) => { const a = p.diamonds.filter((n) => PR.DIAMONDS[n].origin === o); return a.find((n) => /Select$/.test(n)) || a[0]; };
+  const ourColor = (p, o) => { const d = (o === "Lab" || o === "Natural") && PR.DIAMONDS[pickOf(p, o)], m = d && /^([D-M])/.exec(d.color || ""); return m ? COLORS.indexOf(m[1]) : -1; };
+  const lowerColor = (p, version, o) => { const t = theirColor(o), us = ourColor(p, version); return t >= 0 && us >= 0 && t > us; };
+  const totals = (p, K) => p.carats.map((c) => r2(c + (K.by === "total" ? p.accentCtw : 0)));
+  function bySize(p, version) {
+    const out = [], seen = new Set();
+    if (p.inquire) return out;
+    if (!p.carats) {
+      const g = check(p, PR.quote).find((z) => z.name === version);
+      if (g) g.rows.forEach((r) => { if (r.diff != null && !r.extra && !r.K.loose && !lowerColor(p, version, r.o)) out.push({ i: 0, x: r.x, at: r.at, theirs: r.theirs, page: r.page, o: r.o, K: r.K }); });
+      return out;
+    }
+    comparables(p).filter((K) => (K.origin || "Gold") === version && !K.loose && K.by !== "small" && K.by !== "gram").forEach((K) => {
+      const xs = totals(p, K);
+      K.offers.filter((o) => !lowerColor(p, version, o)).forEach((o) => {
+        const put = (i, x, theirs, a) => { const key = [i, o.shop, theirs, o.note].join(); if (seen.has(key)) return; seen.add(key); out.push({ i, x, at: a[0], theirs, page: a[2], o, K }); };
+        const near = (x, a) => Math.abs(x - a[0]) <= 0.15 * a[0]; // near enough to call it the same size
+        if (o.at.length > 1) xs.forEach((x, i) => { const t = along(o.at, x), a = closest(o.at, x); if (t != null || near(x, a)) put(i, x, t ?? a[1], a); });
+        else { // one size of theirs: ours is read at it, where it falls between two of our sizes
+          const a = o.at[0], i = xs.reduce((b, x, k) => (Math.abs(x - a[0]) < Math.abs(xs[b] - a[0]) ? k : b), 0);
+          if (a[0] >= xs[0] && a[0] <= xs[xs.length - 1]) put(i, a[0], a[1], a); else if (near(xs[i], a)) put(i, xs[i], a[1], a);
+        }
+      });
+    });
+    return out;
+  }
+  // How far prices (one per size, in 14K) stand from the middle shop at each size: [share or null]
+  function gapsBySize(p, pts, prices) {
+    const ours = (t) => (!p.carats ? prices[0] : along(totals(p, t.K).map((x, i) => [x, prices[i]]), t.x) ?? prices[t.i]);
+    return prices.map((_, i) => { const d = pts.filter((t) => t.i === i).map((t) => ours(t) / t.theirs - 1); return d.length ? middle(d) : null; });
   }
 
   /* The stones in a piece: [{ kind: "centre" | "small", origin, key, label, T }] */
@@ -772,5 +834,5 @@
     return out;
   }
 
-  window.JW_MARKET = { READ, TRAX_READ, NEAR, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, stonesIn, rowAt, traxClose };
+  window.JW_MARKET = { READ, MORE_READ, TRAX_READ, NEAR, HIGH, STONES, SMALL, smallOurs, GRADES, GRADE_PAGES, MATCH, KINDS, quote, comparables, check, bySize, gapsBySize, middle, theirColor, ourColor, pickOf, stonesIn, rowAt, traxClose };
 })();
