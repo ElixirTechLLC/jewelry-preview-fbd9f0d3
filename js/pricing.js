@@ -41,8 +41,9 @@
     // The pieces of HELD_AT and LIMIT_AT keep their figure while gold is at or under this, 5% above the $3,658 it stood at when they were set (2026-12-21);
     // past it they rise with gold like every other piece
     heldUpToGoldUsd: 3840,
-    // On hold for the live site (2026-12-22): there these pieces keep the formula, whatever else is released. True lets them go live.
-    heldOnLive: false,
+    // On hold for the live site from 2026-12-22 (these pieces kept the formula there); switched on 2026-12-26 at the user's word, so the
+    // held figures, the limits and the lab stud reductions price the live site as well as staging. False puts the live site back on the formula.
+    heldOnLive: true,
     referenceBandGoldG: 4.7,
     referenceBandLaborUsd: 310,
   };
