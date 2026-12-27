@@ -740,11 +740,15 @@
       }
     });
 
+    const searchPrice = (p) => { // the card's figure: the engine's range, not a fixed price field, which formula-priced pieces do not have (2026-12-26; every hit had said "Inquire for pricing")
+      const r = priceRange(p);
+      return r.inquire ? "Inquire for pricing" : r.single ? money(r.from) : `From ${money(r.from)}`;
+    };
     const results = $("#searchResults");
     $("#searchInput").addEventListener("input", (e) => {
       const hits = search(e.target.value).slice(0, 8);
       results.innerHTML = e.target.value.trim().length < 2 ? "" : hits.length
-        ? hits.map((p) => `<a class="search-hit" href="${productUrl(p.id)}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${p.price == null ? "Inquire for pricing" : money(p.price)} · ${esc(specLine(p))}</span></div></a>`).join("")
+        ? hits.map((p) => `<a class="search-hit" href="${productUrl(p.id)}"><div class="thumb">${mediaHTML(p)}</div><div><b>${esc(p.name)}</b><span>${searchPrice(p)} · ${esc(specLine(p))}</span></div></a>`).join("")
         : `<p class="muted">No matches. <a class="text-link" href="custom-design">Ask us to make it</a>.</p>`;
     });
 
