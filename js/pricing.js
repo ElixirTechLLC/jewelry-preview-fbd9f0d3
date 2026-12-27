@@ -103,8 +103,22 @@
     [{ 1: 875, 0.5: 525 }, 1, "EA-003 EA-004 EA-006 EA-008 EA-009 EA-010 EA-012 EA-013 EA-014 EA-015 EA-052 EA-053 EA-055 EA-056"],
     [{ 1: 875, 0.5: 550 }, 1, "EA-016 EA-017 EA-018 EA-019 EA-020 EA-021 EA-022 EA-023 EA-024 EA-025"],
     // Duo toi-et-moi studs at the market line for halo and two-stone studs plus 10%, at every carat (2026-12-26 evening, the user, after
-    // Blue Nile's James Allen toi-et-moi pair, 2 ctw at $1,300): these four leave LESS_AT, their figures below stand on their own
-    [{ 0.5: 725, 1: 1025, 1.5: 1350, 2: 1650, 3: 2275 }, 1, "EA-099 EA-100 EA-101 EA-102"],
+    // Blue Nile's James Allen toi-et-moi pair, 2 ctw at $1,300): these four leave LESS_AT, their figures below stand on their own.
+    // 2026-12-27: the 1, 1½ and 2 ct figures read again with the pricing sheet's own size-matching (JW_MARKET.bySize sets our 2 ct pair,
+    // 2.3 ctw, beside the shops' 2 ctw pairs): $25, $25 and $200 lower than the $1,025, $1,350 and $1,650 the live site had from 2026-12-26.
+    [{ 0.5: 725, 1: 1000, 1.5: 1325, 2: 1450, 3: 2275 }, 1, "EA-099 EA-100 EA-101 EA-102"],
+    // The other fancy lab studs the same way (2026-12-27, the user: "lower the other fancy studs the same way"): the line through the
+    // halo-stud market's middle at 1 and 2 ctw total ($768, $1,335) plus 10%, at the pair's total weight, and never more than 10% over
+    // the middle shop as the sheet matches sizes (JW_MARKET.bySize); the lower of the two, to $25. The Secret hidden halo studs compare
+    // with the plain-stud market by centre carat (hiddenStuds), which would allow $1,075, $1,400 and $1,925 at 1, 1½ and 2 ct, more
+    // than the Seraphine full halo: they are capped at the Seraphine figures, so a hidden halo never costs more than a full halo.
+    // All 26 leave LESS_AT; their natural versions keep the formula. By the sheet's cost estimate (loose stones at online retail) the
+    // ½ and 1 ct pairs sit 17-24% under cost; the owners' real stone costs are the open question.
+    [{ 0.5: 675, 1: 975, 1.5: 1275, 2: 1450, 3: 2250 }, 1, "EA-026 EA-027 EA-029 EA-030 EA-031 EA-032 EA-033 EA-035"], // Seraphine halo, 0.24 ct halos
+    [{ 0.5: 675, 1: 950, 1.5: 1275, 2: 1450, 3: 2225 }, 1, "EA-028 EA-034"], // Seraphine Emerald and Asscher, 0.22 ct halos
+    [{ 0.5: 800, 1: 1100, 1.5: 1400, 2: 1725, 3: 2350 }, 1, "EA-036 EA-037 EA-038 EA-039 EA-040 EA-041"], // Imperia double halo, 0.42 ct
+    [{ 0.5: 575, 1: 975, 1.5: 1275, 2: 1450, 3: 2250 }, 1, "EA-042 EA-043 EA-044 EA-045"], // Secret hidden halo, capped at Seraphine
+    [{ 0.5: 625, 1: 925, 1.5: 1225, 2: 1450, 3: 2200 }, 1, "EA-046 EA-047 EA-048 EA-049 EA-050 EA-051"], // Trinity three-stone, 0.16 ct
     [1186.74, 1, "ER-005 ER-013 ER-066"],
     [1625, 2, "ER-026 ER-059 ER-061"],
     [1925, 2, "ER-004 ER-009 ER-024 ER-028 ER-032 ER-044 ER-045 ER-060 ER-063 RG-005 RG-010"],
@@ -119,16 +133,15 @@
   ];
 
   /* 2026-12-26 (the owners, Joey): the lab diamond studs ask $50 less at every carat, in every gold, on top of whatever else prices
-     them: the plain studs (HELD_AT above) at 1 ct and up, their ½ ct pair being $100 less already, and the halo, double halo, hidden
-     halo, three-stone, toi et moi and Soleil studs at every carat. Lab configurations only; the natural versions are untouched.
+     them: the plain studs (HELD_AT above) at 1 ct and up, their ½ ct pair being $100 less already, and the Soleil yellow diamond studs
+     at every carat. The halo, double halo, hidden halo, three-stone and toi et moi studs took it too until they were held at the market
+     line (HELD_AT above: the Duo on 2026-12-26, the rest on 2026-12-27). Lab configurations only; the natural versions are untouched.
      [usd, skus, carats left out] */
   const LESS_AT = [
     [50, "EA-001 EA-002 EA-003 EA-004 EA-005 EA-006 EA-007 EA-008 EA-009 EA-010 EA-011 EA-012 " +
       "EA-013 EA-014 EA-015 EA-016 EA-017 EA-018 EA-019 EA-020 EA-021 EA-022 EA-023 EA-024 " +
       "EA-025 EA-052 EA-053 EA-054 EA-055 EA-056 EA-313", [0.5]],
-    [50, "EA-026 EA-027 EA-028 EA-029 EA-030 EA-031 EA-032 EA-033 EA-034 EA-035 EA-036 EA-037 " +
-      "EA-038 EA-039 EA-040 EA-041 EA-042 EA-043 EA-044 EA-045 EA-046 EA-047 EA-048 EA-049 " +
-      "EA-050 EA-051 EA-287 EA-288 EA-289 EA-290 EA-291"], // EA-099 to EA-102 (Duo) moved to HELD_AT, 2026-12-26 evening
+    [50, "EA-287 EA-288 EA-289 EA-290 EA-291"], // the Soleil studs only: EA-099 to EA-102 (Duo, 2026-12-26 evening) and EA-026 to EA-051 (2026-12-27) moved to HELD_AT
   ];
 
   /* Pieces kept within 10% of the market (2026-12-22, the owners; on staging first): 234 versions of 230 pieces that asked more than
