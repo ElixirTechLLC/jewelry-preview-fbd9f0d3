@@ -350,7 +350,9 @@
     const q = PR.formula(p, choice), d = q.diamond && PR.DIAMONDS[q.diamond];
     if (q.price == null || q.fixed || !d || ownRule(p, d.origin)) return q;
     const o = d.origin, share = PR.gemShare(p), n = p.stones || 1;
-    const accentUsd = p.accentCtw * (share * smallRate(p.gem, o) + (1 - share) * smallRate("white", o)) * I.accentRetailFactor;
+    // small stones in the chosen color on a piece without a centre stone (2026-12-26), by the same factor js/pricing.js quote() uses
+    const g = PR.gemOf(p), colorF = q.carat ? 1 : (PR.grades(p, o).K[q.color] || { f: 1 }).f;
+    const accentUsd = p.accentCtw * (share * smallRate(p.gem, o) * (g && g.color ? colorF : 1) + (1 - share) * smallRate("white", o) * (g ? 1 : colorF)) * I.accentRetailFactor;
     const centerUsd = q.carat ? n * stone(p, o, q.carat / n, q.clarity, q.color) * I.centerDiamondAllowance : 0;
     return Object.assign({}, q, { accentUsd, centerUsd, price: Math.ceil((q.goldUsd + q.laborUsd + accentUsd + centerUsd) / I.roundingUsd - 1e-9) * I.roundingUsd });
   }

@@ -129,9 +129,10 @@ def plain_copy(p):
     # ---- fit, length, clasp ----
     clasp = p.get("clasp")
     if ring:
-        # 2026-12-20: ring sizes are priced the TraxNYC way (js/pricing.js ringSizeUsd): the price is for sizes up to 5, 8 on men's bands;
-        # 2026-12-21: it changes only at full sizes, so a half size costs what the full size below it does (up to 5½, 8½)
-        upto = "8" if "mens" in (p.get("tags") or []) else "5"
+        # 2026-12-20: ring sizes are priced the TraxNYC way (js/pricing.js ringSizeUsd): the price is for the smaller sizes, 8 on men's bands;
+        # 2026-12-21: it changes only at full sizes, so a half size costs what the full size below it does (up to 8½ on men's bands)
+        # 2026-12-26: women's rings start rising at size 8 (the owners): the price is for sizes up to 7½ (it was 5½)
+        upto = "8" if "mens" in (p.get("tags") or []) else "7"
         fit = f"The price shown is for ring sizes up to {upto}½; each full size above adds a little, shown when you choose it. The ring is made in your size when you order."
     elif sizes and sizes.get("label") == "Length":
         opts = [o.replace(" in", "") for o in sizes["options"]]

@@ -1,7 +1,7 @@
 /* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price; since 2026-12-20 the
-   ring size too (each full size from 6, or 9 on men's bands, adds a little; js/pricing.js ringSizeUsd). */
+   ring size too (each full size from 8, or 9 on men's bands, adds a little; js/pricing.js ringSizeUsd; 6 before 2026-12-26). */
 window.JW.pages.product = function (kept = {}) { // kept: what a shape switch carries over (the picture on screen, the ring size, the engraving)
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
@@ -123,13 +123,13 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       const origins = ["Lab", "Natural"].filter((o) => ofOrigin(o).length);
       // the two names alone, no description (2026-12-17, the owners); the price says "Inquire for pricing" when natural stones are quoted, and the certification row in Details says what comes with a natural stone
       groups.push(pick("origin", isGem ? (stonesWord.length > 20 ? "Gemstones" : cap(stonesWord)) : "Diamonds", d.origin, origins.map((o) => [o, originLabel(o)])));
-      if (p.carats) {
-        // center stones: clarity and color chosen separately (accent stones are matched by the workshop to the target grade);
-        // a coloured stone has one grade of each, so no list; a fancy yellow chooses an intensity instead of a colour grade (2026-12-07)
-        const { C, K } = PR.grades(p, d.origin);
-        if (Object.keys(C).length > 1) groups.push(pick("clarity", "Clarity", choice.clarity, Object.keys(C).filter((g) => !C[g].hidden || g === choice.clarity).map((g) => [g, g, C[g].note])));
-        if (Object.keys(K).length > 1) groups.push(pick("dcolor", G && G.color ? "Yellow intensity" : "Diamond color", choice.color, Object.keys(K).map((g) => [g, g, K[g].note])));
-      }
+      // center stones: clarity and color chosen separately; a coloured stone has one grade of each, so no list; a fancy yellow
+      // chooses an intensity instead of a colour grade (2026-12-07). Since 2026-12-26 (the owners) the color list is on every piece
+      // with diamonds: on one without a centre stone it is the color of the small stones and prices them (js/pricing.js quote, smallF);
+      // a piece with a set price keeps its one grade. Clarity stays a centre-stone choice.
+      const { C, K } = PR.grades(p, d.origin);
+      if (p.carats && Object.keys(C).length > 1) groups.push(pick("clarity", "Clarity", choice.clarity, Object.keys(C).filter((g) => !C[g].hidden || g === choice.clarity).map((g) => [g, g, C[g].note])));
+      if (Object.keys(K).length > 1 && (p.carats || !p.price)) groups.push(pick("dcolor", G && G.color ? "Yellow intensity" : "Diamond color", choice.color, Object.keys(K).map((g) => [g, g, K[g].note])));
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
     if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, lengthChoices()));
@@ -267,8 +267,9 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       if (isGem) rows.push(["Certification", dia.origin === "Lab" ? `Identified as lab created on the invoice, for ${certFor}` : `Gem laboratory report on request for ${certFor}`]);
       else if (dia.origin === "Natural") rows.push(["Certification", `GIA report for ${certFor}`]);
     } else if (p.accentCtw) {
-      if (G) rows.push([cap(accentsWord), `about ${p.accentCtw.toFixed(2)} ctw in all${gemShare < 1 ? `, ${Math.round(gemShare * 100)}% ${stonesWord} and the rest white diamonds` : ""}, ${dia ? originLabel(dia.origin).toLowerCase() : ""}${isGem ? ", matched for colour" : dia ? `, ${dia.target}` : ""}`, true]);
-      else rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? dia.target : ""}`, true]);
+      // the grade shown is the one chosen (2026-12-26: the color list is on these pieces too), not the selection's own
+      if (G) rows.push([cap(accentsWord), `about ${p.accentCtw.toFixed(2)} ctw in all${gemShare < 1 ? `, ${Math.round(gemShare * 100)}% ${stonesWord} and the rest white diamonds` : ""}, ${dia ? originLabel(dia.origin).toLowerCase() : ""}${isGem ? ", matched for colour" : dia ? `, ${q.color} yellow, ${q.clarity} clarity` : ""}`, true]);
+      else rows.push(["Diamonds", `about ${p.accentCtw.toFixed(2)} ctw ${dia ? ORIGIN_LABEL[dia.origin].toLowerCase() : ""}, ${dia ? `${q.color} color, ${q.clarity} clarity` : ""}`, true]);
     }
     rows.push([p.type === "chain" || p.type === "bracelet" ? "Links" : "Setting", p.setting]);
     if (q.size) rows.push([p.sizes.label, q.size]);

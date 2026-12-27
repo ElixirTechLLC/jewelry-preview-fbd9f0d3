@@ -257,7 +257,12 @@
      factor on the benchmark; the pairs that are one of the owners' tiers price exactly as that tier (Value = SI1–SI2 × I–J
      = 0.72, Select = VS2–SI1 × G–H = 1, Premium = VS1–VVS2 × D–F = 1.6), so the factors are calibrated to the workbook.
      I1–I2, and the other mixed pairs, are site estimates until the owners set their own. Lab stones price from one
-     workbook grade (VS1–VS2); the VVS1–VVS2 and IF–FL factors (2026-12-01) are site estimates too, lab clarity premiums being small. */
+     workbook grade (VS1–VS2); the VVS1–VVS2 and IF–FL factors (2026-12-01) are site estimates too, lab clarity premiums being small.
+     Stone color on every piece with diamonds (2026-12-26, the owners): lab stones gain a D–E grade above the workbook's F–H (its
+     factor a site estimate, lab color premiums being small), and a piece without a centre stone (bands, tennis bracelets and
+     necklaces, earrings, pavé rings) chooses a color for its small stones, which prices them by the grade's factor on the
+     melee rate (quote(), smallF). A piece with a centre stone keeps pricing the centre by its grades, its small stones at the
+     standard rate as before. */
   const CLARITY = {
     Natural: {
       "I1–I2": { f: 0.55, code: "I1", note: "Inclusions visible to the eye" },
@@ -278,7 +283,7 @@
       "G–H": { f: 1, code: "GH", note: "Near colorless" },
       "D–F": { f: 1.25, code: "DF", note: "Colorless" },
     },
-    Lab: { "F–H": { f: 1, code: "FH", note: "Colorless to near colorless" } },
+    Lab: { "F–H": { f: 1, code: "FH", note: "Colorless to near colorless" }, "D–E": { f: 1.12, code: "DE", note: "Colorless" } },
   };
   /* Coloured stones and fancy yellow diamonds (2026-12-07, the owners' request: rainbow, emerald and ruby tennis bracelets, halo rings
      with other centre stones, fancy yellow pieces). A record's gem names its featured stone. A centre gem prices from the diamond
@@ -391,13 +396,15 @@
 
   const plainBand = new Map(); // id of a ring with a pavé band → the same ring with its plain one (filled below)
 
-  /* Ring sizes (2026-12-20, the owners; on staging first): a ring's price is for sizes up to 5, up to 8 on men's bands, and a larger
-     one adds to it, by that price: under $1,000 $50 for the first step and $20 for each after it, from $1,000 $80 then $30, from
-     $2,500 $150 then $40, from $5,000 $170 then $50. Since 2026-12-21 (the owners) a step is a full size: size 6 adds the first
-     sum, each full size after it the smaller one, and a half size costs what the full size below it does (5½ as 5).
-     A set price stays as it is. The size comes as choice.ring (4 to 13); without one the price is the one for the smallest sizes. */
+  /* Ring sizes (2026-12-20, the owners; on staging first): a ring's price is for the smaller sizes, and a larger one adds to it,
+     by that price: under $1,000 $50 for the first step and $20 for each after it, from $1,000 $80 then $30, from $2,500 $150
+     then $40, from $5,000 $170 then $50 (TraxNYC's sums). Since 2026-12-21 (the owners) a step is a full size: the first full
+     size above the base adds the first sum, each full size after it the smaller one, and a half size costs what the full size
+     below it does. Since 2026-12-26 (the owners) the base is 7 on women's rings: the price covers sizes up to 7½ and size 8 adds
+     the first sum (men's bands keep 8: up to 8½, size 9 adds). Before that it was 5, TraxNYC's listed size.
+     A set price stays as it is. The size comes as choice.ring (4 to 13); without one the price is the one for the smaller sizes. */
   const RING_SIZE_STEPS = [[1000, 50, 20], [2500, 80, 30], [5000, 150, 40], [Infinity, 170, 50]]; // price under: the first step, each after
-  const ringSizeFrom = (p) => ((p.tags || []).includes("mens") ? 8 : 5);
+  const ringSizeFrom = (p) => ((p.tags || []).includes("mens") ? 8 : 7); // the last full size the listed price covers (with its half)
   const ringSteps = (price) => RING_SIZE_STEPS.find(([under]) => price < under).slice(1);
   function ringSizeUsd(p, price, ring) { // what a ring size adds to a ring's price
     const r = Number(ring), from = ringSizeFrom(p), whole = Math.floor(r + 1e-9); // a half size is priced as the full size below it
@@ -456,13 +463,14 @@
     const dia0 = c.diamond && DIAMONDS[c.diamond] ? DIAMONDS[c.diamond] : null;
     // Clarity and color: the caller's when given and valid for the origin, else the selection's own; a pair that is one
     // of the owners' tiers becomes that tier (its name, multiplier and SKU code), any other pair multiplies the grade factors.
-    let clarity = null, color = null, mult = 1, code = null, sel = c.diamond;
+    let clarity = null, color = null, mult = 1, code = null, sel = c.diamond, colorF = 1;
     const g = gemOf(p);
     if (dia0) {
       const { C, K } = grades(p, dia0.origin);
       const given = choice && (choice.clarity != null || choice.color != null);
       clarity = given && C[c.clarity] ? c.clarity : C[dia0.clarity] ? dia0.clarity : firstGrade(C);
       color = given && K[c.color] ? c.color : K[dia0.color] ? dia0.color : firstGrade(K);
+      colorF = K[color].f; // the color grade's (or yellow intensity's) factor, for the small stones of a piece without a centre stone
       const tier = g ? null : tierFor(dia0.origin, clarity, color);
       if (tier) { sel = tier; mult = DIAMONDS[tier].mult; code = DIAMONDS[tier].code; }
       else if (g) { mult = C[clarity].f * K[color].f; code = dia0.origin[0] + g.code + (Object.keys(C).length > 1 ? C[clarity].code : "") + (Object.keys(K).length > 1 ? K[color].code : ""); }
@@ -480,9 +488,13 @@
     const over = Math.max(0, each - 1) * stones;
     const goldG = round2(p.goldG * karatFactor(k) * sizeFactor + over * INPUTS.extraGoldGramsPerCtOver1);
     const laborUsd = p.labor + over * INPUTS.extraLaborUsdPerCtOver1;
-    const diamondMelee = dia ? (dia.origin === "Lab" ? (hold ? LAB_MARKET.small : INPUTS.labMeleeUsdPerCtw) : near && near.small ? near.small.white : INPUTS.naturalMeleeUsdPerCtw) : 0;
+    // Small stones in the chosen color (2026-12-26, the owners): on a piece without a centre stone the color grade prices them, white
+    // ones by the diamond grade's factor, fancy yellow ones by the intensity's; a coloured gem has one grade. With a centre stone the
+    // choice prices the centre and the small stones are matched to it at the standard rate, as before.
+    const smallF = dia && !carat ? colorF : 1;
+    const diamondMelee = (dia ? (dia.origin === "Lab" ? (hold ? LAB_MARKET.small : INPUTS.labMeleeUsdPerCtw) : near && near.small ? near.small.white : INPUTS.naturalMeleeUsdPerCtw) : 0) * (g ? 1 : smallF);
     const share = dia ? gemShare(p) : 0;
-    const gemMelee = share && near && near.small && near.small[p.gem] ? near.small[p.gem] : share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee;
+    const gemMelee = (share && near && near.small && near.small[p.gem] ? near.small[p.gem] : share && g.accent && g.accent[dia.origin] != null ? g.accent[dia.origin] : diamondMelee) * (g && g.color ? smallF : 1);
     const meleeRate = share * gemMelee + (1 - share) * diamondMelee; // coloured accents at the gem's rate, white ones at the diamond rate
     const accentUsd = p.accentCtw * meleeRate * INPUTS.accentRetailFactor;
     let price, goldUsd, centerUsd = 0, laborRetail;

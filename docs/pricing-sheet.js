@@ -2,7 +2,8 @@
    and every price js/pricing.js produces for it. Read-only; nothing is saved.
    The choices mirror js/product.js: three gold purities; lab or natural where the piece lists them; on centre stones every
    visible clarity and colour grade (or yellow intensity) and every carat; every length or size. Pieces with accent stones only
-   have one grade per origin, the one the page picks. Gold colour, ring size and engraving never change a price today.
+   have one clarity per origin, the one the page picks, and since 2026-12-26 every colour grade (the owners: a stone colour choice
+   on every piece with diamonds; it prices the small stones, js/pricing.js quote). Gold colour and engraving never change a price.
    The price check (2026-12-17) reads docs/market-prices.js: each piece beside the same or a similar one elsewhere, each stone
    beside what it sells for, and a switch that prices every piece with the suggested stone figures.
    Suggested prices (2026-12-20, the owners asked for them): a column with each piece's suggested opening price, its suggested
@@ -12,7 +13,9 @@
    2026-12-21 (the owners): the price changes only at full sizes, TraxNYC's sums taken once per full size (it takes them every half
    size), to stay cheaper than TraxNYC; a half size costs what the full size below it does.
    2026-12-22 (the owners): no piece more than 10% above the middle shop. The shop charges the lower prices since that day (staging;
-   js/pricing.js LIMIT_AT), so those pieces show what they asked before; the ones that need our own cost first keep their price. */
+   js/pricing.js LIMIT_AT), so those pieces show what they asked before; the ones that need our own cost first keep their price.
+   2026-12-26 (the owners): a women's ring's price covers sizes up to 7½ and starts rising at size 8 (it rose from 6); men's bands
+   keep rising from 9. The engine's ringSizeFrom says where, so the size tables and notes here follow it. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET, LIM = window.JW_LIMIT || { ready: {}, waits: {} };
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -36,8 +39,12 @@
     const out = [];
     originsOf(p).forEach((origin) => {
       const diamond = defaultFor(p, origin);
-      if (!p.carats) { out.push({ origin, diamond }); return; }
-      const { C, K } = gradesOf(p, origin);
+      const { C, K, T } = gradesOf(p, origin);
+      if (!p.carats) { // small stones only: the selection's clarity, and since 2026-12-26 every colour the page lists (none on a set price)
+        const own = PR.DIAMONDS[diamond], clarity = T.C[own.clarity] ? own.clarity : PR.firstGrade(T.C);
+        if (K.length > 1 && !p.price) K.forEach((color) => out.push({ origin, diamond, clarity, color })); else out.push({ origin, diamond });
+        return;
+      }
       C.forEach((clarity) => K.forEach((color) => out.push({ origin, diamond, clarity, color })));
     });
     return out;
@@ -200,7 +207,7 @@
   const SIZE_STEPS = PR.RING_SIZE_STEPS; // listed price under: first half size, each after
   const RING_SIZES = []; for (let r = 4; r <= 13; r += 0.5) RING_SIZES.push(r);
   const sizeFrom = PR.ringSizeFrom;
-  const usualSize = (p) => (p.tags.includes("mens") ? 10 : 7);
+  const usualSize = (p) => (p.tags.includes("mens") ? 10 : 8); // a size shown beside the listed price: the first that costs more
   const stepsFor = (price) => SIZE_STEPS.find(([under]) => price < under);
   const atSize = (p, price, size) => (price == null || p.price ? price : price + PR.ringSizeUsd(p, price, size)); // a listed price at a ring size
   const half = (s) => (s % 1 ? `${Math.floor(s)}½` : String(s));
@@ -239,7 +246,11 @@
   }
   function gradesCell(p) {
     if (!p.diamonds.length) return "";
-    if (!p.carats) return `<small>one grade each: ${originsOf(p).map((o) => { const d = PR.gemOf(p) && !PR.gemOf(p).diamond ? null : PR.DIAMONDS[defaultFor(p, o)]; return d ? `${o} ${esc(d.clarity)}, ${esc(d.color)}` : `${o} fine`; }).join("<br>")}</small>`;
+    if (!p.carats) return originsOf(p).map((o) => { // small stones: one clarity, and the colours the page lists since 2026-12-26
+      const g = PR.gemOf(p), d = g && !g.diamond ? null : PR.DIAMONDS[defaultFor(p, o)], { K } = gradesOf(p, o);
+      if (d && K.length > 1 && !p.price) return `<div class="g"><b>${o}</b> ${tags([d.clarity])}<i>/</i> ${tags(K)}</div>`;
+      return `<small>${o} ${d ? `${esc(d.clarity)}, ${esc(d.color)}` : "fine"}${p.price ? " (set price)" : ""}</small>`;
+    }).join("");
     return originsOf(p).map((o) => {
       const { C, K } = gradesOf(p, o);
       return `<div class="g"><b>${o}</b> ${tags(C)}<i>/</i> ${tags(K)}</div>`;
@@ -270,7 +281,7 @@
       <td class="num">${p.accentCtw ? `${num(p.accentCtw)} ct` : "—"}</td>
       <td class="grades">${gradesCell(p) || "—"}</td>
       <td class="rule">${esc(ruleOf(p))}<small>labor ${money(p.labor)}</small>${bandChoice(p) ? `<small>${esc(bandChoice(p))}</small>` : ""}</td>
-      <td class="num first">${money(P.today.price)}${P.before.price !== P.today.price ? `<small title="What the page opened at before December 22, by the formula">was ${money(P.before.price)}</small>` : ""}${p.ringSize && P.today.price != null ? `<small class="rs" title="Up to size ${sizeFrom(p)}: ${money(P.today.price)}">size ${usualSize(p)}: ${money(atSize(p, P.today.price, usualSize(p)))}</small>` : ""}</td>${suggestCell(p)}${ranges}
+      <td class="num first">${money(P.today.price)}${P.before.price !== P.today.price ? `<small title="What the page opened at before December 22, by the formula">was ${money(P.before.price)}</small>` : ""}${p.ringSize && P.today.price != null ? `<small class="rs" title="Up to size ${half(sizeFrom(p) + 0.5)}: ${money(P.today.price)}">size ${usualSize(p)}: ${money(atSize(p, P.today.price, usualSize(p)))}</small>` : ""}</td>${suggestCell(p)}${ranges}
       <td class="chk">${checkCell(p)}</td>
       <td><button class="x" type="button" data-toggle="${esc(p.id)}" aria-expanded="${open}">${open ? "Hide" : `All ${P.rows.length}`}</button></td></tr>${open ? detailHTML(p) : ""}`;
   }
@@ -335,7 +346,7 @@
   function suggestCell(p) {
     const P = pricesOf(p), d = changeOf(p), why = whyOf(p);
     const chip = Math.abs(d) < 0.005 ? "" : ` <span class="v ${d < 0 ? "down" : "up"}">${pct(d)}</span>`;
-    const ring = p.ringSize ? `<small class="rs" title="Up to size ${sizeFrom(p)}: ${money(P.sugg.price)}">size ${usualSize(p)}: ${money(atSize(p, P.sugg.price, usualSize(p)))}</small>` : "";
+    const ring = p.ringSize ? `<small class="rs" title="Up to size ${half(sizeFrom(p) + 0.5)}: ${money(P.sugg.price)}">size ${usualSize(p)}: ${money(atSize(p, P.sugg.price, usualSize(p)))}</small>` : "";
     return `<td class="num sug"><b>${money(P.sugg.price)}</b>${chip}${ring}${why.length ? why.map((w) => `<small>${w.html}</small>`).join("") : "<small>no change</small>"}</td>`;
   }
 
@@ -614,7 +625,7 @@
     });
     const mid = (a) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[b.length >> 1] : 0; };
     const share = (d) => `${Math.round(d * 100)}%`;
-    const sizesNote = `Ring sizes, the TraxNYC way (the shop charges them since December 20, on staging; at full sizes only since December 21): the ${rings.women.length} women’s rings and bands cost the listed price up to size 5½, the ${rings.men.length} men’s bands up to size 8½, and each full size above costs more. At the suggested prices a women’s size 7 costs ${share(mid(rings.women))} more than the listed price in the middle of them (from ${share(Math.min(...rings.women))} to ${share(Math.max(...rings.women))}); a men’s size 10, ${share(mid(rings.men))}. Open a ring to see every size.`;
+    const sizesNote = `Ring sizes, the TraxNYC way (the shop charges them since December 20, on staging; at full sizes only since December 21): the ${rings.women.length} women’s rings and bands cost the listed price up to size 7½ (up to 5½ before December 26), the ${rings.men.length} men’s bands up to size 8½, and each full size above costs more. At the suggested prices a women’s size 8 costs ${share(mid(rings.women))} more than the listed price in the middle of them (from ${share(Math.min(...rings.women))} to ${share(Math.max(...rings.women))}); a men’s size 10, ${share(mid(rings.men))}. Open a ring to see every size.`;
     const row = (label, t) => `<tr><td class="l">${label}</td>${["down", "up", "same"].map((k) => `<td>${t[k].toLocaleString("en-US")}</td>`).join("")}</tr>`;
     $("#suggestTally").innerHTML = `<table class="matrix"><thead><tr><th class="l">Suggested against today</th><th>Lower</th><th>Higher</th><th>The same</th></tr></thead><tbody>${row("Opening prices", n.open)}${row("Every price", n.all)}</tbody></table><p class="note">The shop already charges the prices kept within 10% of the middle shop (the first box) ${SINCE}, so they count as “the same” here. Other lab-grown versions keep the formula, except the ${moved.traxLab} pieces where it costs as much as or more than TraxNYC’s same design: those take the suggested pricing, with their stones at market prices, and come in under TraxNYC${moved.trax > moved.traxLab ? `, as ${moved.trax - moved.traxLab === 1 ? "does 1 plain gold band" : `do ${moved.trax - moved.traxLab} plain gold bands`} against its plain band` : ""}. ${moved.just === moved.trax ? `All ${moved.trax}` : `${moved.just} of the ${moved.trax}`} sit just under TraxNYC’s price, the last $25 step below it${moved.just === moved.trax ? "" : "; the market prices bring the rest lower"}. The shop charges ${moved.shop === moved.trax ? "them" : `${moved.shop} of them`} ${SINCE}${PR.gold().usdPerOz <= I.heldUpToGoldUsd ? ", so those count as “the same” too" : `; with gold above ${money(I.heldUpToGoldUsd)} they rise with it, like every other piece`}. Choose “Brought under TraxNYC” under Price check to see them. Of the other natural and plain gold versions, ${moved.over} come down to a shop’s price and ${moved.under} go up to one.${moved.held ? ` ${moved.held} stay above or below every shop on purpose: the only shops to compare sell another grade, and the row says so.` : ""} The others change only by their stones, or not at all. Sort by “Biggest suggested cut” or “Biggest suggested rise” to go through them.</p><p class="note">${sizesNote}</p>`;
   }
@@ -654,7 +665,10 @@
   $("#csvPieces").addEventListener("click", () => save("wolfs-pricing-pieces", [["SKU", "Name", "Department", "Type", "Gold grams (14K)", "Width mm", "Sizes", "Shape", "Other shapes", "Choice of band", "Gem", "Carats", "Accent carats", "Labor", "Lab clarity", "Lab color", "Natural clarity", "Natural color", "Rule today", "Opening price", "Lab from", "Lab to", "Natural from", "Natural to", "Gold only from", "Gold only to",
     "Opening price today", "Opening price by the formula", "Opening price with suggested stones", "Suggested opening price", "Suggested change %", "Why", "Suggested lab from", "Suggested lab to", "Suggested natural from", "Suggested natural to", "Suggested gold only from", "Suggested gold only to", "Today at ring size 7", "Today at ring size 10", "Suggested at ring size 7", "Suggested at ring size 10", ...["Lab or gold", "Natural"].flatMap((g) => ["price check", "compared at", "shops from", "shops to", "ours there", "against the middle %", "links"].map((c) => `${g}: ${c}`)), "Stone price links"]]
     .concat(shown.map((p) => {
-      const P = pricesOf(p), g = (o, k) => (p.carats && originsOf(p).includes(o) ? gradesOf(p, o)[k].join(" | ") : ""), r = (x) => (x ? [x.from, x.to] : ["", ""]);
+      const P = pricesOf(p), g = (o, k) => { // the grades the page lists: clarity on centre stones; colour on every diamond piece since 2026-12-26 (none on a set price)
+        if (!originsOf(p).includes(o)) return ""; const { C, K } = gradesOf(p, o), d = PR.DIAMONDS[defaultFor(p, o)];
+        if (k === "C") return p.carats ? C.join(" | ") : d.clarity; return p.carats || (K.length > 1 && !p.price) ? K.join(" | ") : d.color;
+      }, r = (x) => (x ? [x.from, x.to] : ["", ""]);
       return [p.sku, p.name, CAT_TITLE[catOf(p)] || p.cat, p.type, p.goldG || "", p.widthMm, p.sizes ? Object.keys(p.sizes.options).join(" | ") : "", p.shape, otherShapes(p).join(" | "), bandChoice(p), gemName(p), (p.carats || []).join(" | "), p.accentCtw, p.labor, g("Lab", "C"), g("Lab", "K"), g("Natural", "C"), g("Natural", "K"), ruleOf(p), P.first ? P.first.price : "", ...r(P.lab), ...r(P.natural), ...r(P.gold),
         P.today ? P.today.price : "", P.before ? P.before.price : "", p.inquire ? "" : MK.quote(p, PR.opening(p)).price, p.inquire ? "" : P.sugg.price, p.inquire ? "" : Math.round(changeOf(p) * 100), p.inquire ? "" : whyOf(p).map((w) => w.text).join(" | "), ...r(P.sLab), ...r(P.sNatural), ...r(P.sGold), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.today.price, r) : "")), ...[7, 10].map((r) => (p.ringSize && !p.inquire ? atSize(p, P.sugg.price, r) : "")), ...checkCells(P.checks.find((x) => x.name !== "Natural")), ...checkCells(P.checks.find((x) => x.name === "Natural")), stoneLinks(p).map((s) => `${s.text}: ${s.url}`).join(" | ")];
     }))));
