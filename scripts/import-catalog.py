@@ -49,7 +49,7 @@ STYLE_WORDS = ["solitaire", "halo", "three-stone", "bezel", "pave", "cathedral",
 # Owners' review of 2026-11-22: designs dropped from the catalog, and renamed ones (old title -> new title)
 REMOVED = {"BR-007", "BR-008", "BR-009", "BR-012", "BR-013", "BR-014", "BR-015", "BR-020", "CH-008", "CH-009", "CH-010", "CH-011", "CH-012", "CH-015", "CH-016",
            "ER-017"}  # ER-017 Solene East-West Marquise Ring: removed at the user's request, 2026-12-03
-# 2026-12-26 (the owners): no gold ball studs above 8 mm; the Classic Gold Ball Studs 10mm (EA-225) were taken out of ADDED below.
+# 2026-12-26 (the owners): no gold ball studs above 6 mm; the Classic Gold Ball Studs 10mm (EA-225) and 8mm (EA-224) were taken out of ADDED below (the 10 mm first, the 8 mm later the same day).
 RENAMES = {"BR-005": ("Atlas Cuban Bracelet", "Miami Cuban Bracelet", "miami-cuban-bracelet")}
 # Owners, 2026-11-28: diamond selections no longer offered (dropped from every piece; the pricing check skips their rows)
 REMOVED_DIAMONDS = {"Lab Premium"}
@@ -21476,36 +21476,6 @@ ADDED = [
     "desc": "The Classic Gold Ball Studs 6mm are defined by a solid polished gold sphere of 6 mm on a straight post. This clean, diamond-free design is conceived for everyday wear, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions and production specifications are confirmed before manufacture. Sold as a pair. Friction push backs; screw backs on request.",
     "brief": "a solid polished gold sphere of 6 mm on a straight post",
     "prompt": "Product studio render brief: Classic Gold Ball Studs 6mm; a solid polished gold sphere of 6 mm on a straight post; 14K yellow gold hero view on neutral off-white; the pair side by side, single earring profile with post and back, on-ear scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
-    "render": "no gemstones at all: plain polished gold"
-  },
-  {
-    "id": "classic-gold-ball-studs-8mm",
-    "sku": "EA-224",
-    "name": "Classic Gold Ball Studs 8mm",
-    "cat": "earrings",
-    "type": "earrings",
-    "cls": "gold",
-    "tags": [
-      "plain",
-      "stud",
-      "ball"
-    ],
-    "shape": None,
-    "goldG": 2.6,
-    "widthMm": 6.0,
-    "accentCtw": 0.0,
-    "labor": 60.0,
-    "ringSize": False,
-    "sizes": None,
-    "diamonds": [],
-    "carats": None,
-    "setting": "a solid polished gold sphere of 8 mm on a straight post",
-    "clasp": "Friction push backs; screw backs on request",
-    "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "Classic Gold Ball Studs 8mm: a solid polished gold sphere of 8 mm on a straight post, designed as a versatile solid-gold essential.",
-    "desc": "The Classic Gold Ball Studs 8mm are defined by a solid polished gold sphere of 8 mm on a straight post. This clean, diamond-free design is conceived for everyday wear, with finished edges and a polished jewelry-grade construction. Choose 10K, 14K or 18K solid gold. Final weight, dimensions and production specifications are confirmed before manufacture. Sold as a pair. Friction push backs; screw backs on request.",
-    "brief": "a solid polished gold sphere of 8 mm on a straight post",
-    "prompt": "Product studio render brief: Classic Gold Ball Studs 8mm; a solid polished gold sphere of 8 mm on a straight post; 14K yellow gold hero view on neutral off-white; the pair side by side, single earring profile with post and back, on-ear scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
     "render": "no gemstones at all: plain polished gold"
   },
   {
