@@ -15,7 +15,9 @@
    2026-12-22 (the owners): no piece more than 10% above the middle shop. The shop charges the lower prices since that day (staging;
    js/pricing.js LIMIT_AT), so those pieces show what they asked before; the ones that need our own cost first keep their price.
    2026-12-26 (the owners): a women's ring's price covers sizes up to 7½ and starts rising at size 8 (it rose from 6); men's bands
-   keep rising from 9. The engine's ringSizeFrom says where, so the size tables and notes here follow it. */
+   keep rising from 9. The engine's ringSizeFrom says where, so the size tables and notes here follow it.
+   2026-12-26 (the owners, Joey): the 31 plain lab studs' ½ ct pair is $100 less than its share of the held price gave (HELD_AT by
+   carat); at that carat the suggested price is the shop's, so the tally counts it as the same. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET, LIM = window.JW_LIMIT || { ready: {}, waits: {} };
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -160,7 +162,8 @@
   const heldAt = (p) => { // "held at $1,875 (14K, 7 in)", or the stones alone where they already bring it under TraxNYC
     const h = PR.heldOf(p); if (!h) return "";
     const q = PR.quote(p, PR.heldChoice(h)), at = typeof h.at === "number" ? `${num(h.at)} ct` : h.at;
-    return q.part < 1 ? `held at ${money(q.price)} (14K${at ? `, ${at}` : ""})` : "stones at market prices";
+    const own = h.usd && typeof h.usd === "object" ? Object.keys(h.usd).filter((c) => Number(c) !== h.at).map((c) => `, ${money(h.usd[c])} at ${num(Number(c))} ct`).join("") : ""; // the owners' own figures at other carats (2026-12-26)
+    return q.part < 1 ? `held at ${money(q.price)} (14K${at ? `, ${at}` : ""})${own}` : "stones at market prices";
   };
   function traxReview(p) { return plan(p).trax; } // [{ name, r }]: the versions that were at or above TraxNYC's same design
   function base(p, c) { // steps 1 to 3
@@ -194,7 +197,9 @@
   const inShop = (p, k) => !!PR.limitOf(p, k); // a version the shop keeps within 10% of the middle shop
   const before = MK.before; // what the shop asked before it did
   function suggest(p, c) {
-    const q = PR.quote(p, c);
+    const q = PR.quote(p, c), h = PR.heldOf(p);
+    // a carat the owners gave its own figure (2026-12-26: the plain studs' ½ ct pair) is suggested at what the shop asks
+    if (h && h.usd && typeof h.usd === "object" && q.carat != null && q.carat !== h.at && h.usd[q.carat] != null && q.diamond && PR.DIAMONDS[q.diamond].origin === "Lab") return q;
     return inShop(p, groupOf(q)) ? q : planned(p, c);
   }
   /* 3. Ring sizes, the TraxNYC way (2026-12-20, the owners asked for it). TraxNYC lists a ring at the price of its smallest size,

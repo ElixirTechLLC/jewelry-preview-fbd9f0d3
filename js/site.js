@@ -435,7 +435,8 @@
         </div>`)
       .join("");
     const total = Bag.total();
-    const payable = Checkout.ready && lines.every((l) => l.price != null); // a watch priced on inquiry keeps the bag on the email request
+    const OVER = window.JW_PRICE.INPUTS.inquireOverUsd; // 2026-12-26 (the owners): a piece over $10,000 is sold by inquiry, not through the cart
+    const payable = Checkout.ready && lines.every((l) => l.price != null && !(l.price > OVER)); // a watch priced on inquiry, or a piece over the limit, keeps the bag on the email request
     const mail = Bag.reserveMail(lines, !payable);
     // Reserve (2026-12-12, the owners): a customer paying by bank transfer or in the showroom asks the shop to set the
     // piece aside; the request goes to the inquiry address with the bag as configured. A bag that cannot be paid online
@@ -449,9 +450,9 @@
       ${payable && !Checkout.autoTax ? `<div class="bag-tax"><span>Sales tax${Bag.state() === TAX.state ? ` (${esc(TAX.stateName)}, ${TAX.percent}%)` : ""}</span><b>${Bag.state() === TAX.state ? sum(Bag.tax(total)) : `none outside ${esc(TAX.stateName)}`}</b></div>
       <div class="bag-total bag-total--due"><span>Total</span><strong>${sum(total + Bag.tax(total))}</strong></div>` : ""}
       ${FIN_ON ? `<div class="bag-fin">or ${finLine(total).toLowerCase()} with financing. <a class="text-link" href="financing">Details</a></div>` : ""}
-      ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; shipping details are taken there.</p>` : ""}
+      ${payable ? `<button type="button" class="btn btn--gold btn--block" id="bagPay">Pay by card</button><p class="bag-note bag-note--pay" id="bagPayNote">Secure checkout by Stripe. Card, Apple Pay or Google Pay; shipping details are taken there, where you can also choose hand delivery by our jeweler ($500 in the tri-state area, $2,000 beyond it).</p>` : ""}
       ${mailBtn}
-      <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in person? Reserve and a jeweler sets the piece aside and writes back within one business day with the transfer details or a showroom time.` : Checkout.ready ? `A piece priced on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
+      <p class="bag-note">${payable ? `Prefer to pay by bank transfer or in person? Reserve and a jeweler sets the piece aside and writes back within one business day with the transfer details or a showroom time.` : Checkout.ready ? `A piece priced or sold on inquiry is in your bag. Send us your bag and a jeweler will quote it and arrange payment.` : `Online card payment is not open yet. Send us your bag and a jeweler will confirm sizing, timing and payment.`} You can also call ${esc(S.contact.phone)}.</p>`;
     if (Checkout.ready == null) Checkout.check(); // first open: ask the API once whether card payment is on, then draw again
   }
 

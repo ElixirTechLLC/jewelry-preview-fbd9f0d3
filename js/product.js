@@ -40,7 +40,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
-  const choice = PR.opening(p); // necklaces and bracelets open at their shortest length (2026-12-21)
+  const choice = PR.opening(p); // the cheapest configuration, the card's "from" price (2026-12-26); necklaces and bracelets at their shortest length (2026-12-21)
   if (PR.KARATS.includes(params.get("karat"))) choice.karat = params.get("karat");
   if (p.diamonds.includes(params.get("dia"))) choice.diamond = params.get("dia");
   if (choice.diamond) {
@@ -169,6 +169,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
 
       <div class="options options--pickers" id="pickers">${pickersHTML()}</div>
       <p class="pdp-gold" id="goldLine"></p>
+      <p class="pdp-gold" id="gemNote" hidden>Natural gemstone colors may vary.</p>
       <div class="pdp-actions">${isWatch
         ? `<a class="btn btn--gold btn--block" href="#" id="inquireBtn">Inquire for pricing</a>
         <a class="btn btn--block" href="visit#appointment">See it in the showroom</a>`
@@ -236,9 +237,10 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     $(".pdp-fin").hidden = !!q.inquire || !FIN_ON;
     if (!q.inquire && FIN_ON) $("#fin").textContent = `or from ${money(Math.ceil(monthly(q.price)))}/mo* with financing.`;
     // 2026-12-12: the item number is internal; it appears only in the Details table (Item number row), not under the title
-    if (!isWatch) { // natural stones on the live site (2026-12-11): a quote request in place of the cart
-      $("#addToBag").hidden = !!q.inquire; $("#morePay").hidden = !!q.inquire;
-      $("#inquireBtn").hidden = !q.inquire; $("#seeBtn").hidden = !q.inquire;
+    const ask = !!q.inquire || !!q.over; // no figure (natural stones on the live site, 2026-12-11), or a figure over $10,000 (2026-12-26, the owners): a request in place of the cart
+    if (!isWatch) {
+      $("#addToBag").hidden = ask; $("#morePay").hidden = ask;
+      $("#inquireBtn").hidden = !ask; $("#inquireBtn").textContent = q.over ? "Inquire to purchase" : "Request a quote"; $("#seeBtn").hidden = !ask;
     }
     if (FIN_ON) $("#finRows").innerHTML = q.inquire ? `<tr><th scope="row">${isWatch ? "Watches" : "This piece"}</th><td>Priced on inquiry; financing is arranged once the piece is quoted</td></tr>` : F.plans.map((pl) => `<tr><th scope="row">${esc(pl.label)}</th><td>about ${money(Math.ceil(monthly(q.price, pl.months)))}/mo* · ${esc(pl.note)}</td></tr>`).join("");
     if (isWatch) {
@@ -252,12 +254,13 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       return;
     }
     const metal = `${q.karat} ${color} Gold`;
-    $("#goldLine").textContent = q.inquire ? "Natural stones are priced for the exact stones we source for you. Request a quote and a jeweler will answer within one business day." : q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
+    $("#goldLine").textContent = q.inquire ? "Natural stones are priced for the exact stones we source for you. Request a quote and a jeweler will answer within one business day." : q.over ? `${PR.goldLine()}. Pieces over ${money(PR.INPUTS.inquireOverUsd)} are sold by inquiry: write or call and a jeweler confirms the stones, the sizing and the timing with you.` : q.fixed ? "A set price for this piece; gold purity and length do not change it." : `${PR.goldLine()}. Prices follow the gold market and are confirmed when you order.`;
 
 
     const dia = q.diamond ? DIA[q.diamond] : null;
-    const graded = dia && dia.origin === "Natural" ? " (GIA graded)" : ""; // nothing about a report on a lab-grown diamond (2026-12-17, the owners)
-    if ($("#gradeNote")) $("#gradeNote").textContent = dia.origin === "Natural" ? "Diamond grades are targets; you receive the report for the stone actually set." : "Diamond grades are targets for the stones we set.";
+    $("#gemNote").hidden = !(isGem && dia && dia.origin === "Natural"); // 2026-12-26 (the owners): natural gemstone colours vary
+    const graded = dia ? (dia.origin === "Natural" ? " (GIA graded)" : " (IGI graded)") : ""; // 2026-12-26 (the owners): a lab-grown diamond comes with an IGI report, a natural one with GIA (the lab report was left unsaid 12-17 to 12-26)
+    if ($("#gradeNote")) $("#gradeNote").textContent = p.carats && !isGem ? "Diamond grades are targets; you receive the report for the stone actually set." : "Diamond grades are targets for the stones we set.";
     const rows = [["Metal", metal], ["Gold weight (est.)", grams(q.goldG), true], ["Width", `${p.widthMm} mm`]];
     if (p.carats) {
       // a pair of earrings (2026-12-06): the carat choice is the pair's total, two matched stones of half that weight
@@ -270,7 +273,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       if (p.birthstone) rows.push(["Birthstone", `${p.birthstone}'s stone, the ${stoneWord}`]); // 2026-12-07
       const certFor = p.type === "earrings" ? "each of the two stones" : "the center stone";
       if (isGem) rows.push(["Certification", dia.origin === "Lab" ? `Identified as lab created on the invoice, for ${certFor}` : `Gem laboratory report on request for ${certFor}`]);
-      else if (dia.origin === "Natural") rows.push(["Certification", `GIA report for ${certFor}`]);
+      else rows.push(["Certification", dia.origin === "Natural" ? `GIA report for ${certFor}` : `IGI report for ${certFor}`]); // 2026-12-26 (the owners): IGI on lab grown, GIA on natural
     } else if (p.accentCtw) {
       // the grade shown is the one chosen (2026-12-26: the color list is on these pieces too), not the selection's own
       if (G) rows.push([cap(accentsWord), `about ${p.accentCtw.toFixed(2)} ctw in all${gemShare < 1 ? `, ${Math.round(gemShare * 100)}% ${stonesWord} and the rest white diamonds` : ""}, ${dia ? originLabel(dia.origin).toLowerCase() : ""}${isGem ? ", matched for colour" : dia ? `, ${q.color} yellow, ${q.clarity} clarity` : ""}`, true]);
@@ -450,7 +453,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
 
   /* ----- Add to cart (back on 2026-12-03): the configured piece goes into the bag, saved in the browser; the shop arranges checkout ----- */
   function addToBag() {
-    if (q.inquire) { inquireMail(new Event("click")); return false; } // natural stones on the live site: a quote request instead
+    if (q.inquire || q.over) { inquireMail(new Event("click")); return false; } // natural stones on the live site, or a piece over $10,000: a request instead
     const size = $("#optSize");
     if (size && !size.value) { size.focus(); toast("Please select a ring size"); return false; }
     Bag.add(p.id, configured().join(" · "), q.price, q.sku, { karat: q.karat, size: q.size, diamond: q.diamond, carat: q.carat, clarity: q.clarity, color: q.color, ring: choice.ring });
@@ -487,11 +490,11 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     e.preventDefault();
     const parts = configured();
     const body = [
-      `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : q.inquire ? "I would like a quote for this piece:" : "I would like to know whether this piece is available:", "",
+      `Hello ${S.brand},`, "", isWatch ? "I would like to inquire about the price and availability of this watch:" : q.inquire ? "I would like a quote for this piece:" : q.over ? "I would like to purchase this piece:" : "I would like to know whether this piece is available:", "",
       `${p.name} (${q.sku || p.sku})`, parts.join(" · "), isWatch || q.inquire ? "Price on inquiry" : `Quoted at ${money(q.price)}, ${window.JW_PRICE.goldLine()}`,
       new URL(JW.productUrl(p.id), document.baseURI).href, "", "Name:", "Phone:", "Best time to reach me:",
     ].join("\n");
-    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : q.inquire ? "Quote request: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${S.contact.email}?subject=${encodeURIComponent((isWatch ? "Price and availability: " : q.inquire ? "Quote request: " : q.over ? "Purchase request: " : "Availability: ") + p.name)}&body=${encodeURIComponent(body)}`;
   };
   $("#inquire").addEventListener("click", inquireMail);
   if ($("#inquireBtn")) $("#inquireBtn").addEventListener("click", inquireMail); // watches (2026-12-06)

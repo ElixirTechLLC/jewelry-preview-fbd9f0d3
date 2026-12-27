@@ -24419,36 +24419,6 @@ window.CATALOG = [
     "render": "no gemstones at all: plain polished gold"
   },
   {
-    "id": "classic-gold-ball-studs-10mm",
-    "sku": "EA-225",
-    "name": "Classic Gold Ball Studs 10mm",
-    "cat": "earrings",
-    "type": "earrings",
-    "cls": "gold",
-    "tags": [
-      "plain",
-      "stud",
-      "ball"
-    ],
-    "shape": null,
-    "goldG": 4.0,
-    "widthMm": 6.0,
-    "accentCtw": 0.0,
-    "labor": 60.0,
-    "ringSize": false,
-    "sizes": null,
-    "diamonds": [],
-    "carats": null,
-    "setting": "a solid polished gold sphere of 10 mm on a straight post",
-    "clasp": "Friction push backs; screw backs on request",
-    "finish": "Polished unless specified; white gold may require rhodium finish",
-    "blurb": "A solid polished gold sphere of 10 mm on a straight post. Solid 10K, 14K or 18K gold.",
-    "desc": "A solid polished gold sphere of 10 mm on a straight post. Made to order in solid 10K, 14K or 18K gold; white gold is rhodium finished. Sold as a pair with friction push backs; screw backs on request. The finished weight and the fit are confirmed with you before work begins.",
-    "brief": "a solid polished gold sphere of 10 mm on a straight post",
-    "prompt": "Product studio render brief: Classic Gold Ball Studs 10mm; a solid polished gold sphere of 10 mm on a straight post; 14K yellow gold hero view on neutral off-white; the pair side by side, single earring profile with post and back, on-ear scale, clean realistic reflections; create matching white- and rose-gold views; no gemstones. Not an existing item photo.",
-    "render": "no gemstones at all: plain polished gold"
-  },
-  {
     "id": "essential-gold-huggies-10mm",
     "sku": "EA-226",
     "name": "Essential Gold Huggies 10mm",

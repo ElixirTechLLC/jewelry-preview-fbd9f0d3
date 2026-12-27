@@ -94,6 +94,7 @@
             <p class="order-no">Order ${esc(o.number)}${o.livemode ? "" : " <small>(test payment)</small>"}</p>
           </div>
           <div class="order-lines">${rows}
+            ${o.delivery ? `<div class="order-line order-line--sub"><span>${esc(o.deliveryName || "Hand delivery")}</span><b>${amt(o.delivery)}</b></div>` : ""}
             ${o.tax ? `<div class="order-line order-line--sub"><span>Sales tax</span><b>${amt(o.tax)}</b></div>` : ""}
             <div class="order-line order-line--total"><span>Paid</span><b>${amt(o.total)}</b></div>
           </div>
