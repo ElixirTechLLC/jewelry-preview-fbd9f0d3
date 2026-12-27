@@ -114,6 +114,19 @@
     [600, null, "WB-043"],
   ];
 
+  /* 2026-12-26 (the owners, Joey): the lab diamond studs ask $50 less at every carat, in every gold, on top of whatever else prices
+     them: the plain studs (HELD_AT above) at 1 ct and up, their ½ ct pair being $100 less already, and the halo, double halo, hidden
+     halo, three-stone, toi et moi and Soleil studs at every carat. Lab configurations only; the natural versions are untouched.
+     [usd, skus, carats left out] */
+  const LESS_AT = [
+    [50, "EA-001 EA-002 EA-003 EA-004 EA-005 EA-006 EA-007 EA-008 EA-009 EA-010 EA-011 EA-012 " +
+      "EA-013 EA-014 EA-015 EA-016 EA-017 EA-018 EA-019 EA-020 EA-021 EA-022 EA-023 EA-024 " +
+      "EA-025 EA-052 EA-053 EA-054 EA-055 EA-056 EA-313", [0.5]],
+    [50, "EA-026 EA-027 EA-028 EA-029 EA-030 EA-031 EA-032 EA-033 EA-034 EA-035 EA-036 EA-037 " +
+      "EA-038 EA-039 EA-040 EA-041 EA-042 EA-043 EA-044 EA-045 EA-046 EA-047 EA-048 EA-049 " +
+      "EA-050 EA-051 EA-099 EA-100 EA-101 EA-102 EA-287 EA-288 EA-289 EA-290 EA-291"],
+  ];
+
   /* Pieces kept within 10% of the market (2026-12-22, the owners; on staging first): 234 versions of 230 pieces that asked more than
      10% above the middle of the shops selling the same or a similar piece, at one stone size or more. LIMIT_AT: [version, the length
      compared (null: the reference size), its price in 14K, item numbers], the price by carat where a piece has a choice of them; a
@@ -426,9 +439,11 @@
 
   const held = new Map(); // id → { p, usd, at, the share worked out at the gold price below }
   const limits = new Map(); // "id|Lab, Natural or Gold" → { p, of, usd (one figure, or by carat), at, small (natural stones at the market), its shares }
+  const less = new Map(); // id → { usd, not: [carats] }, LESS_AT (2026-12-26); on hold for the live site with the held pieces
   (function () {
     const bySku = new Map((window.CATALOG || []).map((p) => [p.sku, p])), each = (skus, fn) => skus.split(" ").forEach((sku) => { const p = bySku.get(sku); if (p) fn(p); });
     HELD_AT.forEach(([usd, at, skus]) => each(skus, (p) => held.set(p.id, { p, usd, at })));
+    LESS_AT.forEach(([usd, skus, not]) => each(skus, (p) => less.set(p.id, { usd, not: not || [] })));
     LIMIT_AT.forEach(([of, at, usd, skus]) => each(skus, (p) => limits.set(`${p.id}|${of}`, { p, of, usd, at })));
     each(NATURAL_AT_MARKET, (p) => { const k = `${p.id}|Natural`; limits.set(k, Object.assign(limits.get(k) || { p, of: "Natural", usd: null, at: null }, { small: NATURAL_MARKET.small })); });
   })();
@@ -436,6 +451,7 @@
   // is on for the live pages, for the pages built for the live site and in the checkout, so all three ask the same price.
   const onHold = () => rules.naturalOnInquiry && !INPUTS.heldOnLive;
   const heldOf = (p) => (onHold() ? null : held.get(p.variantOf || p.id) || null);
+  const lessOf = (p, carat) => { const l = onHold() ? null : less.get(p.variantOf || p.id); return l && !l.not.includes(carat) ? l.usd : 0; };
   const limitOf = (p, of) => (onHold() ? null : limits.get(`${p.variantOf || p.id}|${of}`) || null);
   // A held figure is one sum at one carat or length (usd, at), or since 2026-12-26 sums by carat ({ 1: 875, 0.5: 500 }, with at the
   // carat the other carats take their share from): heldUsd gives the sum that holds a carat and the carat it is given at.
@@ -540,6 +556,8 @@
     }
     const part = how === "whole" || p.price ? 1 : hold ? heldShare(hold, carat || null) : near ? limitShare(near, carat) : 1; // gold, labor and stones below stay whole; the price asks this part of them
     if (part < 1) price = roundUp(price * part);
+    const lessUsd = !how && dia && dia.origin === "Lab" && !p.price ? lessOf(p, carat || null) : 0; // LESS_AT (2026-12-26): $50 off the lab studs; not on the formula or whole figures the shares are worked out from
+    if (lessUsd) price = Math.max(INPUTS.roundingUsd, price - lessUsd);
     const inquire = !!dia && onInquiry(p, dia.origin); // natural stones on the live site (2026-12-11): no figure, the configuration kept for the quote request
     return { price: inquire ? null : price, inquire, over: !inquire && price > INPUTS.inquireOverUsd, fixed: !!p.price, part, goldG, goldUsd, laborUsd: laborRetail, accentUsd, centerUsd, karat: k, size: c.size, diamond: sel, clarity, color, carat: carat || null, sku: variantSku(p, { karat: k, size: c.size, diamond: sel, carat, code }), gold };
   }
@@ -685,7 +703,7 @@
   window.JW_PRICE = {
     shapesOf, bandsOf,
     INPUTS, BENCHMARKS, SHAPE_FACTORS, DIAMONDS, CLARITY, COLOR, tierFor, KARATS, GEMS, gemOf, grades, gemShare, firstGrade,
-    quote, formula: (p, choice) => quote(p, choice, "formula"), heldOf, heldChoice, heldUsd, limitOf, limitUsd, LAB_MARKET, NATURAL_MARKET, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
+    quote, formula: (p, choice) => quote(p, choice, "formula"), heldOf, heldChoice, heldUsd, lessOf, limitOf, limitUsd, LAB_MARKET, NATURAL_MARKET, range, defaults, opening, configurations, variantSku, rules, onInquiry, RING_SIZE_STEPS, ringSizeFrom, ringSizeUsd,
     gold: () => gold, setGold, refresh,
     onGold: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     goldLine() {

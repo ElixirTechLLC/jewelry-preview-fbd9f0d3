@@ -17,7 +17,8 @@
    2026-12-26 (the owners): a women's ring's price covers sizes up to 7½ and starts rising at size 8 (it rose from 6); men's bands
    keep rising from 9. The engine's ringSizeFrom says where, so the size tables and notes here follow it.
    2026-12-26 (the owners, Joey): the 31 plain lab studs' ½ ct pair is $100 less than its share of the held price gave (HELD_AT by
-   carat); at that carat the suggested price is the shop's, so the tally counts it as the same. */
+   carat); at that carat the suggested price is the shop's, so the tally counts it as the same. Later that day: $50 less on every
+   other lab stud price (LESS_AT: the plain studs from 1 ct, the halo and fancy studs at every carat); today's price carries it. */
 (function () {
   const PR = window.JW_PRICE, I = PR.INPUTS, MK = window.JW_MARKET, LIM = window.JW_LIMIT || { ready: {}, waits: {} };
   const CATALOG = (window.CATALOG || []).filter((p) => !p.hidden);
@@ -163,7 +164,8 @@
     const h = PR.heldOf(p); if (!h) return "";
     const q = PR.quote(p, PR.heldChoice(h)), at = typeof h.at === "number" ? `${num(h.at)} ct` : h.at;
     const own = h.usd && typeof h.usd === "object" ? Object.keys(h.usd).filter((c) => Number(c) !== h.at).map((c) => `, ${money(h.usd[c])} at ${num(Number(c))} ct`).join("") : ""; // the owners' own figures at other carats (2026-12-26)
-    return q.part < 1 ? `held at ${money(q.price)} (14K${at ? `, ${at}` : ""})${own}` : "stones at market prices";
+    const less = PR.lessOf(h.p, null) || PR.lessOf(h.p, 1); // LESS_AT (2026-12-26): the figure shown is before the $50 off
+    return (q.part < 1 ? `held at ${money(q.price + less)} (14K${at ? `, ${at}` : ""})${own}` : "stones at market prices") + (less ? `, ${money(less)} less from 1 ct` : "");
   };
   function traxReview(p) { return plan(p).trax; } // [{ name, r }]: the versions that were at or above TraxNYC's same design
   function base(p, c) { // steps 1 to 3
@@ -247,6 +249,8 @@
     const kept = near.length ? `, ${near[0] !== "Gold" && originsOf(p).length > 1 ? `${near.map((k) => k.toLowerCase()).join(" and ")} ` : ""}kept within ${MK.HIGH * 100}% of the middle shop` : "";
     if (usesBand(p)) return `Lab: ${held || `${money(bandOf(p))} band + ${money(I.labEngagementUsdPerCt)}/ct`}${natural}${kept}`;
     if (held) return (p.diamonds.length ? `Lab: ${held}${natural}` : held[0].toUpperCase() + held.slice(1)) + kept;
+    const lessNote = PR.lessOf(p, null) ? `Lab: formula less ${money(PR.lessOf(p, null))} at every carat (2026-12-26)${natural}` : ""; // LESS_AT on a piece that is not held
+    if (lessNote) return lessNote + kept;
     return `Cost build-up${kept}`;
   }
   function gradesCell(p) {
