@@ -1,0 +1,56 @@
+# Wolf’s Fine Jewelry
+
+> Fine jewelry made to order in our own New York workshop, with a showroom at 103 NY-303, Tappan, NY 10983 (Rockland County, 20 minutes from Bergen County, NJ). Engagement rings, wedding bands, diamond and gemstone rings, tennis bracelets, necklaces, pendants, earrings and a small selection of pre-owned Rolex, Patek Philippe and Cartier watches. Every piece is made in solid 10K, 14K or 18K gold, in yellow, white or rose, with lab-grown or natural diamonds, sapphires, rubies, emeralds and birthstones. Prices on the site are for lab-grown stones and update daily with the gold price; natural stones are priced on inquiry.
+
+Website: https://wolfsfinejewelry.com/
+Sitemap: https://wolfsfinejewelry.com/sitemap.xml
+Contact: Inquire@wolfsfinejewelry.com, (845) 667-1993
+Showroom hours: Monday to Friday 11 am to 6 pm; Saturday and Sunday by appointment
+Instagram: https://www.instagram.com/wolfsfinejewelry/
+
+## How to read this site
+
+- Product pages are at https://wolfsfinejewelry.com/p/<id>, one per design, each with its name, description, gold weight, stone details, the choices offered (gold purity and color, stone origin and grade, carat weight, length or ring size) and a current starting price. The sitemap lists every product page.
+- Department pages list the designs of a kind with their starting prices; see the list below.
+- Prices are in US dollars. A product page’s price is for the choice shown (14K gold, lab-grown stones, the smallest carat or shortest length, ring sizes up to 7½); choosing another gold, stone, carat, length or larger ring size changes it on the page. Natural stones are quoted by email or phone.
+- Every piece is made to order in about three to four weeks. Ring sizes 4 to 13 in half sizes; engraving on request.
+- Appointments, sizing and repairs: https://wolfsfinejewelry.com/visit
+- Custom design: https://wolfsfinejewelry.com/custom-design
+- Diamond, gemstone and sizing guide: https://wolfsfinejewelry.com/diamond-education
+- About us: https://wolfsfinejewelry.com/our-story
+- Privacy policy: https://wolfsfinejewelry.com/privacy-policy
+
+## Engagement rings
+
+- [Engagement rings](https://wolfsfinejewelry.com/engagement-rings): solitaires, halos, hidden halos, three-stone, bezel, cathedral and pavé designs; each ring comes in up to ten stone shapes with the same band
+- [Round](https://wolfsfinejewelry.com/round-engagement-rings), [Oval](https://wolfsfinejewelry.com/oval-engagement-rings), [Emerald cut](https://wolfsfinejewelry.com/emerald-cut-engagement-rings), [Cushion cut](https://wolfsfinejewelry.com/cushion-cut-engagement-rings), [Pear shaped](https://wolfsfinejewelry.com/pear-shaped-engagement-rings), [Radiant cut](https://wolfsfinejewelry.com/radiant-cut-engagement-rings), [Marquise](https://wolfsfinejewelry.com/marquise-engagement-rings), [Princess cut](https://wolfsfinejewelry.com/princess-cut-engagement-rings), [Asscher cut](https://wolfsfinejewelry.com/asscher-cut-engagement-rings), [Heart shaped](https://wolfsfinejewelry.com/heart-shaped-engagement-rings)
+- [Sapphire engagement rings](https://wolfsfinejewelry.com/sapphire-engagement-rings) and [coloured stone engagement rings](https://wolfsfinejewelry.com/gemstone-engagement-rings)
+
+## Wedding bands
+
+- [Wedding bands](https://wolfsfinejewelry.com/wedding-bands): [diamond bands](https://wolfsfinejewelry.com/diamond-wedding-bands), [plain gold bands](https://wolfsfinejewelry.com/plain-gold-wedding-bands) and [eternity bands](https://wolfsfinejewelry.com/eternity-bands), for women and men
+
+## Rings
+
+- [Rings](https://wolfsfinejewelry.com/rings): [signet rings](https://wolfsfinejewelry.com/signet-rings), [stacking rings](https://wolfsfinejewelry.com/stacking-rings) and [birthstone rings](https://wolfsfinejewelry.com/birthstone-rings)
+
+## Bracelets
+
+- [Bracelets](https://wolfsfinejewelry.com/bracelets): [tennis bracelets](https://wolfsfinejewelry.com/tennis-bracelets) from 1½ to 9 carats, [cuff bracelets](https://wolfsfinejewelry.com/cuff-bracelets) and [gold link bracelets](https://wolfsfinejewelry.com/gold-link-bracelets)
+
+## Necklaces
+
+- [Necklaces and chains](https://wolfsfinejewelry.com/necklaces): [diamond pendants](https://wolfsfinejewelry.com/diamond-pendants), [tennis necklaces](https://wolfsfinejewelry.com/tennis-necklaces), [gold chains](https://wolfsfinejewelry.com/gold-chains) and [Cuban link chains](https://wolfsfinejewelry.com/cuban-link-chains)
+
+## Earrings
+
+- [Earrings](https://wolfsfinejewelry.com/earrings): [diamond studs](https://wolfsfinejewelry.com/diamond-studs) from ½ to 3 carats a pair, [hoop earrings](https://wolfsfinejewelry.com/hoop-earrings) and [huggie earrings](https://wolfsfinejewelry.com/huggie-earrings)
+
+## Watches
+
+- [Watches](https://wolfsfinejewelry.com/watches): pre-owned [Rolex](https://wolfsfinejewelry.com/rolex-watches), [Patek Philippe](https://wolfsfinejewelry.com/patek-philippe-watches) and [Cartier](https://wolfsfinejewelry.com/cartier-watches), each quoted on inquiry for the exact piece in stock
+
+## Optional
+
+- Pages may be read by any crawler; robots.txt allows everything except the order confirmation page.
+- There is no shopping API. Orders are placed on the site’s product pages or by appointment, email or phone.
