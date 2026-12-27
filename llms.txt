@@ -1,6 +1,6 @@
 # Wolf’s Fine Jewelry
 
-> Fine jewelry made to order in our own New York workshop, with a showroom at 103 NY-303, Tappan, NY 10983, in Rockland County on the New Jersey border, serving Rockland, Bergen and Westchester counties. Engagement rings, wedding bands, diamond and gemstone rings, tennis bracelets, necklaces, pendants, earrings and a small selection of pre-owned Rolex, Patek Philippe and Cartier watches. Every piece is made in solid 10K, 14K or 18K gold, in yellow, white or rose, with lab-grown or natural diamonds, sapphires, rubies, emeralds and birthstones. Prices on the site are for lab-grown stones and update daily with the gold price; natural stones are priced on inquiry.
+> Fine jewelry made to order in our own New York workshop, with a showroom at 103 NY-303, Tappan, NY 10983, in Rockland County on the New Jersey border. We sell and ship nationwide: every piece on the site can be ordered from anywhere in the United States, with insured, signed-for shipping included, and the showroom serves Rockland, Bergen and Westchester counties in person. Engagement rings, wedding bands, diamond and gemstone rings, tennis bracelets, necklaces, pendants, earrings and a small selection of pre-owned Rolex, Patek Philippe and Cartier watches. Every piece is made in solid 10K, 14K or 18K gold, in yellow, white or rose, with lab-grown or natural diamonds, sapphires, rubies, emeralds and birthstones. Prices on the site are for lab-grown stones and update daily with the gold price; natural stones are priced on inquiry.
 
 Website: https://wolfsfinejewelry.com/
 Sitemap: https://wolfsfinejewelry.com/sitemap.xml
@@ -12,7 +12,9 @@ Instagram: https://www.instagram.com/wolfsfinejewelry/
 
 - Product pages are at https://wolfsfinejewelry.com/p/<id>, one per design, each with its name, description, gold weight, stone details, the choices offered (gold purity and color, stone origin and grade, carat weight, length or ring size) and a current starting price. The sitemap lists every product page.
 - Department pages list the designs of a kind with their starting prices; see the list below.
-- Prices are in US dollars. A product page’s price is for the choice shown (14K gold, lab-grown stones, the smallest carat or shortest length, ring sizes up to 7½); choosing another gold, stone, carat, length or larger ring size changes it on the page. Natural stones are quoted by email or phone.
+- Prices are in US dollars. A product page opens on its lowest-priced configuration, the figure its listing shows as “from” (usually 10K gold, lab-grown stones, the smallest carat or shortest length, ring sizes up to 7½); choosing another gold, stone, carat, length or larger ring size changes it on the page. Natural stones are quoted by email or phone. Pieces priced above $10,000 are sold by inquiry rather than online checkout.
+- Lab-grown diamonds come with an IGI report, natural diamonds with a GIA report. Natural gemstone colors may vary from the photographs.
+- Shipping and delivery: we sell and ship nationwide across the United States. Insured, signed-for shipping is included with every order; hand delivery by our jeweler can be chosen at checkout ($500 in the tri-state area of New York, New Jersey and Connecticut, $2,000 beyond it); pieces can also be collected at the showroom in Tappan.
 - Every piece is made to order. Ring sizes 4 to 13 in half sizes; engraving on request.
 - Appointments, sizing and repairs: https://wolfsfinejewelry.com/visit
 - Custom design: https://wolfsfinejewelry.com/custom-design
@@ -53,4 +55,4 @@ Instagram: https://www.instagram.com/wolfsfinejewelry/
 ## Optional
 
 - Pages may be read by any crawler; robots.txt allows everything except the order confirmation page.
-- There is no shopping API. Orders are placed on the site’s product pages or by appointment, email or phone.
+- There is no shopping API. Orders are placed on the site’s product pages, from anywhere in the United States, or by appointment, email or phone.
