@@ -102,6 +102,9 @@
     [{ 1: 875, 0.5: 500 }, 1, "EA-001 EA-002 EA-005 EA-007 EA-011 EA-054 EA-313"],
     [{ 1: 875, 0.5: 525 }, 1, "EA-003 EA-004 EA-006 EA-008 EA-009 EA-010 EA-012 EA-013 EA-014 EA-015 EA-052 EA-053 EA-055 EA-056"],
     [{ 1: 875, 0.5: 550 }, 1, "EA-016 EA-017 EA-018 EA-019 EA-020 EA-021 EA-022 EA-023 EA-024 EA-025"],
+    // Duo toi-et-moi studs at the market line for halo and two-stone studs plus 10%, at every carat (2026-12-26 evening, the user, after
+    // Blue Nile's James Allen toi-et-moi pair, 2 ctw at $1,300): these four leave LESS_AT, their figures below stand on their own
+    [{ 0.5: 725, 1: 1025, 1.5: 1350, 2: 1650, 3: 2275 }, 1, "EA-099 EA-100 EA-101 EA-102"],
     [1186.74, 1, "ER-005 ER-013 ER-066"],
     [1625, 2, "ER-026 ER-059 ER-061"],
     [1925, 2, "ER-004 ER-009 ER-024 ER-028 ER-032 ER-044 ER-045 ER-060 ER-063 RG-005 RG-010"],
@@ -125,7 +128,7 @@
       "EA-025 EA-052 EA-053 EA-054 EA-055 EA-056 EA-313", [0.5]],
     [50, "EA-026 EA-027 EA-028 EA-029 EA-030 EA-031 EA-032 EA-033 EA-034 EA-035 EA-036 EA-037 " +
       "EA-038 EA-039 EA-040 EA-041 EA-042 EA-043 EA-044 EA-045 EA-046 EA-047 EA-048 EA-049 " +
-      "EA-050 EA-051 EA-099 EA-100 EA-101 EA-102 EA-287 EA-288 EA-289 EA-290 EA-291"],
+      "EA-050 EA-051 EA-287 EA-288 EA-289 EA-290 EA-291"], // EA-099 to EA-102 (Duo) moved to HELD_AT, 2026-12-26 evening
   ];
 
   /* Pieces kept within 10% of the market (2026-12-22, the owners; on staging first): 234 versions of 230 pieces that asked more than
