@@ -1,7 +1,8 @@
 /* Product detail page (product?id=…)
    Prices are computed live by js/pricing.js from the chosen gold purity, size,
    diamond selection and center carat, at the day's gold price; since 2026-12-20 the
-   ring size too (each full size from 8, or 9 on men's bands, adds a little; js/pricing.js ringSizeUsd; 6 before 2026-12-26). */
+   ring size too (each full size from 8, or 9 on men's bands, adds a little; js/pricing.js ringSizeUsd; 6 before 2026-12-26).
+   Every ring opens on size 7 (2026-12-26, the owners); "Not sure yet" stays a choice. */
 window.JW.pages.product = function (kept = {}) { // kept: what a shape switch carries over (the picture on screen, the ring size, the engraving)
   const { $, $$, esc, money, grams, monthly, getProduct, imagesFor, small, full, placeholder, productCard, CATS, catOf, shopUrl, Bag, toast } = window.JW;
   const S = window.SITE;
@@ -50,7 +51,8 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   }
   if (p.carats && p.carats.includes(+params.get("ct"))) choice.carat = +params.get("ct");
   if (p.sizes && p.sizes.options[params.get("size")] != null) choice.size = params.get("size");
-  if (p.ringSize && /^\d/.test(kept.ring || "")) choice.ring = Number(kept.ring); // ring sizes are priced (2026-12-20): see js/pricing.js ringSizeUsd
+  const DEFAULT_RING = 7; // the size every ring opens on (2026-12-26, the owners); a shape switch keeps the size chosen, "Not sure yet" included
+  if (p.ringSize) choice.ring = /^\d/.test(kept.ring || "") ? Number(kept.ring) : kept.ring ? undefined : DEFAULT_RING; // ring sizes are priced (2026-12-20): see js/pricing.js ringSizeUsd
   let color = ["Yellow", "White", "Rose"].includes(params.get("color")) ? params.get("color") : "Yellow";
   let imgs = imagesFor(p.id, color);
 
@@ -133,7 +135,10 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     }
     if (p.carats) groups.push(pick("carat", p.type === "pendant" ? (isGem ? "Stone carat" : "Diamond carat") : p.type === "earrings" ? "Total carat" : "Center carat", choice.carat, p.carats.map((c) => [c, `${c} ct`, p.type === "earrings" ? `two stones of ${c / 2} ct` : ""])));
     if (p.sizes) groups.push(pick("size", p.sizes.label, choice.size, lengthChoices()));
-    if (p.ringSize) groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><div class="pick"><span class="select" id="optSizeFace" aria-hidden="true">Select</span><select id="optSize"><option value="">Select</option>${ringSizes.map((r) => `<option value="${r}">${ringText(r)}</option>`).join("")}<option value="Size to be confirmed">Not sure yet</option></select></div><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
+    if (p.ringSize) { // opens on the size chosen, size 7 on a fresh page (2026-12-26); no empty "Select" line any more
+      const on = (v) => (String(v) === String(choice.ring != null ? choice.ring : kept.ring || "") ? " selected" : "");
+      groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><div class="pick"><span class="select" id="optSizeFace" aria-hidden="true">${choice.ring != null ? ringText(choice.ring) : "Not sure yet"}</span><select id="optSize">${ringSizes.map((r) => `<option value="${r}"${on(r)}>${ringText(r)}</option>`).join("")}<option value="Size to be confirmed"${on("Size to be confirmed")}>Not sure yet</option></select></div><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
+    }
     groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
