@@ -612,6 +612,9 @@
         </div>
       </div>`;
     document.body.prepend(...header.childNodes);
+    // Accessibility (2026-12-27): a "Skip to content" link is the first thing a keyboard reaches; it lands on <main>.
+    const mainEl = $("main"); if (mainEl && !mainEl.id) mainEl.id = "main";
+    const skip = document.createElement("a"); skip.className = "skip-link"; skip.href = "#main"; skip.textContent = "Skip to content"; document.body.prepend(skip);
     // Phone only (css): a floating tap-to-call button, since most sales end in a showroom visit
     const phone = (S.contact && S.contact.phone) || "", tel = phone.replace(/\D/g, "");
     if (tel) { const a = document.createElement("a"); a.className = "call-fab hz-phone"; a.href = `tel:+1${tel}`; a.setAttribute("aria-label", `Call us at ${phone}`); a.innerHTML = ICON.phone; document.body.append(a); }
@@ -645,13 +648,17 @@
           ${FIN_ON ? `<li><a href="financing">Financing</a></li>` : ""}
           <li><a href="visit#appointment">Book an appointment</a></li>
           <li><a href="visit#services">Sizing and repairs</a></li>
+          <li><a href="warranty-and-care">Warranty and care</a></li>
+          <li><a href="returns-and-shipping">Returns and shipping</a></li>
+          <li><a href="order-status">Order status</a></li>
+          <li><a href="faq">FAQ</a></li>
           <li><a href="our-story">Our Story</a></li>
         </ul></div>
         <div><h4>Visit</h4><ul>
           <li><a href="visit">${esc(S.contact.addressLine1)}<br>${esc(S.contact.addressLine2)}</a></li>
           <li><a href="tel:${esc(S.contact.phone.replace(/[^\d+]/g, ""))}">${esc(S.contact.phone)}</a></li>
           <li><a href="mailto:${esc(S.contact.email)}">${esc(S.contact.email)}</a></li>
-          ${/^https?:/.test(S.contact.instagram || "") ? `<li><a href="${esc(S.contact.instagram)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}
+          ${/^https?:/.test(S.contact.instagram || "") ? `<li><a href="${esc(S.contact.instagram)}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)">Instagram</a></li>` : ""}
         </ul></div>
         <div class="footer-news">
           <h4>Email list</h4>
@@ -665,6 +672,8 @@
           <li>© ${new Date().getFullYear()} ${esc(S.brand)}</li>
           <li><a href="privacy-policy">Privacy Policy</a></li>
           <li><a href="privacy-policy#choices">Do Not Sell My Information</a></li>
+          <li><a href="terms-of-sale">Terms of Sale</a></li>
+          <li><a href="accessibility">Accessibility</a></li>
           <li><a href="visit">Contact</a></li>
         </ul>
         <p>${esc(S.imageNote)}</p>
@@ -888,9 +897,22 @@
   };
   document.addEventListener("click", pickColor);
   document.addEventListener("keydown", pickColor);
+  /* Customer reviews on the home page (2026-12-27): real quotes from config reviews, with the owners' permission; the
+     section stays hidden while the list is empty, so nothing is ever shown that a customer did not say. */
+  function renderReviews() {
+    const box = $("[data-reviews]");
+    if (!box) return;
+    const list = Array.isArray(S.reviews) ? S.reviews.filter((r) => r && r.quote) : [];
+    if (!list.length) return;
+    $(".review-grid", box).innerHTML = list.slice(0, 6).map((r) => `<blockquote class="review"><p>${esc(r.quote)}</p><footer>${esc(r.name || "")}${r.place ? `<span>${esc(r.place)}</span>` : ""}</footer></blockquote>`).join("");
+    const more = $(".review-more", box);
+    if (more) { if (/^https?:/.test(S.contact.googleReviews || "")) more.innerHTML = `<a class="text-link" href="${esc(S.contact.googleReviews)}" target="_blank" rel="noopener">Read more reviews on Google<span class="sr-only"> (opens in a new tab)</span></a>`; else more.remove(); }
+    box.hidden = false;
+  }
   wireChrome();
   renderBag();
   fillTokens();
+  renderReviews();
   markCurrent();
   // a live gold quote re-prices the cards and the bag
   window.JW_PRICE.onGold(() => { resetPrices(); renderGrids(); renderBag(); $$("[data-gold-line]").forEach((el) => (el.textContent = goldText())); });

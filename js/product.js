@@ -139,7 +139,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       const on = (v) => (String(v) === String(choice.ring != null ? choice.ring : kept.ring || "") ? " selected" : "");
       groups.push(`<div class="opt" data-group="ringsize"><label class="opt-label" for="optSize">Ring size</label><div class="pick"><span class="select" id="optSizeFace" aria-hidden="true">${choice.ring != null ? ringText(choice.ring) : "Not sure yet"}</span><select id="optSize">${ringSizes.map((r) => `<option value="${r}"${on(r)}>${ringText(r)}</option>`).join("")}<option value="Size to be confirmed"${on("Size to be confirmed")}>Not sure yet</option></select></div><p class="opt-note"><a class="text-link size-guide" href="diamond-education#sizing">Find your ring size</a></p></div>`);
     }
-    groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" value="${esc(engraving)}"><small class="field-note">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
+    groups.push(`<div class="opt opt--wide opt--engrave" data-group="engrave"><button type="button" class="engrave-toggle" id="engraveToggle" aria-expanded="${engraving ? "true" : "false"}"><span>+</span> Add engraving <small>complimentary</small></button><div class="engrave-field"${engraving ? "" : " hidden"}><label class="sr-only" for="engraving">Engraving text</label><input type="text" id="engraving" maxlength="24" placeholder="Up to 24 characters" aria-describedby="engravingNote" value="${esc(engraving)}"><small class="field-note" id="engravingNote">Inside the band, in our script. Shown on your request before we engrave.</small></div></div>`);
     return groups.join("");
   }
 
@@ -161,7 +161,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     <div class="pdp-info">
       ${isWatch ? `<div class="pdp-cat"><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span><a href="${shopUrl("watches", p.tags[1])}">${esc(p.brand)}</a></div>` : ""}
       <h1>${esc(p.name)}</h1>${isWatch ? `<div class="pdp-ref">Reference ${esc(p.ref)} · ${p.gender === "Men" ? "Men's" : "Women's"}</div>` : ""}
-      <div class="pdp-price"><span id="price"></span></div>
+      <div class="pdp-price" aria-live="polite" aria-atomic="true"><span id="price"></span></div>
       <div class="pdp-fin"><span id="fin"></span> <a class="text-link" href="financing">Details</a></div>
       <p class="pdp-blurb">${esc(p.blurb)}</p>
 

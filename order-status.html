@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://jewelry-design-api.vercel.app https://api.gold-api.com http://localhost:8787; img-src 'self' data: https://di5t1gkk0gbtq3uh.public.blob.vercel-storage.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Order Status | Wolf’s Fine Jewelry</title>
+  <meta name="description" content="Check where your Wolf’s Fine Jewelry order is, from the workshop to delivery, with your order number and email.">
+  <meta property="og:site_name" content="Wolf’s Fine Jewelry">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Order Status | Wolf’s Fine Jewelry">
+  <meta property="og:description" content="Check where your Wolf’s Fine Jewelry order is, from the workshop to delivery, with your order number and email.">
+  <meta property="og:image" content="https://wolfsfinejewelry.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="js/theme.js?v=202612272127"></script>
+  <link rel="stylesheet" href="css/styles.css?v=202612272127">
+  <link rel="stylesheet" href="css/heritage.css?v=202612272127">
+</head>
+<body class="hz-wide">
+<main>
+
+  <section class="page-head page-head--center">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span>Order status</nav>
+      <h1>Where is my order?</h1>
+      <p>Enter the order number from your confirmation email and the email address you used at checkout.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <form class="status-form" id="statusForm" novalidate>
+        <div class="field"><label for="stNumber">Order number</label><input type="text" id="stNumber" name="order" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="8 characters, for example 7K2M9QX4" required></div>
+        <div class="field"><label for="stEmail">Email used at checkout</label><input type="email" id="stEmail" name="email" autocomplete="email" required></div>
+        <p><button class="btn btn--gold" type="submit">Check the order</button></p>
+        <p class="fine">We show the stage your piece is at, the pieces ordered and the delivery choice, nothing more. For anything else, call <a data-tel href="#"><span data-phone></span></a>.</p>
+      </form>
+      <div id="statusBox" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/config.js?v=202612272127"></script>
+<script src="js/catalog.js?v=202612272127"></script>
+<script src="data/gold.js"></script>
+<script src="js/pricing.js?v=202612272127"></script>
+<script src="js/image-manifest.js?v=202612272127"></script>
+<script src="js/stock-manifest.js?v=202612272127"></script>
+<script src="js/site.js?v=202612272127"></script>
+<script src="js/pages.js?v=202612272127"></script>
+</body>
+</html>

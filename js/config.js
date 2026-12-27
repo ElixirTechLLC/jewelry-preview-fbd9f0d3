@@ -22,9 +22,15 @@ window.SITE = {
       ["Saturday – Sunday", "By appointment"],
     ],
     instagram: "https://www.instagram.com/wolfsfinejewelry/", // the shop's own account (2026-12-15)
+    googleReviews: "", // the Google Business Profile's reviews link (2026-12-27); the home page's reviews block links it once set
     facebook: "#",
     tiktok: "#",
   },
+
+  /* Customer reviews on the home page (2026-12-27). Real words only: each entry is a quote a customer agreed to have shown,
+     with a first name and town, gathered by the owners (questionnaire rows 81 and 82). The section stays hidden while this
+     list is empty; nothing is ever written for them.  { quote: "…", name: "Maria", place: "Nyack, NY" } */
+  reviews: [],
 
   /* ----------------------------------------------------------------
      FINANCING — PLACEHOLDER.

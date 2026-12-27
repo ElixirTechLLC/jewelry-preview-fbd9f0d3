@@ -101,7 +101,7 @@
           <dl class="order-dl order-dl--grid">
             ${o.email ? `<div><dt>Receipt</dt><dd>Your receipt from Stripe goes to ${esc(o.email)}.</dd></div>` : ""}
             ${o.shipTo ? `<div><dt>Deliver to</dt><dd>${esc(o.shipTo)}</dd></div>` : ""}
-            <div class="full"><dt>What happens next</dt><dd>A jeweler will contact you within one business day to confirm sizing and timing before work begins. Made-to-order pieces take two to four weeks. Each piece is weighed, inspected and insured before it ships, with a signature required on delivery.</dd></div>
+            <div class="full"><dt>What happens next</dt><dd>A jeweler will contact you within one business day to confirm sizing and timing before work begins. Made-to-order pieces take two to four weeks. Each piece is weighed, inspected and insured before it ships, with a signature required on delivery. You can follow the order on the <a href="order-status">order status page</a> with your order number and email.</dd></div>
             <div class="full"><dt>Questions</dt><dd>Call <a data-tel href="#"><span data-phone></span></a> or write to <a data-mailto href="#"><span data-email></span></a> and quote the order number.</dd></div>
           </dl>
           <p class="order-actions"><a class="btn btn--gold" href="shop?cat=all">Continue shopping</a></p>
@@ -114,7 +114,54 @@
     }
   };
 
+  /* Order status (2026-12-27): the customer gives the order number and the email used at checkout; the payments API answers
+     with the stage the piece is at and the pieces ordered, nothing more (no address, phone or card details). */
+  JW.pages["order-status"] = function () {
+    const form = $("#statusForm"), box = $("#statusBox");
+    if (!form || !box) return;
+    const q = JW.route.params;
+    if (q.get("order")) $("#stNumber").value = q.get("order").toUpperCase();
+    const fmtDate = (s) => { const d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
+    const help = `Call <a data-tel href="#"><span data-phone></span></a> or write to <a data-mailto href="#"><span data-email></span></a> with your order number and we will tell you where it is.`;
+    function render(o) {
+      const steps = (o.stages || []).map((s) => `<li class="${s.done ? "done" : ""}${s.current ? " current" : ""}"><b>${esc(s.label)}</b>${s.current ? `<span>${esc(o.note || s.text || "")}</span>` : ""}</li>`).join("");
+      const items = (o.items || []).map((i) => `<li>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}</li>`).join("");
+      const t = o.tracking;
+      box.innerHTML = `<div class="status-card">
+        <p class="order-eyebrow">Order ${esc(o.number)}${o.livemode === false ? " <small>(test payment)</small>" : ""}</p>
+        <h2>${esc(o.stageLabel)}</h2>
+        <ol class="track" aria-label="Progress">${steps}</ol>
+        ${t && t.number ? `<p><b>Tracking</b> ${esc(t.carrier || "")} ${t.url ? `<a class="text-link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.number)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(t.number)}</p>` : ""}
+        <dl class="order-dl order-dl--grid">
+          <div><dt>Pieces</dt><dd><ul class="plain">${items}</ul></dd></div>
+          <div><dt>Ordered</dt><dd>${esc(fmtDate(o.created))}${o.updated ? `<br><small>Last update ${esc(fmtDate(o.updated))}</small>` : ""}</dd></div>
+          ${o.deliveryName ? `<div class="full"><dt>Delivery</dt><dd>${esc(o.deliveryName)}${o.deliverTo ? ` · ${esc(o.deliverTo)}` : ""}</dd></div>` : ""}
+          <div class="full"><dt>Questions</dt><dd>${help} If the stage has not moved in 14 days, please do.</dd></div>
+        </dl>
+      </div>`;
+      JW.fillTokens(box);
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const number = $("#stNumber").value.trim().toUpperCase(), email = $("#stEmail").value.trim();
+      if (!/^[A-Z0-9]{6,12}$/.test(number)) { box.innerHTML = `<p class="status-fail">The order number is the 8 characters shown on your confirmation email, like 7K2M9QX4.</p>`; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { box.innerHTML = `<p class="status-fail">Please enter the email address you used at checkout.</p>`; return; }
+      if (!JW.paymentsApi) { box.innerHTML = `<p class="status-fail">The order service is not available here. ${help}</p>`; JW.fillTokens(box); return; }
+      box.innerHTML = `<p class="muted" style="text-align:center">Looking up your order…</p>`;
+      try {
+        const r = await fetch(`${JW.paymentsApi}/api/order-status?number=${encodeURIComponent(number)}&email=${encodeURIComponent(email)}`, { cache: "no-store" });
+        const o = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(o.error || "The order could not be found.");
+        render(o);
+      } catch (err) {
+        const msg = err instanceof TypeError ? "The order service could not be reached." : err.message;
+        box.innerHTML = `<p class="status-fail">${esc(msg)} ${help}</p>`;
+        JW.fillTokens(box);
+      }
+    });
+  };
+
   // On the normal multi-page site, run the one that belongs to this page.
-  const own = ["financing", "custom", "visit", "order"];
+  const own = ["financing", "custom", "visit", "order", "order-status"];
   if (!window.PREVIEW && own.includes(JW.route.page)) JW.pages[JW.route.page]();
 })();
