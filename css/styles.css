@@ -716,6 +716,13 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .swatch-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 12px; }
 .swatch-btn.on, .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text), 0 0 0 8px var(--bg), 0 0 0 10px var(--text); }
 @media (max-width: 560px) { .swatches { gap: 20px; } .swatch-btn { width: 36px; height: 36px; } }
+/* The gold purity as a row of small tiles beside the colours (2026-12-28, the user; a dropdown before), the same face as the dropdowns */
+.tiles { display: flex; gap: 10px; padding: 6px 0; }
+.tile { flex: 1 1 0; min-width: 0; max-width: 96px; height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 0; background: var(--panel); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+.tile:hover { border-color: var(--line-strong); }
+.tile.on, .tile.on:hover { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@media (max-width: 560px) { .tiles { gap: 8px; } .tile { height: 36px; font-size: 15px; padding: 0 4px; } [data-group="karat"] h3 span { display: none; } } /* no room for the note beside the label on a phone */
 /* the choices as dropdowns (2026-12-17): the face shows the bare choice, the native list lies over it unseen and opens with the notes */
 .pick { position: relative; }
 .pick .select, .opt > .select { display: block; width: 100%; min-height: 44px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

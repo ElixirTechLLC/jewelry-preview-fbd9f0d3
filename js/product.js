@@ -108,7 +108,9 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     const groups = [];
     if (isWatch) return "";
     groups.push(`<div class="opt" data-group="color"><h3>Gold color <span>${esc(color)}</span></h3><div class="swatches">${["Yellow", "White", "Rose"].map((c) => `<button type="button" id="opt-color-${c.toLowerCase()}" class="swatch-btn swatch-btn--${c.toLowerCase()}${c === color ? " on" : ""}" data-opt="color" data-value="${c}" aria-label="${c} gold" aria-pressed="${c === color}"></button>`).join("")}</div></div>`);
-    groups.push(pick("karat", "Gold purity", choice.karat, PR.KARATS.map((k) => [k, k, k === "10K" ? "Most durable" : k === "14K" ? "Most popular" : "Richest color"])));
+    // the purity as a row of small tiles beside the colours (2026-12-28, the user; a dropdown before), the chosen one's note in the label
+    const KNOTE = { "10K": "Most durable", "14K": "Most popular", "18K": "Richest color" };
+    groups.push(`<div class="opt" data-group="karat"><h3 id="opt-karat-label">Gold purity <span>${esc(KNOTE[choice.karat] || "")}</span></h3><div class="tiles" role="group" aria-labelledby="opt-karat-label">${PR.KARATS.map((k) => `<button type="button" id="opt-karat-${k.toLowerCase()}" class="tile${k === choice.karat ? " on" : ""}" data-opt="karat" data-value="${k}" aria-pressed="${k === choice.karat}" title="${KNOTE[k]}">${k}</button>`).join("")}</div></div>`);
     if (p.carats) {
       groups.push(sisters.length === 1 ? pick("shape", "Shape", p.shape, [[p.shape, p.shape]]) : `<div class="opt opt--wide" data-group="shape"><h3>Shape <span>${esc(p.shape)}</span></h3><div class="shapes-row">${sisters.map((x) => {
         const on = x === p;
@@ -371,7 +373,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
       if (sh.getAttribute("aria-current") !== "true") goTo(sh.getAttribute("href"), ".shape-tile.on");
       return;
     }
-    const b = e.target.closest("[data-opt]"); // the gold colour swatches
+    const b = e.target.closest("[data-opt]"); // the gold colour swatches and the purity tiles
     if (b) { choose(b.dataset.opt, b.dataset.value); repaint(); return; }
     if (e.target.closest("#engraveToggle")) {
       const f = $(".engrave-field"); f.hidden = !f.hidden;
