@@ -712,9 +712,9 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .swatch-btn--yellow { background: radial-gradient(circle at 32% 28%, #ddc882, #d0b56c 45%, #b89a55); }
 .swatch-btn--white { background: radial-gradient(circle at 32% 28%, #eeeeec, #dcdcd9 45%, #c2c3bf); }
 .swatch-btn--rose { background: radial-gradient(circle at 32% 28%, #e8c2a9, #d8aa90 45%, #b4876f); }
-.swatch-btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(32, 41, 29, 0.45); }
+.swatch-btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px rgba(146, 145, 129, 0.5); }
 .swatch-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 12px; }
-.swatch-btn.on, .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text), 0 0 0 8px var(--bg), 0 0 0 10px var(--text); }
+.swatch-btn.on, .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px #929181; } /* one thin soft taupe ring, a small gap inside it (2026-12-28, the user's mock-up; it was a dark double ring) */
 @media (max-width: 560px) { .swatches { gap: 20px; } .swatch-btn { width: 36px; height: 36px; } }
 /* Find your ring size (2026-12-28): the on-screen sizer */
 .sizer-tool { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; margin: 24px 0 8px; }
