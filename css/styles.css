@@ -716,7 +716,7 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .swatch-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 12px; }
 .swatch-btn.on, .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text), 0 0 0 8px var(--bg), 0 0 0 10px var(--text); }
 @media (max-width: 560px) { .swatches { gap: 20px; } .swatch-btn { width: 36px; height: 36px; } }
-/* Find your ring size (2026-12-28): the on-screen sizer, the millimetre converter and the chart */
+/* Find your ring size (2026-12-28): the on-screen sizer */
 .sizer-tool { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; margin: 24px 0 8px; }
 .sizer-step { border-top: 1px solid var(--line); padding-top: 18px; min-width: 0; }
 .sizer-step h3 { font-family: var(--serif); font-weight: 500; font-size: 23px; margin: 0 0 8px; }
@@ -738,13 +738,7 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .sizer-readout .sizer-eyebrow { font-family: var(--caps); letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; }
 .sizer-readout b { display: block; font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.1; }
 .sizer-note, .legal .sizer-note { font-size: 15px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
-.sizer-convert { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 10px 28px; align-items: end; border: 1px solid var(--line); padding: 22px 26px; margin: 22px 0 10px; }
-.sizer-convert .field { margin: 0; }
-.sizer-result, .legal .sizer-result { margin: 0 0 10px; font-size: 18px; line-height: 1.5; }
-.size-chart-wrap { overflow-x: auto; }
-.size-chart th, .size-chart td { width: auto; padding: 9px 12px 9px 0; font-size: 17px; color: inherit; white-space: nowrap; }
-.size-chart thead th { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 500; white-space: normal; }
-@media (max-width: 760px) { .sizer-tool { grid-template-columns: 1fr; gap: 22px; } .sizer-convert { grid-template-columns: 1fr; padding: 18px; } .size-chart th, .size-chart td { font-size: 14.5px; padding: 8px 8px 8px 0; } .sizer-target-wrap, .sizer-stage { min-height: 220px; } .sizer-target-wrap { margin-left: -20px; margin-right: -20px; } } /* the card outline may use the whole phone width: it is never shrunk to fit, or the scale would be wrong */
+@media (max-width: 760px) { .sizer-tool { grid-template-columns: 1fr; gap: 22px; } .sizer-target-wrap, .sizer-stage { min-height: 220px; } .sizer-target-wrap { margin-left: -20px; margin-right: -20px; } } /* the card outline may use the whole phone width: it is never shrunk to fit, or the scale would be wrong */
 /* The gold purity as a row of small tiles beside the colours (2026-12-28, the user; a dropdown before), the same face as the dropdowns */
 .tiles { display: flex; gap: 10px; padding: 6px 0; }
 .tile { flex: 1 1 0; min-width: 0; max-width: 96px; height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 0; background: var(--panel); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }

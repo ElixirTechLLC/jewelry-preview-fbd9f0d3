@@ -162,19 +162,12 @@
   };
 
 
-  /* Find your ring size (2026-12-28, the user): an on-screen sizer set against a bank card or a US quarter, a millimetre
-     converter for the paper-strip method, and the size chart. US sizes; the inside diameters are the standard table
+  /* Find your ring size (2026-12-28, the user): an on-screen sizer set against a bank card or a US quarter (the paper-strip
+     converter and the chart came off the page the same night, at the user's word; the printable sizer keeps them). US sizes; the inside diameters are the standard table
      (whole sizes 0.8128 mm apart; size 7 is 17.32 mm). The printable sizer is assets/wolfs-ring-sizer.pdf (scripts/make-ring-sizer.py). */
   JW.pages["ring-size"] = function () {
     const SIZES = [[4, 14.88], [4.5, 15.29], [5, 15.70], [5.5, 16.10], [6, 16.51], [6.5, 16.92], [7, 17.32], [7.5, 17.73], [8, 18.14], [8.5, 18.54], [9, 18.95], [9.5, 19.35], [10, 19.76], [10.5, 20.17], [11, 20.57], [11.5, 20.98], [12, 21.39], [12.5, 21.79], [13, 22.20]];
-    const UK = ["H", "I", "J\u00bd", "K\u00bd", "L\u00bd", "M\u00bd", "N\u00bd", "O\u00bd", "P\u00bd", "Q\u00bd", "R\u00bd", "S\u00bd", "T\u00bd", "U\u00bd", "V\u00bd", "W\u00bd", "X\u00bd", "Y\u00bd", "Z\u00bd"];
     const name = (n) => Number.isInteger(n) ? String(n) : `${Math.floor(n)}\u00bd`;
-    const around = (d) => Math.PI * d;
-    const C = SIZES.map((s) => around(s[1]));
-
-    // The chart
-    const chart = $("#sizeChart");
-    if (chart) chart.innerHTML = SIZES.map(([n, d], i) => `<tr><td><b>${name(n)}</b></td><td>${d.toFixed(2)} mm</td><td>${C[i].toFixed(1)} mm</td><td>${UK[i]}</td><td>${Math.round(C[i])}</td></tr>`).join("");
 
     // The on-screen sizer: a CSS pixel is not a fixed length, so the visitor sets the scale against something of known size
     const target = $("#sizerTarget"), scale = $("#sizerScale"), ring = $("#sizerRing"), out = $("#sizerSize"), mmOut = $("#sizerMm");
@@ -208,23 +201,6 @@
       $("#sizerUp").addEventListener("click", () => { if (i < SIZES.length - 1) { i++; paint(); } });
       window.addEventListener("resize", paint);
       paint();
-    }
-
-    // The paper strip: millimetres around the finger to the nearest size, the larger of two
-    const input = $("#mmInput"), result = $("#mmResult");
-    if (input && result) {
-      input.addEventListener("input", () => {
-        const v = parseFloat(input.value.replace(",", "."));
-        if (!(v > 0)) { result.textContent = "The size appears here."; return; }
-        const last = C.length - 1;
-        if (v < C[0] - 2.6 || v > C[last] + 2.6) { result.textContent = `${v} mm is outside the sizes we make, 4 to 13. Write to us and we will help.`; return; }
-        let k = C.findIndex((c) => c >= v); if (k < 0) k = last;
-        const near = Math.abs(C[k] - v) < 0.45 ? k : k > 0 && Math.abs(C[k - 1] - v) < 0.45 ? k - 1 : -1;
-        if (near >= 0) result.textContent = `${v} mm is size ${name(SIZES[near][0])} (${C[near].toFixed(1)} mm around).`;
-        else if (v > C[last]) result.textContent = `${v} mm is a little over size 13, the largest we make. Size 13 will be snug; write to us before you order.`;
-        else if (k === 0) result.textContent = `${v} mm is just under size 4, the smallest we make: choose 4.`;
-        else result.textContent = `${v} mm sits between ${name(SIZES[k - 1][0])} and ${name(SIZES[k][0])}: choose ${name(SIZES[k][0])}, the larger.`;
-      });
     }
   };
 
