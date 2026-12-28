@@ -105,8 +105,9 @@
 .edu-grid .stock { border: 0; outline: 0; }
 .edu-grid h3 { font-family: var(--sans); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; margin: 16px 20px 6px; }
 .edu-grid p { margin: 0 20px; color: var(--muted); font-size: 15.5px; }
-.pdp-links { display: flex; gap: 12px; align-items: center; font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 0; }
-.pdp-links span { color: var(--dim); }
+.pdp-links { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 8px; align-items: center; font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 0; }
+.pdp-links a { position: relative; white-space: nowrap; } /* a link never breaks inside: its icon stays beside its words, and the row wraps between whole links (2026-12-28, the user) */
+.pdp-links a:not(:last-child)::after { content: "·"; position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 11px; color: var(--dim); } /* the dot between links travels with the link before it */
 
 @media (max-width: 960px) {
   .appt { grid-template-columns: 1fr; gap: 30px; }
@@ -218,9 +219,10 @@ html[data-theme="heritage"] .keyspecs b { font-family: var(--body); font-weight:
 html[data-theme="heritage"] .keyspecs div { display: flex; flex-direction: column; }
 html[data-theme="heritage"] .field label { font-family: var(--caps); font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text); display: flex; justify-content: space-between; }
 html[data-theme="heritage"] .size-guide { font-family: var(--caps); font-size: 12px; letter-spacing: 0.2em; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
-html[data-theme="heritage"] .pdp-links { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.2em; gap: 18px; margin-top: 10px; }
+html[data-theme="heritage"] .pdp-links { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.2em; column-gap: 38px; row-gap: 10px; margin-top: 10px; }
+html[data-theme="heritage"] .pdp-links a:not(:last-child)::after { margin-left: 16px; }
 html[data-theme="heritage"] .pdp-links a::before { content: ""; display: inline-block; width: 13px; height: 12px; border: 1px solid var(--gold); border-top-width: 3px; margin-right: 8px; vertical-align: -1px; }
-html[data-theme="heritage"] .pdp-links a + span + a::before { border: 1px solid var(--gold); border-radius: 50% 50% 0 0; border-bottom: 0; height: 8px; }
+html[data-theme="heritage"] .pdp-links a + a::before { border: 1px solid var(--gold); border-radius: 50% 50% 0 0; border-bottom: 0; height: 8px; }
 html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, html[data-theme="heritage"] .field textarea { background-color: #f6ecdb; border-color: var(--line-strong); font-family: var(--body); }
 .keyspecs svg { display: none; }
 
@@ -491,8 +493,8 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .hz-perks svg { width: 28px; height: 28px; }
   .hz-perks b { font-size: 13px; letter-spacing: 0.16em; }
   /* product page links under the buttons */
-  .pdp-links { flex-wrap: wrap; row-gap: 8px; }
   .pdp-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  .pdp-links a:not(:last-child)::after { display: none; } /* one link a line on phones: no dots to dangle */
   /* section headings with their rules */
   .hz-head h2 { font-size: 18px; letter-spacing: 0.22em; gap: 14px; }
   /* comfortable thumb targets in the footer */

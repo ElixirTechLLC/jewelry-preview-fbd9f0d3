@@ -179,7 +179,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
         <a class="btn btn--block" href="visit#appointment" id="seeBtn" hidden>See it in the showroom</a>`}
       </div>
 
-      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom-design?piece=${p.id}">Customize this piece</a><span>·</span>`}<a class="text-link" href="visit#appointment">Book an appointment</a><span>·</span><a class="text-link" href="#" id="inquire">Ask about availability</a><span>·</span><a class="text-link" href="#" id="share">Share</a></p>
+      <p class="pdp-links">${isWatch ? "" : `<a class="text-link" href="custom-design?piece=${p.id}">Customize this piece</a>`}<a class="text-link" href="visit#appointment">Book an appointment</a><a class="text-link" href="#" id="inquire">Ask about availability</a><a class="text-link" href="#" id="share">Share</a></p>
 
       <ul class="pdp-assure">
         ${isWatch
