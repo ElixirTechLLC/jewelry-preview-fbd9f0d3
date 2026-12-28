@@ -703,15 +703,19 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 /* Product page option pickers */
 .options--pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; align-items: start; margin: 4px 0 18px; }
 .options--pickers .opt--wide { grid-column: 1 / -1; }
-.options--pickers .swatch-btn { flex: 1; min-width: 0; height: 44px; }
 .opt h3, .opt-label { font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; line-height: 18px; margin: 0 0 8px; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
 .opt h3 span { font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: var(--muted); font-size: 13.5px; }
-.swatches { display: flex; gap: 10px; }
-.swatch-btn { width: 56px; height: 30px; border: 1px solid var(--line); padding: 0; cursor: pointer; background: #ddd; box-shadow: inset 0 0 0 2px var(--bg); }
-.swatch-btn--yellow { background: linear-gradient(135deg, #e6cf7e, #c9a24b); }
-.swatch-btn--white { background: linear-gradient(135deg, #f1f1ee, #cfd0cc); }
-.swatch-btn--rose { background: linear-gradient(135deg, #efc0a6, #d8977a); }
-.swatch-btn.on { border-color: var(--text); box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 1px var(--text); }
+/* The gold colours as round swatches, the chosen one inside a double ring (2026-12-28, the user; they were 56 x 30 rectangles,
+   stretched to the column on the product page). The rings are shadows, so the row keeps a little room for them. */
+.swatches { display: flex; gap: 24px; padding: 6px 0; }
+.swatch-btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.16); padding: 0; cursor: pointer; background: #ddd; transition: box-shadow 0.15s; }
+.swatch-btn--yellow { background: radial-gradient(circle at 32% 28%, #ddc882, #d0b56c 45%, #b89a55); }
+.swatch-btn--white { background: radial-gradient(circle at 32% 28%, #eeeeec, #dcdcd9 45%, #c2c3bf); }
+.swatch-btn--rose { background: radial-gradient(circle at 32% 28%, #e8c2a9, #d8aa90 45%, #b4876f); }
+.swatch-btn:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(32, 41, 29, 0.45); }
+.swatch-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 12px; }
+.swatch-btn.on, .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text), 0 0 0 8px var(--bg), 0 0 0 10px var(--text); }
+@media (max-width: 560px) { .swatches { gap: 20px; } .swatch-btn { width: 36px; height: 36px; } }
 /* the choices as dropdowns (2026-12-17): the face shows the bare choice, the native list lies over it unseen and opens with the notes */
 .pick { position: relative; }
 .pick .select, .opt > .select { display: block; width: 100%; min-height: 44px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
