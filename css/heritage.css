@@ -395,6 +395,7 @@ html[data-theme="heritage"] .shape.on { border: 1.5px solid #20291d; background:
 /* 2026-12-10: an inner page with body.hz-wide opens out to the window width with the same gutter as the home page (first the education page) */
 .hz-wide .page-head > .wrap, .hz-wide .section > .wrap, .hz-wide .cta-band > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }
 .hz-wide .page-head p, .hz-wide .section-head p { max-width: 720px; }
+.hz-wide .page-head--center p { max-width: 820px; } /* the text pages' intro (2026-12-27) */
 .hz-wide .faq { max-width: none; } /* the question drawers run the width of the page (the owners, 2026-12-10) */
 /* 2026-12-10: custom, financing and visit join the wide pages; their two-column sections keep paragraphs at a reading measure */
 .hz-wide .hz-concierge > .wrap, .hz-wide .hz-band > .wrap, .hz-wide .hz-perks > .wrap { max-width: none; padding-left: clamp(20px, 3.2vw, 64px); padding-right: clamp(20px, 3.2vw, 64px); }

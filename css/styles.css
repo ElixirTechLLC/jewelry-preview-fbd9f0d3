@@ -779,17 +779,17 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 }
 
 /* Legal pages (privacy, terms): one readable column, centred on the page, under a centred head. */
-.page-head--center { text-align: center; }
-.page-head--center p { margin-left: auto; margin-right: auto; }
-.legal { max-width: 720px; margin: 0 auto; }
-.legal h2 { font-size: 24px; margin: 38px 0 12px; }
+.page-head--center { text-align: center; padding: 44px 0 36px; }
+.page-head--center p { margin-left: auto; margin-right: auto; font-size: 19px; line-height: 1.6; }
+.legal { max-width: 980px; margin: 0 auto; font-size: 19px; } /* 2026-12-27: wider column, larger type (the user: the text sat in the middle, tight) */
+.legal h2 { font-size: clamp(27px, 2.3vw, 32px); margin: 50px 0 16px; }
 .legal h2:first-child { margin-top: 0; }
-.legal p, .legal li { line-height: 1.65; }
-.legal p { margin: 0 0 14px; }
-.legal ul { padding-left: 20px; margin: 0 0 14px; }
-.legal li { margin-bottom: 8px; }
+.legal p, .legal li { line-height: 1.7; }
+.legal p { margin: 0 0 18px; }
+.legal ul { padding-left: 24px; margin: 0 0 18px; }
+.legal li { margin-bottom: 10px; }
 .legal a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.legal-foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+.legal-foot { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--dim); }
 
 /* 404.html: the page GitHub Pages shows for a missing address */
 .notfound { text-align: center; padding: 96px 0 120px; }
@@ -803,24 +803,28 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .skip-link:focus { top: 12px; outline: 2px solid var(--text); outline-offset: 2px; }
 
 /* Policy pages drafted ahead of the owners' answers (2026-12-27): the notice comes off when the text is confirmed */
-.legal-draft { border: 1px solid var(--line-gold); padding: 12px 16px; margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+.legal-draft { max-width: 980px; border: 1px solid var(--line-gold); padding: 14px 20px; margin: 0 auto 34px; font-size: 16px; color: var(--muted); }
 .legal-draft b { color: var(--text); }
 
 /* FAQ page (2026-12-27): groups of the product-page accordions */
-.faq-group { margin-bottom: 42px; }
-.faq-group h2 { font-size: 24px; margin: 0 0 6px; }
+.faq-group { margin-bottom: 56px; }
+.faq-group h2 { font-size: clamp(27px, 2.3vw, 32px); margin: 0 0 8px; }
 .faq-group .faq { max-width: none; }
+.faq-group .acc summary { font-size: 19px; font-weight: 500; padding: 18px 0; }
+.faq-group .acc summary::after { font-size: 24px; }
+.faq-group .acc .acc-body { max-width: 960px; font-size: 18px; line-height: 1.65; padding-bottom: 22px; }
 
 /* Order status page (2026-12-27) */
-.status-form { max-width: 520px; margin: 0 auto 40px; }
+.status-form { max-width: 620px; margin: 0 auto 44px; font-size: 18px; }
 .status-form .field { margin-bottom: 16px; }
-.status-form label { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.status-form label { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .status-form input { width: 100%; }
-html[data-theme="heritage"] .status-form input { color: #20291d; caret-color: #20291d; } /* the heritage theme gives fields a cream face */
+html[data-theme="heritage"] .status-form .field input { color: #20291d; caret-color: #20291d; font-size: 18px; }
+.status-form .fine { font-size: 15px; } /* the heritage theme gives fields a cream face */
 .status-form .btn { width: 100%; }
-.status-card { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line-gold); outline: 1px solid var(--line); outline-offset: 5px; padding: 40px 44px; }
+.status-card { max-width: 880px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line-gold); outline: 1px solid var(--line); outline-offset: 5px; padding: 44px 52px; font-size: 18px; }
 .status-card h2 { font-size: clamp(28px, 3vw, 38px); margin: 6px 0 4px; }
-.status-fail { max-width: 560px; margin: 0 auto; text-align: center; line-height: 1.6; }
+.status-fail { max-width: 680px; margin: 0 auto; text-align: center; line-height: 1.6; font-size: 18px; }
 .track { list-style: none; padding: 0; margin: 26px 0 28px; }
 .track li { position: relative; padding: 0 0 18px 30px; color: var(--dim); }
 .track li::before { content: ""; position: absolute; left: 5px; top: 7px; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg); }
@@ -830,8 +834,8 @@ html[data-theme="heritage"] .status-form input { color: #20291d; caret-color: #2
 .track li.done::before { background: var(--gold); border-color: var(--gold); }
 .track li.current { color: var(--text); }
 .track li.current::before { background: var(--gold-light); border-color: var(--gold-light); box-shadow: 0 0 0 4px rgba(200, 164, 90, 0.25); }
-.track li b { display: block; font-weight: 500; }
-.track li span { display: block; font-size: 14.5px; color: var(--muted); margin-top: 3px; max-width: 56ch; line-height: 1.5; }
+.track li b { display: block; font-weight: 500; font-size: 19px; }
+.track li span { display: block; font-size: 16.5px; color: var(--muted); margin-top: 3px; max-width: 56ch; line-height: 1.5; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 @media (max-width: 720px) { .status-card { padding: 28px 20px; } }
 
