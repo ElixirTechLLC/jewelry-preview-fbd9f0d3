@@ -32,8 +32,8 @@
 .ph svg { stroke: var(--champagne); }
 
 /* Wordmark: name in the serif, "FINE JEWELRY" between two brass hairlines */
-.logo-tag { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold-light); }
-.logo-tag i { display: block; width: 28px; height: 1px; background: var(--gold); }
+.logo-tag { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold-light); white-space: nowrap; } /* the words never break (they did on phones, FINE over JEWELRY); the rules shrink instead (2026-12-28) */
+.logo-tag i { display: block; flex: 1 1 28px; max-width: 28px; min-width: 6px; height: 1px; background: var(--gold); }
 .footer-brand .logo-tag { justify-content: flex-start; }
 .announce .wrap > span:first-child::before, .announce .wrap > span:first-child::after { content: ""; display: inline-block; width: 26px; height: 1px; background: var(--gold); vertical-align: middle; margin: 0 12px; opacity: 0.8; }
 
@@ -174,7 +174,7 @@ html[data-theme="heritage"] .header-link { font-family: var(--caps); font-size: 
 html[data-theme="heritage"] .header-link[href="custom-design"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: 1px; border: 1px solid var(--gold); transform: rotate(45deg); }
 html[data-theme="heritage"] .logo-name { font-family: var(--caps); font-size: 40px; letter-spacing: 0.26em; padding-left: 0.26em; color: var(--ivory); font-weight: 500; }
 html[data-theme="heritage"] .logo-tag { color: var(--champagne); letter-spacing: 0.46em; }
-html[data-theme="heritage"] .logo-tag i { width: 44px; }
+html[data-theme="heritage"] .logo-tag i { flex-basis: 44px; max-width: 44px; }
 html[data-theme="heritage"] .announce { font-family: var(--caps); font-size: 13px; letter-spacing: 0.26em; color: var(--ivory); }
 html[data-theme="heritage"] .announce a { color: var(--ivory); text-decoration: none; }
 
@@ -217,7 +217,10 @@ html[data-theme="heritage"] .keyspecs svg { display: block; width: 26px; height:
 html[data-theme="heritage"] .keyspecs span { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text); display: block; order: -1; margin-bottom: 4px; }
 html[data-theme="heritage"] .keyspecs b { font-family: var(--body); font-weight: 400; font-size: 17.5px; color: var(--text); }
 html[data-theme="heritage"] .keyspecs div { display: flex; flex-direction: column; }
-html[data-theme="heritage"] .field label { font-family: var(--caps); font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text); display: flex; justify-content: space-between; }
+@media (max-width: 640px) { html[data-theme="heritage"] .keyspecs { grid-template-columns: repeat(2, minmax(0, 1fr)); } html[data-theme="heritage"] .keyspecs div { padding: 10px 6px; } html[data-theme="heritage"] .keyspecs div:nth-child(odd) { border-left: 0; } html[data-theme="heritage"] .keyspecs div:nth-child(n + 3) { border-top: 1px solid var(--line-gold); } html[data-theme="heritage"] .keyspecs span { font-size: 11.5px; letter-spacing: 0.14em; } } /* two across on phones (2026-12-28) */
+html[data-theme="heritage"] .field label { font-family: var(--caps); font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text); display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
+html[data-theme="heritage"] .field label .opt { font-family: var(--body); font-size: 13.5px; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--muted); } /* "(optional)" beside a label, small and plain (2026-12-28) */
+@media (max-width: 420px) { html[data-theme="heritage"] .field label { letter-spacing: 0.22em; column-gap: 8px; } } /* labels and their notes on one line on phones */
 html[data-theme="heritage"] .size-guide { font-family: var(--caps); font-size: 12px; letter-spacing: 0.2em; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
 html[data-theme="heritage"] .pdp-links { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.2em; column-gap: 38px; row-gap: 10px; margin-top: 10px; }
 html[data-theme="heritage"] .pdp-links a:not(:last-child)::after { margin-left: 16px; }
@@ -302,8 +305,9 @@ html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, h
 .hz-boutique div { padding-left: 16px; border-left: 1px solid var(--line-strong); font-size: 16.5px; }
 .hz-boutique b { display: block; font-style: italic; font-weight: 500; font-size: 18.5px; margin-bottom: 2px; }
 .hz-concierge .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.hz-concierge div { display: flex; gap: 16px; align-items: flex-start; padding: 0 20px; border-left: 1px solid var(--line); }
-.hz-concierge div:first-child { border-left: 0; }
+.hz-concierge .wrap > div { display: flex; gap: 16px; align-items: flex-start; padding: 0 20px; border-left: 1px solid var(--line); } /* the card only: the rule used to hit the inner text box too, which set the title and its description side by side in a cramped row (2026-12-28) */
+.hz-concierge .wrap > div:first-child { border-left: 0; }
+.hz-concierge .wrap > div > div { min-width: 0; }
 .hz-concierge svg { flex: none; width: 40px; height: 40px; stroke: var(--gold); fill: none; stroke-width: 1.1; }
 .hz-concierge b { display: block; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; }
 .hz-concierge span { font-style: italic; color: var(--champagne); }
@@ -339,7 +343,7 @@ html[data-theme="heritage"] .newsletter button { background: transparent; color:
   .hz-process-head { grid-template-columns: 1fr; gap: 14px; }
   .hz-process-head .vr { display: none; }
   .hz-concierge .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .hz-concierge div { border-left: 0; padding: 0; }
+  .hz-concierge .wrap > div { border-left: 0; padding: 0; }
   .hz-boutique { grid-template-columns: 1fr; }
   html[data-theme="heritage"] .logo-name { font-size: 24px; }
 }
@@ -456,7 +460,8 @@ html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 14px
 .load-more .btn { min-width: 320px; padding: 18px 28px; }
 html[data-theme="heritage"] .load-more .btn { background: #20291d; color: #f0e4d0; border-color: #20291d; }
 html[data-theme="heritage"] .load-more .btn:hover { background: #2c3727; border-color: #2c3727; }
-@media (max-width: 640px) { .load-more .btn { width: 100%; min-width: 0; } }
+@media (max-width: 640px) { .load-more .btn { width: 100%; min-width: 0; padding: 18px 14px; } }
+@media (max-width: 420px) { .load-more .btn-count { display: none; } } /* "Load more" alone, so the button stays one line (2026-12-28) */
 .toolbar .applied { grid-column: 1 / -1; }
 .toolbar .applied:empty { display: none; }
 html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -497,6 +502,7 @@ html[data-theme="heritage"] .pdp-actions .btn--gold:hover { background: #343c2c;
   .pdp-links a:not(:last-child)::after { display: none; } /* one link a line on phones: no dots to dangle */
   /* section headings with their rules */
   .hz-head h2 { font-size: 18px; letter-spacing: 0.22em; gap: 14px; }
+  @media (max-width: 360px) { .hz-head h2 { font-size: 16px; letter-spacing: 0.16em; gap: 10px; } .hz-head h2::before, .hz-head h2::after { width: 20px; } } /* Signature designs on one line at 320px (2026-12-28) */
   /* comfortable thumb targets in the footer */
   .site-footer li a { padding: 7px 0; }
 }
@@ -631,3 +637,7 @@ html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold):hover { ba
 .owner { max-width: 640px; }
 .hz-story .ed-split .text .owner-name, .ed-split .text .owner-name { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-style: italic; line-height: 1.2; margin: 8px 0 0; color: inherit; }
 
+/* Buttons and form labels on small phones: a little less tracking and padding, so their words stay on one line (2026-12-28) */
+@media (max-width: 420px) { html[data-theme="heritage"] .btn { letter-spacing: 0.16em; padding-left: 18px; padding-right: 18px; } html[data-theme="heritage"] .btn--gold { font-size: 14.5px; } }
+@media (max-width: 360px) { html[data-theme="heritage"] .btn { font-size: 14px; letter-spacing: 0.12em; padding-left: 12px; padding-right: 12px; } html[data-theme="heritage"] .field label { letter-spacing: 0.18em; } }
+@media (max-width: 360px) { .hz-process-head h2 { font-size: 26px; } .sizer-controls { gap: 10px; } .sizer-readout { min-width: 0; flex: 1; } } /* the custom-design headings and the ring sizer's controls fit a 320px phone (2026-12-28) */

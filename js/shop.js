@@ -322,7 +322,7 @@ window.JW.pages.shop = function () {
     const left = pageItems.length - shown;
     const more = $("#loadMore");
     more.hidden = left <= 0;
-    more.innerHTML = left > 0 ? `<button type="button" class="btn" id="loadMoreBtn">Load more (${left} more ${noun(left)})</button>` : "";
+    more.innerHTML = left > 0 ? `<button type="button" class="btn" id="loadMoreBtn">Load more <span class="btn-count">(${left} more ${noun(left)})</span></button>` : "";
   }
   $("#loadMore").addEventListener("click", (e) => {
     if (!e.target.closest("#loadMoreBtn")) return;

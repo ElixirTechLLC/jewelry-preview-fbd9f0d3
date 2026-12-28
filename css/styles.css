@@ -455,8 +455,8 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .pdp-fin { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
 .pdp-blurb { color: var(--muted); margin: 0 0 20px; }
 
-.keyspecs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
-.keyspecs div { padding: 12px 12px 12px 0; }
+.keyspecs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; } /* columns that fit the width: the fixed three pushed a watch page wider than a phone (2026-12-28) */
+.keyspecs div { padding: 12px 12px 12px 0; min-width: 0; overflow-wrap: anywhere; }
 .keyspecs div + div { padding-left: 14px; border-left: 1px solid var(--line); }
 .keyspecs b { display: block; font-size: 17px; font-weight: 600; line-height: 1.25; }
 .keyspecs span { font-size: 12.5px; color: var(--muted); }
@@ -588,7 +588,8 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
   .logo-name { font-size: 18px; letter-spacing: 0.08em; }
   .toolbar .select { font-size: 13.5px; max-width: 100%; }
   .card-name { font-size: 14px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 20px; } /* equal columns even beside the unbreakable email (2026-12-28) */
+  .site-footer a[href^="mailto:"], .site-footer a[data-mailto] { overflow-wrap: anywhere; } /* the email may break rather than push the page wider than a small phone */
   .form { grid-template-columns: 1fr; }
   .options { grid-template-columns: 1fr; }
   .plans { gap: 10px; }
