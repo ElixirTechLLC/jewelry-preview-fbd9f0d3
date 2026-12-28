@@ -588,8 +588,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
   .logo-name { font-size: 18px; letter-spacing: 0.08em; }
   .toolbar .select { font-size: 13.5px; max-width: 100%; }
   .card-name { font-size: 14px; }
-  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px 20px; } /* equal columns even beside the unbreakable email (2026-12-28) */
-  .site-footer a[href^="mailto:"], .site-footer a[data-mailto] { overflow-wrap: anywhere; } /* the email may break rather than push the page wider than a small phone */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
   .form { grid-template-columns: 1fr; }
   .options { grid-template-columns: 1fr; }
   .plans { gap: 10px; }
@@ -598,6 +597,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
   .promo-body { padding: 26px 20px; }
 }
 
+@media (max-width: 360px) { .footer-grid { grid-template-columns: 1fr; gap: 26px; } } /* one column: beside the unbreakable email the links had 87px (2026-12-28) */
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; }
 }
