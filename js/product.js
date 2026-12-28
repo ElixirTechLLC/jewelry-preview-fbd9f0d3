@@ -36,7 +36,6 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   const params = window.JW.route.params;
   if (!window.JW.route.share || window.__pdpRan || p.variantOf) document.title = `${p.name} | ${S.brand}`; // a share page (p/<id>) was written with its own title, which names the kind of piece too (2026-12-14)
   window.__pdpRan = true; // from here on the page re-runs in place (another shape, Back, Forward)
-  $("#crumbs").style.minHeight = "";
   $("#crumbs").innerHTML = `<a href="./">Home</a><span>/</span><a href="${shopUrl(catOf(p))}">${esc(cat.title)}</a><span>/</span>${esc(p.name)}`;
 
   /* ----- The chosen configuration (a link can preset it: ?karat=18K&dia=Natural%20Select&ct=2) ----- */
@@ -362,8 +361,7 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
     const carry = { photo: photo(), src: stage.dataset.src, shown, engraving, ring: $("#optSize") && $("#optSize").value, open: $$("details", root).map((el) => el.open) };
     history.pushState({ pdp: true }, "", href);
     window.JW.route.params = new URLSearchParams(location.search);
-    window.JW.pages.product(carry);
-    window.scrollTo(0, y);
+    rerunProduct(carry, y);
     const at = $(`#pdp ${focus}`); if (at) at.focus({ preventScroll: true });
   }
   root.addEventListener("click", (e) => {
@@ -421,21 +419,6 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   });
   if (!strip) { $(".gallery").style.gridTemplateColumns = "1fr"; $("#thumbs").remove(); }
 
-  /* ----- The name (here and in the trail above) and the introduction keep the room their longest version needs, so the page holds still ----- */
-  if (versions.length > 1) {
-    const trail = $("#crumbs");
-    const steady = () => [[$("h1", root), $("h1", root), "name"], [$(".pdp-blurb", root), $(".pdp-blurb", root), "blurb"], [trail, trail.lastChild, "name"]].forEach(([el, text, key]) => {
-      el.style.minHeight = "";
-      const most = Math.max(...versions.map((x) => { text.textContent = x[key]; return el.offsetHeight; }));
-      text.textContent = p[key];
-      el.style.minHeight = `${most}px`;
-    });
-    steady();
-    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { if (root.isConnected) steady(); });
-    window.addEventListener("resize", steady);
-    const unsub = window.__pdpUnsub;
-    window.__pdpUnsub = () => { unsub(); window.removeEventListener("resize", steady); };
-  }
   if (kept.ring && $("#optSize")) { $("#optSize").value = kept.ring; paintSizes(); }
   (kept.open || []).forEach((on, i) => { const el = $$("details", root)[i]; if (el) el.open = on; });
 
@@ -507,13 +490,23 @@ window.JW.pages.product = function (kept = {}) { // kept: what a shape switch ca
   $("#relatedLink").href = shopUrl(catOf(p));
   $("#relatedLink").textContent = `All ${cat.title}`;
 };
+/* The page re-run in place (another shape or band, Back, Forward) with the choices under the visitor's hand staying put:
+   the name and the introduction above them may take a line more or less for the new version, so the scroll moves by
+   that difference (2026-12-28). Until then the name, the trail and the introduction reserved the room their longest
+   version needs, which left a blank line under most names and a gap under the introduction. */
+function rerunProduct(carry, y) {
+  const held = () => document.querySelector("#pdp #pickers") || document.querySelector("#pdp .pdp-actions");
+  const was = held() ? held().getBoundingClientRect().top : null;
+  window.JW.pages.product(carry);
+  window.scrollTo(0, y);
+  if (was != null && held()) window.scrollTo(0, y + Math.round(held().getBoundingClientRect().top - was));
+}
 if (!window.PREVIEW) {
   window.JW.pages.product();
   // Back and forward between shapes re-render in place too
   window.addEventListener("popstate", () => {
     window.JW.route.params = new URLSearchParams(location.search);
-    const y = window.scrollY, was = document.querySelector("#stage");
-    window.JW.pages.product(was ? { photo: was.querySelector(":scope > img"), src: was.dataset.src } : {});
-    window.scrollTo(0, y);
+    const was = document.querySelector("#stage");
+    rerunProduct(was ? { photo: was.querySelector(":scope > img"), src: was.dataset.src } : {}, window.scrollY);
   });
 }
