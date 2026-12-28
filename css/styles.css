@@ -722,7 +722,7 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 .tile:hover { border-color: var(--line-strong); }
 .tile.on, .tile.on:hover { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-@media (max-width: 560px) { .tiles { gap: 8px; } .tile { height: 36px; font-size: 15px; padding: 0 4px; } [data-group="karat"] h3 span { display: none; } } /* no room for the note beside the label on a phone */
+@media (max-width: 560px) { .tiles { gap: 8px; } .tile { height: 36px; font-size: 15px; padding: 0 4px; } }
 /* the choices as dropdowns (2026-12-17): the face shows the bare choice, the native list lies over it unseen and opens with the notes */
 .pick { position: relative; }
 .pick .select, .opt > .select { display: block; width: 100%; min-height: 44px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
