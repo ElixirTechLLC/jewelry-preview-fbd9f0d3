@@ -38,7 +38,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--body);
-  font-size: 17px;
+  font-size: 18.5px; /* 17px until 2026-12-27 (larger type across the site, the user) */
   font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -77,7 +77,7 @@ p { margin: 0 0 1em; }
 .btn--gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--black); }
 .btn--quiet { border-color: var(--line); }
 .btn--block { width: 100%; }
-.link-arrow { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.link-arrow { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
 .link-arrow:hover { text-decoration-color: var(--gold); color: var(--gold-light); }
 
 /* ---------- Announcement bar ---------- */
@@ -252,7 +252,7 @@ html[data-theme="heritage"] .bag-ship .select { background-color: var(--bg-2); c
 .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; }
 .hero-copy { padding: 56px 0; max-width: 540px; }
 .hero h1 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.06; }
-.hero p.lead { font-size: 17px; color: var(--muted); margin: 20px 0 30px; max-width: 460px; }
+.hero p.lead { font-size: 18.5px; color: var(--muted); margin: 20px 0 30px; max-width: 460px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-art { position: relative; display: block; justify-self: end; width: 100%; max-width: 560px; }
 .hero-art img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
@@ -280,12 +280,12 @@ html[data-theme="heritage"] .bag-ship .select { background-color: var(--bg-2); c
 .card-body { padding: 12px 0 0; }
 .card-name { font-size: 15px; font-weight: 500; line-height: 1.35; }
 .card:hover .card-name { text-decoration: underline; text-underline-offset: 3px; }
-.card-spec { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.card-spec { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 .card-price { margin-top: 6px; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .card-price .inquire { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); } /* watches show no figure (2026-12-06) */
 .card-price s { color: var(--dim); font-weight: 400; }
 .card-price .now-sale { color: var(--sale); }
-.card-fin { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+.card-fin { font-size: 13.5px; color: var(--muted); margin-top: 1px; }
 
 /* ---------- Home: two promo panels ---------- */
 .promos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -323,7 +323,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .ph-flag::before { content: "* "; }
 .ph-ribbon { border-left: 2px solid var(--gold); background: var(--panel); color: var(--muted); padding: 12px 16px; font-size: 14px; margin-bottom: 36px; max-width: 760px; }
 .ph-ribbon b { color: var(--text); font-weight: 600; margin-right: 6px; }
-.fine { font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+.fine { font-size: 13.5px; color: var(--dim); line-height: 1.5; }
 
 .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .plan { border: 1px solid var(--line); padding: 22px 20px; }
@@ -350,7 +350,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .page-head h1 { font-size: clamp(30px, 3.2vw, 44px); margin-top: 10px; }
 .page-head p { max-width: 640px; margin: 10px 0 0; color: var(--muted); }
 /* 2026-12-10: the breadcrumb row in the manner of the larger houses: 15px, thin bar separators, the current page in the text colour */
-.crumbs { display: flex; align-items: center; flex-wrap: wrap; font-size: 15px; letter-spacing: 0.01em; color: var(--text); padding: 6px 0; }
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; font-size: 16px; letter-spacing: 0.01em; color: var(--text); padding: 6px 0; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .crumbs span { display: inline-block; width: 1px; height: 15px; margin: 0 14px; background: var(--line-strong); font-size: 0; color: transparent; }
@@ -361,7 +361,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .shop > section { min-width: 0; }
 .filter-group { border-bottom: 1px solid var(--line); padding: 16px 0; }
 .filter-group:first-child { padding-top: 0; }
-.filter-group h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.filter-group h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .check { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14.5px; cursor: pointer; color: var(--muted); }
 .check:hover { color: var(--text); }
 .check input { appearance: none; width: 15px; height: 15px; border: 1px solid var(--dim); margin: 0; display: grid; place-content: center; cursor: pointer; flex: none; }
@@ -370,7 +370,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .check small { color: var(--dim); margin-left: auto; font-size: 12.5px; }
 .clear-filters { margin-top: 16px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .clear-filters:hover { color: var(--text); }
-.toolbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.toolbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 .toolbar .count { text-align: center; white-space: nowrap; }
 .toolbar .tools { display: flex; justify-content: flex-end; gap: 22px; }
 .tool { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; position: relative; }
@@ -381,7 +381,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .tool--sort select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 .applied { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 .achip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
-.achip span { color: var(--muted); font-size: 14px; line-height: 1; }
+.achip span { color: var(--muted); font-size: 15px; line-height: 1; }
 .achip:hover { border-color: var(--gold); }
 .areset { background: none; border: 0; padding: 5px 4px; color: var(--muted); font: inherit; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .areset:hover { color: var(--text); }
@@ -393,7 +393,7 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .fclose { background: none; border: 0; padding: 0 2px; color: var(--text); font-size: 26px; line-height: 1; cursor: pointer; }
 .fcols { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.3fr; gap: 28px 40px; align-items: start; }
 .fcol { display: grid; gap: 22px; }
-.fgroup h4 { font-size: 13px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.fgroup h4 { font-size: 14px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 .fnote { margin: 8px 0 0; font-size: 12px; color: var(--dim); max-width: 26ch; }
 .shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
 .shape { display: flex; align-items: center; gap: 10px; background: none; border: 1px solid transparent; padding: 5px 8px 5px 4px; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; text-align: left; }
@@ -445,14 +445,14 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .pdp-info h1 { font-family: var(--sans); font-size: clamp(24px, 2.2vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: 0; margin: 6px 0 6px; }
 .pdp-cat { font-size: 13px; color: var(--muted); }
 .pdp-cat a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.pdp-sku { font-size: 13px; color: var(--dim); }
+.pdp-sku { font-size: 14px; color: var(--dim); }
 .pdp-cat span { margin: 0 6px; opacity: 0.6; }
-.pdp-ref { font-size: 13px; color: var(--muted); margin: 4px 0 2px; letter-spacing: 0.04em; } /* a watch's reference number (2026-12-03) */
+.pdp-ref { font-size: 14px; color: var(--muted); margin: 4px 0 2px; letter-spacing: 0.04em; } /* a watch's reference number (2026-12-03) */
 .pdp-price { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 4px; font-size: 26px; font-weight: 600; }
 .pdp-price s { font-size: 18px; color: var(--dim); font-weight: 400; }
 .pdp-price .now-sale { color: var(--sale); }
 .pdp-price .save { font-size: 13px; font-weight: 600; color: var(--sale); }
-.pdp-fin { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.pdp-fin { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
 .pdp-blurb { color: var(--muted); margin: 0 0 20px; }
 
 .keyspecs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
@@ -462,10 +462,10 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .keyspecs span { font-size: 12.5px; color: var(--muted); }
 
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.field label, .field .label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.field label, .field .label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .field .select, .field input, .field textarea { width: 100%; }
 .pdp-actions { display: grid; gap: 10px; margin-bottom: 12px; }
-.pdp-assure { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+.pdp-assure { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); display: grid; gap: 6px; }
 
 .specs { margin-top: 30px; }
 .specs h2 { font-family: var(--sans); font-size: 17px; font-weight: 600; margin-bottom: 8px; }
@@ -517,18 +517,18 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--black); border-top: 1px solid var(--line); padding: 52px 0 26px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr) 1.4fr; gap: 36px; } /* a Collections column since 2026-12-08 */
-.site-footer h4 { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
-.site-footer li a { display: block; padding: 3px 0; color: var(--muted); font-size: 14px; }
+.site-footer h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.site-footer li a { display: block; padding: 3px 0; color: var(--muted); font-size: 15px; }
 .site-footer li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .footer-brand .logo { text-align: left; }
 .footer-brand .logo-name { font-size: 22px; }
-.footer-brand p { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 300px; }
+.footer-brand p { color: var(--muted); font-size: 15px; margin-top: 14px; max-width: 300px; }
 .newsletter { display: flex; border: 1px solid var(--line-strong); margin-top: 6px; }
-.newsletter input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 14px; padding: 11px 12px; }
+.newsletter input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 15px; padding: 11px 12px; }
 .newsletter button { padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--black); background: var(--gold); font-family: var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
 .newsletter button:hover { background: var(--gold-light); }
-.footer-note { font-size: 13px; color: var(--muted); margin-top: 10px; min-height: 1.4em; }
-.footer-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); display: grid; gap: 6px; }
+.footer-note { font-size: 14px; color: var(--muted); margin-top: 10px; min-height: 1.4em; }
+.footer-bottom { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); display: grid; gap: 6px; }
 .footer-bottom p { margin: 0; max-width: 900px; }
 /* The legal row (2026-12-12): copyright and the policy links, centred like the rest of the fine print's peers. */
 .footer-legal { list-style: none; margin: 0 0 14px; padding: 0 0 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 34px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
@@ -662,8 +662,8 @@ html.no-fin [data-fin] { display: none !important; } /* no page shows financing 
 .hero h1 em { font-style: italic; color: var(--gold-light); }
 h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: var(--serif); font-weight: 500; }
 .acc summary { font-family: var(--serif); font-weight: 500; font-size: 19px; }
-.spec-table th, .spec-table td { font-size: 16px; }
-.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea, .select { font-family: var(--body); font-size: 16px; }
+.spec-table th, .spec-table td { font-size: 17px; }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea, .select { font-family: var(--body); font-size: 17px; }
 
 /* Logo: the name in Bodoni, the trade in small sans caps beneath, like a shopfront fascia */
 .logo-name { font-size: 34px; font-weight: 500; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--gold); }
@@ -696,7 +696,7 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 /* Live pricing */
 .card-price .from { font-style: normal; font-family: var(--sans); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-right: 7px; }
 .field--wide { grid-column: 1 / -1; }
-.field-note { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); font-family: var(--sans); }
+.field-note { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); font-family: var(--sans); }
 .pdp-gold, .hz-gold { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin: -2px 0 16px; }
 .hz-gold { text-align: center; margin: 22px 0 0; }
 
@@ -732,12 +732,12 @@ h3.h3, .studio-sub h3, .studio-done h3, .info-card h3, .empty h3 { font-family: 
 @media (max-width: 760px) { .stage .stage-stone img { width: 64px; height: 64px; } .stage-stone { padding: 8px 12px 8px 8px; gap: 12px; } .stage-stone b { font-size: 19px; } }
 .bag-line .thumb { position: relative; }
 .bag-line .thumb .thumb-stone { position: absolute; right: 4px; bottom: 4px; width: 34px; height: 34px; border: 1px solid var(--line-gold); }
-.opt-note { margin: 8px 0 0; font-size: 12.5px; color: var(--dim); font-family: var(--sans); }
+.opt-note { margin: 8px 0 0; font-size: 13.5px; color: var(--dim); font-family: var(--sans); }
 .engrave-toggle { background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
 .engrave-toggle span { font-size: 20px; line-height: 1; color: var(--gold); }
 .engrave-toggle small { color: var(--muted); font-size: 12.5px; }
 .engrave-field { margin-top: 10px; }
-.engrave-field input { width: 100%; max-width: 360px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.engrave-field input { width: 100%; max-width: 360px; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
 .pdp-actions .btn--gold { font-size: 14px; letter-spacing: 0.22em; padding: 18px 20px; }
 
 /* Order confirmation (2026-12-11): the page Stripe returns the customer to */

@@ -178,24 +178,24 @@ html[data-theme="heritage"] .announce { font-family: var(--caps); font-size: 13p
 html[data-theme="heritage"] .announce a { color: var(--ivory); text-decoration: none; }
 
 /* Buttons: outlined cream/brass on dark, solid green on ivory, brass for the primary action */
-html[data-theme="heritage"] .btn { font-family: var(--caps); font-size: 14px; letter-spacing: 0.22em; font-weight: 500; border-color: var(--gold); color: var(--text); padding: 14px 30px; }
+html[data-theme="heritage"] .btn { font-family: var(--caps); font-size: 15px; letter-spacing: 0.22em; font-weight: 500; border-color: var(--gold); color: var(--text); padding: 14px 30px; }
 html[data-theme="heritage"] .btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 html[data-theme="heritage"] .hz-ivory .btn, html[data-theme="heritage"][data-page="product"] .btn, html[data-theme="heritage"][data-page="shop"] .btn { border-color: #20291d; color: #20291d; }
 html[data-theme="heritage"] .hz-ivory .btn:hover { background: #20291d; color: #f0e4d0; }
 html[data-theme="heritage"] .btn--solid { background: #20291d; color: #f0e4d0; border-color: #20291d; }
-html[data-theme="heritage"] .btn--gold, html[data-theme="heritage"] .hz-ivory .btn--gold { background: #b08a50; border-color: #b08a50; color: #f0e4d0; font-size: 15px; letter-spacing: 0.24em; }
+html[data-theme="heritage"] .btn--gold, html[data-theme="heritage"] .hz-ivory .btn--gold { background: #b08a50; border-color: #b08a50; color: #f0e4d0; font-size: 16px; letter-spacing: 0.24em; }
 html[data-theme="heritage"] .btn--gold:hover { background: #c49b5e; border-color: #c49b5e; color: #fff; }
 
 /* Type */
-html[data-theme="heritage"] body { font-family: var(--body); font-size: 17px; }
-html[data-theme="heritage"] .eyebrow { font-family: var(--caps); font-size: 13px; letter-spacing: 0.34em; color: var(--gold); }
+html[data-theme="heritage"] body { font-family: var(--body); font-size: 18.5px; } /* 17px until 2026-12-27: the user asked for larger type across the site; card names, prices, labels, key specs and the home captions went up 1-2px with it */
+html[data-theme="heritage"] .eyebrow { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.34em; color: var(--gold); }
 html[data-theme="heritage"] .eyebrow::after { width: 40px; }
 html[data-theme="heritage"] h1, html[data-theme="heritage"] h2 { font-family: var(--serif); font-weight: 400; }
 html[data-theme="heritage"] .section-head h2, html[data-theme="heritage"] .page-head h1 { font-style: italic; font-size: clamp(34px, 3.6vw, 52px); }
 html[data-theme="heritage"] .section-head { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-html[data-theme="heritage"] .card-name { font-family: var(--serif); font-size: 20px; }
+html[data-theme="heritage"] .card-name { font-family: var(--serif); font-size: 22px; }
 html[data-theme="heritage"] .card-body { text-align: center; }
-html[data-theme="heritage"] .card-price { justify-content: center; font-family: var(--serif); font-size: 19px; }
+html[data-theme="heritage"] .card-price { justify-content: center; font-family: var(--serif); font-size: 20px; }
 html[data-theme="heritage"] .card-media { border: 1px solid var(--line-gold); outline: 0; border-radius: var(--card-radius, 0); background: #ece2cf; }
 @media (min-width: 1181px) {
   html[data-theme="heritage"] .grid--3 { grid-template-columns: repeat(var(--shop-cols, 3), 1fr); gap: var(--shop-gap, 34px 16px); }
@@ -204,7 +204,7 @@ html[data-theme="heritage"] .card-media { border: 1px solid var(--line-gold); ou
 html[data-theme="heritage"] .tile-img, html[data-theme="heritage"] .tile-img img, html[data-theme="heritage"] .tile-img .ph, html[data-theme="heritage"] .stage, html[data-theme="heritage"] .promo-img, html[data-theme="heritage"] .split-media, html[data-theme="heritage"] .studio-image, html[data-theme="heritage"] .map-frame, html[data-theme="heritage"] .mega-feature .thumb { border-radius: 0; outline: 0; }
 html[data-theme="heritage"] .pdp-info h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 3.4vw, 46px); line-height: 1.1; }
 html[data-theme="heritage"] .pdp-price { font-family: var(--serif); font-style: italic; font-size: 34px; font-weight: 400; }
-html[data-theme="heritage"] .pdp-cat { font-family: var(--caps); font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+html[data-theme="heritage"] .pdp-cat { font-family: var(--caps); font-size: 14px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
 html[data-theme="heritage"] .pdp-specs { border-top-color: var(--line-gold); }
 html[data-theme="heritage"] .pdp-specs .acc { border-bottom-color: var(--line-gold); }
 html[data-theme="heritage"] .pdp-specs .acc summary { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 28px); letter-spacing: 0.01em; }
@@ -213,12 +213,12 @@ html[data-theme="heritage"] .keyspecs { border: 0; background: none; gap: 0; }
 html[data-theme="heritage"] .keyspecs div { text-align: center; padding: 10px 12px; border-left: 1px solid var(--line-gold); }
 html[data-theme="heritage"] .keyspecs div:first-child { border-left: 0; }
 html[data-theme="heritage"] .keyspecs svg { display: block; width: 26px; height: 26px; margin: 0 auto 8px; stroke: var(--gold); fill: none; stroke-width: 1.2; }
-html[data-theme="heritage"] .keyspecs span { font-family: var(--caps); font-size: 11.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text); display: block; order: -1; margin-bottom: 4px; }
-html[data-theme="heritage"] .keyspecs b { font-family: var(--body); font-weight: 400; font-size: 16px; color: var(--text); }
+html[data-theme="heritage"] .keyspecs span { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--text); display: block; order: -1; margin-bottom: 4px; }
+html[data-theme="heritage"] .keyspecs b { font-family: var(--body); font-weight: 400; font-size: 17.5px; color: var(--text); }
 html[data-theme="heritage"] .keyspecs div { display: flex; flex-direction: column; }
-html[data-theme="heritage"] .field label { font-family: var(--caps); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text); display: flex; justify-content: space-between; }
-html[data-theme="heritage"] .size-guide { font-family: var(--caps); font-size: 11px; letter-spacing: 0.2em; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
-html[data-theme="heritage"] .pdp-links { font-family: var(--caps); font-size: 12.5px; letter-spacing: 0.2em; gap: 18px; margin-top: 10px; }
+html[data-theme="heritage"] .field label { font-family: var(--caps); font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text); display: flex; justify-content: space-between; }
+html[data-theme="heritage"] .size-guide { font-family: var(--caps); font-size: 12px; letter-spacing: 0.2em; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
+html[data-theme="heritage"] .pdp-links { font-family: var(--caps); font-size: 13.5px; letter-spacing: 0.2em; gap: 18px; margin-top: 10px; }
 html[data-theme="heritage"] .pdp-links a::before { content: ""; display: inline-block; width: 13px; height: 12px; border: 1px solid var(--gold); border-top-width: 3px; margin-right: 8px; vertical-align: -1px; }
 html[data-theme="heritage"] .pdp-links a + span + a::before { border: 1px solid var(--gold); border-radius: 50% 50% 0 0; border-bottom: 0; height: 8px; }
 html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, html[data-theme="heritage"] .field textarea { background-color: #f6ecdb; border-color: var(--line-strong); font-family: var(--body); }
@@ -231,21 +231,21 @@ html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, h
 .hz-hero .over { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; transform: translateY(-50%); color: #f0e4d0; }
 .hz-hero h1 { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; color: #f0e4d0; max-width: 11ch; margin: 0 0 18px; }
 .hz-hero .eyebrow { color: #d2b273; }
-.hz-hero .sub { font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase; color: #f0e4d0; max-width: 30ch; line-height: 1.8; margin: 0 0 30px; }
-.hz-hero .sub.plain { font-family: "EB Garamond", serif; font-size: 20px; letter-spacing: 0; text-transform: none; max-width: 34ch; line-height: 1.5; }
+.hz-hero .sub { font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; color: #f0e4d0; max-width: 30ch; line-height: 1.8; margin: 0 0 30px; }
+.hz-hero .sub.plain { font-family: "EB Garamond", serif; font-size: 22px; letter-spacing: 0; text-transform: none; max-width: 34ch; line-height: 1.5; }
 .hz-hero .btn { border-color: #b08a50; color: #f0e4d0; }
 .hz-hero.hz-hero--right .stock::after { background: linear-gradient(270deg, rgba(22, 28, 20, 0.0) 0%, rgba(22, 28, 20, 0.0) 45%, rgba(22, 28, 20, 0.0) 100%); }
 .hz-hero.hz-hero--short .stock { --ar: 16 / 6.4; }
 
 .hz-head { text-align: center; margin-bottom: 36px; }
-.hz-head h2 { display: inline-flex; align-items: center; gap: 22px; font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: 0.34em; text-transform: uppercase; font-weight: 500; font-style: normal; }
+.hz-head h2 { display: inline-flex; align-items: center; gap: 22px; font-family: "Cormorant Garamond", serif; font-size: 24px; letter-spacing: 0.34em; text-transform: uppercase; font-weight: 500; font-style: normal; }
 .hz-head h2::before, .hz-head h2::after { content: ""; width: 70px; height: 1px; background: var(--gold); }
 .hz-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .hz-tiles--4 { grid-template-columns: repeat(4, 1fr); }
 .hz-tiles a { display: block; text-align: center; }
 .hz-tiles .stock { --ar: 4 / 3; border: 1px solid var(--line-gold); }
 .hz-tiles--4 .stock { --ar: 5 / 3.1; }
-.hz-tiles b { display: block; margin-top: 16px; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; }
+.hz-tiles b { display: block; margin-top: 16px; font-family: "Cormorant Garamond", serif; font-size: 17px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; }
 .hz-tiles b::after { content: ""; display: block; width: 44px; height: 1px; background: var(--gold); margin: 10px auto 0; }
 .hz-tiles--4 b::after { content: none; }
 .hz-tiles--4 b span { color: var(--gold); margin-left: 8px; }
@@ -274,7 +274,7 @@ html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, h
 .hz-band h2 { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 400; font-size: clamp(36px, 4vw, 60px); margin-bottom: 14px; color: #f0e4d0; }
 .hz-band h2.roman { font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; }
 .hz-band .rule { width: 60px; height: 1px; background: #b08a50; margin: 0 auto 18px; }
-.hz-band .tag { font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.36em; text-transform: uppercase; color: #f0e4d0; margin: 0; }
+.hz-band .tag { font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.36em; text-transform: uppercase; color: #f0e4d0; margin: 0; }
 .hz-band p.lead { max-width: 56ch; margin: 0 auto 26px; color: #f0e4d0; }
 
 .hz-perks { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -282,41 +282,41 @@ html[data-theme="heritage"] .select, html[data-theme="heritage"] .field input, h
 .hz-perks div { display: flex; align-items: center; gap: 16px; padding: 24px 22px; border-left: 1px solid var(--line); }
 .hz-perks div:first-child { border-left: 0; }
 .hz-perks svg { flex: none; width: 34px; height: 34px; stroke: var(--gold); fill: none; stroke-width: 1.1; }
-.hz-perks b { display: block; font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; line-height: 1.4; }
+.hz-perks b { display: block; font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; line-height: 1.4; }
 
 .hz-tagline { padding: 34px 0; text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(22px, 2.3vw, 32px); border-bottom: 1px solid var(--line); }
 
 .hz-process-head { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 40px; align-items: center; margin-bottom: 40px; }
 .hz-process-head .vr { height: 70px; background: var(--gold); }
 .hz-process-head h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(32px, 3.4vw, 50px); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; }
-.hz-process-head p { margin: 0; font-size: 18px; max-width: 44ch; }
+.hz-process-head p { margin: 0; font-size: 19.5px; max-width: 44ch; }
 
-.hz-form-note { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 17px; text-align: center; color: var(--champagne); }
+.hz-form-note { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 18px; text-align: center; color: var(--champagne); }
 .hz-points li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .hz-points svg { width: 38px; height: 38px; stroke: var(--gold); fill: none; stroke-width: 1.1; }
-.hz-points b { display: block; font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; }
+.hz-points b { display: block; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; }
 .hz-points span { font-style: italic; color: var(--muted); }
 .hz-boutique { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
-.hz-boutique div { padding-left: 16px; border-left: 1px solid var(--line-strong); font-size: 15px; }
-.hz-boutique b { display: block; font-style: italic; font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.hz-boutique div { padding-left: 16px; border-left: 1px solid var(--line-strong); font-size: 16.5px; }
+.hz-boutique b { display: block; font-style: italic; font-weight: 500; font-size: 18.5px; margin-bottom: 2px; }
 .hz-concierge .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .hz-concierge div { display: flex; gap: 16px; align-items: flex-start; padding: 0 20px; border-left: 1px solid var(--line); }
 .hz-concierge div:first-child { border-left: 0; }
 .hz-concierge svg { flex: none; width: 40px; height: 40px; stroke: var(--gold); fill: none; stroke-width: 1.1; }
-.hz-concierge b { display: block; font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; }
+.hz-concierge b { display: block; font-family: "Cormorant Garamond", serif; font-size: 16px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; }
 .hz-concierge span { font-style: italic; color: var(--champagne); }
 
 .hz-edu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .hz-edu article { border: 1px solid #b08a50; background: rgba(22, 28, 20, 0.6); padding-bottom: 20px; }
 .hz-edu .stock { --ar: 2 / 1; border-bottom: 1px solid #b08a50; }
-.hz-edu h3 { font-family: "Cormorant Garamond", serif; font-size: 17px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; margin: 18px 18px 8px; color: #f0e4d0; }
-.hz-edu p { margin: 0 18px 14px; color: #b6a18a; font-size: 15.5px; }
-.hz-edu a { margin: 0 18px; font-family: "Cormorant Garamond", serif; font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase; color: #d2b273; }
+.hz-edu h3 { font-family: "Cormorant Garamond", serif; font-size: 18px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; margin: 18px 18px 8px; color: #f0e4d0; }
+.hz-edu p { margin: 0 18px 14px; color: #b6a18a; font-size: 17px; }
+.hz-edu a { margin: 0 18px; font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: 0.26em; text-transform: uppercase; color: #d2b273; }
 .hz-edu a::after { content: " \2192"; }
 
 /* footer tagline + columns in the mockup's manner */
-html[data-theme="heritage"] .footer-tagline { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; color: #f0e4d0; margin-top: 10px; }
-html[data-theme="heritage"] .site-footer h4 { font-family: "Cormorant Garamond", serif; font-size: 14px; letter-spacing: 0.28em; color: #f0e4d0; }
+html[data-theme="heritage"] .footer-tagline { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; color: #f0e4d0; margin-top: 10px; }
+html[data-theme="heritage"] .site-footer h4 { font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.28em; color: #f0e4d0; }
 html[data-theme="heritage"] .footer-brand .logo-name { font-size: 30px; padding-left: 0; display: block; margin-left: -0.04em; }
 html[data-theme="heritage"] .footer-brand .logo-tag { padding-left: 0; justify-content: flex-start; margin-top: 2px; }
 html[data-theme="heritage"] .newsletter { border-color: #b08a50; }
@@ -445,7 +445,7 @@ html[data-theme="heritage"] .site-header .logo-name, html[data-theme="heritage"]
 html[data-theme="heritage"] .card-media .ph svg, html[data-theme="heritage"] .stage .ph svg, html[data-theme="heritage"] .thumb .ph svg { stroke: #9a7538; opacity: 0.85; }
 
 /* Shop filters: tracked caps in the toolbar, brass accents in the panel */
-html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+html[data-theme="heritage"] .toolbar { font-family: var(--caps); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
 /* Shop pages (2026-12-03): a slightly smaller title with no intro line; Filter on the left, the count in the middle, Sort on the right */
 .shop-page .page-head h1, .page-head h1#shopTitle { font-size: clamp(26px, 2.5vw, 36px); }
 .toolbar .tools--left { justify-content: flex-start; }
@@ -457,15 +457,15 @@ html[data-theme="heritage"] .load-more .btn:hover { background: #2c3727; border-
 @media (max-width: 640px) { .load-more .btn { width: 100%; min-width: 0; } }
 .toolbar .applied { grid-column: 1 / -1; }
 .toolbar .applied:empty { display: none; }
-html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
-html[data-theme="heritage"] .fgroup h4 { font-family: var(--caps); font-size: 13px; letter-spacing: 0.22em; font-weight: 500; }
+html[data-theme="heritage"] .tool { font-family: var(--caps); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+html[data-theme="heritage"] .fgroup h4 { font-family: var(--caps); font-size: 14px; letter-spacing: 0.22em; font-weight: 500; }
 html[data-theme="heritage"] .fpanel { background: var(--bg); }
 html[data-theme="heritage"] .shape.on { background: rgba(154, 117, 56, 0.12); }
 html[data-theme="heritage"] .achip { font-family: var(--caps); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
 html[data-theme="heritage"] .fpanel-foot .btn { background: #20291d; color: #f0e4d0; border-color: #20291d; }
 
 /* Product option pickers on the ivory product page */
-html[data-theme="heritage"] .opt h3, html[data-theme="heritage"] .opt-label { font-family: var(--caps); font-size: 13px; letter-spacing: 0.22em; font-weight: 500; }
+html[data-theme="heritage"] .opt h3, html[data-theme="heritage"] .opt-label { font-family: var(--caps); font-size: 14px; letter-spacing: 0.22em; font-weight: 500; }
 @media (max-width: 560px) { html[data-theme="heritage"] .opt h3, html[data-theme="heritage"] .opt-label { font-size: 12.5px; letter-spacing: 0.1em; gap: 7px; } }
 html[data-theme="heritage"] .shape-tile.on { border-color: #20291d; box-shadow: inset 0 0 0 1px #20291d; }
 html[data-theme="heritage"] .swatch-btn.on { border-color: #20291d; box-shadow: inset 0 0 0 2px var(--bg), 0 0 0 1px #20291d; }
@@ -625,3 +625,4 @@ html[data-theme="heritage"] .drawer .drawer-foot .btn:not(.btn--gold):hover { ba
 /* Meet the owner (2026-12-11): the name set large, on its own, until a portrait and words arrive */
 .owner { max-width: 640px; }
 .hz-story .ed-split .text .owner-name, .ed-split .text .owner-name { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-style: italic; line-height: 1.2; margin: 8px 0 0; color: inherit; }
+
