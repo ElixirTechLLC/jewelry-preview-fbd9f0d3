@@ -470,7 +470,8 @@ html[data-theme="heritage"] .opt h3, html[data-theme="heritage"] .opt-label { fo
 html[data-theme="heritage"] .shape-tile.on { border-color: #20291d; box-shadow: inset 0 0 0 1px #20291d; }
 html[data-theme="heritage"] .swatch-btn.on, html[data-theme="heritage"] .swatch-btn.on:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #20291d, 0 0 0 8px var(--bg), 0 0 0 10px #20291d; } /* the double ring round the chosen gold colour (2026-12-28) */
 html[data-theme="heritage"] .swatch-btn:focus-visible { outline-color: #20291d; }
-html[data-theme="heritage"] .tile { background-color: #f6ecdb; border-color: var(--line-strong); } /* the purity tiles, faced like the dropdowns (2026-12-28) */
+html[data-theme="heritage"] .tile { background-color: #f6ecdb; border-color: var(--line-strong); color: #20291d; } /* the purity tiles, faced like the dropdowns (2026-12-28); green text whatever the page's text colour */
+html[data-theme="heritage"] .sizer-convert .field input { color: #20291d; caret-color: #20291d; } /* the ring size page's millimetre box, cream-faced on the green page */
 html[data-theme="heritage"] .tile.on, html[data-theme="heritage"] .tile.on:hover { border-color: #20291d; box-shadow: inset 0 0 0 1px #20291d; }
 html[data-theme="heritage"] .tile:focus-visible { outline-color: #20291d; }
 html[data-theme="heritage"] .pdp-actions .btn--gold { background: #20291d; border-color: #20291d; color: #f0e4d0; }

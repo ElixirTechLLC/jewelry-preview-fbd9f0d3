@@ -648,6 +648,7 @@
           ${FIN_ON ? `<li><a href="financing">Financing</a></li>` : ""}
           <li><a href="visit#appointment">Book an appointment</a></li>
           <li><a href="visit#services">Sizing and repairs</a></li>
+          <li><a href="ring-size">Find your ring size</a></li>
           <li><a href="warranty-and-care">Warranty and care</a></li>
           <li><a href="returns-and-shipping">Returns and shipping</a></li>
           <li><a href="order-status">Order status</a></li>

@@ -161,7 +161,74 @@
     });
   };
 
+
+  /* Find your ring size (2026-12-28, the user): an on-screen sizer set against a bank card or a US quarter, a millimetre
+     converter for the paper-strip method, and the size chart. US sizes; the inside diameters are the standard table
+     (whole sizes 0.8128 mm apart; size 7 is 17.32 mm). The printable sizer is assets/wolfs-ring-sizer.pdf (scripts/make-ring-sizer.py). */
+  JW.pages["ring-size"] = function () {
+    const SIZES = [[4, 14.88], [4.5, 15.29], [5, 15.70], [5.5, 16.10], [6, 16.51], [6.5, 16.92], [7, 17.32], [7.5, 17.73], [8, 18.14], [8.5, 18.54], [9, 18.95], [9.5, 19.35], [10, 19.76], [10.5, 20.17], [11, 20.57], [11.5, 20.98], [12, 21.39], [12.5, 21.79], [13, 22.20]];
+    const UK = ["H", "I", "J\u00bd", "K\u00bd", "L\u00bd", "M\u00bd", "N\u00bd", "O\u00bd", "P\u00bd", "Q\u00bd", "R\u00bd", "S\u00bd", "T\u00bd", "U\u00bd", "V\u00bd", "W\u00bd", "X\u00bd", "Y\u00bd", "Z\u00bd"];
+    const name = (n) => Number.isInteger(n) ? String(n) : `${Math.floor(n)}\u00bd`;
+    const around = (d) => Math.PI * d;
+    const C = SIZES.map((s) => around(s[1]));
+
+    // The chart
+    const chart = $("#sizeChart");
+    if (chart) chart.innerHTML = SIZES.map(([n, d], i) => `<tr><td><b>${name(n)}</b></td><td>${d.toFixed(2)} mm</td><td>${C[i].toFixed(1)} mm</td><td>${UK[i]}</td><td>${Math.round(C[i])}</td></tr>`).join("");
+
+    // The on-screen sizer: a CSS pixel is not a fixed length, so the visitor sets the scale against something of known size
+    const target = $("#sizerTarget"), scale = $("#sizerScale"), ring = $("#sizerRing"), out = $("#sizerSize"), mmOut = $("#sizerMm");
+    if (target && scale && ring) {
+      const KEY = "jw_px_per_mm";
+      const OBJECTS = { card: { w: 85.6, h: 53.98, r: 3.18, label: "85.6 \u00d7 54 mm" }, quarter: { w: 24.26, h: 24.26, r: 12.13, label: "24.3 mm" } };
+      let object = "card";
+      let pxPerMm = parseFloat(localStorage.getItem(KEY)) || (matchMedia("(pointer: coarse)").matches ? 6.3 : 4.2); // a phone draws a CSS pixel smaller than a desktop screen does
+      let i = 6; // size 7
+      const paint = () => {
+        const o = OBJECTS[object], upright = object === "card" && innerWidth < 640; // a card stands on end on a phone, where it would not fit across
+        target.style.width = `${((upright ? o.h : o.w) * pxPerMm).toFixed(1)}px`;
+        target.style.height = `${((upright ? o.w : o.h) * pxPerMm).toFixed(1)}px`;
+        target.style.borderRadius = object === "quarter" ? "50%" : `${(o.r * pxPerMm).toFixed(1)}px`;
+        $("#sizerTargetLabel").textContent = o.label;
+        const d = SIZES[i][1] * pxPerMm;
+        ring.style.width = ring.style.height = `${d.toFixed(1)}px`;
+        out.textContent = name(SIZES[i][0]);
+        mmOut.textContent = `${SIZES[i][1].toFixed(1)} mm across the inside`;
+        scale.value = pxPerMm;
+        $("#sizerDown").disabled = i === 0;
+        $("#sizerUp").disabled = i === SIZES.length - 1;
+      };
+      scale.addEventListener("input", () => { pxPerMm = parseFloat(scale.value); try { localStorage.setItem(KEY, String(pxPerMm)); } catch (e) { /* private mode */ } paint(); });
+      $$(".sizer-targets .tile").forEach((b) => b.addEventListener("click", () => {
+        object = b.dataset.target;
+        $$(".sizer-targets .tile").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+        paint();
+      }));
+      $("#sizerDown").addEventListener("click", () => { if (i > 0) { i--; paint(); } });
+      $("#sizerUp").addEventListener("click", () => { if (i < SIZES.length - 1) { i++; paint(); } });
+      window.addEventListener("resize", paint);
+      paint();
+    }
+
+    // The paper strip: millimetres around the finger to the nearest size, the larger of two
+    const input = $("#mmInput"), result = $("#mmResult");
+    if (input && result) {
+      input.addEventListener("input", () => {
+        const v = parseFloat(input.value.replace(",", "."));
+        if (!(v > 0)) { result.textContent = "The size appears here."; return; }
+        const last = C.length - 1;
+        if (v < C[0] - 2.6 || v > C[last] + 2.6) { result.textContent = `${v} mm is outside the sizes we make, 4 to 13. Write to us and we will help.`; return; }
+        let k = C.findIndex((c) => c >= v); if (k < 0) k = last;
+        const near = Math.abs(C[k] - v) < 0.45 ? k : k > 0 && Math.abs(C[k - 1] - v) < 0.45 ? k - 1 : -1;
+        if (near >= 0) result.textContent = `${v} mm is size ${name(SIZES[near][0])} (${C[near].toFixed(1)} mm around).`;
+        else if (v > C[last]) result.textContent = `${v} mm is a little over size 13, the largest we make. Size 13 will be snug; write to us before you order.`;
+        else if (k === 0) result.textContent = `${v} mm is just under size 4, the smallest we make: choose 4.`;
+        else result.textContent = `${v} mm sits between ${name(SIZES[k - 1][0])} and ${name(SIZES[k][0])}: choose ${name(SIZES[k][0])}, the larger.`;
+      });
+    }
+  };
+
   // On the normal multi-page site, run the one that belongs to this page.
-  const own = ["financing", "custom", "visit", "order", "order-status"];
+  const own = ["financing", "custom", "visit", "order", "order-status", "ring-size"];
   if (!window.PREVIEW && own.includes(JW.route.page)) JW.pages[JW.route.page]();
 })();
