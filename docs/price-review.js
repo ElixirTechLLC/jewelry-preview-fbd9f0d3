@@ -84,7 +84,7 @@
     grid.insertAdjacentHTML("beforeend", PIECES.slice(drawn, end).map(cardHtml).join(""));
     drawn = end;
     paintAllNotes(); applyFilters();
-    if (drawn < PIECES.length) (window.requestIdleCallback || ((fn) => setTimeout(fn, 16)))(draw);
+    if (drawn < PIECES.length) setTimeout(draw, 0); // the next slice straight after the browser paints (an idle callback could wait seconds behind the photos)
   }
   function repaintPrices() { // the gold price moved: prices only, so nothing typed is lost
     for (const card of grid.children) {
