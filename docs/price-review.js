@@ -182,12 +182,16 @@
       notes.clear();
       for (const n of j.notes || []) (notes.get(n.pid) || notes.set(n.pid, []).get(n.pid)).push(n);
       paintAllNotes(); applyFilters();
-      const total = (j.notes || []).length;
-      setStatus(total ? `${total} note${total === 1 ? "" : "s"} so far. Your notes save as you go; you can withdraw your own.` : "No notes yet. Your notes save as you go; you can withdraw your own.");
+      statusLine();
       addDownload();
     } catch (e) {
       setStatus("The notes service could not be reached, so notes cannot be read or saved right now. The prices still show.", true);
     }
+  }
+  function statusLine() { // the count of notes on the board, kept current after a save or a withdrawal
+    let total = 0; notes.forEach((list) => { total += list.length; });
+    setStatus(total ? `${total} note${total === 1 ? "" : "s"} so far. Your notes save as you go; you can withdraw your own.` : "No notes yet. Your notes save as you go; you can withdraw your own.");
+    if ($("#dl")) status.append($("#dl"));
   }
   function addDownload() {
     if ($("#dl")) return;
@@ -217,7 +221,7 @@
       const j = await call({ pid: p.id, sku: p.sku, name: p.name, who, note: text, suggested, price: q.price, karat: q.karat, config: describe(p, q), gold: Math.round(PR.gold().usdPerOz) });
       MINE[j.note.id] = j.secret; localStorage.setItem("jw_price_mine", JSON.stringify(MINE));
       (notes.get(p.id) || notes.set(p.id, []).get(p.id)).push(j.note);
-      paintNotes(card); applyFilters(); ta.value = ""; num.value = ""; say(msg, "Saved.", "ok");
+      paintNotes(card); applyFilters(); statusLine(); ta.value = ""; num.value = ""; say(msg, "Saved.", "ok");
     } catch (err) { say(msg, err.message, "bad"); } finally { btn.disabled = false; }
   });
   grid.addEventListener("click", async (e) => { // withdrawing takes two clicks, so a slip does not lose a note; no dialogs
@@ -229,7 +233,7 @@
       await call({ action: "withdraw", id, secret: MINE[id] });
       delete MINE[id]; localStorage.setItem("jw_price_mine", JSON.stringify(MINE));
       notes.set(card.dataset.id, (notes.get(card.dataset.id) || []).filter((n) => n.id !== id));
-      paintNotes(card); applyFilters();
+      paintNotes(card); applyFilters(); statusLine();
     } catch (err) { b.disabled = false; delete b.dataset.armed; b.textContent = `Withdraw (${err.message})`; }
   });
 
